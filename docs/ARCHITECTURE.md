@@ -43,7 +43,7 @@ spec  ──uses──►  Page object  ──composes──►  Components
 ```
 
 1. **Specs** (`tests/features/**`) describe *what* is tested. No raw locators, no `page.click(...)`.
-   Import `test`/`expect` from `src/fixtures/test.ts`. One `test()` per TC with `annotation: { type: 'tc' }`.
+   Import `test`/`expect` from `src/fixtures/test.ts`. One `test()` per TC, titled `'<TC ID>: <TC title>'`, with `annotation: { type: 'tc' }` carrying the same ID.
 2. **Page objects** (`src/pages/<name>.page.ts`) extend `BasePage`, define `path`, override
    `expectLoaded()` with a landmark check, and expose intents (`login()`, `addItem()`), not clicks.
 3. **Components** (`src/components/<name>.component.ts`) extend `BaseComponent`; every child locator

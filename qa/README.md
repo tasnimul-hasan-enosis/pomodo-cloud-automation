@@ -5,6 +5,8 @@ Everything the workflow produces for **your** project lives here. The framework 
 
 | Folder | What goes here | Written by |
 |---|---|---|
+| `automation-plan.md` | Pomodo Cloud automation plan: config, roles/retailers, phased roadmap (approval gate before test cases) | Planning session |
+| `known-defects.md` | Defects that current automated tests expose (not bug reports), with status Confirmed / Needs reproduction | Run review |
 | `requirements/` | **You drop client docs here** (`.md`, `.txt`, `.docx`). `_converted/` = auto docx→md | You / `npm run docs:convert` |
 | `analysis/` | `<doc>.analysis.md` — REQ-IDs, scenarios, ambiguities | `/analyze-requirements` |
 | `test-cases/` | `<doc>.test-cases.md` (one per requirement doc) + `*.proposed.md` (pending approval) + `_export/*.csv` | `/create-test-cases`, `/sync-test-cases` |

@@ -69,6 +69,25 @@ export default tseslint.config(
     },
   },
   {
+    // Traceability naming rule (QA 2026-12-10): every test title in feature specs and QA setup starts
+    // with its exact test case ID, e.g. '04-SU-MOD-06: Module items are keyboard operable …'. Tags stay
+    // in the `tag` option. Framework-only specs (tests/auth, tests/smoke) have no TC IDs and are exempt.
+    files: ['tests/features/**/*.spec.ts', 'tests/setup/**/*.ts'],
+    rules: {
+      'playwright/valid-title': [
+        'error',
+        {
+          mustMatch: {
+            test: [
+              '^\\d{2}-[A-Z]+-[A-Z]+-\\d{2}: \\S',
+              'Test titles must start with the test case ID, e.g. "04-SU-MOD-06: Title"',
+            ],
+          },
+        },
+      ],
+    },
+  },
+  {
     files: ['**/*.mjs', '**/*.js'],
     languageOptions: {
       globals: {

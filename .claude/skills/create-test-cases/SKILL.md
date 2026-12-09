@@ -15,7 +15,7 @@ Target: `$ARGUMENTS` (default: every `qa/analysis/*.analysis.md` with no matchin
 1. `node scripts/progress.mjs start test-cases "Generating test cases"`
 2. Read `templates/test-case.template.md` — follow its **parsing contract, ID rules and field rules**
    exactly (`## Group NN - Name` + Source/Group precondition paragraph, `### NN-AREA-SUB-NN - Title`,
-   optional callouts, 5-row `| Field | Value |` table, `| # | Steps | Expected result |` table).
+   optional callouts, 6-row `| Field | Value |` table (Role, Environment, Precondition, Requirements, Priority, Tags), `| # | Steps | Expected result |` table).
 3. For each analysis (`node scripts/progress.mjs step test-cases "<document>"`):
    1. **Groups:** one group per feature / requirement section, each covering one AREA-SUB
       (e.g. `Group 01 - Module administration` → `01-ADM-MOD-NN`). Fill `Source:` with the

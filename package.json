@@ -8,10 +8,10 @@
     "node": ">=20"
   },
   "scripts": {
-    "test": "playwright test",
-    "test:smoke": "playwright test --grep @smoke",
-    "test:regression": "playwright test --grep @regression",
-    "test:feature": "playwright test --grep",
+    "test": "node scripts/run-suite.mjs",
+    "test:smoke": "node scripts/run-suite.mjs --grep @smoke",
+    "test:regression": "node scripts/run-suite.mjs --grep @regression",
+    "test:feature": "node scripts/run-suite.mjs --grep",
     "test:headed": "playwright test --headed",
     "test:ui": "playwright test --ui",
     "test:debug": "playwright test --debug",

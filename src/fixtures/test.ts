@@ -1,6 +1,15 @@
-import { test as base, type Browser, type Page } from '@playwright/test';
-import { storageStateFor } from '../config/roles';
+import { test as base, expect, type Browser, type Page } from '@playwright/test';
+import { env } from '../config/env';
+import { getRole, storageStateFor } from '../config/roles';
 import { LoginPage } from '../pages/login.page';
+import { SelectCompanyPage } from '../pages/select-company.page';
+import { WelcomePage } from '../pages/welcome.page';
+import { HomePage } from '../pages/home.page';
+import { CompanyListingPage } from '../pages/company-listing.page';
+import { CompanyDetailPage } from '../pages/company-detail.page';
+import { AdminOptionsPage } from '../pages/admin-options.page';
+import { GlobalSettingsPage } from '../pages/global-settings.page';
+import { blockMiniProfiler, trackDialogs, trackServerErrors } from './network';
 
 /**
  * Custom test fixtures — import `test` and `expect` from HERE in every spec:
@@ -9,7 +18,12 @@ import { LoginPage } from '../pages/login.page';
  *
  * Adds:
  *   - page objects (loginPage, ...)  → register new pages in `PageFixtures`
- *   - asRole('admin')                → a new, already-logged-in Page for that role
+ *   - asRole('admin')                → a new, already-logged-in Page for that role (saved session)
+ *   - signInAs('admin')              → a new Page signed in with a FRESH login (own session/cookies),
+ *                                       for tests that sign out or need re-evaluated permissions
+ *   - serverErrors / dialogs         → HTTP >= 500 responses and native dialogs seen by `page`
+ *
+ * Every browser context blocks the MiniProfiler panel (it intercepts clicks on QA).
  *
  * To run a whole spec file as a role:   test.use(useRole('admin'));
  * To run a spec logged out:             test.use(useAnonymous());
@@ -17,28 +31,98 @@ import { LoginPage } from '../pages/login.page';
 type PageFixtures = {
   loginPage: LoginPage;
   // <generated-page-fixtures> — write-automation skill adds new page fixtures here
+  selectCompanyPage: SelectCompanyPage;
+  welcomePage: WelcomePage;
+  homePage: HomePage;
+  companyListingPage: CompanyListingPage;
+  companyDetailPage: CompanyDetailPage;
+  adminOptionsPage: AdminOptionsPage;
+  globalSettingsPage: GlobalSettingsPage;
 };
 
 type RoleFixtures = {
   asRole: (role: string) => Promise<Page>;
+  signInAs: (role: string) => Promise<Page>;
 };
 
-async function newRolePage(browser: Browser, role: string): Promise<Page> {
-  const context = await browser.newContext({ storageState: storageStateFor(role) });
+type DiagnosticFixtures = {
+  serverErrors: string[];
+  dialogs: string[];
+};
+
+async function newContextPage(browser: Browser, storageState?: string): Promise<Page> {
+  // browser.newContext() does not inherit `use` options from playwright.config.ts — set them explicitly.
+  const context = await browser.newContext({
+    storageState,
+    baseURL: env.baseUrl,
+    ignoreHTTPSErrors: true,
+  });
+  await blockMiniProfiler(context);
   return context.newPage();
 }
 
-export const test = base.extend<PageFixtures & RoleFixtures>({
+async function newRolePage(browser: Browser, role: string): Promise<Page> {
+  return newContextPage(browser, storageStateFor(role));
+}
+
+export const test = base.extend<PageFixtures & RoleFixtures & DiagnosticFixtures>({
+  context: async ({ context }, use) => {
+    await blockMiniProfiler(context);
+    await use(context);
+  },
+
   loginPage: async ({ page }, use) => {
     await use(new LoginPage(page));
   },
   // <generated-page-fixture-impl>
+  selectCompanyPage: async ({ page }, use) => {
+    await use(new SelectCompanyPage(page));
+  },
+  welcomePage: async ({ page }, use) => {
+    await use(new WelcomePage(page));
+  },
+  homePage: async ({ page }, use) => {
+    await use(new HomePage(page));
+  },
+  companyListingPage: async ({ page }, use) => {
+    await use(new CompanyListingPage(page));
+  },
+  companyDetailPage: async ({ page }, use) => {
+    await use(new CompanyDetailPage(page));
+  },
+  adminOptionsPage: async ({ page }, use) => {
+    await use(new AdminOptionsPage(page));
+  },
+  globalSettingsPage: async ({ page }, use) => {
+    await use(new GlobalSettingsPage(page));
+  },
+
+  serverErrors: async ({ page }, use) => {
+    await use(trackServerErrors(page));
+  },
+  dialogs: async ({ page }, use) => {
+    await use(trackDialogs(page));
+  },
 
   asRole: async ({ browser }, use) => {
     const opened: Page[] = [];
     await use(async (role: string) => {
       const rolePage = await newRolePage(browser, role);
       opened.push(rolePage);
+      return rolePage;
+    });
+    await Promise.all(opened.map((p) => p.context().close()));
+  },
+
+  signInAs: async ({ browser }, use) => {
+    const opened: Page[] = [];
+    await use(async (role: string) => {
+      const rolePage = await newContextPage(browser);
+      opened.push(rolePage);
+      const loginPage = new LoginPage(rolePage);
+      await loginPage.goto();
+      const result = await loginPage.signIn(getRole(role));
+      expect(result, `fresh sign-in as "${role}"`).toBe('signed-in');
       return rolePage;
     });
     await Promise.all(opened.map((p) => p.context().close()));

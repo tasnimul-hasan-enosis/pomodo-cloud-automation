@@ -15,7 +15,7 @@ Architecture you must follow (see `docs/ARCHITECTURE.md`):
 - `src/components/*.component.ts` — reusable widgets (navbar, modal, table, form, toast). Extend `BaseComponent`, scoped to a `root` locator.
 - `src/pages/*.page.ts` — one class per page/route. Extend `BasePage`, compose components, expose **user intents** as methods.
 - `src/fixtures/test.ts` — register every new page object as a fixture.
-- `tests/features/<feature>/*.spec.ts` — specs import `{ test, expect }` from `src/fixtures/test`, contain **no raw locators**, and carry tags + a `tc` annotation per test.
+- `tests/features/<feature>/*.spec.ts` — specs import `{ test, expect }` from `src/fixtures/test`, contain **no raw locators**, and carry tags + a `tc` annotation per test. Each test title starts with its exact TC ID: `'<TC ID>: <TC title>'` (e.g. `'04-SU-MOD-06: Module items are keyboard operable …'`).
 
 Hard rules:
 - Use **only** locators recorded in `qa/exploration/*.locators.md` (verified via Playwright MCP). If a locator is missing, verify it yourself with `browser_snapshot` first; never guess. When you use the browser, follow `docs/MCP_RESILIENCE.md` (expired sessions, slow pages, modals).

@@ -1,0 +1,61 @@
+{
+  "runId": "RUN-20261209T193537",
+  "kind": "run",
+  "suite": "/.*/",
+  "status": "failed",
+  "startedAt": "2026-12-09T19:35:37.145Z",
+  "finishedAt": "2026-12-09T19:38:16.970Z",
+  "durationSec": 159.8,
+  "counts": {
+    "passed": 31,
+    "failed": 1,
+    "flaky": 0,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\super-user\\modules-tab.spec.ts › Group 04 - Modules tab › Distribu-HQ (read only) › 04-SU-MOD-06: Module items are keyboard operable and expose their checked state",
+      "file": "tests/features/super-user/modules-tab.spec.ts",
+      "line": 51,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@su"
+      ],
+      "testCaseIds": [
+        "04-SU-MOD-06"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: module item receives keyboard focus\n\nexpect(locator).toBeFocused() failed\n\nLocator:  getByRole('tabpanel').locator('div').filter({ has: getByRole('heading', { name: 'Core Modules', exact: true, level: 4 }) }).last().locator('a').filter({ hasText: /^\\s*Orders\\s*$/ })\nExpected: focused\nReceived: inactive\nTimeout:  10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-super-user-module-eb1ed--expose-their-checked-state-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-super-user-module-eb1ed--expose-their-checked-state-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-super-user-module-eb1ed--expose-their-checked-state-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-super-user-module-eb1ed--expose-their-checked-state-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [],
+  "skippedTests": [],
+  "didNotRun": []
+}

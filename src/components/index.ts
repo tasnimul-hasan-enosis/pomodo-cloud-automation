@@ -1,6 +1,11 @@
 export { BaseComponent } from './base.component';
 export { NavbarComponent } from './navbar.component';
+export { UserMenuComponent } from './user-menu.component';
 export { ModalComponent } from './modal.component';
 export { DataTableComponent } from './data-table.component';
+export { DataGridComponent } from './data-grid.component';
+export { LetterBarComponent } from './letter-bar.component';
+export { ModulesTabComponent } from './modules-tab.component';
+export { InactivityWarningComponent, ConnectionIssueComponent } from './session-overlays.component';
 export { FormComponent } from './form.component';
 export { ToastComponent } from './toast.component';

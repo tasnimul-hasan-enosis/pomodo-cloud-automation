@@ -24,7 +24,8 @@ QA team's assistant through single-purpose skills in `.claude/skills/`. Start wi
 - **POM:** specs contain no raw locators. Reusable widgets → `src/components/*.component.ts`;
   routes → `src/pages/*.page.ts`; import `test`/`expect` from `src/fixtures/test.ts`.
 - **Traceability:** REQ-IDs (`REQ-AREA-NNN`) → test case IDs (`NN-AREA-SUB-NN`, e.g. `01-ADM-MOD-01`, in
-  `qa/test-cases/<doc>.test-cases.md`) → spec `annotation: { type: 'tc' }`. IDs are never renumbered or reused.
+  `qa/test-cases/<doc>.test-cases.md`) → spec `annotation: { type: 'tc' }`. Test titles start with the exact TC ID: `'04-SU-MOD-06: <TC title>'`
+  (tags stay in the `tag` option; ESLint enforces the prefix in `tests/features` and `tests/setup`). IDs are never renumbered or reused.
 - **HITL gates:** never overwrite existing test cases without explicit approval (write `*.proposed.md`
   first), and never move a bug to `qa/bugs/verified/` without explicit approval.
 - **Self-healing:** only locators/waits/test-data may change; never weaken or delete assertions to make
@@ -39,6 +40,6 @@ QA team's assistant through single-purpose skills in `.claude/skills/`. Start wi
 - **Quality gate:** after changing TypeScript run `npm run typecheck` and `npm run lint`.
 
 ## Useful commands
-`npm run preflight` · `npm run auth` · `npm run auth:force` · `npm run test:smoke` · `npm test` · `npx playwright test --grep @tag` ·
+`npm run preflight` · `npm run auth` · `npm run auth:force` · `npm run test:smoke` · `npm test` · `npm run test:feature -- @tag` (all via `scripts/run-suite.mjs`: parallel phase, then `serial-state`) ·
 `npm run report` · `npm run videos:convert` · `npm run docs:convert` · `npm run tc:export` ·
 `npm run dashboard` (long-running server on 127.0.0.1:4567 — the user starts it in a second terminal; never run it from a skill) · `npm run test:verify -- <spec:line>` · `node scripts/print-config.mjs` · `node scripts/env-info.mjs` (browser/OS/viewport for bug reports)

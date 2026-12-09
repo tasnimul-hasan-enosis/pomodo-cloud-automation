@@ -16,7 +16,8 @@
         "--viewport-size",
         "1440x900",
         "--console-level",
-        "warning"
+        "warning",
+        "--ignore-https-errors"
       ]
     }
   }

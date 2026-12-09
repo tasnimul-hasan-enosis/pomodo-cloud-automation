@@ -1,0 +1,233 @@
+# Pomodo Cloud test cases
+
+Source analysis: `qa/analysis/bumpbar.analysis.md` · Last synced with live app: 2026-12-09 (discovery) · Owner: QA
+
+## Group 01 - Bumpbar Configuration
+
+Source: `qa/requirements/bumpbar.md`, §1 and §2.1. Group precondition: Page `/Configuration/BumpbarConfigure` (**Configuration → Shipping & Delivery Control → Bumpbar Configuration**); read-only, never save (Q-BMP-001).
+
+### 01-BMP-CFG-01 - tech_user opens Bumpbar Configuration
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/BumpbarConfigure` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-BMP-001 |
+| Priority | P1 |
+| Tags | @regression @smoke @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Log in as Tech User and open **Configuration → Shipping & Delivery Control → Bumpbar Configuration**. | `/Configuration/BumpbarConfigure` opens. |
+| 2 | Read the heading. | The heading is **Bumpbar, Delivery Bumpbar**. |
+
+### 01-BMP-CFG-02 - non_tech_user opens Bumpbar Configuration
+
+> Clarification needed: Q-BMP-003 — access may depend on per-user roles; same access as tech_user assumed.
+
+| Field | Value |
+| --- | --- |
+| Role | Non-Tech User — Cake & Wedding Cottage (`non_tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/BumpbarConfigure` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-BMP-001 |
+| Priority | P1 |
+| Tags | @regression @smoke @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Log in as Non-Tech User and open **Configuration → Shipping & Delivery Control → Bumpbar Configuration**. | The same page opens. |
+| 2 | Read the heading. | The heading is **Bumpbar, Delivery Bumpbar**. |
+
+### 01-BMP-CFG-03 - Bumpbar Configuration is not valid for HQ
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/BumpbarConfigure` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-BMP-002 |
+| Priority | P1 |
+| Tags | @regression @smoke @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Log in as Master Retailer and open Bumpbar Configuration (menu or `BASE_URL` + `/Configuration/BumpbarConfigure`). | The message **This option is not valid for HQ** is shown. |
+| 2 | Check the page for configuration controls. | No controls are rendered. |
+
+### 01-BMP-CFG-04 - Open Bumpbar Configuration and leave without saving
+
+> Clarification needed: Q-BMP-001 — fields, saving and their effect on Delivery Bumpbar are unknown; field list to be recorded in exploration.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/BumpbarConfigure` |
+| Precondition | Logged in; read-only, no data changed. Never save. |
+| Requirements | REQ-BMP-006 |
+| Priority | P2 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open Bumpbar Configuration and read the fields. | The page loads without error. |
+| 2 | Leave via another menu entry without saving. | No data is changed. |
+
+### 01-BMP-CFG-05 - Unsaved edits on Bumpbar Configuration then navigate away
+
+> Clarification needed: Q-BMP-001 — whether the form is editable and whether a warning is expected is unknown.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/BumpbarConfigure` |
+| Precondition | Logged in; read-only, no data changed. Never save. |
+| Requirements | REQ-BMP-006 |
+| Priority | P3 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | If the form allows edits, change a field without saving and navigate away. | A warning is shown or the change is silently discarded per app behaviour; nothing is saved. |
+
+### 01-BMP-CFG-06 - sub_retailer_1 has no Bumpbar Configuration
+
+> Clarification needed: Q-BMP-004 — expected direct-URL outcome is undefined (sub_retailer_1 Inventory returns HTTP 500, D1); asserted: no 500, no data.
+
+| Field | Value |
+| --- | --- |
+| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/BumpbarConfigure` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-BMP-007 |
+| Priority | P3 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Log in as Sub Retailer 1 and read the navbar. | No **Configuration** entry is present. |
+| 2 | Open `BASE_URL` + `/Configuration/BumpbarConfigure` directly. | No unhandled 500 or stack trace; a defined denial per Q-BMP-004. |
+
+### 01-BMP-CFG-07 - Anonymous access to Bumpbar Configuration redirects to login
+
+| Field | Value |
+| --- | --- |
+| Role | Anonymous (not logged in, no credentials) |
+| Environment | `BASE_URL` + `/Configuration/BumpbarConfigure` |
+| Precondition | No active session. Logged in; read-only, no data changed. |
+| Requirements | REQ-BMP-008 |
+| Priority | P2 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open `BASE_URL` + `/Configuration/BumpbarConfigure` without logging in. | The browser is redirected to the login page. |
+
+### 01-BMP-CFG-08 - Refresh and Back/Forward on Bumpbar Configuration
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/BumpbarConfigure` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-BMP-001 |
+| Priority | P3 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Refresh the page, then navigate elsewhere and use Back and Forward. | The page reloads with the heading **Bumpbar, Delivery Bumpbar** intact. |
+
+### 01-BMP-CFG-09 - Network failure while opening Bumpbar Configuration
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/BumpbarConfigure` |
+| Precondition | Logged in; read-only, no data changed. Abort the page request. |
+| Requirements | REQ-BMP-001 |
+| Priority | P3 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Abort the request when opening the page. | A friendly error is shown; no half-rendered page. |
+
+## Group 02 - Delivery Bumpbar reports
+
+Source: `qa/requirements/bumpbar.md`, §1.1. Group precondition: CWC only: **Reports → Delivery Bumpbar** (`/MyHub/Index`) as `tech_user` / `non_tech_user`; report detail is owned by the Reports test cases.
+
+### 02-BMP-DLV-01 - Delivery Bumpbar category lists its three reports
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. Repeat for `non_tech_user`. |
+| Requirements | REQ-BMP-003 |
+| Priority | P2 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Reports** and select **Delivery Bumpbar**. | The category opens. |
+| 2 | Read the report names. | **My Trips**, **Activity Log**, **Status Report** are listed. |
+
+### 02-BMP-DLV-02 - Each Delivery Bumpbar report opens without error
+
+> Clarification needed: Q-BMP-002 — relation between Bumpbar Configuration and these reports is unclear; parameters per Q-RPT-001.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. Do not save or run with changed settings. |
+| Requirements | REQ-BMP-003 |
+| Priority | P2 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **My Trips**. | Its parameter/result page opens without error. |
+| 2 | Open **Activity Log**. | Its parameter/result page opens without error. |
+| 3 | Open **Status Report**. | Its parameter/result page opens without error. |
+
+## Group 03 - Bumpbar entry points
+
+Source: `qa/requirements/bumpbar.md`, §1.1, §1.4. Group precondition: Bumpbar has no top-level module; read-only navbar inspection.
+
+### 03-BMP-NAV-01 - No role has a top-level Bumpbar navbar entry
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/` |
+| Precondition | Logged in; read-only, no data changed. Run for `tech_user`, `non_tech_user`, `master_retailer` and `sub_retailer_1`. |
+| Requirements | REQ-BMP-004 |
+| Priority | P2 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Log in and read the navbar entries. | No **Bumpbar** entry is present. |
+| 2 | Repeat for the other three retailer roles. | No **Bumpbar** entry for any role. |
+
+### 03-BMP-NAV-02 - Super User Modules tab lists the Bumpbar items
+
+> Clarification needed: Q-BMP-002 — naming of starred "not yet available" Bumpbar modules vs the live reports is inconsistent.
+
+| Field | Value |
+| --- | --- |
+| Role | Super User (`super_user`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Logged in; read-only, no data changed. Presence only; do not change module enablement. |
+| Requirements | REQ-BMP-005 |
+| Priority | P3 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Log in as Super User, open a company and its **Modules** tab. | The Modules list is shown. |
+| 2 | Find **Shipping & Delivery Control**. | It contains **Bumpbar** and **Delivery Bumpbar**. |
+| 3 | Find **Reports**. | It contains **Bumpbar Activity Log*** and **Bumpbar Status Report*** (`*` = not yet available). |

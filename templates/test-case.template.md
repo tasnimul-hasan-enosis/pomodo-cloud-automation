@@ -16,7 +16,7 @@ Source analysis: `qa/analysis/{{doc}}.analysis.md` · Last synced with live app:
                    > Manual only: <reason>           (never automated)
                    > Deprecated YYYY-MM-DD: <reason> (retired → not automated, ID never reused)
     * Metadata table with header | Field | Value | and the rows
-                   Role, Environment, Precondition, Requirements, Tags
+                   Role, Environment, Precondition, Requirements, Priority, Tags
     * Steps table with header | # | Steps | Expected result |
   You may add metadata ROWS (list them in META_FIELDS in scripts/export-test-cases-csv.mjs to export
   them); keep the headings, callout prefixes and table headers intact.
@@ -33,6 +33,7 @@ Source analysis: `qa/analysis/{{doc}}.analysis.md` · Last synced with live app:
     Environment:  `BASE_URL` (optionally + a path) — never a real URL.
     Precondition: starting state, plus any cleanup/restore rule (e.g. "Restore: disable it again").
     Requirements: one or more REQ-IDs, comma-separated (drives the traceability matrix).
+    Priority:     P0 (release-blocking, run on every build) · P1 (core flow) · P2 (secondary) · P3 (low / cosmetic).
     Tags:         @regression on all, @smoke on the 1–3 most critical happy paths per group,
                   @<area> in lower case (map 1:1 to Playwright --grep tags).
     Steps:        exact UI labels in **bold**, test data written inline (e.g. enter `QA Org 01`).
@@ -52,6 +53,7 @@ Source: `{{Requirement File}}`, {{Section}}. Group precondition: {{Shared precon
 | Environment | `BASE_URL` |
 | Precondition | {{Starting state and any restore rule}} |
 | Requirements | REQ-AREA-001 |
+| Priority | P1 |
 | Tags | @regression @{{area}} |
 
 | # | Steps | Expected result |

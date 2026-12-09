@@ -1,2 +1,10 @@
 export { BasePage } from './base.page';
 export { LoginPage } from './login.page';
+export { SelectCompanyPage } from './select-company.page';
+export { WelcomePage } from './welcome.page';
+export { HomePage } from './home.page';
+export { CompanyListingPage } from './company-listing.page';
+export { CompanyDetailPage } from './company-detail.page';
+export { AdminOptionsPage } from './admin-options.page';
+export { GlobalSettingsPage } from './global-settings.page';
+export { InventoryPage } from './inventory.page';

@@ -1,26 +1,54 @@
 import type { Locator, Page } from '@playwright/test';
 import { BaseComponent } from './base.component';
+import { UserMenuComponent } from './user-menu.component';
 
 /**
- * Primary navigation bar.
- * STARTER COMPONENT — adapt the root locator to your app using the locator map
- * produced by the explore-live-app skill (qa/exploration/*.locators.md).
+ * Top navigation bar of every signed-in page (retailer app and Super User portal).
+ * Locators: qa/exploration/app-shell.locators.md, super-user-company-listing.locators.md.
+ *
+ * The root is the navigation landmark that holds the "Home" link: Super User pages also contain
+ * letter-bar navigations (All, 0-9, A–Z), so a bare `getByRole('navigation')` is ambiguous there.
  */
 export class NavbarComponent extends BaseComponent {
-  constructor(page: Page, root: Locator = page.getByRole('navigation').first()) {
-    super(page, root);
+  readonly userMenu: UserMenuComponent;
+
+  constructor(page: Page, root?: Locator) {
+    super(
+      page,
+      root ??
+        page
+          .getByRole('navigation')
+          .filter({ has: page.getByRole('link', { name: 'Home', exact: true }) }),
+    );
+    this.userMenu = new UserMenuComponent(page, this.root);
   }
 
-  link(name: string | RegExp): Locator {
-    return this.root.getByRole('link', { name });
+  link(name: string | RegExp, exact = true): Locator {
+    return this.root.getByRole('link', { name, exact });
   }
 
   async goTo(name: string | RegExp): Promise<void> {
     await this.link(name).click();
   }
 
-  /** Opens the user/account menu if your app has one (e.g. "Account", "Profile"). */
-  async openUserMenu(name: string | RegExp = /account|profile|user menu/i): Promise<void> {
-    await this.root.getByRole('button', { name }).click();
+  /**
+   * Link inside an expanded navbar dropdown (e.g. Orders → Orders). Dropdown items live in a nested
+   * list, which keeps them apart from the top-level toggle with the same name.
+   */
+  dropdownItem(name: string): Locator {
+    return this.root
+      .getByRole('listitem')
+      .getByRole('list')
+      .getByRole('link', { name, exact: true });
+  }
+
+  /** Expands a navbar dropdown such as "Orders" (the toggle is a link with href "#"). */
+  async openDropdown(name: string): Promise<void> {
+    await this.link(name).click();
+  }
+
+  /** Opens the user/account menu. */
+  async openUserMenu(): Promise<void> {
+    await this.userMenu.open();
   }
 }

@@ -13,10 +13,26 @@ import { defaultRole, storageStateFor } from './src/config/roles';
  * Suites are grouped with tags: @smoke, @regression, @<feature>.
  *   npm run test:smoke            → --grep @smoke
  *   npm run test:feature -- @cart → --grep @cart
+ *
+ * Two-phase runs (automation-plan §1.4, QA decision 2026-12-10): `npm test` and friends call
+ * scripts/run-suite.mjs, which runs the parallel projects first (QA_RUN_PHASE=parallel) and then
+ * the state-changing `serial-state` project (QA_RUN_PHASE=serial), even when phase 1 failed.
+ * Each phase keeps its own HTML report / JSON / artifacts folder, so phase 2 never wipes phase 1.
+ * A bare `npx playwright test` leaves `serial-state` out (it would overlap the parallel suite);
+ * name it explicitly (`--project serial-state`) to run cascade tests on their own.
  */
+const phase = process.env.QA_RUN_PHASE; // 'parallel' | 'serial' | undefined
+// Workers reload this config without the CLI args, so the "--project serial-state" decision is
+// stored in an env var (inherited by workers) to keep the project list identical everywhere.
+if (phase !== 'parallel' && process.argv.some((a) => a.includes('serial-state')))
+  process.env.QA_INCLUDE_SERIAL = '1';
+const includeSerial = phase === 'serial' || process.env.QA_INCLUDE_SERIAL === '1';
+const includeParallel = phase !== 'serial';
+const phaseSuffix = phase === 'serial' ? '/serial-state' : '';
+
 export default defineConfig({
   testDir: './tests',
-  outputDir: './test-results',
+  outputDir: `./test-results${phaseSuffix}`,
   fullyParallel: true,
   forbidOnly: env.isCI,
   retries: env.isCI ? 2 : 1,
@@ -26,8 +42,8 @@ export default defineConfig({
 
   reporter: [
     ['list'],
-    ['html', { open: 'never', outputFolder: 'playwright-report' }],
-    ['json', { outputFile: 'test-results/results.json' }],
+    ['html', { open: 'never', outputFolder: `playwright-report${phaseSuffix}` }],
+    ['json', { outputFile: `test-results${phaseSuffix}/results.json` }],
     ['./src/reporters/execution-log.reporter.ts'],
     ...(env.isCI ? ([['github']] as const) : []),
   ],
@@ -38,6 +54,8 @@ export default defineConfig({
     actionTimeout: env.actionTimeout,
     navigationTimeout: env.navigationTimeout,
     testIdAttribute: 'data-testid',
+    // QA environment serves an expired/self-signed TLS certificate (preflight: CERT_HAS_EXPIRED).
+    ignoreHTTPSErrors: true,
     trace: 'retain-on-failure',
     screenshot: 'only-on-failure',
     // Videos are converted to JIRA-friendly .mp4 by scripts/convert-videos.mjs
@@ -50,16 +68,47 @@ export default defineConfig({
       testMatch: /auth\.setup\.ts/,
     },
     {
-      name: 'chromium',
-      use: { ...devices['Desktop Chrome'], storageState: storageStateFor(defaultRole()) },
+      // QA environment prerequisites (automation-plan §2.4, TC group 07-SU-SET): idempotent, never restored.
+      name: 'qa-setup',
+      testMatch: /qa-setup\.setup\.ts/,
+      use: { ...devices['Desktop Chrome'] },
       dependencies: ['setup'],
-      grepInvert: /@mobile-only/,
     },
-    {
-      name: 'mobile',
-      use: { ...devices['Pixel 7'], storageState: storageStateFor(defaultRole()) },
-      dependencies: ['setup'],
-      grep: /@mobile/,
-    },
+    ...(includeParallel
+      ? [
+          {
+            name: 'chromium',
+            use: { ...devices['Desktop Chrome'], storageState: storageStateFor(defaultRole()) },
+            dependencies: ['qa-setup'],
+            grepInvert: /@mobile-only|@cascade|@retailer-switch/,
+          },
+        ]
+      : []),
+    ...(includeSerial
+      ? [
+          {
+            // Tests that change shared server state (module enablement, retailer context) — one at a
+            // time. Depends only on qa-setup, so a failure in the parallel suite no longer blocks it;
+            // scripts/run-suite.mjs runs it as a second step after the parallel suite (§1.4).
+            name: 'serial-state',
+            use: { ...devices['Desktop Chrome'], storageState: storageStateFor(defaultRole()) },
+            dependencies: ['qa-setup'],
+            grep: /@cascade|@retailer-switch/,
+            grepInvert: /@mobile-only/,
+            fullyParallel: false,
+            workers: 1,
+          },
+        ]
+      : []),
+    ...(includeParallel
+      ? [
+          {
+            name: 'mobile',
+            use: { ...devices['Pixel 7'], storageState: storageStateFor(defaultRole()) },
+            dependencies: ['setup'],
+            grep: /@mobile/,
+          },
+        ]
+      : []),
   ],
 });

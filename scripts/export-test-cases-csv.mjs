@@ -25,7 +25,7 @@ const TC_DIR = path.resolve('qa/test-cases');
 const OUT_DIR = path.join(TC_DIR, '_export');
 const flatSteps = process.argv.includes('--flat-steps');
 
-const META_FIELDS = ['Role', 'Environment', 'Precondition', 'Requirements', 'Tags'];
+const META_FIELDS = ['Role', 'Environment', 'Precondition', 'Requirements', 'Priority', 'Tags'];
 
 const GROUP_RE = /^##\s+Group\s+(\d{2,})\s*[-–—]\s*(.+)$/i;
 const TC_RE = /^###\s+(\d{2,}-[A-Z0-9]+-[A-Z0-9]+-\d{2,})\s+[-–—]\s+(.+)$/;

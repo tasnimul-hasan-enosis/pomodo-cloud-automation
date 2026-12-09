@@ -49,7 +49,7 @@ the heading, and list the skipped IDs with the reason in your summary.
      test.describe('Cart', { tag: ['@regression', '@cart'] }, () => {
        test.use(useRole('standard'));
 
-       test('adds an item to the cart', {
+       test('01-CRT-ITM-01: Adds an item to the cart', {
          tag: ['@smoke'],
          annotation: { type: 'tc', description: '01-CRT-ITM-01' },
        }, async ({ cartPage }) => {
@@ -59,8 +59,10 @@ the heading, and list the skipped IDs with the reason in your summary.
        });
      });
      ```
-   - One `test()` per TC; title = TC title; tags = the TC's **Tags** row; annotation `tc` = TC ID
-     (e.g. `01-CRT-ITM-01`). Put the tests of one `## Group` in one `test.describe`.
+   - One `test()` per TC; **title = `<TC ID>: <TC title>`** (exact ID, colon, space, the TC title as written,
+     e.g. `'04-SU-MOD-06: Module items are keyboard operable and expose their checked state'`); tags = the TC's
+     **Tags** row in the `tag` option (Playwright appends them to the reported title); annotation `tc` = the same
+     TC ID. ESLint (`playwright/valid-title`) rejects feature/setup test titles without the ID prefix. Put the tests of one `## Group` in one `test.describe`.
    - **Role:** use the role key in backticks from the TC's Role row — e.g. "Tech User (`admin`, …)" →
      `useRole('admin')`. Use `asRole()` when one test needs two roles (e.g. admin creates, user verifies).
    - **Preconditions:** set up the Group precondition and the TC's Precondition in `beforeEach` or at

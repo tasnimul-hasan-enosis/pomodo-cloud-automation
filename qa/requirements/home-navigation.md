@@ -1,0 +1,67 @@
+# Pomodo Cloud — Sign-in, Home and Navigation
+
+> **Derived baseline.** Existing application, no external requirement document. Behaviour observed in QA (`BASE_URL`)
+> on 2026-12-09 (read-only) plus QA review notes. Source: `qa/automation-plan.md` §4.3, §4.5, §4.8.
+
+## 1. Sign-in page (`LOGIN_PATH`)
+
+1. Headings **Welcome back** and "Log in to your Pomodo Cloud account".
+2. Fields **Email Address** and **Password** (with a show-password icon button), checkbox **Keep me logged in**,
+   button **Log in**, link **Forgot password?** (`/Account/ForgotPassword`), link **Contact support** (external site).
+3. Valid credentials open the role's landing page (retailer users: **My Pomodo Dashboard** at `/`; Super User:
+   System Administration).
+4. A user of an inactive company stays on the login page with "Your company's account is inactive…" (see
+   multi-retailer brief).
+5. Error behaviour for wrong credentials was not observed (open question).
+
+## 2. Top navbar (dynamic per company and user)
+
+1. The navbar shows only the modules available to the signed-in user's company and permissions:
+   - CWC (tech and non-tech): Home, Reports, Customers, Inventory, Virtual Terminal, Configuration, Support, plus
+     **Orders** after setup prerequisite SETUP-01 (QA 2026-12-09).
+   - Distribu-HQ: Home, Reports, Customers, Inventory, Orders, Configuration, Support.
+   - Evolve: Home, Support (observed 2026-12-09). **QA 2026-12-09:** after SETUP-02 Evolve also has its operational
+     modules **Inventory, Customers, Orders, Reports, Configuration**.
+2. Navbar links: Home → `/`, Reports → `/MyHub/Index`, Customers → `/Customers/Index`, Inventory → `/Inventory/Index`,
+   Orders → `/Orders/Index`, Virtual Terminal → `/VirtualTerminal/ProcessCCTransaction`, Configuration →
+   `/Configuration/Index`.
+3. **Support** opens the external Pomodo resources site (Google Sites), outside the application.
+4. The user menu shows "<user name> <company name>", the user's e-mail, **Profile** (`/Manage/Index`, page "My
+   Profile") and **Sign out**. Sign out ends the session.
+
+## 3. Home (My Pomodo Dashboard)
+
+1. Shows the current date and time as a heading (e.g. "Wednesday, December 9th, 2:08:57 AM") and the user's name.
+2. Quick tiles (per company):
+   - CWC: **Dashboard**, **Purchase Orders**, **Product Quick Add**, **POS Z Reports**, **User Configuration**.
+   - Distribu-HQ: the same plus **New Order**.
+   - Evolve: **Dashboard** (observed 2026-12-09, before SETUP-02; re-recorded in Stage 3 after setup).
+3. Tile targets: Dashboard → `/Home/Dashboard`, Purchase Orders → `/Inventory/PurchaseOrders`, Product Quick Add →
+   `/Inventory/ProductQuickAdd`, POS Z Reports → `/MyHub/ZReports`, User Configuration → `/Configuration/Employees`.
+
+## 4. Module landing pages
+
+1. **Inventory** (`/Inventory/Index`) lists the inventory sub-modules available to the user as links (per company;
+   see inventory brief).
+2. **Customers** (`/Customers/Index`, page "My Customers") lists **Customer List** for CWC and Distribu-HQ.
+3. **Configuration** (`/Configuration/Index`) shows collapsible sections (see configuration brief).
+4. **Reports** (`/MyHub/Index`) shows report categories (see reports brief).
+
+## 5. Virtual Terminal (CWC only)
+
+1. Page **Pomodo Virtual Credit Card Terminal** with fields * Transaction Type, * Dollar Amount, Rate (%), Gratuity
+   Amount, Total Amount, Cardholder Name, Address (House Number only), Zip Code; buttons **Manual**, **Swipe**,
+   **Process**, **Override Duplicate**.
+2. Processing a card is out of scope for automation (real payment gateway).
+
+## 6. Session behaviour
+
+1. The **Inactivity Warning** dialog appears before automatic logout ("You will be logged out in 1 minute due to
+   inactivity. Any unsaved data will be lost.") with **Resume** and **Log Out**.
+2. Concurrent sessions for the same user are allowed.
+
+## 7. Open questions
+
+1. Error message for invalid credentials and for an empty form.
+2. Inactivity timeout length.
+3. Does "Keep me logged in" extend the session beyond the inactivity timeout?

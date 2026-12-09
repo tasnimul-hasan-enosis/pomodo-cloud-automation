@@ -1,0 +1,162 @@
+{
+  "runId": "RUN-20261209T185750",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "/.*/",
+  "status": "failed",
+  "startedAt": "2026-12-09T18:57:51.862Z",
+  "finishedAt": "2026-12-09T19:00:11.820Z",
+  "durationSec": 140,
+  "counts": {
+    "passed": 30,
+    "failed": 3,
+    "flaky": 0,
+    "skipped": 2,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Active? = Inactive lists only the inactive company",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 134,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@su"
+      ],
+      "testCaseIds": [
+        "02-SU-LST-06"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Company Code' }) }).getByRole('row').filter({ has: getByRole('cell') }).filter({ hasNot: getByRole('cell', { name: 'There are no retailers matching your search.' }) })\nExpected: 1\nReceived: 0\nTimeout:  10000ms\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-super-user-compan-a6e5e-s-only-the-inactive-company-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-super-user-compan-a6e5e-s-only-the-inactive-company-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-super-user-compan-a6e5e-s-only-the-inactive-company-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-super-user-compan-a6e5e-s-only-the-inactive-company-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Default Active? filter hides the inactive company",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 121,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@su",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "02-SU-LST-05"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Company Code' }) }).getByRole('row').filter({ has: getByRole('cell') }).filter({ hasNot: getByRole('cell', { name: 'There are no retailers matching your search.' }) })\nExpected: 2\nReceived: 3\nTimeout:  10000ms\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-super-user-compan-b1ce0--hides-the-inactive-company-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-super-user-compan-b1ce0--hides-the-inactive-company-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-super-user-compan-b1ce0--hides-the-inactive-company-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-super-user-compan-b1ce0--hides-the-inactive-company-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\super-user\\modules-tab.spec.ts › Group 04 - Modules tab › Distribu-HQ (read only) › Module items are keyboard operable and expose their checked state",
+      "file": "tests/features/super-user/modules-tab.spec.ts",
+      "line": 51,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@su"
+      ],
+      "testCaseIds": [
+        "04-SU-MOD-06"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: module item receives keyboard focus\n\nexpect(locator).toBeFocused() failed\n\nLocator:  getByRole('tabpanel').locator('div').filter({ has: getByRole('heading', { name: 'Core Modules', exact: true, level: 4 }) }).last().locator('a').filter({ hasText: /^\\s*Orders\\s*$/ })\nExpected: focused\nReceived: inactive\nTimeout:  10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-super-user-module-17b03--expose-their-checked-state-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-super-user-module-17b03--expose-their-checked-state-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-super-user-module-17b03--expose-their-checked-state-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-super-user-module-17b03--expose-their-checked-state-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [],
+  "skippedTests": [
+    {
+      "title": "qa-setup › setup\\qa-setup.setup.ts › Group 07 - QA setup prerequisites › SETUP-02: Operational modules are enabled for Evolve",
+      "file": "tests/setup/qa-setup.setup.ts",
+      "line": 66,
+      "project": "qa-setup",
+      "testCaseIds": [
+        "07-SU-SET-02"
+      ],
+      "reason": "Q-SU-017 — waiting for developer (Evolve has no HQ Retailer)"
+    },
+    {
+      "title": "qa-setup › setup\\qa-setup.setup.ts › Group 07 - QA setup prerequisites › Setup is idempotent on a second run",
+      "file": "tests/setup/qa-setup.setup.ts",
+      "line": 83,
+      "project": "qa-setup",
+      "testCaseIds": [
+        "07-SU-SET-03"
+      ],
+      "reason": "Q-SU-017 — depends on 07-SU-SET-02 (SETUP-02)"
+    }
+  ],
+  "didNotRun": []
+}

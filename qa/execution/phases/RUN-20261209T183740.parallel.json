@@ -1,0 +1,378 @@
+{
+  "runId": "RUN-20261209T183740",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "/.*/",
+  "status": "failed",
+  "startedAt": "2026-12-09T18:37:41.399Z",
+  "finishedAt": "2026-12-09T18:38:10.488Z",
+  "durationSec": 29.1,
+  "counts": {
+    "passed": 5,
+    "failed": 1,
+    "flaky": 0,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 32
+  },
+  "failures": [
+    {
+      "title": "setup › auth\\auth.setup.ts › authenticate as master_retailer",
+      "file": "tests/auth/auth.setup.ts",
+      "line": 76,
+      "project": "setup",
+      "tags": [],
+      "testCaseIds": [],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('table').getByRole('row').filter({ has: getByRole('cell', { name: 'Select', exact: true }) })\nExpected: 1\nReceived: 3\nTimeout:  10000ms\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/auth-auth.setup.ts-authenticate-as-master-retailer-setup-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/auth-auth.setup.ts-authenticate-as-master-retailer-setup-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/auth-auth.setup.ts-authenticate-as-master-retailer-setup-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/auth-auth.setup.ts-authenticate-as-master-retailer-setup-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [],
+  "skippedTests": [],
+  "didNotRun": [
+    {
+      "title": "chromium › features\\super-user\\company-details.spec.ts › Group 03 - Company details › Open a company detail page from the listing",
+      "file": "tests/features/super-user/company-details.spec.ts",
+      "line": 14,
+      "project": "chromium",
+      "testCaseIds": [
+        "03-SU-DET-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-details.spec.ts › Group 03 - Company details › Add opens an empty new-company form",
+      "file": "tests/features/super-user/company-details.spec.ts",
+      "line": 26,
+      "project": "chromium",
+      "testCaseIds": [
+        "03-SU-DET-02"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-details.spec.ts › Group 03 - Company details › Distribu-HQ (read only) › Detail page shows all 13 tabs",
+      "file": "tests/features/super-user/company-details.spec.ts",
+      "line": 51,
+      "project": "chromium",
+      "testCaseIds": [
+        "03-SU-DET-03"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-details.spec.ts › Group 03 - Company details › Distribu-HQ (read only) › Details tab shows General Information fields",
+      "file": "tests/features/super-user/company-details.spec.ts",
+      "line": 70,
+      "project": "chromium",
+      "testCaseIds": [
+        "03-SU-DET-04"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-details.spec.ts › Group 03 - Company details › Distribu-HQ (read only) › Reload of the detail page keeps the same company",
+      "file": "tests/features/super-user/company-details.spec.ts",
+      "line": 97,
+      "project": "chromium",
+      "testCaseIds": [
+        "03-SU-DET-07"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Listing shows 10 rows per page and a matching range label",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 18,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-SU-LST-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Last and first page paging boundaries",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 43,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-SU-LST-02"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Filter area shows all filters and buttons",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 70,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-SU-LST-03"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Search by company code with Active? = Both",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 90,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-SU-LST-04"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Default Active? filter hides the inactive company",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 121,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-SU-LST-05"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Active? = Inactive lists only the inactive company",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 134,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-SU-LST-06"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Search by Id, Name and Account Number",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 144,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-SU-LST-07"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Name filter accepts lower-case and partial values",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 177,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-SU-LST-08"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Search with no match shows an empty result",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 192,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-SU-LST-09"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Filter values with special characters are handled safely",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 204,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-SU-LST-10"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Letter bar filters by first character",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 229,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-SU-LST-12"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Letter bar 0-9 shows digit-prefixed companies or an empty state",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 252,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-SU-LST-13"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Combined filters return the intersection",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 265,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-SU-LST-14"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Grid columns are present",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 278,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-SU-LST-15"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › Reset clears the filters",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 288,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-SU-LST-18"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\modules-tab.spec.ts › Group 04 - Modules tab › Distribu-HQ (read only) › Modules tab lists sections and Save Modules",
+      "file": "tests/features/super-user/modules-tab.spec.ts",
+      "line": 27,
+      "project": "chromium",
+      "testCaseIds": [
+        "04-SU-MOD-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\modules-tab.spec.ts › Group 04 - Modules tab › Distribu-HQ (read only) › QA override banner is shown on the Modules tab",
+      "file": "tests/features/super-user/modules-tab.spec.ts",
+      "line": 43,
+      "project": "chromium",
+      "testCaseIds": [
+        "04-SU-MOD-02"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\modules-tab.spec.ts › Group 04 - Modules tab › Distribu-HQ (read only) › Module items are keyboard operable and expose their checked state",
+      "file": "tests/features/super-user/modules-tab.spec.ts",
+      "line": 51,
+      "project": "chromium",
+      "testCaseIds": [
+        "04-SU-MOD-06"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\options-global-settings.spec.ts › Group 05 - Options and Global Settings › Retailer Groups tab shows filters and grid",
+      "file": "tests/features/super-user/options-global-settings.spec.ts",
+      "line": 14,
+      "project": "chromium",
+      "testCaseIds": [
+        "05-SU-OPT-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\options-global-settings.spec.ts › Group 05 - Options and Global Settings › with a QA-AUTO retailer group › Retailer Groups filter and Clear Filter",
+      "file": "tests/features/super-user/options-global-settings.spec.ts",
+      "line": 50,
+      "project": "chromium",
+      "testCaseIds": [
+        "05-SU-OPT-02"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\portal-access.spec.ts › Group 06 - Portal access control › Unauthenticated user cannot open the portal",
+      "file": "tests/features/super-user/portal-access.spec.ts",
+      "line": 12,
+      "project": "chromium",
+      "testCaseIds": [
+        "06-SU-ACC-04"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\portal-navigation.spec.ts › Group 01 - Login and portal navigation › signed out › Super User lands on System Administration after login",
+      "file": "tests/features/super-user/portal-navigation.spec.ts",
+      "line": 14,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-SU-NAV-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\portal-navigation.spec.ts › Group 01 - Login and portal navigation › signed in as Super User › Portal navbar links open their pages",
+      "file": "tests/features/super-user/portal-navigation.spec.ts",
+      "line": 34,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-SU-NAV-02"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\super-user\\portal-navigation.spec.ts › Group 01 - Login and portal navigation › signed in as Super User › Inactivity Warning keeps or ends the Super User session",
+      "file": "tests/features/super-user/portal-navigation.spec.ts",
+      "line": 65,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-SU-NAV-03"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › smoke\\app-health.spec.ts › App health › logged out › login page renders",
+      "file": "tests/smoke/app-health.spec.ts",
+      "line": 14,
+      "project": "chromium",
+      "testCaseIds": [
+        "00-SMK-APP-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › smoke\\app-health.spec.ts › App health › logged out › invalid credentials are rejected",
+      "file": "tests/smoke/app-health.spec.ts",
+      "line": 24,
+      "project": "chromium",
+      "testCaseIds": [
+        "00-SMK-APP-02"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › smoke\\app-health.spec.ts › App health › default role session is reused (no login form)",
+      "file": "tests/smoke/app-health.spec.ts",
+      "line": 36,
+      "project": "chromium",
+      "testCaseIds": [
+        "00-SMK-APP-03"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    }
+  ]
+}

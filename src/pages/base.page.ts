@@ -32,6 +32,31 @@ export abstract class BasePage {
     return this;
   }
 
+  /**
+   * Waits until no global AJAX loader overlay is visible. The loader (`.ajax-loader`, class `hidden`
+   * when idle) covers the page while data loads and intercepts clicks (overlays.locators.md).
+   */
+  async waitForIdle(timeout = 30_000): Promise<void> {
+    // CSS justified: the loader has no role or text (overlays.locators.md → "Reusable components seen").
+    // eslint-disable-next-line playwright/no-raw-locators
+    const visibleLoaders = this.page.locator('.ajax-loader').filter({ visible: true });
+    await expect(visibleLoaders).toHaveCount(0, { timeout });
+  }
+
+  /** Opens the route without asserting that it rendered (e.g. to check a redirect). */
+  async visit(): Promise<void> {
+    await this.page.goto(this.path);
+  }
+
+  async reload(): Promise<void> {
+    await this.page.reload();
+  }
+
+  /** Browser Back button. */
+  async goBack(): Promise<void> {
+    await this.page.goBack();
+  }
+
   /** Override to assert a landmark that proves this page has rendered. */
   async expectLoaded(): Promise<void> {
     await expect(this.page).toHaveURL(new RegExp(escapeRegExp(this.path)));

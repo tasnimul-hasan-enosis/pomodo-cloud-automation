@@ -5,7 +5,8 @@ import { env } from './env';
  * Role registry — drives multi-role authentication.
  *
  * Roles are declared in `.env` via TEST_ROLES=admin,standard,...
- * For each role, define <ROLE>_USERNAME and <ROLE>_PASSWORD.
+ * For each role, define <ROLE>_USERNAME and either <ROLE>_PASSWORD or a shared PASSWORD
+ * (used when the role has no password of its own).
  * `npm run auth` logs every role in once and stores the session in
  * `.auth/<role>.json`; tests reuse it instead of logging in again.
  */
@@ -16,6 +17,11 @@ export interface Role {
   password: string;
   /** Path to the saved Playwright storage state for this role */
   storageStatePath: string;
+  /**
+   * Company code to pick on `/Account/SelectRetailer` ("Select a Company") after login, read from the
+   * optional `<ROLE>_COMPANY_CODE` variable. Empty → the only listed company is selected.
+   */
+  companyCode: string;
 }
 
 export const AUTH_DIR = path.resolve(process.cwd(), '.auth');
@@ -46,8 +52,10 @@ export function getRole(roleName: string): Role {
   return {
     name,
     username: env.require(`${key}_USERNAME`),
-    password: env.require(`${key}_PASSWORD`),
+    // Role-specific password wins; otherwise fall back to the shared PASSWORD.
+    password: env.get(`${key}_PASSWORD`) || env.require('PASSWORD'),
     storageStatePath: storageStateFor(name),
+    companyCode: env.get(`${key}_COMPANY_CODE`),
   };
 }
 

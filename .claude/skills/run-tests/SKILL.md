@@ -5,7 +5,7 @@ argument-hint: "[full | smoke | regression | @<tag> | <spec path>] [--headed] [-
 context: fork
 model: haiku
 background: false
-allowed-tools: Read, Bash(node scripts/*), Bash(npm run *), Bash(npx playwright test*)
+allowed-tools: Read, Bash(node scripts/*), Bash(npm run *), Bash(npm test*), Bash(npx playwright test*)
 ---
 
 # Run Tests
@@ -24,9 +24,12 @@ Argument: `$ARGUMENTS` (default: `smoke`).
    | `full` | `npm test` |
    | `smoke` | `npm run test:smoke` |
    | `regression` | `npm run test:regression` |
-   | `@<tag>` (e.g. `@cart`) | `npx playwright test --grep @cart` |
-   | spec path | `npx playwright test <path>` |
-   Append any extra flags given (`--headed`, `--project=mobile`, `--workers=1`).
+   | `@<tag>` (e.g. `@cart`) | `node scripts/run-suite.mjs --grep @cart` |
+   | spec path | `node scripts/run-suite.mjs <path>` |
+   Append any extra flags given (`--headed`, `--workers=1`). All of these go through
+   `scripts/run-suite.mjs`: phase 1 runs the parallel projects, phase 2 runs the state-changing
+   `serial-state` project (`@cascade`, `@retailer-switch`) even if phase 1 failed, and the reporter
+   writes one consolidated `last-run.json`. Passing `--project=…` makes a single, unphased run.
 3. Run it (timeout up to 10 minutes; for long suites run in the background and wait for completion).
    The `setup` project logs each role in once and reuses `.auth/<role>.json` while that session still
    works. Do not add login steps. If the `setup` project itself fails, or every test lands on the login
@@ -38,7 +41,8 @@ Argument: `$ARGUMENTS` (default: `smoke`).
    If nothing failed or was flaky, also run `node scripts/progress.mjs skip triage "No failures in <RUN-ID>"`.
 
 ## Return
-A compact table (suite, passed/failed/flaky/skipped, duration), the failing tests with TC-IDs and
+A compact table (suite, passed/failed/flaky/skipped/did not run, per phase and total, duration),
+the skipped tests grouped by reason (`skippedTests[].reason` in `last-run.json`), the failing tests with TC-IDs and
 first error line, and the next step: `/triage-failures` if anything failed or was flaky,
 otherwise "All green ✅ — HTML report: `npm run report`".
 

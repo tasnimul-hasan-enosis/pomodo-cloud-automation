@@ -1,0 +1,569 @@
+# Pomodo Cloud test cases
+
+Source analysis: `qa/analysis/reports.analysis.md` · Last synced with live app: 2026-12-09 (discovery) · Owner: QA
+
+## Group 01 - Reports hub navigation
+
+Source: `qa/requirements/reports.md`, §1.1, §1.3, §1.4. Group precondition: Reports hub `/MyHub/Index` ("Pomodo Reports"); CWC (`tech_user`, `non_tech_user`) and Distribu-HQ (`master_retailer`); read-only.
+
+### 01-RPT-HUB-01 - Reports in the navbar opens the Pomodo Reports hub
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. Run for `tech_user`, `non_tech_user` and `master_retailer` (each in own company). |
+| Requirements | REQ-RPT-001 |
+| Priority | P0 |
+| Tags | @regression @smoke @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Log in and click **Reports** in the navbar. | `/MyHub/Index` opens. |
+| 2 | Read the page title. | The title is **Pomodo Reports**. |
+
+### 01-RPT-HUB-02 - CWC roles see the same nine report categories
+
+> Clarification needed: Q-RPT-010 — whether visibility is driven by the per-user Menu Role "Reporting" (identical for both users as observed).
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-002 |
+| Priority | P0 |
+| Tags | @regression @smoke @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | As Tech User open **Reports** and read the categories. | Exactly 9: **Sales Reports**, **Customer Reports**, **Inventory Reports**, **E-mail Reports**, **POS Reports**, **User Reports**, **Accounting Reports**, **Delivery Bumpbar**, **Custom Reports**. |
+| 2 | Log in as Non-Tech User and read the categories on **Reports**. | The same 9 categories are shown. |
+| 3 | Compare both lists. | The sets are identical. |
+
+### 01-RPT-HUB-03 - Switch between all report categories
+
+> Clarification needed: Q-RPT-005 — whether categories are tabs or collapsible sections and whether one is preselected is unknown.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. Run for all three roles. |
+| Requirements | REQ-RPT-019 |
+| Priority | P2 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Select each of the 9 categories in turn. | Each shows its own report list; no error page and no full data loss. |
+
+### 01-RPT-HUB-04 - Home tile POS Z Reports opens the Z Report page
+
+> Clarification needed: Q-RPT-006 — whether POS Reports/Z Reports is preselected and whether all 37 reports are shown is unknown; only title and category navigation are asserted.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/ZReports` |
+| Precondition | Logged in; read-only, no data changed. Run for all three roles. |
+| Requirements | REQ-RPT-013 |
+| Priority | P1 |
+| Tags | @regression @smoke @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | On Home click the tile **POS Z Reports**. | `/MyHub/ZReports` opens. |
+| 2 | Read the title/heading. | It reads **Z Report**. |
+| 3 | Check the navigation. | The same category navigation as the Reports hub is present. |
+
+### 01-RPT-HUB-05 - sub_retailer_1 has no Reports entry
+
+> Deprecated 2026-12-09: SETUP-02 enables Reports for Evolve (QA decision), so the entry is no longer absent. Replaced by `01-RPT-HUB-08`.
+>
+> Clarification needed: Q-RPT-009 — expected outcome for a direct `/MyHub/Index` visit by sub_retailer_1 is undefined; asserted: no unhandled 500 and no data.
+
+| Field | Value |
+| --- | --- |
+| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-017 |
+| Priority | P2 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Log in as Sub Retailer 1 and read the navbar. | Only **Home** and **Support** are present; no **Reports**. |
+| 2 | Open `BASE_URL` + `/MyHub/Index` directly. | No unhandled HTTP 500 or stack trace; no report data is shown. |
+
+### 01-RPT-HUB-06 - Anonymous access to the Reports pages redirects to login
+
+| Field | Value |
+| --- | --- |
+| Role | Anonymous (not logged in, no credentials) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | No active session. Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-018 |
+| Priority | P1 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open `BASE_URL` + `/MyHub/Index` without logging in. | The browser is redirected to the login page. |
+| 2 | Open `BASE_URL` + `/MyHub/ZReports` without logging in. | The browser is redirected to the login page. |
+
+### 01-RPT-HUB-07 - Refresh and Back/Forward on the Reports hub
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-001, REQ-RPT-019 |
+| Priority | P3 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Switch category, open a report, then use Back and Forward. | The hub reloads without error; navigation state follows app behaviour. |
+| 2 | Refresh the hub page. | The page loads with the title **Pomodo Reports**. |
+
+### 01-RPT-HUB-08 - sub_retailer_1 opens the Reports hub after SETUP-02
+
+| Field | Value |
+| --- | --- |
+| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | SETUP-02 applied (`07-SU-SET-02`). Signed in and Evolve selected; read-only, no data changed. |
+| Requirements | REQ-RPT-017 |
+| Priority | P2 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Read the navbar. | **Reports** is present. |
+| 2 | Click **Reports**. | `/MyHub/Index` opens with the title **Pomodo Reports** and report categories [category set TBD — verify in exploration]; no HTTP 500 or stack trace. |
+
+## Group 02 - Report catalogue
+
+Source: `qa/requirements/reports.md`, §1.2. Group precondition: Open **Reports** (`/MyHub/Index`); catalogue names are asserted verbatim; read-only. Run for `tech_user`, `non_tech_user` and `master_retailer` unless stated.
+
+### 02-RPT-CAT-01 - Sales Reports lists eight reports
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-003 |
+| Priority | P1 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Select **Sales Reports**. | The category opens. |
+| 2 | Read the report names. | 8 reports: **Detailed Sales By Invoices**, **Detailed Product Sales**, **Product Sales By Date**, **Customer Product Sales By Date**, **Sales Tax**, **Product Qty Sold Current Year & Last 2 Years**, **Department Sales Report**, **Category Sales Report**. |
+
+### 02-RPT-CAT-02 - Customer Reports lists three reports
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-004 |
+| Priority | P1 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Select **Customer Reports**. | The category opens. |
+| 2 | Read the report names. | 3 reports: **Customer List**, **Customer Tender**, **Customer Sales Totals By Month/Year**. |
+
+### 02-RPT-CAT-03 - Inventory Reports lists nine reports
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-005 |
+| Priority | P1 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Select **Inventory Reports**. | The category opens. |
+| 2 | Read the report names. | 9 reports: **Product List**, **Inventory Value Report**, **Product Reorder Report**, **Vendor Reorder Report**, **Detailed Transfers Report**, **Detailed Purchase Orders Report**, **Vendor List**, **Barcode Report**, **Package Family Report**. |
+
+### 02-RPT-CAT-04 - E-mail Reports lists Em@il Reports
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. Do not send anything. |
+| Requirements | REQ-RPT-006 |
+| Priority | P2 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Select **E-mail Reports**. | The category opens. |
+| 2 | Read the report names. | **Em@il Reports** is listed. |
+
+### 02-RPT-CAT-05 - POS Reports lists four reports
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-007 |
+| Priority | P1 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Select **POS Reports**. | The category opens. |
+| 2 | Read the report names. | **Transactions**, **No Sale Report**, **X Reports**, **Z Reports** are listed. |
+
+### 02-RPT-CAT-06 - User Reports lists Time Clock
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-008 |
+| Priority | P2 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Select **User Reports**. | The category opens. |
+| 2 | Read the report names. | **Time Clock** is listed. |
+
+### 02-RPT-CAT-07 - Accounting Reports lists two reports
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-009 |
+| Priority | P2 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Select **Accounting Reports**. | The category opens. |
+| 2 | Read the report names. | **Cloud Invoice Batch** and **POS Batch** are listed. |
+
+### 02-RPT-CAT-08 - Delivery Bumpbar lists three reports
+
+> Clarification needed: Q-RPT-004 — the Delivery Bumpbar catalogue is shown for HQ although Bumpbar Configuration is "not valid for HQ"; intended?
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-010 |
+| Priority | P2 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Select **Delivery Bumpbar**. | The category opens. |
+| 2 | Read the report names. | **My Trips**, **Activity Log**, **Status Report** are listed. |
+
+### 02-RPT-CAT-09 - HQ Custom Reports lists six reports
+
+> Clarification needed: Q-RPT-002 — Custom Reports differ per company; contents for CWC are undocumented.
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. HQ only; CWC Custom Reports are not asserted. |
+| Requirements | REQ-RPT-011 |
+| Priority | P2 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Log in as Master Retailer, open **Reports** and select **Custom Reports**. | The category opens. |
+| 2 | Read the report names. | 6 reports: **RMS HQ Time Clock**, **PA Distributor's Monthly Report**, **PA Schedule A**, **PA Schedule B**, **PA Schedule C**, **PA 31 Gallon Report**. |
+
+### 02-RPT-CAT-10 - The HQ catalogue contains 37 reports in total
+
+> Clarification needed: Q-RPT-004 — the 37-report list was captured for Distribu-HQ; validity for CWC is unconfirmed.
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-012 |
+| Priority | P1 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Log in as Master Retailer, open **Reports** and count the reports across all 9 categories. | The total is 37. |
+
+## Group 03 - Report execution and data scope
+
+Source: `qa/requirements/reports.md`, §2. Group precondition: Reports are read-only; parameters, defaults and formats are not yet known. Run for `tech_user`, `non_tech_user` and `master_retailer` unless stated.
+
+### 03-RPT-EXE-01 - Every report opens its parameter page
+
+> Clarification needed: Q-RPT-001 — parameter pages are unexplored; Q-RPT-007 — same tab, new tab or popup is unknown.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. Data-driven over all reports of the company catalogue; do not run any report. |
+| Requirements | REQ-RPT-014 |
+| Priority | P0 |
+| Tags | @regression @smoke @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Select a report from the hub (repeat for every listed report). | A parameter page (or defined result) opens for each; no error page. |
+
+### 03-RPT-EXE-02 - Run one report per category with default parameters
+
+> Clarification needed: Q-RPT-001 — parameters, defaults and output formats are undefined; Q-RPT-011 — HQ may have no data.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. Use read-only reports (e.g. **Product List**, **Customer List**, **Vendor List**); exclude **Em@il Reports**. |
+| Requirements | REQ-RPT-015 |
+| Priority | P1 |
+| Tags | @regression @smoke @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Product List**, keep default parameters and run it. | Results or an empty-result message are shown; no error. |
+| 2 | Repeat for **Customer List** and **Vendor List**. | Results or an empty-result message are shown; no error. |
+
+### 03-RPT-EXE-03 - Reports show only the signed-in company data
+
+> Clarification needed: Q-RPT-012 — whether master reports include sub-retailer data is unconfirmed (own company assumed).
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. Repeat as `tech_user`. |
+| Requirements | REQ-RPT-016 |
+| Priority | P1 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Run **Product List** and **Customer List**. | Results are shown. |
+| 2 | Scan the rows. | Only rows of the signed-in company appear; no other company names or data. |
+
+### 03-RPT-EXE-04 - Report IDs in the URL cannot expose another company data
+
+> Clarification needed: Q-RPT-001 — URL parameters of report pages are unknown.
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. Needs a record ID/query value of another company. |
+| Requirements | REQ-RPT-016 |
+| Priority | P2 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open a report result and edit an ID/query value to one belonging to another company. | The other company data is not shown; access is denied or the result is empty, no server error. |
+
+### 03-RPT-EXE-05 - Date report with start date after end date
+
+> Clarification needed: Q-RPT-001 — validation rule and message wording are undefined.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-015 |
+| Priority | P2 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open a date-based report (e.g. **Product Sales By Date**), set start date after end date and run. | Rejected or an empty result with a defined message; no error page. |
+
+### 03-RPT-EXE-06 - Report with a required parameter blank or invalid
+
+> Clarification needed: Q-RPT-001 — mandatory parameters and messages are undefined.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-015 |
+| Priority | P2 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Leave a required parameter blank (or enter an invalid date format) and run the report. | A validation message is shown; no report is produced. |
+
+### 03-RPT-EXE-07 - Em@il Reports without a recipient
+
+> Manual only: Em@il Reports may send real e-mail to real recipients.
+> Clarification needed: Q-RPT-008 — what Em@il Reports does (schedule/send) is unknown.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Must not be executed in shared QA data. |
+| Requirements | REQ-RPT-006 |
+| Priority | P3 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Em@il Reports** and attempt to send with no recipient (controlled environment). | A validation message is shown and no e-mail is sent. |
+
+### 03-RPT-EXE-08 - Server error or network drop while generating a report
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. Abort the report request. |
+| Requirements | REQ-RPT-015 |
+| Priority | P3 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Run a report and abort the request (route abort / offline). | A friendly error is shown; no stuck spinner; the UI is recoverable. |
+
+### 03-RPT-EXE-09 - Report over a date range with no data
+
+> Clarification needed: Q-RPT-011 — empty-result wording is undefined.
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. HQ has no orders. |
+| Requirements | REQ-RPT-015 |
+| Priority | P3 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Run **Product Sales By Date** over a range with no sales. | An empty-state message is shown, not an error. |
+
+### 03-RPT-EXE-10 - Report over a very large date range
+
+> Clarification needed: Q-RPT-003 — generation time bound is undefined.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. Use a generous timeout. |
+| Requirements | REQ-RPT-015 |
+| Priority | P3 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Run a date report from the earliest date to today. | It completes or is bounded with a message; duration is recorded. |
+
+### 03-RPT-EXE-11 - Report over a single day and same start/end date
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-015 |
+| Priority | P3 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Run a date report with the same start and end date. | That day is included in the result (or an empty state if no data). |
+
+### 03-RPT-EXE-12 - Special characters in free-text report parameters
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-015 |
+| Priority | P3 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Enter `<script>alert(1)</script>` in a free-text parameter (e.g. item description) and run. | The text is escaped in the output; no script runs; no error. |
+
+### 03-RPT-EXE-13 - Export a report containing Unicode names
+
+> Clarification needed: Q-RPT-001 — export formats are undefined; Q-RPT-011 — seed data unknown.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. Needs a customer/product with Unicode characters. |
+| Requirements | REQ-RPT-015 |
+| Priority | P3 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Export a report with Unicode customer names. | The file encodes the characters correctly. |
+
+### 03-RPT-EXE-14 - Double-click on Run or Export yields one result
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-015 |
+| Priority | P3 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Double-click **Run**/export on a report. | One result (or one download) is produced. |
+
+### 03-RPT-EXE-15 - Report date bucketing follows the company time zone
+
+> Clarification needed: Q-RPT-001 — time-zone rule is undefined; Q-RPT-011 — seed data unknown.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. Needs a sale near midnight. |
+| Requirements | REQ-RPT-015 |
+| Priority | P3 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Run a daily report covering a sale near midnight. | The sale is bucketed on the day per the company time zone. |

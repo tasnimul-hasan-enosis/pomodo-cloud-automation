@@ -7,6 +7,7 @@
  *   node scripts/preflight.mjs --offline    → skip the network check (e.g. stages 1–2)
  */
 import fs from 'node:fs';
+import https from 'node:https';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import dotenv from 'dotenv';
@@ -15,6 +16,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const offline = process.argv.includes('--offline');
 const COPY_HINT =
   'Create it from the template — bash: cp .env.example .env · PowerShell: Copy-Item .env.example .env — then fill it in.';
+
+const TLS_ERRORS = new Set([
+  'CERT_HAS_EXPIRED',
+  'DEPTH_ZERO_SELF_SIGNED_CERT',
+  'SELF_SIGNED_CERT_IN_CHAIN',
+  'UNABLE_TO_VERIFY_LEAF_SIGNATURE',
+  'ERR_TLS_CERT_ALTNAME_INVALID',
+]);
 
 let blockers = 0;
 const ok = (msg) => console.log(`✔ ${msg}`);
@@ -49,8 +58,17 @@ const roles = (cfg.TEST_ROLES || 'standard')
   .filter(Boolean);
 for (const r of roles) {
   const key = r.toUpperCase().replace(/[^A-Z0-9]+/g, '_');
-  if (cfg[`${key}_USERNAME`] && cfg[`${key}_PASSWORD`]) ok(`role "${r}" credentials set`);
-  else bad(`role "${r}": set ${key}_USERNAME and ${key}_PASSWORD in .env (listed in TEST_ROLES).`);
+  // A role uses its own <ROLE>_PASSWORD, or falls back to the shared PASSWORD.
+  const pwSource = cfg[`${key}_PASSWORD`]
+    ? `${key}_PASSWORD`
+    : cfg.PASSWORD
+      ? 'PASSWORD (shared)'
+      : '';
+  if (cfg[`${key}_USERNAME`] && pwSource) ok(`role "${r}" credentials set (password: ${pwSource})`);
+  else
+    bad(
+      `role "${r}": set ${key}_USERNAME and ${key}_PASSWORD (or a shared PASSWORD) in .env (listed in TEST_ROLES).`,
+    );
 }
 
 // 3. Dependencies
@@ -87,14 +105,42 @@ if (!offline && baseUrl) {
     if (res.status >= 500) bad(`BASE_URL answered HTTP ${res.status} — the app looks down.`);
     else ok(`BASE_URL reachable (HTTP ${res.status})`);
   } catch (e) {
-    bad(
-      `BASE_URL not reachable (${e.name === 'TimeoutError' ? 'timeout after 15 s' : e.cause?.code || e.message}). ` +
-        'Is the app deployed and are you on the right network/VPN?',
-    );
+    const code = e.cause?.code || '';
+    if (TLS_ERRORS.has(code)) {
+      // Playwright (ignoreHTTPSErrors) and the MCP browser (--ignore-https-errors) accept this
+      // certificate, so it is a warning, not a blocker — as long as the server itself answers.
+      const status = await probeIgnoringCert(baseUrl);
+      if (status === null)
+        bad(`BASE_URL not reachable (TLS ${code}, and no answer without cert check).`);
+      else if (status >= 500) bad(`BASE_URL answered HTTP ${status} — the app looks down.`);
+      else {
+        ok(`BASE_URL reachable (HTTP ${status}) with HTTPS errors ignored`);
+        warn(
+          `TLS certificate problem: ${code} — tests ignore it (ignoreHTTPSErrors); ask DevOps to fix it.`,
+        );
+      }
+    } else {
+      bad(
+        `BASE_URL not reachable (${e.name === 'TimeoutError' ? 'timeout after 15 s' : code || e.message}). ` +
+          'Is the app deployed and are you on the right network/VPN?',
+      );
+    }
   }
 }
 
 finish();
+
+/** One GET with certificate verification off (this probe only); resolves to the status or null. */
+function probeIgnoringCert(url) {
+  return new Promise((resolve) => {
+    const req = https.get(url, { rejectUnauthorized: false, timeout: 15_000 }, (res) => {
+      res.resume();
+      resolve(res.statusCode ?? null);
+    });
+    req.on('timeout', () => req.destroy());
+    req.on('error', () => resolve(null));
+  });
+}
 
 function finish() {
   console.log(

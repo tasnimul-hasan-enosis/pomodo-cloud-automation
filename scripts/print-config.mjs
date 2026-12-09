@@ -34,6 +34,10 @@ for (const [k, v] of Object.entries(out)) console.log(`${k}=${v}`);
 console.log('\n# Roles and their MCP secret names');
 for (const r of roles) {
   const key = r.toUpperCase().replace(/[^A-Z0-9]+/g, '_');
-  const ok = parsed[`${key}_USERNAME`] && parsed[`${key}_PASSWORD`];
-  console.log(`- ${r}: ${key}_USERNAME / ${key}_PASSWORD ${ok ? '✔ configured' : '✖ missing'}`);
+  // A role uses its own <ROLE>_PASSWORD, or falls back to the shared PASSWORD.
+  const pwName = parsed[`${key}_PASSWORD`] ? `${key}_PASSWORD` : parsed.PASSWORD ? 'PASSWORD' : '';
+  const ok = parsed[`${key}_USERNAME`] && pwName;
+  console.log(
+    `- ${r}: ${key}_USERNAME / ${pwName || `${key}_PASSWORD`} ${ok ? '✔ configured' : '✖ missing'}`,
+  );
 }

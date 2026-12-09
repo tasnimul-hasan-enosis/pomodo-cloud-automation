@@ -3,6 +3,7 @@ import { test as setup, expect, type Browser } from '@playwright/test';
 import { env } from '../../src/config/env';
 import { AUTH_DIR, allRoles } from '../../src/config/roles';
 import { LoginPage } from '../../src/pages/login.page';
+import { blockMiniProfiler } from '../../src/fixtures/network';
 
 /**
  * Authentication setup — runs once before the suite (project "setup").
@@ -40,7 +41,12 @@ function isReusable(storagePath: string): boolean {
 
 /** Opens POST_LOGIN_PATH with the saved session; false if the app shows the login form instead. */
 async function sessionStillValid(browser: Browser, storagePath: string): Promise<boolean> {
-  const context = await browser.newContext({ storageState: storagePath, baseURL: env.baseUrl });
+  // browser.newContext() does not inherit `use` options from playwright.config.ts — set them explicitly.
+  const context = await browser.newContext({
+    storageState: storagePath,
+    baseURL: env.baseUrl,
+    ignoreHTTPSErrors: true,
+  });
   try {
     const probe = await context.newPage();
     await probe.goto(env.postLoginPath);
@@ -73,9 +79,26 @@ for (const role of allRoles()) {
     // eslint-disable-next-line playwright/no-skipped-test
     setup.skip(reusable, `Reusing saved session for "${role.name}"`);
 
+    // The MiniProfiler panel intercepts clicks (e.g. Select a Company → Select).
+    await blockMiniProfiler(page.context());
+
     const loginPage = new LoginPage(page);
     await loginPage.goto();
-    await loginPage.login(role.username, role.password);
+    // signIn() also completes /Account/SelectRetailer ("Select a Company") when the app asks for it.
+    const result = await loginPage.signIn(role);
+
+    // eslint-disable-next-line playwright/no-conditional-in-test -- per-role outcome of the login (B7)
+    if (result === 'company-inactive') {
+      // Plan B7: sub-retailers stay inactive until the Master Retailer enables them (01-RTL-ENA-01).
+      // Do not fail the whole run; tests that need this role fail on their own missing session.
+      setup.info().annotations.push({
+        type: 'company-inactive',
+        description: `${role.name}: "Your company's account is inactive." — no session saved`,
+      });
+      // eslint-disable-next-line playwright/no-skipped-test
+      setup.skip(true, `Company of "${role.name}" is inactive (automation-plan B7)`);
+      return;
+    }
 
     // Login succeeded once we leave the login route and the password field is gone.
     await expect(page).not.toHaveURL(new RegExp(`${env.loginPath}$`));

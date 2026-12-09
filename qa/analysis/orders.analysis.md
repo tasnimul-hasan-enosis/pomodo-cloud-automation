@@ -1,0 +1,180 @@
+# Requirement Analysis — Orders (ORD)
+
+| Field | Value |
+|---|---|
+| Source document(s) | `qa/requirements/orders.md` (background: `qa/automation-plan.md` §4.3, §4.8, §7) |
+| Analysed on | 2026-12-09 |
+| Analysed by | Claude (analyze-requirements) — reviewed by: _QA name_ |
+| Version / revision of source | Derived baseline (observed in QA on 2026-12-09, read-only); no document version |
+| Overall readiness | 🟡 Ready with open questions |
+
+## 1. Summary
+Orders was enabled only for Distribu-HQ (`master_retailer`) among the test companies on 2026-12-09. **QA 2026-12-09:** the
+setup prerequisites enable Orders for Cake & Wedding Cottage (SETUP-01) and Evolve (SETUP-02, operational modules), and
+all three companies are safe for `QA-AUTO-` orders with cleanup (plan §2.3–2.4). The Orders list (`/Orders/Index`) has four queue tabs (Open Orders, Complete, Quotes, Deleted), a
+large filter panel, a results grid and a batch/grid action toolbar (select, export, print, copy). Orders are created from
+the **New Order** Home tile; its form was not explored. On 2026-12-09 all four tabs showed 0 records; data-dependent
+behaviour (search results, batch actions) uses seed orders that the tests create (`QA-AUTO-<runId>`) and delete, once
+Stage 3 has explored the New Order form (Q-ORD-001).
+
+## 2. Requirements Inventory
+| REQ-ID | Requirement (normalised, testable wording) | Source ref | Priority | Roles affected |
+|---|---|---|---|---|
+| REQ-ORD-001 | Distribu-HQ users see "Orders" in the navbar, linking to `/Orders/Index`, and a "New Order" tile on Home. | §1.1 | P0 | master_retailer (Distribu-HQ) |
+| REQ-ORD-002 | A company without the Orders module shows no Orders navbar item and no New Order tile. Observed 2026-12-09 for CWC and Evolve before SETUP-01/02; after setup none of the `.env` companies lacks Orders, so this is verified by temporarily disabling Orders for CWC (serial `@cascade`, restore). Direct-URL behaviour is not specified (Q-ORD-009). | §1.2; plan §4.3 | P1 | tech_user, non_tech_user, sub_retailer_1 |
+| REQ-ORD-003 | The Orders list opens at `/Orders/Index` with the title "Orders" and four queue tabs with counts: "Open Orders (n)", "Complete (n)", "Quotes (n)", "Deleted (n)". | §2.1 | P0 | master_retailer |
+| REQ-ORD-004 | Selecting a tab shows that queue and marks it active. (Queue content semantics: Q-ORD-005.) | §2.1 | P0 | master_retailer |
+| REQ-ORD-005 | The filter panel offers: Customer (with "Use Customer Selection Pop Up"), Order Number, Ref, Order Source (default All), Order Date, Date Created, Last Updated, Shipping Carrier (default All Carriers), Shipping Method (default All Methods), Total, Quantity of Items, Quantity Back Ordered, Customer Note, Item Code, Item Description. | §2.2 | P1 | master_retailer |
+| REQ-ORD-006 | The date filters Order Date, Date Created and Last Updated offer the periods Today, Yesterday, This Week, Last Week, This Month, Last Month, This Year, Last Year, Custom ("Select Order Date Time Period"). | §2.2 | P2 | master_retailer |
+| REQ-ORD-007 | Total, Quantity of Items and Quantity Back Ordered each offer a comparison operator (=, <, >, >=, <=) plus an amount. | §2.2 | P2 | master_retailer |
+| REQ-ORD-008 | The buttons "Search" (current tab), "Clear" and "Search All Tabs" are available. Search returns orders matching the filters; Clear resets the filters; Search All Tabs searches across all tabs (exact result semantics: Q-ORD-005, Q-ORD-006). | §2.3 | P0 | master_retailer |
+| REQ-ORD-009 | The grid shows the columns Type, Order Source, Order Date, Date Created, Date Last Updated, Order #, Ref, Customer, Quantity of Items, Total Order Price, Quantity Back Ordered, Customer Note, Shipping Carrier, Shipping Method, Open Order. | §2.4 | P1 | master_retailer |
+| REQ-ORD-010 | "Select All" selects every order in the grid and "Uncheck Selected Items" clears the selection. | §2.5 | P2 | master_retailer |
+| REQ-ORD-011 | "Export Grid", "Export Order Bill to Address" and "Export Order Ship to Address" export grid data / addresses. (Format and content: Q-ORD-008.) | §2.5 | P2 | master_retailer |
+| REQ-ORD-012 | "Print", "Print Both" and "Print Packing List" print the selected order(s). (Output form: Q-ORD-007.) | §2.5 | P2 | master_retailer |
+| REQ-ORD-013 | "Copy Order" copies the selected order, with the target type selectable as Order, Quote or Return. | §2.5 | P2 | master_retailer |
+| REQ-ORD-014 | The "New Order" Home tile starts a new order. (Form fields, required fields and save flow not explored: Q-ORD-001.) | §3.1 | P1 | master_retailer |
+| REQ-ORD-015 | Tests may create, copy and delete orders in Distribu-HQ, Cake & Wedding Cottage and Evolve (QA 2026-12-09). Test orders use `QA-AUTO-<runId>` references and dedicated `QA-AUTO-` products/customers and are cleaned up in teardown (delete → order appears in the Deleted tab). Creating orders may change inventory quantities. | §4 | P1 | master_retailer |
+| REQ-ORD-016 | The tab counts are consistent with the orders listed in each queue (e.g. "Open Orders (0)" shows no rows). On 2026-12-09 all four counts were 0. | §2.1 | P1 | master_retailer |
+| REQ-ORD-017 | (Implicit, checklist A/B/G series) The list handles empty results, invalid filter input, large result sets and double actions. Rules not specified (Q-ORD-005, Q-ORD-010, Q-ORD-012). | checklist | P2 | master_retailer |
+| REQ-ORD-018 | After SETUP-01, Cake & Wedding Cottage `tech_user` sees **Orders** in the navbar and `/Orders/Index` opens with the four queue tabs; after SETUP-02 the same applies to Evolve (`sub_retailer_1`). Page structure is expected to match Distribu-HQ (confirmed in Stage 3). | plan §2.4, §7.7 | P1 | tech_user, sub_retailer_1 |
+
+## 3. Testable Scenarios
+### 3.1 Functional (happy path)
+| Scenario ID | REQ-ID(s) | Scenario | Expected outcome |
+|---|---|---|---|
+| SC-ORD-001 | REQ-ORD-001 | As `master_retailer`, check the navbar and Home. | "Orders" is in the navbar; "New Order" tile is on Home. |
+| SC-ORD-002 | REQ-ORD-001, REQ-ORD-003 | Click "Orders" in the navbar. | URL `/Orders/Index`, title "Orders". |
+| SC-ORD-003 | REQ-ORD-003 | Read the queue tabs. | "Open Orders (n)", "Complete (n)", "Quotes (n)", "Deleted (n)" each show a numeric count. |
+| SC-ORD-004 | REQ-ORD-004 | Click each tab in turn (Open Orders → Complete → Quotes → Deleted → Open Orders). | The clicked tab becomes active; the grid reloads for that queue; no error. |
+| SC-ORD-005 | REQ-ORD-005 | Read the filter panel. | All filters of REQ-ORD-005 are present with their labels; Order Source = All, Shipping Carrier = All Carriers, Shipping Method = All Methods by default. |
+| SC-ORD-006 | REQ-ORD-005 | Tick "Use Customer Selection Pop Up" and open the customer picker. | A customer selection pop-up opens (content not specified, Q-ORD-011); close it without choosing. |
+| SC-ORD-007 | REQ-ORD-006 | Open the Order Date period selector (and Date Created, Last Updated). | Options Today, Yesterday, This Week, Last Week, This Month, Last Month, This Year, Last Year, Custom are listed. |
+| SC-ORD-008 | REQ-ORD-007 | Open the comparison selector of Total, Quantity of Items, Quantity Back Ordered. | Options =, <, >, >=, <= are listed for each. |
+| SC-ORD-009 | REQ-ORD-008 | Click Search with default filters on each tab. | The grid refreshes for the current tab; with 0 orders the grid is empty and no error is shown. |
+| SC-ORD-010 | REQ-ORD-008 | Set several filters, click Clear. | All filters return to their defaults. |
+| SC-ORD-011 | REQ-ORD-008 | Click "Search All Tabs". | The search runs across all tabs (result presentation per Q-ORD-005). |
+| SC-ORD-012 | REQ-ORD-009 | Read the grid header. | The 15 column headers of REQ-ORD-009 are shown. |
+| SC-ORD-013 | REQ-ORD-010 | With seeded orders, click Select All, then Uncheck Selected Items. | All rows become selected; then all are unselected. **Data-dependent (Q-ORD-004).** |
+| SC-ORD-014 | REQ-ORD-011 | With seeded orders, run Export Grid, Export Order Bill to Address, Export Order Ship to Address. | A download is produced each time (content per Q-ORD-008). **Data-dependent.** |
+| SC-ORD-015 | REQ-ORD-012 | With a seeded order selected, run Print, Print Both, Print Packing List (intercept the print dialog / popup; do not send to a printer). | Each action opens its print output (form per Q-ORD-007). **Data-dependent.** |
+| SC-ORD-016 | REQ-ORD-013 | With a seeded order selected, use Copy Order and choose each target type (Order, Quote, Return). | A copy is created as the chosen type; copies are `QA-AUTO-` and deleted in teardown (Q-ORD-002 answered). **Blocked until the New Order form is explored (Q-ORD-001) so seed orders can be created.** |
+| SC-ORD-017 | REQ-ORD-014 | Click the "New Order" Home tile. | A new-order page opens (assert only that it opens; leave without saving). |
+| SC-ORD-018 | REQ-ORD-014, REQ-ORD-016 | Create an order with a QA-AUTO product/customer, find it under Open Orders, check the count increments. | Order appears in the Open Orders list and the tab count increases by 1. **Blocked until Stage 3 explores the New Order form (Q-ORD-001); permission granted (Q-ORD-002).** |
+| SC-ORD-019 | REQ-ORD-015 | Delete the test order created in SC-ORD-018. | The order leaves Open Orders and appears in the Deleted tab; counts update. **Blocked (same).** |
+| SC-ORD-020 | REQ-ORD-016 | Compare each tab's count with the number of rows after Search. | Counts equal the number of rows (all 0 on 2026-12-09). |
+| SC-ORD-021 | REQ-ORD-008 | With seeded orders, search by Order Number, by Customer and by Item Code. | Only matching orders are listed. **Data-dependent.** |
+
+### 3.2 Negative
+| Scenario ID | REQ-ID(s) | Scenario | Expected outcome |
+|---|---|---|---|
+| SC-ORD-030 | REQ-ORD-002 | **[stateful, @cascade]** Super User disables Orders for CWC; as `tech_user` and `non_tech_user` look for Orders in the navbar and a "New Order" tile; Super User re-enables Orders (SETUP-01 restored). | Neither is present while disabled; Orders is back after restore. |
+| SC-ORD-031 | REQ-ORD-002 | As `sub_retailer_1` (Evolve) after SETUP-02, look for Orders in the navbar and open it. | Orders is present and `/Orders/Index` opens with the four tabs (Evolve's own data). Before SETUP-02 (2026-12-09): absent. |
+| SC-ORD-032 | REQ-ORD-002 | During SC-ORD-030 (Orders disabled for CWC), as `tech_user` open `/Orders/Index` directly. | Expected denial/redirect. Behaviour not specified (Q-ORD-009); not asserted until answered. |
+| SC-ORD-033 | REQ-ORD-002 | Unauthenticated, open `/Orders/Index` directly (C2). | Not shown; redirect to sign-in. |
+| SC-ORD-034 | REQ-ORD-010..013 | Click a batch action (Print, Export Bill to Address, Copy Order) with nothing selected. | Behaviour not specified (Q-ORD-012); not asserted. |
+| SC-ORD-035 | REQ-ORD-008, REQ-ORD-017 | Search for an Order Number / Item Code that does not exist. | Empty grid; no error page. Empty-state wording per Q-ORD-010. |
+| SC-ORD-036 | REQ-ORD-007 | Enter non-numeric text in the Total amount (A4). | Behaviour not specified (Q-ORD-010); exploratory. |
+| SC-ORD-037 | REQ-ORD-005 | Enter `<script>` text and quotes in Customer Note, Ref and Item Description (A6). | No script execution; search stays usable. |
+| SC-ORD-038 | REQ-ORD-013 | Select several orders and click Copy Order. | Behaviour (single vs multiple) not specified (Q-ORD-012). |
+| SC-ORD-039 | REQ-ORD-006 | Custom period with an end date earlier than the start date. | Behaviour not specified (Q-ORD-013). |
+
+### 3.3 Edge / boundary
+| Scenario ID | REQ-ID(s) | Scenario | Expected outcome |
+|---|---|---|---|
+| SC-ORD-050 | REQ-ORD-007 | Total comparisons at boundaries: 0, negative, decimals (e.g. 0.01), very large number (A4). | Per Q-ORD-010 (limits not specified). |
+| SC-ORD-051 | REQ-ORD-007 | Quantity of Items / Quantity Back Ordered with 0 and with each operator. | Per Q-ORD-010. |
+| SC-ORD-052 | REQ-ORD-008 | Combine filters (customer + date period + total) then Clear (G3). | Rows satisfy all conditions; Clear restores defaults. |
+| SC-ORD-053 | REQ-ORD-003, REQ-ORD-016 | All four tabs empty (baseline on 2026-12-09). | Each tab shows an empty grid; counts read 0. Empty-state wording per Q-ORD-010. |
+| SC-ORD-054 | REQ-ORD-008 | Whitespace-only and padded Order Number / Ref (A5). | Per Q-ORD-010. |
+| SC-ORD-055 | REQ-ORD-008 | Double-click Search / Search All Tabs / Export Grid (A8). | One request/one download; no duplicate effect. |
+| SC-ORD-056 | REQ-ORD-004 | Refresh and Back/Forward after switching tabs (D1, D2). | The page renders; selected tab kept or reset per Q-ORD-005. |
+| SC-ORD-057 | REQ-ORD-006 | Period "Today" vs. orders created near midnight; timezone of "Today" (G5). | Company time zone vs browser per Q-ORD-013. Data-dependent. |
+| SC-ORD-058 | REQ-ORD-017 | Large result set: paging, column sort and Select All across pages (B5, G3). | Paging/select-all scope per Q-ORD-004. Needs seed data. |
+| SC-ORD-059 | REQ-ORD-012 | Print actions when the popup is blocked or opens a new tab (D5). | Popup handling per Q-ORD-007; use Playwright popup/page events, no fixed waits. |
+| SC-ORD-060 | REQ-ORD-016 | Order changed in another session (e.g. deleted) while the list is open (C8). | Counts are stale until refresh/Search; reaction per Q-ORD-005. |
+| SC-ORD-061 | REQ-ORD-005, REQ-ORD-008 | Keyboard-only operation and label association of filters and tabs (F1, F2). | Every filter has a programmatic label; tabs and actions are keyboard-operable (role/state of tabs: Q-ORD-014). |
+| SC-ORD-062 | REQ-ORD-009 | Very long Customer Note / customer name in the grid (B4). | Wraps or truncates without breaking the layout. Needs seed data. |
+| SC-ORD-063 | REQ-ORD-003 | Orders page at 768 px / 375 px (E1, E2). | Only if mobile is in scope (Q-ORD-015). |
+| SC-ORD-064 | REQ-ORD-018 | As `tech_user` (CWC) after SETUP-01, click Orders in the navbar and read the tabs. | URL `/Orders/Index`, title "Orders", four queue tabs with counts. |
+
+## 4. Coverage Checklist Cross-Check
+| Checklist item | Applies? | Covered by requirement? | Added scenario / question |
+|---|---|---|---|
+| A1 Required fields | Yes (New Order form) | No | Blocked; Q-ORD-001 |
+| A2 Format validation (dates, amounts) | Yes (filters) | No | SC-ORD-036, SC-ORD-039; Q-ORD-010, Q-ORD-013 |
+| A3 Length limits | Yes | No | Q-ORD-001 |
+| A4 Numeric boundaries | Yes (Total, quantities) | Partially (REQ-ORD-007) | SC-ORD-036, SC-ORD-050, SC-ORD-051 |
+| A5 Whitespace | Yes | No | SC-ORD-054 |
+| A6 Special chars / Unicode | Yes | No | SC-ORD-037 |
+| A8 Double-submit | Yes | No | SC-ORD-055 |
+| A9 Server-side validation errors | Yes (New Order) | No | Q-ORD-001 |
+| A10 Unsaved-changes warning | Yes (New Order) | No | Q-ORD-001 |
+| B1 Empty state | Yes (all tabs 0 today) | Partially (REQ-ORD-016) | SC-ORD-009, SC-ORD-035, SC-ORD-053; Q-ORD-010 |
+| B2 Loading state | Yes | No | Covered during exploration |
+| B3 Error state | Yes | No | Q-ORD-010 |
+| B4 Long text | Yes | No | SC-ORD-062 |
+| B5 Large data sets | Yes | No | SC-ORD-058; Q-ORD-004 |
+| B6 Success feedback | Yes (create, delete, copy) | No | Q-ORD-001 |
+| B7 Disabled vs hidden | Yes (Orders hidden for CWC/Evolve; batch buttons with no selection) | Partially (REQ-ORD-002) | SC-ORD-030, SC-ORD-031, SC-ORD-034; Q-ORD-012 |
+| C1 Role sees permitted menus | Yes | Yes (REQ-ORD-001/002/018) | SC-ORD-030, SC-ORD-031, SC-ORD-064; matrix in RBAC |
+| C2 Direct URL denial | Yes | Partially | SC-ORD-032, SC-ORD-033; Q-ORD-009 |
+| C3 IDOR (order by ID, other retailer) | Yes | No | Needs the order detail URL pattern and an order from another retailer; Q-ORD-016; RTL |
+| C8 Concurrent sessions | Yes | No | SC-ORD-060 |
+| D1/D2 Back/forward, refresh | Yes | No | SC-ORD-056 |
+| D4 Active tab / nav item | Yes | Partially (REQ-ORD-004) | SC-ORD-004 |
+| D5 External/new-tab behaviour (print) | Yes | No | SC-ORD-059 |
+| E1/E2 Responsive | Unknown | No | SC-ORD-063; Q-ORD-015 |
+| F1 Keyboard | Yes | No | SC-ORD-061 |
+| F2 Labels | Yes (many filters) | No | SC-ORD-061 |
+| F5 Dialogs (customer pop-up) | Yes | No | SC-ORD-006 plus focus checks |
+| F7 Page titles | Yes | Partially (REQ-ORD-003) | Assert "Orders" |
+| G1 Create → list, delete → Deleted tab | Yes | Partially (REQ-ORD-014/015) | SC-ORD-018, SC-ORD-019 (blocked by Q-ORD-001 only) |
+| G2 Search | Yes | Partially (REQ-ORD-008) | SC-ORD-021, SC-ORD-035; Q-ORD-005 |
+| G3 Sort / filter / combined / reset | Yes | Partially (REQ-ORD-008, REQ-ORD-009) | SC-ORD-010, SC-ORD-052, SC-ORD-058 |
+| G4 Persistence after refresh | Yes | No | SC-ORD-056 |
+| G5 Date / number / currency formatting | Yes (Order Date, Total Order Price) | No | SC-ORD-057; Q-ORD-013 |
+| H2 Export content, filename | Yes | Partially (REQ-ORD-011) | SC-ORD-014; Q-ORD-008 |
+| I4 Console errors | Yes | No | Known baseline noise (see HOME Risks) |
+| J1 Spelling / terminology | Yes | No | "Order Number" (filter) vs "Order #" (column) kept as observed |
+| J4 Notifications / documents | Yes (printed documents) | Partially (REQ-ORD-012) | Q-ORD-007 |
+
+## 5. Ambiguities & Missing Details
+| Q-ID | REQ-ID | Question / gap | Why it matters (risk) | Assumption made (if any) | Owner | Status |
+|---|---|---|---|---|---|---|
+| Q-ORD-001 | REQ-ORD-014 | What are the New Order form fields, required fields, validation messages, save flow and resulting status (Open Order)? | The core create-order flow cannot be specified or tested; A-series, B6 and G1 are blocked. | None; only "page opens" is asserted. | PO | Open |
+| Q-ORD-002 | REQ-ORD-015 | May tests create, copy and delete orders in Distribu-HQ? Are dedicated test products and customers available? Does deleting restore inventory quantities? | Orders change shared data and inventory quantities and may affect reports. | Answered: Distribu-HQ, CWC and Evolve are safe; create/copy/delete `QA-AUTO-` orders with cleanup. | PO / DevOps | Answered 2026-12-09 |
+| Q-ORD-003 | REQ-ORD-002 | Are Quotes, Returns and Shipments (Add Quote / Return / Shipment) expected to be enabled for a test company? (Only the New Order tile was found.) | Add Quote/Return/Shipment stay out of scope. | Out of scope: not enabled for test companies (QA 2026-12-09). | PO | Open |
+| Q-ORD-004 | REQ-ORD-010..013 | Can seed orders (non-sensitive, deletable) be provided in Distribu-HQ? All four tabs are 0 today. | Grid, batch action, search and paging checks cannot run without data. | Answered: tests create their own `QA-AUTO-` seed orders and delete them; blocked only by Q-ORD-001 (New Order form, Stage 3). | PO / DevOps | Answered 2026-12-09 |
+| Q-ORD-005 | REQ-ORD-004, REQ-ORD-008 | What does each queue contain (Open Orders, Complete, Quotes, Deleted), what does "Search" apply to, how does "Search All Tabs" present results, and does the selected tab persist? | Expected results for tab and search tests. | None. | PO | Open |
+| Q-ORD-006 | REQ-ORD-008 | What exactly does "Clear" reset (filters only, or also the grid), and what are the default filter values (e.g. date period)? | Reset expectations. | Defaults from the observed labels. | PO | Open |
+| Q-ORD-007 | REQ-ORD-012 | What do Print, Print Both and Print Packing List produce (new tab, PDF, browser print dialog) and what is "Both"? | Automation needs the right popup/download handling; print output may be non-assertable. | Intercept only; no content assertions. | PO | Open |
+| Q-ORD-008 | REQ-ORD-011 | Format, filename and content of Export Grid, Export Order Bill to Address and Export Order Ship to Address; do they use selected rows or the whole result? | H2 checks. | Only "a file is downloaded". | PO | Open |
+| Q-ORD-009 | REQ-ORD-002 | What happens when a user whose company lacks Orders opens `/Orders/Index` directly (CWC, Evolve)? | C2 expected result; note Evolve already shows HTTP 500 on `/Inventory/Index` (D1, risk only). | Not asserted. | PO | Open |
+| Q-ORD-010 | REQ-ORD-017 | Validation and empty-state wording for filters (non-numeric amounts, whitespace, limits), and the error state for failed searches? | A4/A5/B1/B3 expectations. | None. | PO | Open |
+| Q-ORD-011 | REQ-ORD-005 | What does the "Customer Selection Pop Up" contain and what does selecting a customer fill in? | F5 and customer-filter scenarios. | None. | PO | Open |
+| Q-ORD-012 | REQ-ORD-010..013 | What happens when a batch action is used with no selection, or Copy Order with several orders selected (disabled, message, error)? | Negative scenarios cannot be asserted. | None. | PO | Open |
+| Q-ORD-013 | REQ-ORD-006 | How does the "Custom" period work (date pickers, from/to rules), and which time zone defines "Today" (company vs browser)? | Boundary scenarios and flakiness around midnight. | None. | PO | Open |
+| Q-ORD-014 | REQ-ORD-004 | Do the tabs expose accessible roles/states (tablist, aria-selected)? | F1/F2 and locator strategy (`getByRole('tab')` may not work; plan lists a `tabs` component). | None; decided during exploration. | Dev | Open |
+| Q-ORD-015 | all | Is mobile/tablet use in scope? | E-series coverage. | Desktop only. | PO | Open |
+| Q-ORD-016 | REQ-ORD-003 | Is a master retailer expected to see orders of its sub-retailers (roll-up) or only its own? What is the order detail URL pattern? | Data-isolation checks (C3) with RTL. Plan §4.5: master sees its own data only. | Own data only (as observed). | PO | Open |
+| Q-ORD-017 | REQ-ORD-001 | Is "Orders" visibility on the user record (Special Permissions: Orders) separate from company enablement? Does `master_retailer` have it by user or by company? | Per-user baseline; tests may break when RBAC TCs change users. | Baseline per named user. | PO | Open |
+
+## 6. Out of Scope / Not Testable
+- Add Quote, Add Return and Add Shipment entry points — not enabled for test companies (QA 2026-12-09); only the New Order tile exists for Distribu-HQ.
+- Virtual Terminal card processing — real payment gateway; not automated (see HOME).
+- Payments on orders, shipping carrier integration and printing to physical printers — external systems / shared devices.
+- Order reports (Reports module) — covered by the Reports analysis.
+- Order-related configuration (Order Entry, Order Custom Data, Auto Process) — covered by the Configuration analysis.
+- Creating, copying or deleting orders until Stage 3 explores the New Order form (Q-ORD-001). Permission is granted (Q-ORD-002 answered 2026-12-09).
+
+## 7. Risks & Test Approach Notes
+- **No data:** all four queues showed 0 orders (2026-12-09). Data-dependent TCs create their own seed orders (`QA-AUTO-<runId>`) in `beforeAll` and delete them in teardown (Q-ORD-004 answered); until the New Order form is explored (Q-ORD-001) only structure and empty-state checks are automatable.
+- **Shared data and inventory:** creating or copying orders changes shared QA data and may change inventory quantities. Use dedicated `QA-AUTO-` products/customers, clean up (delete → Deleted tab) in teardown, and keep order TCs serial where they share records. QA 2026-12-09: Distribu-HQ, Cake & Wedding Cottage and Evolve are safe for this.
+- **Companies:** Orders runs primarily as `master_retailer` (Distribu-HQ) and, after SETUP-01, as `tech_user` (CWC). Each company sees its own data only; no retailer switcher exists (company chosen at login). Absence of Orders is checked by temporarily disabling it for CWC (serial `@cascade`, restore).
+- **Per-user visibility:** Orders access may depend on the user record (Special Permissions) and not only the company (Q-ORD-017); RBAC `@cascade` tests that change users must restore their state and run serially.
+- **Print and popups:** Print / Print Both / Print Packing List may open popups or PDFs; use Playwright popup/download events, never fixed waits, and never print to a device.
+- **Locator risk:** queue tabs and grid action controls may lack roles/accessible names (similar to suspected defects D4/D5 elsewhere, risk only); locators must come from live snapshots (CSS fallbacks with a justification comment).
+- **Date filters:** "Today" and period boundaries depend on the time zone; avoid asserting exact boundaries until Q-ORD-013 is answered.
+- **Suspected defects D1–D6** are not tested here; they affect other roles (Evolve) and are recorded as risks only. No bug drafts.
+- **Recommended next step:** `/create-test-cases` for `orders` (groups `01-ORD-ADD` access/new order, `02-ORD-FLT` filters, `03-ORD-QUE` queue tabs, `04-ORD-BAT` grid/batch actions per the plan).
