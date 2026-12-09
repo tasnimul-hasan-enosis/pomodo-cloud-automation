@@ -1,0 +1,47 @@
+import { expect, type Page } from '@playwright/test';
+import { NavbarComponent } from '../components/navbar.component';
+import { ToastComponent } from '../components/toast.component';
+
+/**
+ * BasePage — shared behaviour for every full page object.
+ *
+ * Rules for page objects (see docs/ARCHITECTURE.md):
+ *  - One class per page/route. File name: <name>.page.ts
+ *  - Expose user INTENTS as methods (login(), addToCart()), not raw clicks.
+ *  - Locators come from qa/exploration/*.locators.md (verified via Playwright MCP).
+ *  - Reusable widgets are COMPONENTS (src/components), composed here.
+ *  - Keep assertions to page-state checks (expectLoaded); business assertions live in specs.
+ */
+export abstract class BasePage {
+  readonly page: Page;
+  readonly navbar: NavbarComponent;
+  readonly toast: ToastComponent;
+
+  /** Route relative to BASE_URL, e.g. "/login". */
+  abstract readonly path: string;
+
+  constructor(page: Page) {
+    this.page = page;
+    this.navbar = new NavbarComponent(page);
+    this.toast = new ToastComponent(page);
+  }
+
+  async goto(): Promise<this> {
+    await this.page.goto(this.path);
+    await this.expectLoaded();
+    return this;
+  }
+
+  /** Override to assert a landmark that proves this page has rendered. */
+  async expectLoaded(): Promise<void> {
+    await expect(this.page).toHaveURL(new RegExp(escapeRegExp(this.path)));
+  }
+
+  async title(): Promise<string> {
+    return this.page.title();
+  }
+}
+
+export function escapeRegExp(value: string): string {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}

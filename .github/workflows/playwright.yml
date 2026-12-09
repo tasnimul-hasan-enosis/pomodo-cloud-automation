@@ -1,0 +1,109 @@
+name: QA Automation
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+  schedule:
+    - cron: '0 2 * * *' # nightly full regression (02:00 UTC)
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: 'Suite to run: smoke | regression | full | @<tag>'
+        required: false
+        default: 'smoke'
+
+concurrency:
+  group: qa-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint · Typecheck · Format
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm run format:check
+      - name: E2E configuration check
+        if: vars.BASE_URL == ''
+        run: echo "::notice title=E2E skipped::Set the repository variable BASE_URL (and role credential secrets) under Settings → Secrets and variables → Actions to enable the Playwright e2e job."
+
+  e2e:
+    name: Playwright (${{ github.event_name == 'pull_request' && 'smoke' || 'selected suite' }})
+    needs: quality
+    # Skipped (not failed) until the target app is configured — fresh clones and forks stay green.
+    if: vars.BASE_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    # Configure these in GitHub → Settings → Secrets and variables → Actions
+    env:
+      CI: true
+      BASE_URL: ${{ vars.BASE_URL }}
+      LOGIN_PATH: ${{ vars.LOGIN_PATH || '/login' }}
+      POST_LOGIN_PATH: ${{ vars.POST_LOGIN_PATH || '/' }}
+      TEST_ROLES: ${{ vars.TEST_ROLES || 'admin,standard' }}
+      DEFAULT_ROLE: ${{ vars.DEFAULT_ROLE || 'standard' }}
+      ENV_NAME: ${{ vars.ENV_NAME || 'ci' }}
+      ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
+      ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
+      STANDARD_USERNAME: ${{ secrets.STANDARD_USERNAME }}
+      STANDARD_PASSWORD: ${{ secrets.STANDARD_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium
+      - name: Select suite
+        id: suite
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          SUITE_INPUT: ${{ github.event.inputs.suite }}
+        run: |
+          if [ "$EVENT_NAME" = "pull_request" ]; then S=smoke;
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then S="$SUITE_INPUT";
+          else S=full; fi
+          case "$S" in
+            smoke) echo "grep=@smoke" >> "$GITHUB_OUTPUT" ;;
+            regression) echo "grep=@regression" >> "$GITHUB_OUTPUT" ;;
+            full) echo "grep=" >> "$GITHUB_OUTPUT" ;;
+            @*)
+              if ! [[ "$S" =~ ^@[A-Za-z0-9_-]+$ ]]; then echo "Invalid tag $S"; exit 1; fi
+              echo "grep=$S" >> "$GITHUB_OUTPUT" ;;
+            *) echo "Unknown suite $S"; exit 1 ;;
+          esac
+      - name: Run tests
+        env:
+          GREP: ${{ steps.suite.outputs.grep }}
+        run: |
+          if [ -n "$GREP" ]; then npx playwright test --grep "$GREP"; else npx playwright test; fi
+      - name: Convert failure videos to MP4
+        if: failure()
+        run: npm run videos:convert
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
+      - name: Upload failure evidence (screenshots, mp4, traces)
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-results
+          path: |
+            test-results/
+            qa/execution/last-run.json
+          retention-days: 14

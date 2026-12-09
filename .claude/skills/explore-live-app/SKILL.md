@@ -1,0 +1,83 @@
+---
+name: explore-live-app
+description: Stage 3 — explores the deployed web application in a real browser via the Playwright MCP server, captures verified accessibility-tree locators per page, compares the live app against requirements and test cases (drift report + proposed test-case updates), and logs non-bug UX findings in the observations log. Use once the app is running at BASE_URL.
+argument-hint: "[module or URL path to focus on, e.g. checkout or /settings] [--fresh]  (default: all modules with test cases)"
+context: fork
+agent: qa-explorer
+background: false
+allowed-tools: Read, Glob, Grep, Write, Edit, Bash(node scripts/*), mcp__playwright__*
+---
+
+# Explore Live App (Playwright MCP)
+
+You are running as an isolated task with the Playwright MCP browser. Focus: `$ARGUMENTS`
+(default: every module that has a file in `qa/test-cases/`).
+
+## Inputs
+- Base URL, login path & role names: run `node scripts/print-config.mjs` (prints non-secret values
+  and masks passwords). **Never read `.env` directly.**
+- `qa/analysis/*.analysis.md`, `qa/test-cases/*.test-cases.md`, `checklists/web-app-coverage-checklist.md`.
+- **Resilience rules (read first):** `docs/MCP_RESILIENCE.md`. They cover expired sessions, slow
+  pages, dialogs and overlays, the one-retry budget, and saving work as you go.
+
+## Steps
+1. `node scripts/progress.mjs start exploration "Opening live app via Playwright MCP"`
+2. **Pre-flight:** `node scripts/preflight.mjs`. On any **✖** →
+   `node scripts/progress.mjs fail exploration "Pre-flight: <first ✖ line>"`, report the fix, stop.
+3. **Plan & resume:** list the pages/flows in scope. Unless `--fresh` was given, skip pages whose
+   `qa/exploration/<page>.locators.md` header already says `verified <today>`, and say which ones you skipped.
+4. **Login (once per role needed).** Navigate to the login page and log in using the MCP secret
+   names (`ADMIN_USERNAME`/`ADMIN_PASSWORD`, etc.). The browser profile is persistent
+   (`.playwright-mcp/profile`), so you may already be logged in. Check first. If the session
+   expires mid-run, log in again (`docs/MCP_RESILIENCE.md` §1). To explore as a different role, log
+   out and log in with that role's secrets.
+5. **For each page/flow in scope** (`progress step exploration "Exploring <page> (<n>/<total>)"`):
+   1. `browser_navigate` → `browser_wait_for` (an expected heading/label) → `browser_snapshot`.
+      The snapshot is your **only** source for locators. A page that still fails after one retry is
+      logged as `ENVIRONMENT` in the drift report, and you move on.
+   2. Walk the flows described by the test cases using `browser_click`, `browser_type`,
+      `browser_fill_form`, `browser_select_option`, etc. Snapshot after each meaningful state change
+      (validation errors, modals, empty states, success toasts).
+   3. Probe relevant checklist items cheaply: submit empty forms, resize with `browser_resize`
+      (375×812 mobile, 768×1024 tablet), keyboard-tab through the main form, check
+      `browser_console_messages` for errors, and visit an unknown route for the 404 page.
+   4. Take a `browser_take_screenshot` for any finding; save it under `qa/exploration/screenshots/`.
+   5. **Save this page now** (before moving to the next one): write its locator map (step 6 format)
+      and append its rows to today's drift report (step 7). If you are interrupted, the finished pages are kept.
+6. **Locator map format** per page: `qa/exploration/<page-kebab>.locators.md`:
+   ```md
+   # Locators — <Page name>  (`/route`)   · verified YYYY-MM-DD via Playwright MCP · role: <role>
+   | Element | Recommended Playwright locator | Snapshot evidence (role "name") | Notes |
+   |---|---|---|---|
+   | Email input | getByLabel('Email address') | textbox "Email address" | required |
+   | Submit | getByRole('button', { name: 'Sign in' }) | button "Sign in" | disabled until valid |
+   ## Reusable components seen
+   - navbar: navigation "Main" → links: Home, Orders, Settings
+   ## States captured
+   - empty-state text: "No orders yet"
+   ```
+   Locator priority: getByRole → getByLabel → getByPlaceholder → getByText → getByTestId → CSS (justify). Never XPath.
+   Record blocking overlays (cookie banner, onboarding tour) under "Reusable components seen".
+7. **Drift analysis.** Compare live behaviour with each TC & REQ. Write
+   `qa/exploration/drift-report-<YYYY-MM-DD>.md` with a table:
+   `| TC/REQ | Expected (doc) | Actual (live) | Classification | Evidence | Proposed action |`
+   Classification is one of **Bug** / **Requirement drift** / **Observation** / **Match** (plus
+   **ENVIRONMENT** for pages that would not load). If the file already exists today, append to it.
+8. **Proposed test-case updates** (drift only): for each affected TC file write
+   `qa/test-cases/<doc-kebab>.test-cases.proposed.md` with the full updated content in the
+   `templates/test-case.template.md` format: real labels from the snapshot replacing
+   `[label TBD — verify in exploration]`, changed steps marked with a
+   `> Revised YYYY-MM-DD per review: <what changed>` callout, new TCs for undocumented behaviour
+   appended to their group with the next free ID, and removed behaviour marked with a
+   `> Deprecated YYYY-MM-DD: <reason>` callout. Never renumber or reuse an ID.
+   **Never edit the original TC files.**
+9. **Observations:** append each UX/improvement finding to `qa/observations/observations-log.md`
+   using `templates/observation.template.md` (continue the OBS-### numbering).
+10. **Suspected bugs:** do not file them — list them in the drift report under "Suspected defects"
+   so `draft-bug-report` can pick them up.
+11. `browser_close`, then `node scripts/progress.mjs done exploration "<p> pages, <d> drifts, <o> observations"`.
+    On an unrecoverable error: `browser_close`, then `node scripts/progress.mjs fail exploration "<reason>"`.
+
+## Return
+Pages explored, locator maps written, drift counts by class, proposed files, observations added,
+suspected defects, and next step: `/sync-test-cases` (if any `.proposed.md`) or `/write-automation`.

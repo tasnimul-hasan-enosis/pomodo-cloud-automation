@@ -1,0 +1,13 @@
+node_modules/
+test-results/
+playwright-report/
+blob-report/
+.auth/
+.playwright-mcp/
+.qa-progress/
+package-lock.json
+# QA artifacts are authored by humans + agents; keep their formatting as written
+qa/
+templates/
+checklists/
+*.md

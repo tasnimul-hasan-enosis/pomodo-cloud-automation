@@ -1,0 +1,44 @@
+# Agentic QA Framework — Agent Rules
+
+This repository is a reusable QA framework for **any web application**. Claude Code acts as the
+QA team's assistant through single-purpose skills in `.claude/skills/`. Start with `/qa-workflow`.
+
+## Workflow (one skill per stage)
+1. `/analyze-requirements` → `qa/analysis/`
+2. `/create-test-cases` → `qa/test-cases/` (+ CSV via `/export-test-cases`)
+3. `/explore-live-app` (Playwright MCP) → `qa/exploration/`, `qa/observations/`, `*.proposed.md`
+4. `/sync-test-cases` (HITL) → applies approved drift to `qa/test-cases/`
+5. `/write-automation` → `src/pages`, `src/components`, `tests/features`
+6. `/run-tests` → `qa/execution/`
+7. `/triage-failures` → self-heal code or `qa/bugs/drafts/`
+8. `/draft-bug-report` → `/finalize-bug-report` (HITL) → `qa/bugs/verified/`
+
+## Non-negotiable rules
+- **Secrets:** never read, print, or commit `.env` or `.auth/`. Use `node scripts/print-config.mjs` for
+  non-secret config. In the browser, type credentials with the Playwright MCP secret names
+  (`ADMIN_PASSWORD`, …) — never the values.
+- **No hallucinated selectors:** every locator in `src/` must come from a live `browser_snapshot`
+  recorded in `qa/exploration/*.locators.md`.
+- **Locator priority:** `getByRole` → `getByLabel` → `getByPlaceholder` → `getByText` → `getByTestId` →
+  CSS (justify in a comment). XPath, `nth-child`, `waitForTimeout`, and `force: true` are banned (ESLint enforces).
+- **POM:** specs contain no raw locators. Reusable widgets → `src/components/*.component.ts`;
+  routes → `src/pages/*.page.ts`; import `test`/`expect` from `src/fixtures/test.ts`.
+- **Traceability:** REQ-IDs (`REQ-AREA-NNN`) → test case IDs (`NN-AREA-SUB-NN`, e.g. `01-ADM-MOD-01`, in
+  `qa/test-cases/<doc>.test-cases.md`) → spec `annotation: { type: 'tc' }`. IDs are never renumbered or reused.
+- **HITL gates:** never overwrite existing test cases without explicit approval (write `*.proposed.md`
+  first), and never move a bug to `qa/bugs/verified/` without explicit approval.
+- **Self-healing:** only locators/waits/test-data may change; never weaken or delete assertions to make
+  a test pass.
+- **Templates are the contract:** always use `templates/*.template.md` formats; teams may edit them.
+- **Progress:** every stage reports via `node scripts/progress.mjs <start|step|wait|done|fail|skip> <stage> "<detail>"`;
+  after a HITL answer send `step` so the stage leaves `waiting`; on any unrecoverable error send `fail`.
+- **Verification runs:** re-run individual tests with `node scripts/verify-run.mjs <spec:line>` (never bare
+  `npx playwright test`) so `qa/execution/last-run.json` and the execution log keep the real run.
+- **File moves/deletes in `qa/`:** use `node scripts/qa-files.mjs` (`discard`, `tick`, `promote-bug`), not shell commands.
+- **Live browser:** follow `docs/MCP_RESILIENCE.md` (pre-flight, re-login, waits, dialogs, save as you go).
+- **Quality gate:** after changing TypeScript run `npm run typecheck` and `npm run lint`.
+
+## Useful commands
+`npm run preflight` · `npm run auth` · `npm run auth:force` · `npm run test:smoke` · `npm test` · `npx playwright test --grep @tag` ·
+`npm run report` · `npm run videos:convert` · `npm run docs:convert` · `npm run tc:export` ·
+`npm run dashboard` (long-running server on 127.0.0.1:4567 — the user starts it in a second terminal; never run it from a skill) · `npm run test:verify -- <spec:line>` · `node scripts/print-config.mjs` · `node scripts/env-info.mjs` (browser/OS/viewport for bug reports)

@@ -1,0 +1,32 @@
+# ---- Dependencies ----
+node_modules/
+
+# ---- Secrets (NEVER commit) ----
+.env
+.env.*
+!.env.example
+
+# ---- Auth session state (contains cookies/tokens) ----
+.auth/
+.playwright-mcp/
+
+# ---- Playwright output ----
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# ---- Framework runtime state ----
+.qa-progress/
+qa/execution/verify/
+
+# ---- Claude Code personal settings ----
+.claude/settings.local.json
+
+# ---- OS / editor ----
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log

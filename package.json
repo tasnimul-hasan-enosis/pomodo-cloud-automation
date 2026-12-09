@@ -1,0 +1,53 @@
+{
+  "name": "agentic-qa-framework",
+  "version": "1.0.0",
+  "description": "Clone-and-go Agentic QA Framework: Claude Code skills + Playwright MCP + Playwright/TypeScript POM automation for any web application.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:regression": "playwright test --grep @regression",
+    "test:feature": "playwright test --grep",
+    "test:headed": "playwright test --headed",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "auth": "node scripts/auth.mjs",
+    "auth:force": "node scripts/auth.mjs --force",
+    "preflight": "node scripts/preflight.mjs",
+    "test:verify": "node scripts/verify-run.mjs",
+    "report": "playwright show-report",
+    "videos:convert": "node scripts/convert-videos.mjs",
+    "docs:convert": "node scripts/convert-docx.mjs",
+    "tc:export": "node scripts/export-test-cases-csv.mjs",
+    "progress": "node scripts/progress.mjs",
+    "dashboard": "node tools/dashboard/server.mjs",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "verify": "npm run typecheck && npm run lint && npm run format:check"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/mcp": "^0.0.86",
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "dotenv": "^18.0.10",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-playwright": "^2.12.2",
+    "ffmpeg-static": "^5.3.0",
+    "mammoth": "^1.13.0",
+    "prettier": "^3.10.2",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.74.0"
+  },
+  "allowScripts": {
+    "ffmpeg-static@5.3.0": true
+  }
+}

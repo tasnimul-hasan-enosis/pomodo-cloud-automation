@@ -1,0 +1,81 @@
+---
+name: write-automation
+description: Stage 5 — writes reusable Playwright + TypeScript automation following the Page Object Model (reusable UI components separated from page objects) for test cases that are not Manual only, Deprecated or awaiting clarification, using only locators verified via Playwright MCP. Use after exploration/sync, or to automate specific TC IDs.
+argument-hint: "[test-case file | group | TC IDs, e.g. admin-portal-srs or 01-ADM-MOD-01,01-ADM-MOD-02]"
+context: fork
+agent: qa-automation-engineer
+background: false
+allowed-tools: Read, Glob, Grep, Write, Edit, Bash(node scripts/*), Bash(npm run *), Bash(npx playwright test*), mcp__playwright__*
+---
+
+# Write POM Automation
+
+You are running as an isolated task. Scope: `$ARGUMENTS` (default: every TC in
+`qa/test-cases/*.test-cases.md` that has no spec yet — search `tests/` for its ID in a `tc` annotation).
+**Skip** TCs that have a `> Manual only:`, `> Deprecated …:` or `> Clarification needed:` callout under
+the heading, and list the skipped IDs with the reason in your summary.
+
+## Read first
+- `docs/ARCHITECTURE.md` and `docs/LOCATOR_GUIDELINES.md`
+- Existing code: `src/components/*`, `src/pages/*`, `src/fixtures/test.ts`, `tests/smoke/*` (follow these patterns)
+- TC files in `qa/test-cases/` and locator maps in `qa/exploration/*.locators.md`
+
+## Steps
+1. `node scripts/progress.mjs start automation "Planning page objects & components"`
+   - **Pre-flight:** `node scripts/preflight.mjs`. On any **✖** →
+     `node scripts/progress.mjs fail automation "Pre-flight: <first ✖ line>"`, report the fix, stop.
+   - **Resume check:** run `npm run typecheck` first. Errors in `src/` or `tests/features/` mean a
+     previous run was interrupted mid-file. Finish or repair those files before writing new ones,
+     and don't create duplicates of classes or specs that already exist.
+2. **Plan** (write nothing yet): list the pages, components and specs you will create or extend.
+   - A widget used on 2+ pages, or with its own behaviour (modal, table, date-picker, nav, stepper)
+     → **component** in `src/components/<name>.component.ts` extending `BaseComponent`.
+   - A route → **page** in `src/pages/<name>.page.ts` extending `BasePage`; compose components as
+     readonly properties; methods are user intents (`addItem(name)`, `checkout()`), returning
+     `Promise<void>` or the next page object.
+   - Reuse/extend existing classes instead of duplicating.
+3. **Locators:** use only entries from the locator maps. If one is missing or marked TBD, open the
+   page with Playwright MCP (`browser_navigate` + `browser_wait_for` + `browser_snapshot`), verify, and
+   add the row to the locator map before using it. Follow `docs/MCP_RESILIENCE.md` (expired session →
+   log in again with secret names; modals and overlays; one retry per page).
+4. **Implement** (`progress step automation "Writing <file>"`):
+   - Register each new page in `src/fixtures/test.ts` (add to the `PageFixtures` type at the
+     `<generated-page-fixtures>` marker and the implementation at `<generated-page-fixture-impl>`).
+   - Export new classes from `src/pages/index.ts` / `src/components/index.ts`.
+   - Specs: `tests/features/<feature>/<flow>.spec.ts`
+     ```ts
+     import { test, expect, useRole } from '../../../src/fixtures/test';
+
+     test.describe('Cart', { tag: ['@regression', '@cart'] }, () => {
+       test.use(useRole('standard'));
+
+       test('adds an item to the cart', {
+         tag: ['@smoke'],
+         annotation: { type: 'tc', description: '01-CRT-ITM-01' },
+       }, async ({ cartPage }) => {
+         await cartPage.goto();
+         await cartPage.addItem('Backpack');
+         await expect(cartPage.itemRow('Backpack')).toBeVisible();
+       });
+     });
+     ```
+   - One `test()` per TC; title = TC title; tags = the TC's **Tags** row; annotation `tc` = TC ID
+     (e.g. `01-CRT-ITM-01`). Put the tests of one `## Group` in one `test.describe`.
+   - **Role:** use the role key in backticks from the TC's Role row — e.g. "Tech User (`admin`, …)" →
+     `useRole('admin')`. Use `asRole()` when one test needs two roles (e.g. admin creates, user verifies).
+   - **Preconditions:** set up the Group precondition and the TC's Precondition in `beforeEach` or at
+     the start of the test; apply any restore note in `afterEach`.
+   - Data: test data is written inline in the Steps text. For data the test creates, keep that value
+     recognisable but make it unique (`` `QA Org ${Date.now()}` ``); clean up via UI/API in `afterEach`.
+5. **Quality gate:** `npm run typecheck` → `npm run lint` → fix everything →
+   `node scripts/verify-run.mjs <new spec files> --repeat 1` and make them pass. Use `verify-run`, not
+   bare `npx playwright test`: it keeps these runs out of `qa/execution/last-run.json` and the execution log.
+   A failure caused by the **app** (not your code) must not be "fixed" in the test — leave the test
+   correct, note it, and let `triage-failures` handle it.
+6. Do **not** edit TC files (they are HITL-protected). A TC counts as automated once a spec carries
+   its ID in a `tc` annotation — list the automated and skipped IDs in your summary.
+7. `node scripts/progress.mjs done automation "<s> specs, <p> pages, <c> components"`.
+   On an unrecoverable error: `node scripts/progress.mjs fail automation "<reason>"`.
+
+## Return
+Files created/changed, TC-IDs automated, test results, any app failures observed, next step: `/run-tests`.

@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "scripts/mcp-server.mjs",
+        "--browser",
+        "chrome",
+        "--user-data-dir",
+        ".playwright-mcp/profile",
+        "--output-dir",
+        ".playwright-mcp/output",
+        "--test-id-attribute",
+        "data-testid",
+        "--viewport-size",
+        "1440x900",
+        "--console-level",
+        "warning"
+      ]
+    }
+  }
+}

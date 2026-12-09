@@ -1,0 +1,283 @@
+# QA Workflow Guide — from zero to your first bug report
+
+> **Who is this for?** A QA engineer using this framework for the first time. No prior
+> experience with Claude Code, MCP, or Playwright is assumed. Read it top to bottom once (~15 min).
+
+---
+
+## 1. The big picture
+
+You work with **Claude Code** (an AI assistant in your terminal/IDE). The framework gives it
+**skills**: small, single-purpose instruction sets, one per QA task. You run a skill by typing a
+slash command such as `/analyze-requirements`. Each skill reads inputs from the `qa/` folder,
+does one job, writes its output back into `qa/` (or `src/`/`tests/` for code), and tells you the next step.
+
+```
+ client docs            ┌────────────────────── HUMAN-IN-THE-LOOP gates ⏸ ──────────────────────┐
+     │                  │                                                                         │
+     ▼                  ▼                                                                         ▼
+① analyze ──► ② create ──► ③ explore live app ──► ④ sync test ──► ⑤ write ──► ⑥ run ──► ⑦ triage ──► ⑧ bug
+  requirements   test cases   (Playwright MCP)       cases ⏸        automation   tests    failures      reports ⏸
+     │              │            │      │               │              │           │        │    │         │
+     ▼              ▼            ▼      ▼               ▼              ▼           ▼        ▼    ▼         ▼
+ qa/analysis   qa/test-cases  locator  observations  test cases    src/pages   execution  self-  drafts → verified
+                + CSV export   maps    log           updated       src/components  log    heal   (JIRA-ready .md
+                               drift report                        tests/features         code   + screenshot + mp4)
+```
+
+You can always ask Claude: **`/qa-workflow`** — it checks what has been done and recommends the next step.
+
+---
+
+## 2. One-time setup (≈10 minutes)
+
+**Prerequisites:** Node.js 20+, Git, Google Chrome (used by the live-exploration browser),
+and [Claude Code](https://code.claude.com) installed and logged in.
+
+```bash
+git clone <this-repo-url> my-app-qa
+cd my-app-qa
+npm ci                                # install dependencies (incl. bundled ffmpeg)
+npx playwright install chromium       # browser for automated tests
+cp .env.example .env                  # Windows PowerShell: Copy-Item .env.example .env
+```
+
+Open `.env` and fill in:
+
+| Variable | Example | Meaning |
+|---|---|---|
+| `BASE_URL` | `https://staging.myapp.com` | Where the app is deployed |
+| `LOGIN_PATH` | `/login` | Login page path |
+| `POST_LOGIN_PATH` | `/dashboard` | A page only logged-in users can see |
+| `TEST_ROLES` | `admin,standard` | Roles to test with — add as many as you need |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | | Credentials per role (`<ROLE>_USERNAME/PASSWORD`) |
+
+Then confirm the basics work:
+
+```bash
+npm run preflight     # ✔/✖ checklist: .env values, roles, dependencies, BASE_URL reachable
+npm run auth          # logs every role in once and saves the sessions in .auth/
+npm run test:smoke    # 3 generic health checks — should pass
+```
+
+> Every `npm run …` command in this guide works the same in PowerShell, cmd and bash.
+> `npm run lint` should report **0 problems**. If you see warnings after your own changes, run `npm run lint:fix`.
+
+> If `npm run auth` fails, the starter `LoginPage` may not match your login form. That is
+> normal — run `/explore-live-app login` (step ③) and then `/write-automation` to adapt it,
+> or adjust `src/pages/login.page.ts` by hand.
+
+Optional but recommended: open a **second terminal** and run `npm run dashboard`, then open
+http://localhost:4567 to watch progress live. See
+[Live Progress Dashboard](#live-progress-dashboard-localhost4567) in §4.
+
+Start Claude Code in the project folder (in your main terminal):
+
+```bash
+claude
+```
+
+On first start, Claude Code asks you to **trust the folder** and **approve the `playwright` MCP
+server** — accept both. Type `/mcp` to confirm `playwright` shows as connected.
+
+---
+
+## 3. The workflow step by step
+
+### ① Analyze requirements — `/analyze-requirements`
+1. Drop the client documents (`.md`, `.txt`, `.docx`) into `qa/requirements/`.
+2. Run `/analyze-requirements`.
+3. Open `qa/analysis/<doc>.analysis.md`. You get:
+   - a **requirements inventory** with IDs like `REQ-AUTH-001`
+   - **functional / negative / edge** scenarios
+   - a **coverage-checklist cross-check** (empty states, validation, roles, responsive, a11y …)
+   - **⚠️ Ambiguities & missing details** — send these questions to the Product Owner.
+
+### ② Create test cases — `/create-test-cases`
+- Produces one `qa/test-cases/<doc>.test-cases.md` per requirement document using
+  `templates/test-case.template.md` — test cases grouped as `## Group 01 - …`, each with an ID like
+  `01-ADM-MOD-01`, a short `Role / Environment / Precondition / Requirements / Tags` table and a
+  `# | Steps | Expected result` table (test data is written inline in the steps),
+  plus `qa/test-cases/_export/test-cases.csv` and a REQ→TC traceability matrix.
+- Every test case links back to its REQ-IDs (the `Requirements` row). Notes for reviewers go in
+  callouts under the heading: `> Clarification needed: …`, `> Revised YYYY-MM-DD per review: …`,
+  `> Manual only: …` (never automated) or `> Deprecated YYYY-MM-DD: …` (retired; the ID is never reused). If a file already exists, Claude writes a
+  `.proposed.md` instead and **asks you before overwriting** ⏸.
+
+### ③ Explore the live app — `/explore-live-app [module]`
+*Needs the app deployed at `BASE_URL`.* Claude opens a real Chrome window through the **Playwright
+MCP server**, logs in, and walks through the flows in your test cases. It records:
+- `qa/exploration/<page>.locators.md` — **real** locators taken from the page's accessibility tree
+  (nothing is guessed)
+- `qa/exploration/drift-report-<date>.md` — where the built app differs from the requirements
+- `qa/test-cases/*.proposed.md` — suggested test-case updates (originals untouched)
+- `qa/observations/observations-log.md` — UX/improvement ideas that are **not bugs**
+
+### ④ Sync test cases — `/sync-test-cases` ⏸
+Claude summarises every proposed change (changed/added/deprecated test cases) and **asks you** to
+*Apply all / Apply some / Reject / Raise with PO*. Claude Code also shows a permission prompt
+before any file in `qa/test-cases/` changes. Nothing changes without your approval.
+
+### ⑤ Write automation — `/write-automation [test-case file or TC IDs]`
+Claude writes Playwright + TypeScript code using the **Page Object Model**:
+- `src/components/` — reusable widgets (navbar, modal, table, form, toast…)
+- `src/pages/` — one class per page, built from components
+- `tests/features/<feature>/*.spec.ts` — one test per test case, tagged (`@smoke`, `@cart`) and
+  annotated with its test case ID (e.g. `01-ADM-MOD-01`); `Manual only`, `Deprecated` and
+  `Clarification needed` test cases are skipped
+It only uses locators from step ③ and runs `typecheck` + `lint` + the new tests before finishing.
+
+### ⑥ Run tests — `/run-tests [smoke | regression | full | @tag]`
+Or run them yourself:
+```bash
+npm run test:smoke               # critical paths only
+npm run test:regression          # everything tagged @regression
+npm test                         # full suite
+npx playwright test --grep @cart # one feature group
+npm run test:headed              # watch the browser
+npm run report                   # open the HTML report
+```
+Each run is appended to `qa/execution/execution-log.md`; failure details go to
+`qa/execution/last-run.json`. Failure videos are converted to `.mp4` (`npm run videos:convert`).
+
+### ⑦ Triage failures — `/triage-failures`
+Claude re-runs each failure, inspects the live page via MCP, and classifies it:
+
+| Class | What happens |
+|---|---|
+| `SELECTOR_BROKEN` / `FLAKY_TIMING` / `TEST_DATA` | Test code is **self-healed** (locators/waits only, never assertions) and re-run 3× |
+| `ENVIRONMENT` | No change — re-run later |
+| `REQUIREMENT_DRIFT` | Goes to `/sync-test-cases` |
+| `PRODUCT_DEFECT` | A **draft** bug is created in `qa/bugs/drafts/` |
+
+### ⑧ Bug reports — `/draft-bug-report` → `/finalize-bug-report` ⏸
+- **Draft** (`qa/bugs/drafts/BUG-DRAFT-007.md`): follows `templates/bug-report.template.md`.
+  - A **reporter-facing** part: Test Environment, Bug Title, Steps To Reproduce, Observed/Expected
+    Behavior, Attachment(s).
+  - An **internal Tracking** part: requirement source, linked test case/run, severity, confidence,
+    walk-through and verification status.
+  - Evidence goes in `qa/bugs/attachments/BUG-DRAFT-007/` as `BUG-DRAFT-007-1.png`, `BUG-DRAFT-007.mp4`
+    and `BUG-DRAFT-007-trace.zip`.
+  - Drafts are *unverified* — they never go to JIRA.
+- **Finalize**: Claude re-runs the test 3× and **walks the steps verbatim in the live app** (Playwright
+  MCP) as the stated role. It then sets the confidence score, checks the evidence, and **asks you to
+  approve**. Only then does it move the report to `qa/bugs/verified/BUG-007.md`, renaming the
+  attachments to `BUG-007-1.png`, `BUG-007.mp4` and so on.
+- Filing: create a Bug in JIRA, paste everything **above** the `Internal tracking` marker, and attach the
+  files listed under Attachment(s). The Tracking section stays in the repo.
+
+You can also report a bug you found manually: `/draft-bug-report Checkout button does nothing on Safari`.
+
+#### Bug confidence scale
+Every bug report carries a **Confidence Score** in its Tracking section: how sure we are that it is a
+real, correctly described product defect. Pick the highest band whose conditions are all met.
+
+| Score | Band | Conditions |
+|---|---|---|
+| 90–100% | Confirmed | Reproduced every time (3/3 re-runs or repeated manual tries) **and** steps UI-walked verbatim **and** expected behaviour is stated explicitly in a requirement |
+| 70–89% | Strong | Reproduced consistently, but **one** of these is missing: steps not UI-walked, or expected behaviour inferred from common web conventions or the coverage checklist rather than written down |
+| 50–69% | Probable | Intermittent (e.g. 1–2/3), **or** the requirement is ambiguous (an open `Q-NNN`), **or** seen only in exploration without a re-run |
+| < 50% | Unconfirmed | Not reproduced, or based on a single observation. **Keep as draft**; don't verify |
+
+Write it as `NN%. <one-line basis>`, e.g. `85%. Re-run 3/3; expected behaviour inferred from checklist A1, no written rule`.
+
+---
+
+## 4. Watching progress
+
+### Live Progress Dashboard (`localhost:4567`)
+
+The **QA Control Center** shows the whole workflow live in your browser. It is a small local server
+that keeps running, so it needs **its own terminal**:
+
+| Terminal 1 — the dashboard | Terminal 2 — Claude Code |
+|---|---|
+| `npm run dashboard` | `claude`, then `/qa-workflow` |
+
+1. **Open a second terminal** in the project folder: a new tab or window, or in VS Code
+   **Terminal → Split Terminal**.
+2. **Start the dashboard:** run `npm run dashboard`. It prints `QA Control Center → http://localhost:4567`.
+3. **Open http://localhost:4567** in your browser.
+   - It listens on `127.0.0.1:4567` only, so it is never exposed to your network.
+   - Updates stream in automatically, so there is no need to refresh. Start it before or after
+     Claude; it always shows the current state.
+4. **Work as usual in the main terminal:** `claude` → `/qa-workflow`.
+5. **Stop it** with `Ctrl+C` in the dashboard terminal. Closing it never affects Claude or your files.
+
+What's on screen:
+
+- **Pipeline:** the 8 stages left to right. Grey = pending, pulsing blue = running,
+  amber ⏸ = **waiting for your approval in Claude Code**, green = done, red = failed.
+  The status bar under it says what is happening now, for example
+  `Running · Stage 3/8: Explore Live App (MCP) · Opus · Forked → qa-explorer · 00:42`.
+- **Stage Inspector:** click any stage, or **Inspect stage**, to open a side panel with:
+  - what the stage does and its capabilities (Playwright MCP, forked subagent, approval gate);
+  - which model and run mode power it, read from the skill/agent files;
+  - its inputs and outputs, start/finish times and duration;
+  - its generated files, as `vscode://` links that open in VS Code, each with a copy-path button.
+- **Live QA metrics:** requirements, test cases (active / synced / waiting to sync), automation
+  coverage, last pass rate and bugs, recalculated whenever files in `qa/` or `tests/` change.
+- **Activity:** every progress event, newest first. Filter by **All / Approvals / Errors** or by stage.
+  File paths in events open in VS Code.
+
+The header shows the target `BASE_URL` (amber if `.env` is missing), the overall run status, the
+**Live** connection dot and a light/dark toggle.
+
+| Problem | Fix |
+|---|---|
+| `Port 4567 is already in use` | It's probably already running, so just open the URL. Or use another port: `PORT=4568 npm run dashboard` (PowerShell: `$env:PORT=4568; npm run dashboard`) |
+| Header says **Reconnecting…** | The dashboard server stopped. Run `npm run dashboard` again |
+| Pipeline is empty / Idle | Nothing has run yet. Run `/qa-workflow` in Claude Code |
+
+### Other ways to see progress
+
+- **Status line** at the bottom of Claude Code: `🧪 QA ▸ 3/8 🧭 Explore Live App (MCP) · running · …`
+- `node scripts/progress.mjs status` prints the same in any terminal. `/qa-workflow reset` starts a
+  fresh run on the dashboard.
+
+### If a run is interrupted
+Rate limit, closed terminal, browser timeout, pressed Esc? Nothing is lost:
+1. Start Claude Code again. The session-start hook marks the unfinished stage as **interrupted**
+   (dashboard and status line show ⚠).
+2. Run `/qa-workflow resume`. It re-runs that stage, which skips work that is already done:
+   - pages already explored today;
+   - failures already triaged;
+   - test cases that already have specs;
+   - bug reports already approved.
+3. Approvals are never assumed. If you were asked a question when it stopped, you will be asked again.
+
+---
+
+## 5. Everyday cheat sheet
+
+| I want to… | Do this |
+|---|---|
+| Know what to do next | `/qa-workflow` |
+| Add a new requirement doc | drop it in `qa/requirements/` → `/analyze-requirements <file>` |
+| Re-check the app after a new deployment | `/explore-live-app` → `/sync-test-cases` |
+| Automate specific test cases | `/write-automation 01-ADM-MOD-01,01-ADM-MOD-04` |
+| Run one feature | `npx playwright test --grep @checkout` |
+| Run as a different role in a test | `test.use(useRole('admin'))` or `await asRole('admin')` |
+| Add a role | add it to `TEST_ROLES` + `<ROLE>_USERNAME/PASSWORD` in `.env`, then `npm run auth` |
+| Refresh saved logins | `npm run auth:force` (expired sessions are refreshed automatically on the next run) |
+| Re-run one failing test 3× | `npm run test:verify -- tests/features/cart/add.spec.ts:12` |
+| Check my setup | `npm run preflight` |
+| Export test cases for Xray/Zephyr | `/export-test-cases --flat-steps` |
+| Convert videos for JIRA | `npm run videos:convert` |
+| Check code quality | `npm run verify` |
+
+## 6. Troubleshooting
+
+| Symptom | Fix |
+|---|---|
+| `Missing required environment variable "BASE_URL"` | Create `.env` from `.env.example` (PowerShell: `Copy-Item .env.example .env`), then `npm run preflight` |
+| `npm run preflight` says BASE_URL not reachable | Is the app deployed? Are you on the VPN? Open the URL in a browser |
+| `npm run auth` fails | Adapt `src/pages/login.page.ts` to your login form (see step ③/⑤) |
+| All tests land on the login page | Session expired on the server. Run `npm run auth:force` |
+| Dashboard shows ⚠ Interrupted or "Stalled?" | Run `/qa-workflow resume` (see §4) |
+| `/mcp` shows playwright failed | Run `npm ci`; make sure Google Chrome is installed (or change `--browser chrome` to `msedge` in `.mcp.json`) |
+| MCP browser is logged in as the wrong user | Delete `.playwright-mcp/profile/` and explore again |
+| Exploration stuck on a cookie banner / pop-up | Claude dismisses it automatically (`docs/MCP_RESILIENCE.md`); if not, tell it which button to press |
+| Execution log not updated | Don't pass `--reporter=…` on the command line; it replaces the configured reporters |
+| Videos won't play in JIRA | Run `npm run videos:convert` and attach the `.mp4`, not the `.webm` |
+| `ffmpeg binary not found` | `npm install-scripts approve ffmpeg-static && npm rebuild ffmpeg-static` |

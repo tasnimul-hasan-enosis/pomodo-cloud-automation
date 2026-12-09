@@ -1,0 +1,53 @@
+---
+name: sync-test-cases
+description: Stage 4 — human-in-the-loop sync of test cases with the live app. Reviews *.proposed.md files produced by explore-live-app (requirement drift), shows the QA engineer a clear diff, and only applies changes to qa/test-cases/ after explicit approval. Use after explore-live-app or whenever .proposed.md files exist.
+argument-hint: "[qa/test-cases/<file>.proposed.md]  (default: all proposals)"
+model: sonnet
+effort: high
+allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion, Bash(node scripts/*), Bash(git diff*), Bash(npm run tc:export*)
+---
+
+# Sync Test Cases (HITL gate)
+
+Target: `$ARGUMENTS` (default: every `qa/test-cases/*.proposed.md`).
+
+## Steps
+1. `node scripts/progress.mjs start sync "Reviewing proposed test-case updates"`
+2. If there are no proposals → `progress done sync "Nothing to sync"` and stop.
+3. For each proposal:
+   1. Read the proposal, the current TC file, and the latest `qa/exploration/drift-report-*.md`.
+   2. Build a **change summary** for the user (do not dump whole files):
+      ```
+      01-CRT-ITM-03  CHANGED    Step 2 label "Add" → "Add to cart" (live snapshot)        [drift]
+      01-CRT-ITM-09  ADDED      Quantity cannot exceed stock (undocumented live behaviour)  [drift]
+      02-CRT-CPN-01  DEPRECATED Coupon field removed from cart page                        [needs PO?]
+      ```
+      Optionally show `git diff --no-index <current> <proposal>` for detail if the user asks.
+   3. `node scripts/progress.mjs wait sync "Awaiting QA approval for <file>"`
+   4. **⚠️ HITL GATE:** ask with AskUserQuestion — *Apply all / Apply some (I'll list IDs) / Reject /
+      Raise with PO first*. Never assume approval. Never batch-approve multiple files in one question
+      unless the user asks you to. Right after the answer run
+      `node scripts/progress.mjs step sync "<answer> — <file>"` so the dashboard leaves the waiting state.
+   5. **Apply** → write the approved content into the real TC file (Claude Code will show a
+      permission prompt for `qa/test-cases/**` — that is expected), update `Last synced with live
+      app:` in the line under the H1 to today, then remove the proposal with
+      `node scripts/qa-files.mjs discard <proposal path>`.
+      Keep every ID unchanged: changed TCs get a `> Revised YYYY-MM-DD per review: <what>` callout,
+      new TCs are appended to their group, and removed TCs stay with a
+      `> Deprecated YYYY-MM-DD: <reason>` callout (never delete or reuse an ID).
+      **Apply some** → apply only the listed TC IDs, and remove the applied ones from the proposal
+      (Edit) so a re-run continues with the rest.
+      **Reject** → note the decision in the drift report, then `node scripts/qa-files.mjs discard <proposal path>`.
+      **Raise with PO** → keep the proposal; add the items to the analysis file's Ambiguities table
+      as new `Q-NNN` entries.
+   6. Rejected drifts where the app contradicts a clear requirement → list them as **suspected
+      defects** for `/draft-bug-report`.
+4. `npm run tc:export`
+5. `node scripts/progress.mjs done sync "<a> applied, <r> rejected, <p> pending PO"`
+   On an unrecoverable error: `node scripts/progress.mjs fail sync "<reason>"`.
+
+**Resuming:** proposals stay until they are applied or discarded, so a re-run after an interruption
+continues with the remaining proposals.
+
+## Return
+Decisions per file and next step: `/write-automation`.

@@ -1,0 +1,107 @@
+# 🧪 Agentic QA Framework
+
+A clone-and-go QA framework for **any web application**. **Claude Code skills** do the AI work,
+the **Playwright MCP** server lets Claude explore the live app in a real browser, and
+**Playwright + TypeScript** (Page Object Model) runs the automation.
+
+```
+requirements ─► test cases ─► live exploration (MCP) ─► sync ⏸ ─► POM automation ─► run ─► triage ─► bug reports ⏸
+```
+
+⏸ = human-in-the-loop approval gate.
+
+## Quick start
+
+```bash
+git clone <repo-url> my-app-qa && cd my-app-qa
+npm ci
+npx playwright install chromium
+cp .env.example .env          # PowerShell: Copy-Item .env.example .env — then fill in BASE_URL + role credentials
+npm run preflight             # checks .env, roles, dependencies and that BASE_URL is reachable
+npm run auth                  # log every role in once (sessions reused by all tests)
+npm run test:smoke            # sanity check
+claude                        # start Claude Code → approve the "playwright" MCP server
+```
+
+In Claude Code:
+
+```
+/qa-workflow                  # where am I, what's next?
+```
+
+Drop client requirement documents (`.md`, `.txt`, `.docx`) into `qa/requirements/` and follow the
+recommendations. **New to the framework? Read [docs/WORKFLOW_GUIDE.md](docs/WORKFLOW_GUIDE.md).**
+
+## Live Progress Dashboard (`localhost:4567`)
+
+Watch the workflow live in your browser while Claude works. The dashboard is a small local server
+that keeps running, so give it **its own terminal**:
+
+| Terminal 1 — the dashboard | Terminal 2 — Claude Code |
+|---|---|
+| `npm run dashboard` | `claude`, then `/qa-workflow` |
+
+1. Open a second terminal tab or window in the project folder (VS Code: **Terminal → Split Terminal**).
+2. Run `npm run dashboard` and open **http://localhost:4567** in your browser.
+   - It listens on `127.0.0.1:4567` only, so nobody else on the network can see it.
+   - Updates stream in automatically, so you never need to refresh. It also works if you start it
+     after Claude is already running.
+   - Port taken? Use another one: `PORT=4568 npm run dashboard` (PowerShell: `$env:PORT=4568; npm run dashboard`).
+3. In the main terminal, run `claude` and then `/qa-workflow` as usual.
+
+What you get:
+
+- **8-stage pipeline:** each stage shows pending / running (blue) / needs approval (amber ⏸) /
+  done (green) / failed (red), with a one-line status bar showing what is happening right now.
+- **Stage Inspector:** click any stage to see its inputs and outputs, which model and run mode
+  power it (e.g. `Opus · Forked → qa-explorer`), and its generated files as `vscode://` links
+  with copy-path buttons.
+- **Live QA metrics:** requirements, test cases, automation coverage, pass rate and bugs, read
+  straight from `qa/` and `tests/`.
+- **Activity feed:** every progress event, filterable by approvals, errors or stage.
+
+Stop it with **`Ctrl+C`** in its terminal. More detail: [Workflow guide §4](docs/WORKFLOW_GUIDE.md#4-watching-progress).
+
+## Skills
+
+| Command | Stage | What it does |
+|---|---|---|
+| `/qa-workflow` | — | Shows status, resumes an interrupted stage, and runs the right next skill |
+| `/analyze-requirements` | 1 | Extracts REQ-IDs and functional/negative/edge scenarios, applies the coverage checklist, flags ambiguities |
+| `/create-test-cases` | 2 | Writes traceable test cases from the template, plus a CSV export |
+| `/explore-live-app` | 3 | Uses Playwright MCP to record real locators, a drift report, proposed TC updates, and an observations log |
+| `/sync-test-cases` | 4 ⏸ | Applies approved drift to the test cases |
+| `/write-automation` | 5 | Writes POM pages, components, and specs from verified locators |
+| `/run-tests` | 6 | Runs the full suite or a smoke/regression/@tag group; writes the execution log and MP4 videos |
+| `/triage-failures` | 7 | Separates flaky tests and broken selectors (self-healed) from defects (draft bugs) |
+| `/draft-bug-report` | 8a | Writes a JIRA-formatted draft with screenshot and MP4 |
+| `/finalize-bug-report` | 8b ⏸ | Re-verifies, gets approval, and moves the bug to `qa/bugs/verified/` |
+| `/export-test-cases` | util | CSV for Xray / Zephyr / TestRail / Excel, plus a traceability matrix |
+
+## npm scripts
+
+| Script | Purpose |
+|---|---|
+| `npm test` · `test:smoke` · `test:regression` · `test:feature -- @tag` | Run suites |
+| `test:headed` · `test:ui` · `test:debug` · `report` | Debugging & reports |
+| `auth` · `auth:force` | Refresh expired role sessions · log every role in again (any shell) |
+| `preflight` | Check `.env`, roles, dependencies and `BASE_URL` reachability |
+| `test:verify -- <spec:line>` | Re-run specific tests 3× without overwriting the run record (used by triage) |
+| `videos:convert` | `.webm` → JIRA-friendly `.mp4` (bundled ffmpeg) |
+| `docs:convert` | `.docx` requirements → Markdown |
+| `tc:export` | Test cases → CSV + traceability matrix |
+| `dashboard` | Live QA Control Center at http://localhost:4567 |
+| `verify` | typecheck + lint + format check |
+
+## Documentation
+- [Workflow Guide](docs/WORKFLOW_GUIDE.md): start here
+- [Architecture](docs/ARCHITECTURE.md): layers, POM rules, auth, HITL, CI
+- [Locator Guidelines](docs/LOCATOR_GUIDELINES.md)
+- [Model Routing](docs/MODEL_ROUTING.md)
+- [MCP Resilience](docs/MCP_RESILIENCE.md): expired sessions, slow pages, modals
+- [Customizing Templates](docs/CUSTOMIZING_TEMPLATES.md)
+
+## Security
+`.env`, `.auth/` (saved sessions) and `.playwright-mcp/` (browser profile) are gitignored. Claude Code
+is denied read access to them (`.claude/settings.json`), and credentials typed in the MCP browser are
+redacted from the AI's context through Playwright MCP's `--secrets`.

@@ -1,0 +1,359 @@
+#!/usr/bin/env node
+/**
+ * Agentic QA Control Center — live dashboard, zero dependencies (Node built-ins only).
+ *
+ *   npm run dashboard            → http://localhost:4567
+ *   PORT=8080 npm run dashboard  → custom port
+ *
+ * Streams (Server-Sent Events on /events):
+ *   event: progress  → .qa-progress/progress.json (written by scripts/progress.mjs)
+ *   event: metrics   → KPI numbers computed from qa/ and tests/ (recomputed when files change)
+ * JSON endpoints:
+ *   /api/meta                 → stages + model / run mode read from skill & agent frontmatter
+ *   /api/artifacts?stage=<id> → generated files for one stage (paths + mtimes only, never contents)
+ *
+ * Binds to 127.0.0.1 by default. Never reads .env secrets: only BASE_URL / ENV_NAME are extracted.
+ */
+import http from 'node:http';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { STAGES } from '../../scripts/stages.mjs';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(HERE, '..', '..');
+const PROGRESS_DIR = path.join(ROOT, '.qa-progress');
+const PROGRESS_FILE = path.join(PROGRESS_DIR, 'progress.json');
+const PORT = Number(process.env.PORT || 4567);
+const HOST = process.env.HOST || '127.0.0.1'; // local only by default
+
+const p = (...parts) => path.join(ROOT, ...parts);
+const rel = (abs) => path.relative(ROOT, abs).replace(/\\/g, '/');
+const readText = (file) => {
+  try {
+    return fs.readFileSync(file, 'utf8');
+  } catch {
+    return '';
+  }
+};
+const listFiles = (dir, re = /./) => {
+  try {
+    return fs
+      .readdirSync(dir, { withFileTypes: true })
+      .filter((d) => d.isFile() && re.test(d.name))
+      .map((d) => path.join(dir, d.name));
+  } catch {
+    return [];
+  }
+};
+const walk = (dir, re, out = []) => {
+  let entries;
+  try {
+    entries = fs.readdirSync(dir, { withFileTypes: true });
+  } catch {
+    return out;
+  }
+  for (const e of entries) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory() && !e.name.startsWith('.') && e.name !== 'node_modules')
+      walk(full, re, out);
+    else if (e.isFile() && re.test(e.name)) out.push(full);
+  }
+  return out;
+};
+
+// ---------------------------------------------------------------- meta (frontmatter)
+function frontmatter(file) {
+  const m = readText(file).match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  const out = {};
+  if (!m) return out;
+  for (const line of m[1].split(/\r?\n/)) {
+    const kv = line.match(/^([A-Za-z-]+):\s*(.*)$/);
+    if (kv) out[kv[1]] = kv[2].replace(/^["']|["']$/g, '').trim();
+  }
+  return out;
+}
+
+const cap = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
+function skillExec(skill) {
+  const fm = frontmatter(p('.claude', 'skills', skill.name, 'SKILL.md'));
+  const forked = fm.context === 'fork';
+  const agent = forked && fm.agent ? fm.agent : null;
+  const afm = agent ? frontmatter(p('.claude', 'agents', `${agent}.md`)) : {};
+  const model = cap(agent ? afm.model : fm.model) || 'Inherit';
+  const effort = (agent ? afm.effort : fm.effort) || null;
+  const mode = forked
+    ? agent
+      ? `Forked → ${agent}`
+      : 'Forked subagent'
+    : skill.gate
+      ? 'Inline · Approval Gate'
+      : 'Inline';
+  return { skill: skill.name, model, effort, mode, agent, forked, gate: Boolean(skill.gate) };
+}
+
+function readEnvPublic() {
+  // Extract only non-secret display values; the rest of the file is ignored.
+  const text = readText(p('.env'));
+  const get = (k) =>
+    text.match(new RegExp(`^\\s*${k}\\s*=\\s*["']?([^"'\\r\\n#]*)`, 'm'))?.[1]?.trim() || '';
+  return { baseUrl: get('BASE_URL'), envName: get('ENV_NAME'), envFile: Boolean(text) };
+}
+
+function meta() {
+  let project = 'Agentic QA';
+  try {
+    project = JSON.parse(readText(p('package.json'))).name || project;
+  } catch {
+    /* default */
+  }
+  return {
+    project,
+    root: ROOT.replace(/\\/g, '/'),
+    ...readEnvPublic(),
+    stages: STAGES.map((s) => ({
+      ...Object.fromEntries(Object.entries(s).filter(([k]) => k !== 'artifacts')),
+      exec: s.skills.map(skillExec),
+    })),
+  };
+}
+
+// ---------------------------------------------------------------- metrics
+function metrics() {
+  // Requirements
+  const reqDocs = listFiles(p('qa', 'requirements'), /\.(md|txt|docx)$/i).filter(
+    (f) => path.basename(f).toLowerCase() !== 'readme.md',
+  );
+  const analyses = listFiles(p('qa', 'analysis'), /\.analysis\.md$/);
+  const reqIds = new Set();
+  const questions = new Set();
+  for (const f of analyses) {
+    const t = readText(f);
+    for (const m of t.matchAll(/\bREQ-[A-Z0-9]+-\d{3}\b/g)) reqIds.add(m[0]);
+    for (const m of t.matchAll(/\bQ-\d{3}\b/g)) questions.add(m[0]);
+  }
+
+  // Test cases
+  const tcFiles = listFiles(p('qa', 'test-cases'), /\.test-cases\.md$/);
+  const proposals = listFiles(p('qa', 'test-cases'), /\.proposed\.md$/).length;
+  const tcs = [];
+  for (const f of tcFiles) {
+    const t = readText(f);
+    const synced = /Last synced with live app:\s*\d{4}-\d{2}-\d{2}/.test(t);
+    const parts = t.split(/^### /m).slice(1);
+    for (const part of parts) {
+      const id = part.match(/^(\d{2}-[A-Z0-9]+-[A-Z0-9]+-\d{2})\b/)?.[1];
+      if (!id) continue;
+      const head = part.split(/^\|/m)[0];
+      tcs.push({
+        id,
+        synced,
+        deprecated: /^>\s*Deprecated/m.test(head),
+        manual: /^>\s*Manual only/m.test(head),
+        clarification: /^>\s*Clarification needed/m.test(head),
+      });
+    }
+  }
+  const deprecated = tcs.filter((t) => t.deprecated).length;
+  const active = tcs.length - deprecated;
+  const synced = tcs.filter((t) => t.synced && !t.deprecated).length;
+  const automatable = tcs.filter((t) => !t.deprecated && !t.manual && !t.clarification);
+
+  // Automation
+  const specs = walk(p('tests'), /\.spec\.ts$/);
+  const featureSpecs = specs.filter((f) => rel(f).startsWith('tests/features/'));
+  const annotated = new Set();
+  for (const f of specs) {
+    for (const m of readText(f).matchAll(
+      /type:\s*['"]tc['"]\s*,\s*description:\s*['"]([^'"]+)['"]/g,
+    ))
+      annotated.add(m[1]);
+  }
+  const covered = automatable.filter((t) => annotated.has(t.id)).length;
+
+  // Execution
+  let run = null;
+  try {
+    const r = JSON.parse(readText(p('qa', 'execution', 'last-run.json')));
+    const c = r.counts || {};
+    const executed = (c.passed || 0) + (c.failed || 0) + (c.flaky || 0);
+    run = {
+      runId: r.runId,
+      suite: r.suite,
+      status: r.status,
+      startedAt: r.startedAt,
+      durationSec: r.durationSec,
+      counts: c,
+      passRate: executed
+        ? Math.round((((c.passed || 0) + (c.flaky || 0)) / executed) * 1000) / 10
+        : null,
+    };
+  } catch {
+    /* no run yet */
+  }
+
+  // Bugs & observations
+  const drafts = listFiles(p('qa', 'bugs', 'drafts'), /^BUG-DRAFT-\d+\.md$/).length;
+  const verified = listFiles(p('qa', 'bugs', 'verified'), /^BUG-\d+\.md$/).length;
+  const observations = new Set(
+    [...readText(p('qa', 'observations', 'observations-log.md')).matchAll(/\bOBS-\d{3}\b/g)].map(
+      (m) => m[0],
+    ),
+  ).size;
+
+  return {
+    requirements: {
+      docs: reqDocs.length,
+      analyzed: analyses.length,
+      reqIds: reqIds.size,
+      questions: questions.size,
+    },
+    testCases: { total: tcs.length, active, synced, deprecated, proposals, files: tcFiles.length },
+    automation: {
+      specs: featureSpecs.length,
+      allSpecs: specs.length,
+      automatable: automatable.length,
+      covered,
+      coverage: automatable.length ? Math.round((covered / automatable.length) * 100) : null,
+    },
+    execution: run,
+    bugs: { drafts, verified, observations },
+    computedAt: new Date().toISOString(),
+  };
+}
+
+function artifacts(stageId) {
+  const stage = STAGES.find((s) => s.id === stageId);
+  if (!stage) return null;
+  const seen = new Set();
+  const files = [];
+  for (const [dir, re] of stage.artifacts || []) {
+    for (const f of listFiles(p(...dir.split('/')), re)) {
+      if (seen.has(f)) continue;
+      seen.add(f);
+      const st = fs.statSync(f);
+      files.push({ path: rel(f), size: st.size, mtime: st.mtime.toISOString() });
+    }
+  }
+  return files.sort((a, b) => b.mtime.localeCompare(a.mtime)).slice(0, 40);
+}
+
+// ---------------------------------------------------------------- live streams
+const clients = new Set();
+let lastProgress = '';
+let lastMetrics = '';
+
+function readProgress() {
+  const raw = readText(PROGRESS_FILE);
+  try {
+    return JSON.stringify(JSON.parse(raw));
+  } catch {
+    return JSON.stringify({ current: null, stages: {}, events: [], updatedAt: null });
+  }
+}
+const send = (res, event, data) => res.write(`event: ${event}\ndata: ${data}\n\n`);
+
+function pushProgress(force = false) {
+  const payload = readProgress();
+  if (!force && payload === lastProgress) return;
+  lastProgress = payload;
+  for (const res of clients) send(res, 'progress', payload);
+}
+function pushMetrics(force = false) {
+  let payload;
+  try {
+    payload = JSON.stringify(metrics());
+  } catch (e) {
+    console.error('[dashboard] metrics failed:', e.message);
+    return;
+  }
+  // computedAt changes every time — compare without it.
+  const key = payload.replace(/"computedAt":"[^"]*"/, '');
+  if (!force && key === lastMetrics) return;
+  lastMetrics = key;
+  for (const res of clients) send(res, 'metrics', payload);
+}
+
+let metricsTimer = null;
+const scheduleMetrics = () => {
+  clearTimeout(metricsTimer);
+  metricsTimer = setTimeout(() => pushMetrics(), 400);
+};
+
+fs.mkdirSync(PROGRESS_DIR, { recursive: true });
+try {
+  fs.watch(PROGRESS_DIR, () => pushProgress());
+} catch {
+  /* polling fallback below */
+}
+for (const dir of ['qa', 'tests']) {
+  try {
+    fs.watch(p(dir), { recursive: true }, scheduleMetrics);
+  } catch {
+    /* recursive watch unsupported → polling fallback below */
+  }
+}
+// fs.watch is fast but not fully reliable across platforms → also poll.
+setInterval(() => pushProgress(), 1000);
+setInterval(() => pushMetrics(), 5000);
+// Keep-alive comment so proxies don't drop the stream
+setInterval(() => {
+  for (const res of clients) res.write(': ping\n\n');
+}, 15000);
+
+const json = (res, status, body) => {
+  res.writeHead(status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-cache' });
+  res.end(typeof body === 'string' ? body : JSON.stringify(body));
+};
+
+const server = http.createServer((req, res) => {
+  const url = new URL(req.url, `http://${req.headers.host}`);
+
+  if (url.pathname === '/events') {
+    res.writeHead(200, {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache',
+      Connection: 'keep-alive',
+    });
+    send(res, 'progress', readProgress());
+    try {
+      send(res, 'metrics', JSON.stringify(metrics()));
+    } catch {
+      /* metrics are optional */
+    }
+    clients.add(res);
+    req.on('close', () => clients.delete(res));
+    return;
+  }
+  if (url.pathname === '/api/progress') return json(res, 200, readProgress());
+  if (url.pathname === '/api/meta') return json(res, 200, meta());
+  if (url.pathname === '/api/metrics') return json(res, 200, metrics());
+  if (url.pathname === '/api/artifacts') {
+    const files = artifacts(url.searchParams.get('stage'));
+    return files ? json(res, 200, files) : json(res, 404, { error: 'unknown stage' });
+  }
+  if (url.pathname === '/' || url.pathname === '/index.html') {
+    res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache' });
+    res.end(fs.readFileSync(path.join(HERE, 'index.html')));
+    return;
+  }
+  res.writeHead(404, { 'Content-Type': 'text/plain' });
+  res.end('Not found');
+});
+
+server.on('error', (e) => {
+  if (e.code === 'EADDRINUSE') {
+    console.error(
+      `\n  Port ${PORT} is already in use — the dashboard may already be running (open http://localhost:${PORT}).\n` +
+        '  Or pick another port: PORT=4568 npm run dashboard  (PowerShell: $env:PORT=4568; npm run dashboard)\n',
+    );
+    process.exit(1);
+  }
+  throw e;
+});
+
+server.listen(PORT, HOST, () => {
+  console.log(`\n  QA Control Center → http://localhost:${PORT}\n`);
+  console.log('  Watching .qa-progress/, qa/ and tests/ — press Ctrl+C to stop.\n');
+});
