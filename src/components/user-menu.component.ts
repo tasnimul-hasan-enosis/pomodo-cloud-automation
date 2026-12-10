@@ -44,6 +44,21 @@ export class UserMenuComponent extends BaseComponent {
     await expect(this.signOutLink).toBeVisible();
   }
 
+  /** Opens the menu and clicks Profile (→ My Profile, `/Manage/Index`). */
+  async openProfile(): Promise<void> {
+    await this.open();
+    await this.profileLink.click();
+  }
+
+  /**
+   * In the collapsed 375 px menu the user sub-menu sits below the fold of the panel's own scroll area:
+   * scrolls Profile and Sign out into view (app-shell.locators.md → "Viewports").
+   */
+  async scrollItemsIntoView(): Promise<void> {
+    await this.profileLink.scrollIntoViewIfNeeded();
+    await this.signOutLink.scrollIntoViewIfNeeded();
+  }
+
   /** Signs out through the menu; the app lands on the signed-out Welcome page (`/`). */
   async signOut(): Promise<void> {
     await this.open();

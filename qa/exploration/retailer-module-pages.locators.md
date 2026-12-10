@@ -119,3 +119,15 @@ initial cell "Click search to find the matching products.". Heading "Location Qu
   04-RBAC-USR-10 and 05-RBAC-CAS-06 (nothing is persisted, so the baseline is unchanged; 04-RBAC-USR-13 re-verified).
 - With Distribu-Houston deselected in Distribu-HQ Sub Retailers and saved, the SU listing (Active) still shows Distribu-Houston
   and `sub_retailer_2` still signs in to the dashboard (no "Your company's account is inactive." message).
+
+## Slice 4 re-check (2026-12-10 ~12:06–12:11 UTC, Home & Navigation, read-only)
+
+| Landing page | Page title | Marker verified | Roles |
+|---|---|---|---|
+| `/Inventory/Index` | "Inventory" | heading "Inventory" [level=3] + sub-module links. CWC tech_user: Products, Product Quick Add, Price Check/Change, Purchase Orders, Inventory Transfer In/Out, Buy Down/Price Changes, Vendors, Departments & Categories, Inventory Snapshot, Physical Inventory | tech_user, master_retailer, sub_retailer_1 |
+| `/Customers/Index` | "My Customers" | heading "My Customers" [level=3] | tech_user, master_retailer, sub_retailer_1 |
+| `/Configuration/Index` | "Pomodo Configuration" | 9 collapsible h4 section buttons, all `aria-expanded="false"` on load (tech_user) | tech_user, master_retailer, sub_retailer_1 |
+| `/MyHub/Index` | "Pomodo Reports" | heading "Pomodo Reports" [level=3] + category headings Sales, Customer, Inventory, E-mail, POS, User, Accounting Reports, Delivery Bumpbar, Custom Reports | tech_user, master_retailer, sub_retailer_1 |
+| `/Orders/Index` | "Orders" | URL + title | master_retailer, sub_retailer_1 |
+
+No HTTP 500 or ASP.NET error page on any of them for `sub_retailer_1` (04-HOME-LND-03 Match).

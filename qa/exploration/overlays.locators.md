@@ -1,4 +1,4 @@
-# Locators — Global overlays: Inactivity Warning, Connection Issue, MiniProfiler  (every signed-in page)   · verified 2026-12-09 via Playwright MCP · role: tech_user
+# Locators — Global overlays: Inactivity Warning, Connection Issue, MiniProfiler  (every signed-in page)   · verified 2026-12-10 via Playwright MCP · role: tech_user
 
 Target component: `src/components/session-overlays.component.ts`. Both modals are server-rendered into every signed-in
 page (`#inactive-warning-modal`, `#health-warning-modal`) with `data-backdrop="static"` and `data-keyboard="false"`
@@ -53,3 +53,44 @@ See `select-a-company.locators.md`. Hide with `page.keyboard.press('Alt+P')` per
 ## States captured
 - Inactivity Warning shown via fake clock at 239 min; **Resume** closes it, user stays on `/`.
 - Clock restored afterwards (`page.clock.resume()`); Home date heading ticks again in real time.
+
+## Re-verification 2026-12-10 (~12:05–12:09 UTC, Slice 4) · role: tech_user
+
+- Inactivity timer unchanged in the page script: `inactiveTimeLimit = 240`, `warningBefore = 1`, tick 60 s (warning at
+  239 idle minutes, logout at 240). Not waited for; `page.clock` approach from 2026-12-09 still valid.
+- **Connection modal confirmed in an accessibility snapshot.** The page exposes `window.setHealthModalContent(type)`,
+  `window.showHealthModal()`, `window.hideHealthModal()` and `window.HealthIssueType` = { `SERVER_UNREACHABLE`,
+  `SESSION_BLOCKED` }. Both states were rendered client-side only (no request sent, nothing changed on the server) and
+  closed with their own button.
+
+| State (trigger in the real flow) | Title | Body (key text) | Buttons | Button behaviour (page script) |
+|---|---|---|---|---|
+| Default markup (never shown as-is) | "Connection Issue" | "We’re having trouble reaching the server right now. You can log out and sign in again to recover." | Wait, Log Out | — |
+| `SESSION_BLOCKED` — loader visible 120 s, `GET /Health/Ping` OK but `GET /Account/SessionHealthCheck` fails/times out (15 s) | **"Request Taking Too Long"** | "Your request is taking longer than expected." / "If you are running a data-intensive task or report, click Wait to continue." / "If not, click Log Out and sign in again." + info "Please note that your request is currently running in the background and will continue to do so." + warning "Clicking Log Out will cause you to restart your task from the beginning." | **Wait**, **Log Out** | Wait → `hideHealthModal()` (verified: modal closed, URL unchanged). Log Out → `logOutUser()` (only in this state; not clicked) |
+| `SERVER_UNREACHABLE` — `GET /Health/Ping` fails | **"Connection Problem"** | strong "PomodoCloud cannot reach the server right now." + "To recover: clear PomodoCloud site cookies and sign in again." + "Chrome / Edge:" steps (… *Site settings*, Remove cookies for this site (or *Clear data*), Refresh the page and sign in again) | **Close** only (Log Out hidden; Wait relabelled "Close") | Close → `hideHealthModal()` (verified) |
+
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Modal root | `page.locator('#health-warning-modal')` (CSS) | generic → heading [level=5] (no accessible name) | CSS justified: no dialog role, `aria-hidden="true"` stays on the open modal (OBS-007 pattern) |
+| Title | modal.getByText(/^(Request Taking Too Long|Connection Problem)$/) | heading [level=5]: "Request Taking Too Long" / "Connection Problem" | role heading has **no name** in the a11y tree → use text |
+| Wait | modal.getByRole('button', { name: 'Wait', includeHidden: true }) | button: Wait (`#btnHealthCancel`) | SESSION_BLOCKED only |
+| Close | modal.getByRole('button', { name: 'Close', includeHidden: true }) | button: Close (same `#btnHealthCancel`, relabelled) | SERVER_UNREACHABLE only |
+| Log Out | modal.getByRole('button', { name: 'Log Out', includeHidden: true }) | button: Log Out (`#btnHealthLogout`) | SESSION_BLOCKED only; page-wide "Log Out" matches 2 buttons → scope to the modal |
+
+**Consequence for 06-HOME-SES-06:** aborting `GET /Health/Ping` produces **SERVER_UNREACHABLE** ("Connection Problem", Close
+only) — not the Wait/Log Out modal. To reach **Wait** / **Log Out**, let `/Health/Ping` succeed and abort
+`/Account/SessionHealthCheck` with `page.route` instead (proposed revision).
+
+Screenshots: `qa/exploration/screenshots/2026-12-10-home-health-modal-session-blocked.png`,
+`qa/exploration/screenshots/2026-12-10-home-health-modal-server-unreachable.png`.
+
+## Automation-stage note (2026-12-10 ~12:56 UTC, page script read via Playwright MCP, role: tech_user)
+
+- The page registers `$(document).ajaxStop(ajaxLoaderStop)` and `ajaxLoaderStop()` calls `hideHealthModal()`. The health
+  requests (`GET /Health/Ping`, `GET /Account/SessionHealthCheck`) are ordinary (global) jQuery requests, so when they finish
+  and no other jQuery request is pending, the loader **and** the modal are hidden again (this is why the 2026-12-09 simulation
+  closed before a snapshot, and why a first automation attempt saw the modal disappear before **Wait** could be clicked).
+- Automation therefore simulates the real "long-running request": `ajaxLoaderStart()` **plus** a jQuery request to
+  `/qa-auto-long-running-request` that `page.route` holds and never fulfils (never sent to the server). With it pending,
+  `#health-warning-modal` stays open until **Wait** / **Close** (verified by 06-HOME-SES-06 and 06-HOME-SES-07, verify-run).
+  Implemented in `ConnectionIssueComponent.simulateLongRunningRequest()`.

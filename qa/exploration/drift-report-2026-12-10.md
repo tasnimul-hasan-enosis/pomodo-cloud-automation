@@ -67,3 +67,130 @@ Pass 2 (Q-RTL-014 decision, read-only): pages 2 (Super User Distribu-HQ Details 
 - **REQ-RTL-008..011 revised** (requirements + analysis) to the linked Master Retailer state; REQ-RTL-001/003 reworded.
 - **RBAC:** `05-RBAC-CAS-*` may modify `non_tech_user` roles in `@cascade` with restore to Manager only.
 - Still open: **Q-RTL-016** (does the toggle alone change Houston's Status/login).
+
+## Slice 4 — Home & Navigation
+
+Scope: `qa/test-cases/home-navigation.test-cases.md` (45 TCs; Support module out of scope). Live exploration 2026-12-10
+~12:03–12:12 UTC, Playwright MCP, read-only for data: no setting saved, **Process** not pressed (only Transaction Type set to
+"Sale" client-side), nothing toggled in Super User, no profile data changed, **New Order** tile not clicked, **Email Link** on
+Forgot password not clicked. **Select** on Select a Company (Distribu-HQ, session context only) was used once. Roles used:
+unauthenticated, tech_user, non_tech_user, master_retailer, sub_retailer_1, sub_retailer_2, super_user. Credential values were
+typed only through MCP secret names. Exactly **one** wrong-password attempt on a real account (`tech_user`), followed by a
+successful sign-in of the same account; all other negative sign-ins used `qa-auto-nonexistent@example.invalid` (5 attempts).
+
+Pages/flows: sign-in (+ negatives), Forgot password, signed-out Welcome, Home (tech_user, non_tech_user, master_retailer,
+sub_retailer_1, sub_retailer_2), navbar + Orders dropdown + user menu (5 roles), Dashboard, My Profile + Change Password,
+module landing pages (3 roles), Virtual Terminal, 404, sign-out/back/ReturnUrl/cookie replay, viewports 768 and 375,
+Connection modal states, concurrent sessions, Super User landing.
+
+Locator maps: `login.locators.md` (rewritten, verified 2026-12-10), `app-shell.locators.md` (header + new "Slice 4
+re-verification" section), `virtual-terminal.locators.md` (**new**), `overlays.locators.md` (Connection modal states confirmed
+in a snapshot), `select-a-company.locators.md`, `hq-select-a-company.locators.md`, `retailer-module-pages.locators.md`
+(Slice 4 re-check notes).
+
+| TC/REQ | Expected (doc) | Actual (live) | Classification | Evidence | Proposed action |
+|---|---|---|---|---|---|
+| 01-HOME-SIN-01 / REQ-HOME-001 | Welcome back, text, Email Address, Password, show-password, Keep me logged in, Log in, Forgot password?, Contact support | All present, same names | Match | `login.locators.md` | none |
+| 01-HOME-SIN-02 / REQ-HOME-002 | tech_user → `/`, title My Pomodo Dashboard | Same (300–430 ms) | Match | `login.locators.md` | none |
+| 01-HOME-SIN-03 / REQ-HOME-002 | non_tech_user → `/` | Same, user menu "Cathy C Cake & Wedding Cottage" | Match | `app-shell.locators.md` | none |
+| 01-HOME-SIN-04 / REQ-HOME-002, REQ-RTL-008 | master_retailer → `/` My Pomodo Dashboard | Lands on `/Account/SelectRetailer` "Select a Company" with 3 rows (dishq, dismn, diswh) because sub-retailers are linked; **Select** Distribu-HQ → `/` | Requirement drift (decided baseline 2026-12-10) | `hq-select-a-company.locators.md` | Revise: step 1 expects Select a Company, step 2 Select Distribu-HQ → dashboard |
+| 01-HOME-SIN-05 / REQ-HOME-002 | sub_retailer_1 → Select a Company → Select Evolve → `/` | Goes **straight to `/`** "My Pomodo Dashboard", user menu "Tech Support Evolve"; no company selection | Requirement drift (decided baseline) | `select-a-company.locators.md` | Revise title + steps (direct landing); drop the MiniProfiler/Select note |
+| 01-HOME-SIN-06 / REQ-HOME-002 | super_user → System Administration `/Admin/Index` | Same (347 ms) | Match | snapshot `/Admin/Index` | none |
+| 01-HOME-SIN-07 / REQ-HOME-005 | Forgot password? → `/Account/ForgotPassword` | Same; page heading "Forgot your password?" [h1], "Enter your email", field Email, button Email Link | Match | `login.locators.md` | Revise (minor): also assert heading **Forgot your password?** |
+| 01-HOME-SIN-08 / REQ-HOME-006 | Contact support external | `https://pomodosoftware.com/support/`, `target=_blank`, `rel=noopener noreferrer` | Match | `login.locators.md` | none |
+| 01-HOME-SIN-09 / REQ-HOME-007 | masked + toggle | Unchanged (`#togglePassword`) | Match | `login.locators.md` | none |
+| 01-HOME-SIN-10 / REQ-HOME-008 | checkbox toggles | Unchanged | Match | `login.locators.md` | none |
+| 01-HOME-SIN-11 / REQ-HOME-008 / Q-HOME-004 | Manual; effect unknown | Checked → `.AspNet.ApplicationCookie` persistent, expires **48 h** after sign-in; unchecked → session cookie (both HttpOnly, Secure). Inactivity script (240 min) present in both cases | Requirement drift (Q-HOME-004 answered by live app) | `login.locators.md` | Revise: automatable by reading cookie expiry with `context.cookies()`; no browser restart; PO to confirm 48 h is intended |
+| 01-HOME-SIN-12 / REQ-HOME-003 | Houston inactive → "Your company's account is inactive…" | Distribu-Houston **active**; sub_retailer_2 lands on `/` "Tech Support Distribu-Houston". Earlier automation note: deselecting Houston in Distribu-HQ Sub Retailers did **not** block login → the inactive path needs Houston's own Super User **Status** off (Q-RTL-016) | Requirement drift (decided baseline: Houston active; temporary deactivation only in `@cascade`) | `distribu-houston-status.locators.md`, `retailer-module-pages.locators.md` | Revise: `@cascade` serial-state with Super User Status deactivation + `try/finally` restore; clarification Q-RTL-016 |
+| 01-HOME-SIN-13 / REQ-HOME-004 / Q-HOME-001, Q-HOME-005 | Not authenticated; message unknown | "Invalid login attempt." (same as unknown e-mail); e-mail kept, password cleared; no attempts-remaining / lockout text after 1 attempt; next correct sign-in OK | Requirement drift (Q-HOME-001 answered) | `login.locators.md` | Revise: assert the message; max 1 wrong-password attempt per run, retries 0, followed by a successful sign-in |
+| 01-HOME-SIN-14 / REQ-HOME-004 | "Invalid login attempt." | Same (5× with unknown e-mail, no throttling) | Match | `login.locators.md` | none |
+| 01-HOME-SIN-15 / REQ-HOME-004 | required messages | Same | Match | `login.locators.md` | none (format message → new SIN-19) |
+| 01-HOME-SIN-16 / REQ-HOME-004 | payload not executed | Blocked client-side: "The Email field is not a valid e-mail address."; no POST, no dialog | Requirement drift (expected result can now be concrete) | `login.locators.md` | Revise expected result |
+| 01-HOME-SIN-17 / REQ-HOME-002 | double-click → single sign-in | One `POST /Account/Login`, dashboard, no error | Match | run_code evidence in this session | none |
+| 01-HOME-SIN-18 / REQ-HOME-004 / Q-HOME-012 | not asserted | UPPER-CASE e-mail + correct password signs in (case-insensitive). Spaces are stripped by the `type=email` input before submit | Requirement drift (Q-HOME-012 answered) | `login.locators.md` | Revise: assert sign-in succeeds; remove clarification |
+| (new) 01-HOME-SIN-19 / REQ-HOME-004 | — | Invalid format `qa-not-an-email` → "The Email field is not a valid e-mail address.", textbox `[invalid]`, no POST | Requirement drift (undocumented) | `login.locators.md` | New TC 01-HOME-SIN-19 |
+| 02-HOME-NAV-06 / REQ-HOME-012 | for each entry shown: link → route | Reports, Customers, Inventory, Orders ▾ → Virtual Terminal, Configuration, Home all map correctly | Match | `app-shell.locators.md` | none (locator note: exact "Orders" matches 2 links when the dropdown is open) |
+| 02-HOME-NAV-07 / REQ-HOME-012 | master_retailer Orders → `/Orders/Index` "Orders" | Same, but only after **Select** Distribu-HQ | Requirement drift (precondition) | `hq-select-a-company.locators.md` | Revise precondition |
+| 02-HOME-NAV-09 / REQ-HOME-014 | Tech Support / CWC, e-mail, Profile, Sign out | Same | Match | `app-shell.locators.md` | none |
+| 02-HOME-NAV-10 / REQ-HOME-014 | Cathy C / CWC | Same | Match | `app-shell.locators.md` | none |
+| 02-HOME-NAV-11 / REQ-HOME-014 | Tech Support / Distribu-HQ, e-mail, Profile, Sign out | Same after Select Distribu-HQ, **plus Change Location/Company** | Requirement drift | `app-shell.locators.md` | Revise precondition + expected (extra item) |
+| 02-HOME-NAV-12 / REQ-HOME-023 / Q-HOME-009 | URL + title only | `/Manage/Index` "My Profile": h2 Personal Information; side links Personal Information, Change Password (`/Manage/ChangePassword`); read-only First Name, Last Name, Phone, Email | Requirement drift (Q-HOME-009 answered) | `app-shell.locators.md` | Revise: add content step; remove clarification |
+| 02-HOME-NAV-13 / REQ-HOME-015 | Welcome page, then Login → sign-in | Same (`POST /Account/LogOff` → `/`) | Match | `app-shell.locators.md` | none |
+| 02-HOME-NAV-14 / REQ-HOME-015 / Q-HOME-008 | back → no protected content; `/` Welcome; `/Inventory/Index` → LOGIN_PATH + ReturnUrl | Back re-requests the page → `LOGIN_PATH?ReturnUrl=%2FInventory%2FIndex`; `/` Welcome; direct URL → login + ReturnUrl | Match (Q-HOME-008 redirect part answered) | `app-shell.locators.md` | Revise (minor): sharpen step 1 expected; remove clarification (server-side part → new NAV-21) |
+| (new) 02-HOME-NAV-21 / REQ-HOME-015 | Sign out ends the session | Replayed pre-logout auth cookie is still accepted: `/Customers/Index` → `/Account/SelectRetailer` (error toast) instead of `LOGIN_PATH` | **Bug (suspected, security)** | `screenshots/2026-12-10-home-replayed-cookie-after-signout.png`, OBS-017 | New TC 02-HOME-NAV-21 (clarification: expected redirect to LOGIN_PATH); see Suspected defects |
+| 02-HOME-NAV-15 / REQ-HOME-012 / Q-HOME-010 | redirect to sign-in | `LOGIN_PATH?ReturnUrl=<path>`; after sign-in the user lands on the requested URL (`/Inventory/Index` verified) | Requirement drift (Q-HOME-010 answered) | `login.locators.md` | Revise: add ReturnUrl + return step; remove clarification |
+| 02-HOME-NAV-16 / REQ-HOME-012 / Q-HOME-011 | non-working page; content TBD | HTTP 404, default ASP.NET page "Server Error in '/' Application." / "The resource cannot be found." with .NET version info (no stack trace); same for `/Home/DoesNotExist`, `/Inventory/DoesNotExist` | Requirement drift (Q-HOME-011 answered as-is; custom page = PO) | `login.locators.md`, OBS-002 | Revise: assert status 404 + heading + no "Stack Trace" |
+| 02-HOME-NAV-17 / REQ-HOME-012 / Q-HOME-013 | F5 + Back/Forward; active styling not asserted | F5 on Home, VT, Customers keeps the session; Back/Forward Home ↔ Inventory ↔ Customers correct. Active item = class `selected-header-menu` (no aria-current) | Match (Q-HOME-013 fully answered) | `app-shell.locators.md`, OBS-018 | Revise (minor): assert the active class |
+| 02-HOME-NAV-18 / REQ-HOME-001, REQ-HOME-009 | keyboard | Tab order logo → Home … Support → user menu → page; Enter opens Orders dropdown and user menu, ArrowDown walks items, Escape closes; sign-in fields labelled | Match | `app-shell.locators.md` | none (show-password not focusable: OBS-001) |
+| 02-HOME-NAV-19 / REQ-HOME-009 / Q-HOME-015 | usable at 768/375 (if in scope) | 768 and 375: **Toggle navigation** button; expanded menu lists all items, Orders dropdown and user menu work; no horizontal scroll; panel scrolls internally at 375; MiniProfiler overlaps labels | Requirement drift (behaviour answered; scope = PO) | `screenshots/2026-12-10-home-navbar-768-expanded.png`, `…-375-user-menu.png` | Revise with concrete steps; keep scope clarification |
+| 02-HOME-NAV-20 / REQ-HOME-014 / Q-HOME-020 | long name | Not testable — no long-name record known | Match (unchanged, blocked) | — | none |
+| 03-HOME-TIL-01 / REQ-HOME-016 / Q-HOME-014 | pattern + name; tz unknown | h4 "Thursday, December 10th, 7:05:14 AM" (moment `dddd, MMMM Do, LTS`), seeded from server `retailerTimeString` = company local time (CWC Eastern, Evolve/Houston Central; browser zone ignored). h3 greeting "Good Morning Tech Support" — prefix appears a moment after load | Requirement drift (Q-HOME-014 answered) | `app-shell.locators.md` | Revise: remove clarification; greeting assertion with auto-retry |
+| 03-HOME-TIL-02 / REQ-HOME-016 | clock updates | Ticks every second | Match | snapshots 7:05:14 → 7:05:22 | none |
+| 03-HOME-TIL-07 / REQ-HOME-018 | 5 tile routes | All 5 match (titles My Pomodo Dashboard, Purchase Orders, Product Quick Add, Z Reports, Users) | Match | `app-shell.locators.md` | none |
+| (new) 03-HOME-TIL-08 / REQ-HOME-018 | — | **New Order** tile (`#`) → `POST /Orders/CreateOrder` → `/Orders/Edit/<id>` (creates an order) | Requirement drift (undocumented) | `app-shell.locators.md`, OBS-019 | New TC 03-HOME-TIL-08 (clarification Q-HOME-021) |
+| (new) 03-HOME-TIL-09 / REQ-HOME-018, Q-HOME-019 | Dashboard content unknown | `/Home/Dashboard`: date heading, greeting, widget panels Today's Sales Total, Today's Audit Info, Register Info, Today's Top Sellers (no Quick Links tiles) | Requirement drift (Q-HOME-019 mostly answered) | `screenshots/2026-12-10-home-dashboard-widgets.png` | New TC 03-HOME-TIL-09 |
+| 04-HOME-LND-01 / REQ-HOME-019 | 4 landing pages tech_user | Inventory (sub-module links), My Customers, Pomodo Configuration (9 collapsed sections), Pomodo Reports (categories) | Match | `retailer-module-pages.locators.md` | none |
+| 04-HOME-LND-02 / REQ-HOME-019 | 4 landing pages master_retailer | Same, after **Select** Distribu-HQ | Requirement drift (precondition) | `hq-select-a-company.locators.md` | Revise precondition |
+| 04-HOME-LND-03 / REQ-HOME-019 | Evolve pages, no 500 | `/Inventory/Index` 200; Customers, Orders, Configuration, Reports open, no error page. No company selection any more | Match (precondition wording outdated) | `retailer-module-pages.locators.md` | Revise precondition (minor) |
+| 05-HOME-VTM-01 / REQ-HOME-020 | Click VT in navbar; fields Transaction Type*, Dollar Amount*, Rate (%), Gratuity Amount, Total Amount, Cardholder Name, Address, Zip Code; buttons Manual, Swipe, Process, Override Duplicate | VT is in the **Orders** dropdown. Page opens on an **invoice step**: Transaction Type* (options "", Sale), Dollar Amount*, **Other Charge Rate (%)**, **Other Charge** (display), Total Amount (display), "You are currently in Test Mode."; buttons **Process** (disabled until a type is chosen) and **Close**. Cardholder Name, Address, Zip Code, Gratuity Amount, Manual, Swipe, Override Duplicate exist but are **hidden** until Process | Requirement drift (UI changed to a two-step hosted-checkout flow) | `virtual-terminal.locators.md`, `screenshots/2026-12-10-home-vt-invoice-step-fields.png` | Revise steps/expected; PO to update REQ-HOME-020 |
+| 06-HOME-SES-01 / REQ-HOME-021 | warning at 239 min, Resume | Script values unchanged (240 / 1) | Match | `overlays.locators.md` | none |
+| 06-HOME-SES-02 / REQ-HOME-021 | Log Out → Welcome | Unchanged (not executed) | Match | `overlays.locators.md` | none |
+| 06-HOME-SES-03 / REQ-HOME-021 | auto logout at 240 | Unchanged (not executed) | Match | `overlays.locators.md` | none |
+| 06-HOME-SES-04 / REQ-HOME-022 | concurrent sessions | Two contexts signed in as tech_user; context A still works | Match | `app-shell.locators.md` | none |
+| 06-HOME-SES-05 / REQ-HOME-002 | slow super_user sign-in | 347 ms today; no duplicate submission | Match | snapshot `/Admin/Index` | none |
+| 06-HOME-SES-06 / REQ-HOME-021 / Q-HOME-017 | abort `/Health/Ping` → modal with Wait + Log Out | Aborting `/Health/Ping` gives **SERVER_UNREACHABLE**: title "Connection Problem", **Close** only. Wait + Log Out appear in **SESSION_BLOCKED** ("Request Taking Too Long"): Ping OK, `/Account/SessionHealthCheck` fails. Wait closes the modal (verified) | Requirement drift (test design premise wrong; Q-HOME-017 answered) | `overlays.locators.md`, `screenshots/2026-12-10-home-health-modal-session-blocked.png` | Revise SES-06 to abort SessionHealthCheck; new SES-07 for Connection Problem |
+| (new) 06-HOME-SES-07 / REQ-HOME-021 | — | "Connection Problem" with cookie-clearing steps and **Close** | Requirement drift (undocumented) | `screenshots/2026-12-10-home-health-modal-server-unreachable.png` | New TC 06-HOME-SES-07 |
+| (login page, all browsers) | — | `#browser-warning` "please use Google Chrome" shown in non-Chrome brands incl. Playwright bundled Chromium | Observation | `login.locators.md` | OBS-016; automation: accept or use `channel: 'chrome'` |
+| (sign-in hardening) / Q-HOME-005 | — | No throttling/CAPTCHA after 5 unknown-e-mail failures; no anti-forgery token on the login form | Observation | `login.locators.md` | OBS-020 |
+| (a11y) navbar active item, Dashboard View Details, Profile edit icon | — | class-only active state; non-semantic controls | Observation | `app-shell.locators.md` | OBS-018, OBS-021 |
+
+### Account lockout (Q-HOME-005) — finding and recommendation
+- **Finding:** one wrong password on `tech_user` → "Invalid login attempt." (identical to an unknown e-mail), no "attempts
+  remaining" or lockout text in the page or its source (no `lock`/`attempt`/`captcha` strings). The next correct sign-in worked.
+  Five unknown-e-mail failures: same message, ~150 ms each, no throttling. Whether a server-side lockout exists (ASP.NET Identity
+  `MaxFailedAccessAttemptsBeforeLockout`) cannot be seen without risking a shared account → **still open for DevOps**.
+- **Recommendation (default until DevOps answers):** (1) every repeated or bulk negative sign-in uses an unknown e-mail
+  (`qa-unknown-user@example.invalid`); (2) at most **one** wrong-password attempt on a real account per run — only
+  01-HOME-SIN-13, in the `serial-state` project with `retries: 0`, immediately followed by a successful sign-in of the same
+  account (resets the Identity failure counter if lockout is on); (3) never loop wrong passwords; (4) if lockout testing is
+  wanted, ask for a dedicated throwaway account.
+
+### Q-HOME status after live exploration (the analysis file is not edited here — apply at `/sync-test-cases`)
+
+| Q-ID | Status | Answer from the live app / recommended default |
+|---|---|---|
+| Q-HOME-001 | **Answered** | Wrong password and unknown e-mail both show "Invalid login attempt."; e-mail kept, password cleared (no enumeration) |
+| Q-HOME-002 | **Answered** | Client-side: "The Email field is required.", "The Password field is required.", "The Email field is not a valid e-mail address."; field-level messages, focus stays in Email |
+| Q-HOME-003 | Answered 2026-12-09, re-confirmed | 240 min / 1 min warning, hard-coded in the layout script; per-company configuration not seen (PO may confirm) |
+| Q-HOME-004 | **Partly answered** | Checked → persistent auth cookie, 48 h; unchecked → session cookie. Open for PO: is 48 h intended, and should the 240-min inactivity logout still apply when checked? Default: assert cookie lifetime only |
+| Q-HOME-005 | **Open (DevOps)** | No visible lockout/throttling (see above). Default: recommendation above |
+| Q-HOME-006 | Answered 2026-12-09 | Re-confirmed: Evolve landing pages render (no 500) |
+| Q-HOME-007 | Answered 2026-12-09 | unchanged |
+| Q-HOME-008 | **Answered (redirect) / Open (invalidation)** | Sign out → `POST /Account/LogOff` → `/` Welcome; Back → `LOGIN_PATH?ReturnUrl=…`. The auth ticket is **not** invalidated server-side (cookie replay accepted) — PO/dev decision; suspected defect below |
+| Q-HOME-009 | **Answered** | My Profile = Personal Information (First/Last Name, Phone, Email, edit icon) + Change Password (current/new/confirm). Changing data not explored (shared accounts) |
+| Q-HOME-010 | **Answered** | Yes — `ReturnUrl` is honoured after sign-in |
+| Q-HOME-011 | **Answered as-is / Open (PO)** | Default ASP.NET 404 page with version info. PO: custom 404 wanted? Default: assert 404 + "The resource cannot be found." + no stack trace |
+| Q-HOME-012 | **Answered** | Case-insensitive; spaces stripped by the browser (`type=email`) |
+| Q-HOME-013 | **Answered** | Class `selected-header-menu`, no `aria-current`; Home not marked on `/` (OBS-018) |
+| Q-HOME-014 | **Answered** | Company (retailer) local time from the server, en-US moment format `dddd, MMMM Do, LTS` |
+| Q-HOME-015 | **Behaviour answered / scope Open (PO)** | Collapsed navbar works at 768 and 375. Default: one P3 viewport test in the desktop `chromium` project (setViewportSize), `mobile` project stays off |
+| Q-HOME-016 | **Measured / target Open (PO)** | Sign-in 0.3–0.45 s; landing pages 0.15–0.3 s; slowest Purchase Orders 1.2 s, Dashboard widgets 1.6 s. Default: no timing assertions, only navigation timeouts |
+| Q-HOME-017 | **Answered** | SESSION_BLOCKED → "Request Taking Too Long" (Wait / Log Out); SERVER_UNREACHABLE → "Connection Problem" (Close); after 120 s of loader. Proposed new REQ for the analysis: REQ-HOME-024 (Connection modal) |
+| Q-HOME-018 | **Observed / Open (PO)** | Wording in use: "Log in" (button), "Login ›" (Welcome link), "Sign out" (user menu), "Log Out" (modals). No privacy / terms / cookie-consent links on the sign-in page (only "© 2026 Pomodo Software. All rights reserved."). Default: no assertion on legal links |
+| Q-HOME-019 | **Mostly answered** | Dashboard tile → widget dashboard (Today's Sales Total, Today's Audit Info, Register Info, Today's Top Sellers); `/` is the Quick Links view (`showQuickLinksHomePage`). Open: does the user's Home Widgets / home-page setting change it (not toggled, read-only) |
+| Q-HOME-020 | **Open (QA)** | No long-name record. Default: keep NAV-20 blocked |
+| **Q-HOME-021 (new)** | **Open (QA/PO)** | May automation click **New Order** (creates an order in CWC) and how is it cleaned up (delete/void)? Default: assert the tile only, never click |
+
+### Suspected defects (for `/draft-bug-report`; none filed)
+1. **Sign-out does not invalidate the auth ticket** (REQ-HOME-015, Q-HOME-008, OBS-017) — replaying the pre-logout
+   `.AspNet.ApplicationCookie` after **Sign out** is accepted (no redirect to `LOGIN_PATH`; `/Customers/Index` → Select a Company
+   with "An unexpected error occurred."). Severity: Medium (security). Evidence:
+   `qa/exploration/screenshots/2026-12-10-home-replayed-cookie-after-signout.png`. Needs PO/dev confirmation of the expected
+   behaviour before drafting.
+
+### Summary — Slice 4
+Pages/flows explored: 16 (listed above). Rows: **27 Match** (4 of them still get a minor wording revision: SIN-07, NAV-14,
+NAV-17, LND-03), **21 Requirement drift** (incl. 4 new TCs), **1 Bug (suspected; new TC NAV-21)**, **3 Observation**,
+0 ENVIRONMENT. Proposed file: `qa/test-cases/home-navigation.test-cases.proposed.md` (21 revised TCs, 5 new: 01-HOME-SIN-19,
+02-HOME-NAV-21, 03-HOME-TIL-08, 03-HOME-TIL-09, 06-HOME-SES-07; none deprecated; 50 TCs total). Observations:
+OBS-016 … OBS-021.

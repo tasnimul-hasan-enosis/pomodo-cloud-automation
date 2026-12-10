@@ -386,3 +386,56 @@ New / reworked specs (QA decisions A–D):
 **Failures** (pending triage):
 
 - [ ] `tests/features/multi-retailer/company-selection.spec.ts:173` — chromium › features\multi-retailer\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer (chromium) [03-RTL-SEL-13]
+
+## RUN-20261210T130204 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-10T13:02:06.287Z |
+| Duration | 715s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 130 / 4 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 111 / 3 / 0 / 0 / 0 |
+| serial | failed | 19 / 1 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/multi-retailer/company-selection.spec.ts:172` — chromium › features\multi-retailer\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer (chromium) [03-RTL-SEL-13]
+- [x] `tests/features/super-user/modules-tab.spec.ts:51` — chromium › features\super-user\modules-tab.spec.ts › Group 04 - Modules tab › Distribu-HQ (read only) › 04-SU-MOD-06: Module items are keyboard operable and expose their checked state (chromium) [04-SU-MOD-06]
+- [x] `tests/features/home-navigation/session-cookies.spec.ts:57` — chromium › features\home-navigation\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out (chromium) [02-HOME-NAV-21]
+- [x] `tests/features/super-user/modules-tab.spec.ts:131` — serial-state › features\super-user\modules-tab.spec.ts › Group 04 - Modules tab › Cake & Wedding Cottage (QA-safe, state-changing) › Save Modules persistence › 04-SU-MOD-05: Double-click on Save Modules saves once (serial-state) [04-SU-MOD-05]
+
+### Triage — RUN-20261210T130204 (2026-12-10)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/multi-retailer/company-selection.spec.ts:172` | 03-RTL-SEL-13 | PRODUCT_DEFECT (known) | verify-run 1/1 failed, same assertion as BUG-001 ("dishq" row with **Select**: Expected 0, Received 1) | No new draft — already verified `qa/bugs/verified/BUG-001-rtl-retailer-bypass.md` (test carries `bug: BUG-001` annotation) | ❌ fails while BUG-001 exists |
+| `tests/features/home-navigation/session-cookies.spec.ts:57` | 02-HOME-NAV-21 | PRODUCT_DEFECT | verify-run failed 3/3 (expected sign-in page with ReturnUrl, received /Account/SelectRetailer); Playwright MCP (fresh isolated context, tech_user): cookie removed by Sign out, control without cookie → sign-in page, cookie put back → "Select a Company" + "An unexpected error occurred."; OBS-017 | Drafted `BUG-DRAFT-002` (S2, security; no trace, no cookie value anywhere); test annotated `bug: BUG-002` | ⏳ awaiting verification |
+| `tests/features/super-user/modules-tab.spec.ts:51` | 04-SU-MOD-06 | PRODUCT_DEFECT | verify-run failed 3/3 (focus, Space toggle and checkbox/switch role all fail); Playwright MCP (Distribu-HQ): 137 module items are `<a>` without href/tabindex/role/aria state, 60 Tab presses never reach an item or Save Modules, Space does nothing | Drafted `BUG-DRAFT-004` (S3, accessibility); test annotated `bug: BUG-004` | ⏳ awaiting verification |
+| `tests/features/super-user/modules-tab.spec.ts:131` | 04-SU-MOD-05 | PRODUCT_DEFECT | verify-run `--project serial-state` failed 3/3 ("Expected: 1, Received: 2"); Playwright MCP (CWC, no selection change): double-click → 2 POST /Admin/SaveRetailerModules, both 200; selection unchanged (69 items) | Drafted `BUG-DRAFT-003` (S3); test annotated `bug: BUG-003` | ⏳ awaiting verification |
+
+**Self-heal changes:** none (no locator/wait/data change). Bug annotations only: `tests/features/home-navigation/session-cookies.spec.ts` (02-HOME-NAV-21 → `bug: BUG-002`, replaces the `issue: OBS-017` annotation), `tests/features/super-user/modules-tab.spec.ts` (04-SU-MOD-06 → `bug: BUG-004`, now line 52; 04-SU-MOD-05 → `bug: BUG-003`, now line 141); header comments note each stays failing while its bug exists. No assertion changed, no test.fail/skip.
+**Follow-ups:** BUG-DRAFT-002/003/004 verified by qa-triager (re-run 3/3 each again, steps UI-walked 2026-12-10) and awaiting QA approval in `/finalize-bug-report` (draft IDs promote to BUG-002/003/004 in order). No traces copied for these bugs (QA instruction). 03-RTL-SEL-13 stays failing while BUG-001 exists.
+
+## RUN-20261210T142535 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-10T14:25:37.422Z |
+| Duration | 231.5s |
+| Suite / grep | `@home` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 50 / 1 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 48 / 1 / 0 / 0 / 0 |
+| serial | passed | 2 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/home-navigation/session-cookies.spec.ts:57` — chromium › features\home-navigation\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out (chromium) [02-HOME-NAV-21]

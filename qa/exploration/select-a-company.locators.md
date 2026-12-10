@@ -1,4 +1,4 @@
-# Locators — Select a Company  (`/Account/SelectRetailer`)   · verified 2026-12-09 via Playwright MCP · role: sub_retailer_1
+# Locators — Select a Company  (`/Account/SelectRetailer`)   · verified 2026-12-10 via Playwright MCP · role: sub_retailer_1, tech_user (replayed cookie)
 
 | Element | Recommended Playwright locator | Snapshot evidence (role "name") | Notes |
 |---|---|---|---|
@@ -33,3 +33,10 @@
   "Select | diswh | Evolve | Current Selection" (Distribu-Houston absent because it was unlinked at that moment). Security
   defect BUG-001; covered by 03-RTL-SEL-13 via `rowByCode(code)` (unchanged locators) + `waitUntilSettled(ownCode)`.
 - Screenshot: `qa/bugs/attachments/BUG-001/BUG-001-1.png`. No Select was clicked.
+
+## Slice 4 re-check 2026-12-10 (~12:11 UTC, Playwright MCP, read-only)
+- `sub_retailer_1` sign-in goes **straight to `/`** "My Pomodo Dashboard" (user menu "Tech Support Evolve") — no Select a Company
+  step (unchanged since 2026-12-10 08:53). 01-HOME-SIN-05 must not expect this page.
+- Same page reached by `tech_user` with a **replayed pre-logout auth cookie** (`/Customers/Index` → `/Account/SelectRetailer`):
+  navbar Home + Support only, user-menu toggle with **no visible text**, grid headers only, toast alert
+  "An unexpected error occurred." (getByRole('alert').getByText('An unexpected error occurred.'); close button "×"). See OBS-017.

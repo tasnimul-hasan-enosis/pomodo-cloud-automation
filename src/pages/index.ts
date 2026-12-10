@@ -17,3 +17,8 @@ export { AccountDetailsPage } from './account-details.page';
 export { RetailerCompanyDetailsPage } from './retailer-company-details.page';
 export { LocationQuantitiesPage } from './location-quantities.page';
 export { UsersPage } from './users.page';
+export { ForgotPasswordPage } from './forgot-password.page';
+export { ProfilePage } from './profile.page';
+export { DashboardPage } from './dashboard.page';
+export { VirtualTerminalPage } from './virtual-terminal.page';
+export { OrdersPage } from './orders.page';

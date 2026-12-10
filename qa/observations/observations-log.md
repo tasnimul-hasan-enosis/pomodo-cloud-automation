@@ -328,3 +328,129 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 **Suggestion:** Give each `<label for>` a unique target id, and add `aria-labelledby` from the modal to its heading. Related: OBS-006 (Bootstrap modals have no accessible name) and OBS-011 (toggle buttons do not expose their state).
 
 ---
+
+### OBS-016: Login page shows a "please use Google Chrome" warning in every non-Chrome browser
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-10 |
+| Page / URL | /Account/Login |
+| Category | Consistency |
+| Impact | Low |
+| Role | unauthenticated |
+| Related REQ / TC | REQ-HOME-001, 01-HOME-SIN-01 |
+| Status | New |
+| Evidence | `qa/exploration/login.locators.md` (row "Non-Chrome warning") |
+
+**What we observed:** An inline `window.onload` script shows `#browser-warning` ("Warning – For the best experience while using the Pomodo web application, please use Google Chrome.") when `navigator.userAgentData.brands` has no "Google Chrome" brand. That is true for Edge, Firefox, Safari, and also for Playwright's bundled Chromium, which the `chromium`, `serial-state` and `mobile` projects use (`devices['Desktop Chrome']` / `devices['Pixel 7']` without a `channel`). In Google Chrome the banner stays hidden.
+
+**Why it matters:** Microsoft Edge users (same engine) get a warning they cannot act on. Screenshots and visual checks in automation differ from what Chrome users see, and a strict "no unexpected text" check on the login page would fail.
+
+**Suggestion:** Check the engine rather than the brand (for example accept "Chromium"-based brands), or state the supported browsers in the requirements. Automation: either run with `channel: 'chrome'` or accept the banner on the login page.
+
+---
+
+### OBS-017: The sign-in cookie is still accepted after Sign out
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-10 |
+| Page / URL | /Account/LogOff → /Customers/Index |
+| Category | Security-hygiene |
+| Impact | Medium |
+| Role | tech_user |
+| Related REQ / TC | REQ-HOME-015, 02-HOME-NAV-14, proposed 02-HOME-NAV-21 |
+| Status | New |
+| Evidence | `qa/exploration/screenshots/2026-12-10-home-replayed-cookie-after-signout.png`, `qa/exploration/app-shell.locators.md` ("Sign out") |
+
+**What we observed:** After **Sign out**, the browser deletes `.AspNet.ApplicationCookie`. When the same cookie value is put back into the browser (read-only probe), `/Customers/Index` is not redirected to the login page. It goes to `/Account/SelectRetailer` ("Select a Company") with the shell navbar and the toast "An unexpected error occurred.". Without the cookie the same URL redirects to `LOGIN_PATH?ReturnUrl=…`. Only the server session (company context) is cleared; the sign-in ticket stays valid until it expires (48 h when **Keep me logged in** was checked).
+
+**Why it matters:** A copied or stolen cookie keeps working after the user has signed out. No module data was shown in this probe, but the user is still authenticated on the server side.
+
+**Suggestion:** Invalidate the ticket on sign-out (for example update the user's SecurityStamp and validate it with `SecurityStampValidator`, or keep a server-side session store), and confirm the expected behaviour with the PO (Q-HOME-008). Listed as a suspected defect in `drift-report-2026-12-10.md`.
+
+---
+
+### OBS-018: Active navbar item is shown only through a CSS class
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-10 |
+| Page / URL | every signed-in page (navbar) |
+| Category | Accessibility |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-HOME-012, 02-HOME-NAV-17 |
+| Status | New |
+| Evidence | `qa/exploration/app-shell.locators.md` ("Active navbar item") |
+
+**What we observed:** The current module's navbar link gets the class `selected-header-menu`, which makes it bold and underlined. It has no `aria-current="page"`. On Home (`/`) no item is marked at all.
+
+**Why it matters:** Screen-reader users are not told which section they are in. Automation can only check a CSS class.
+
+**Suggestion:** Add `aria-current="page"` to the active link, and mark **Home** on `/`.
+
+---
+
+### OBS-019: One click on the New Order tile creates a real order
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-10 |
+| Page / URL | / (Home tiles) |
+| Category | UX |
+| Impact | Medium |
+| Role | tech_user, non_tech_user, master_retailer, sub_retailer_1, sub_retailer_2 |
+| Related REQ / TC | REQ-HOME-018, proposed 03-HOME-TIL-08 |
+| Status | New |
+| Evidence | `qa/exploration/app-shell.locators.md` ("Home tiles (2026-12-10)") |
+
+**What we observed:** The **New Order** tile is a link with `href="#"`. Its click handler (inline script, "PC-3564") sends `POST /Orders/CreateOrder {type: 1}` at once and opens `/Orders/Edit/<id>`. There is no confirmation, and the order exists even if the user leaves the page straight away. The tile was not clicked during exploration.
+
+**Why it matters:** A stray click or a double-click creates empty orders. A link that changes data also surprises keyboard and assistive-technology users, and makes the tile unsafe for read-only automated checks.
+
+**Suggestion:** Open a "new order" form first and create the record on the first save, or ask for confirmation. Render the tile as a button. For automation, decide whether a test may create (and then remove) an order (Q-HOME-021).
+
+---
+
+### OBS-020: No throttling, CAPTCHA or anti-forgery token on sign-in
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-10 |
+| Page / URL | /Account/Login |
+| Category | Security-hygiene |
+| Impact | Low |
+| Role | unauthenticated, tech_user |
+| Related REQ / TC | REQ-HOME-004, 01-HOME-SIN-13, 01-HOME-SIN-14 |
+| Status | New |
+| Evidence | `qa/exploration/login.locators.md` ("States captured") |
+
+**What we observed:** Five failed sign-ins in a row with an unknown e-mail each took about 150 ms and returned the same "Invalid login attempt.", with no delay, CAPTCHA or lockout text. One wrong password for `tech_user` showed the same message, with no "attempts remaining" text. The next correct sign-in worked. The login form posts only Email, Password and RememberMe; it has no `__RequestVerificationToken`. Whether an account lockout exists on the server could not be seen without risking a shared account.
+
+**Why it matters:** Without rate limiting or lockout, password guessing is cheap. A sign-in form without an anti-forgery token allows login-CSRF. Because the policy is unknown, automation must avoid repeated wrong passwords on shared accounts.
+
+**Suggestion:** DevOps or the developers confirm the lockout policy (ASP.NET Identity `UserLockoutEnabledByDefault`, `MaxFailedAccessAttemptsBeforeLockout`, lockout time) and add IP rate limiting and `[ValidateAntiForgeryToken]` on `POST /Account/Login`.
+
+---
+
+### OBS-021: Dashboard "View Details" and Profile edit icon cannot be used with the keyboard
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-10 |
+| Page / URL | /Home/Dashboard, /Manage/Index |
+| Category | Accessibility |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-HOME-023, proposed 03-HOME-TIL-09, 02-HOME-NAV-12 |
+| Status | New |
+| Evidence | `qa/exploration/screenshots/2026-12-10-home-dashboard-widgets.png`, `qa/exploration/app-shell.locators.md` ("Dashboard", "My Profile") |
+
+**What we observed:** On the Dashboard, the "View Details" controls of the Today's Audit Info and Today's Top Sellers widgets are plain elements with a pointer cursor. They have no link or button role. On My Profile, the edit icon next to "Personal Information" is `aria-hidden` and has no name. The same widgets also have two empty level-5 headings each.
+
+**Why it matters:** Keyboard and screen-reader users cannot open the widget details or edit their profile. Automation has to fall back to text or CSS locators.
+
+**Suggestion:** Use `<a href>` or `<button>` with a visible or `aria-label` name, and remove the empty headings. This is the same pattern as OBS-005.
+
+---

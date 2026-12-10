@@ -46,9 +46,11 @@
 
 ## 5. Virtual Terminal (CWC only)
 
-1. Page **Pomodo Virtual Credit Card Terminal** with fields * Transaction Type, * Dollar Amount, Rate (%), Gratuity
-   Amount, Total Amount, Cardholder Name, Address (House Number only), Zip Code; buttons **Manual**, **Swipe**,
-   **Process**, **Override Duplicate**.
+1. Page **Pomodo Virtual Credit Card Terminal** (opened from the **Orders** dropdown; updated from the live app
+   2026-12-10) with fields * Transaction Type, * Dollar Amount, Other Charge Rate (%), and the values Other Charge and
+   Total Amount; buttons **Process** (disabled until a type is chosen) and **Close**. Cardholder Name, Address (House
+   Number only), Zip Code, Gratuity Amount, **Manual**, **Swipe** and **Override Duplicate** appear only after
+   **Process**. Automation of this page is deferred (QA decision 2026-12-10).
 2. Processing a card is out of scope for automation (real payment gateway).
 
 ## 6. Session behaviour
@@ -56,9 +58,18 @@
 1. The **Inactivity Warning** dialog appears before automatic logout ("You will be logged out in 1 minute due to
    inactivity. Any unsaved data will be lost.") with **Resume** and **Log Out**.
 2. Concurrent sessions for the same user are allowed.
+3. A session-health overlay (observed live, added 2026-12-10): **Request Taking Too Long** ("Your request is taking
+   longer than expected.") with **Wait** and **Log Out** when the session check fails while a request is pending;
+   **Connection Problem** ("PomodoCloud cannot reach the server right now.") with **Close** only when the server
+   cannot be reached.
+4. Sign out must end the session on the server: the previous sign-in cookie must no longer be accepted (QA decision
+   2026-12-10).
 
 ## 7. Open questions
 
 1. Error message for invalid credentials and for an empty form.
 2. Inactivity timeout length.
 3. Does "Keep me logged in" extend the session beyond the inactivity timeout?
+
+> Updated 2026-12-10: the open questions are answered or decided in the Ambiguities table
+> (Q-HOME-001..021) of `qa/analysis/home-navigation.analysis.md`; only Q-HOME-020 stays open.

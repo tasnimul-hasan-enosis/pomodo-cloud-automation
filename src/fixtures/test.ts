@@ -18,6 +18,11 @@ import { AccountDetailsPage } from '../pages/account-details.page';
 import { RetailerCompanyDetailsPage } from '../pages/retailer-company-details.page';
 import { LocationQuantitiesPage } from '../pages/location-quantities.page';
 import { UsersPage } from '../pages/users.page';
+import { ForgotPasswordPage } from '../pages/forgot-password.page';
+import { ProfilePage } from '../pages/profile.page';
+import { DashboardPage } from '../pages/dashboard.page';
+import { VirtualTerminalPage } from '../pages/virtual-terminal.page';
+import { OrdersPage } from '../pages/orders.page';
 import { blockMiniProfiler, trackDialogs, trackServerErrors } from './network';
 
 /**
@@ -30,6 +35,7 @@ import { blockMiniProfiler, trackDialogs, trackServerErrors } from './network';
  *   - asRole('admin')                → a new, already-logged-in Page for that role (saved session)
  *   - signInAs('admin')              → a new Page signed in with a FRESH login (own session/cookies),
  *                                       for tests that sign out or need re-evaluated permissions
+ *   - newAnonymousPage()             → a new Page in its own isolated, signed-out context
  *   - serverErrors / dialogs         → HTTP >= 500 responses and native dialogs seen by `page`
  *
  * Every browser context blocks the MiniProfiler panel (it intercepts clicks on QA).
@@ -56,11 +62,17 @@ type PageFixtures = {
   retailerCompanyDetailsPage: RetailerCompanyDetailsPage;
   locationQuantitiesPage: LocationQuantitiesPage;
   usersPage: UsersPage;
+  forgotPasswordPage: ForgotPasswordPage;
+  profilePage: ProfilePage;
+  dashboardPage: DashboardPage;
+  virtualTerminalPage: VirtualTerminalPage;
+  ordersPage: OrdersPage;
 };
 
 type RoleFixtures = {
   asRole: (role: string) => Promise<Page>;
   signInAs: (role: string) => Promise<Page>;
+  newAnonymousPage: () => Promise<Page>;
 };
 
 type DiagnosticFixtures = {
@@ -141,6 +153,21 @@ export const test = base.extend<PageFixtures & RoleFixtures & DiagnosticFixtures
   usersPage: async ({ page }, use) => {
     await use(new UsersPage(page));
   },
+  forgotPasswordPage: async ({ page }, use) => {
+    await use(new ForgotPasswordPage(page));
+  },
+  profilePage: async ({ page }, use) => {
+    await use(new ProfilePage(page));
+  },
+  dashboardPage: async ({ page }, use) => {
+    await use(new DashboardPage(page));
+  },
+  virtualTerminalPage: async ({ page }, use) => {
+    await use(new VirtualTerminalPage(page));
+  },
+  ordersPage: async ({ page }, use) => {
+    await use(new OrdersPage(page));
+  },
 
   serverErrors: async ({ page }, use) => {
     await use(trackServerErrors(page));
@@ -169,6 +196,16 @@ export const test = base.extend<PageFixtures & RoleFixtures & DiagnosticFixtures
       const result = await loginPage.signIn(getRole(role));
       expect(result, `fresh sign-in as "${role}"`).toBe('signed-in');
       return rolePage;
+    });
+    await Promise.all(opened.map((p) => p.context().close()));
+  },
+
+  newAnonymousPage: async ({ browser }, use) => {
+    const opened: Page[] = [];
+    await use(async () => {
+      const anonymousPage = await newContextPage(browser);
+      opened.push(anonymousPage);
+      return anonymousPage;
     });
     await Promise.all(opened.map((p) => p.context().close()));
   },

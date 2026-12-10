@@ -11,28 +11,59 @@ export type SignInResult = 'signed-in' | 'company-inactive';
  * The same form serves the retailer app and the Super User portal.
  */
 export class LoginPage extends BasePage {
+  static readonly INVALID_LOGIN = 'Invalid login attempt.';
+  static readonly EMAIL_REQUIRED = 'The Email field is required.';
+  static readonly PASSWORD_REQUIRED = 'The Password field is required.';
+  static readonly EMAIL_INVALID = 'The Email field is not a valid e-mail address.';
+
   readonly path = env.loginPath;
 
   readonly heading: Locator;
+  readonly subHeading: Locator;
   readonly usernameInput: Locator;
   readonly passwordInput: Locator;
+  /** Show-password icon button next to Password. */
+  readonly showPasswordButton: Locator;
+  readonly keepMeLoggedInCheckbox: Locator;
   readonly submitButton: Locator;
+  readonly forgotPasswordLink: Locator;
+  readonly contactSupportLink: Locator;
+  /** Client-side validation messages. */
+  readonly emailRequiredMessage: Locator;
+  readonly passwordRequiredMessage: Locator;
+  readonly emailInvalidMessage: Locator;
   /** Server-side validation summary ("Invalid login attempt.", inactive company …). */
   readonly errorMessage: Locator;
+  /** "Invalid login attempt." — same text for an unknown e-mail and a wrong password. */
+  readonly invalidLoginError: Locator;
   readonly inactiveCompanyError: Locator;
 
   constructor(page: Page) {
     super(page);
     this.heading = page.getByRole('heading', { name: 'Welcome back', level: 2 });
+    this.subHeading = page.getByText('Log in to your Pomodo Cloud account');
     this.usernameInput = page.getByRole('textbox', { name: 'Email Address' });
     this.passwordInput = page.getByRole('textbox', { name: 'Password' });
+    // CSS justified: the icon button has no accessible name and tabindex=-1 (OBS-001, login.locators.md).
+    // eslint-disable-next-line playwright/no-raw-locators
+    this.showPasswordButton = page.locator('#togglePassword');
+    this.keepMeLoggedInCheckbox = page.getByRole('checkbox', { name: 'Keep me logged in' });
     this.submitButton = page.getByRole('button', { name: 'Log in' });
+    this.forgotPasswordLink = page.getByRole('link', { name: 'Forgot password?' });
+    this.contactSupportLink = page.getByRole('link', { name: 'Contact support' });
+    this.emailRequiredMessage = page.getByText(LoginPage.EMAIL_REQUIRED);
+    this.passwordRequiredMessage = page.getByText(LoginPage.PASSWORD_REQUIRED);
+    this.emailInvalidMessage = page.getByText(LoginPage.EMAIL_INVALID);
     this.inactiveCompanyError = page
       .getByRole('listitem')
       .filter({ hasText: "Your company's account is inactive." });
     this.errorMessage = page
       .getByRole('listitem')
       .filter({ hasText: /Invalid login attempt\.|Your company's account is inactive\./ });
+    this.invalidLoginError = page
+      .getByRole('form')
+      .getByRole('listitem')
+      .filter({ hasText: LoginPage.INVALID_LOGIN });
   }
 
   override async expectLoaded(): Promise<void> {
@@ -40,11 +71,67 @@ export class LoginPage extends BasePage {
     await expect(this.passwordInput).toBeVisible();
   }
 
-  async login(username: string, password: string): Promise<void> {
+  /**
+   * Asserts the sign-in form shown after a protected route redirected here:
+   * `LOGIN_PATH?ReturnUrl=<encoded returnPath>` (e.g. `%2FInventory%2FIndex`).
+   */
+  async expectShownFor(returnPath: string): Promise<void> {
+    const returnUrl = escapeRegExp(`ReturnUrl=${encodeURIComponent(returnPath)}`);
+    await expect(this.page).toHaveURL(
+      new RegExp(`${escapeRegExp(this.path)}\\?(.*&)?${returnUrl}(&|$)`),
+      { timeout: 30_000 },
+    );
+    await expect(this.passwordInput).toBeVisible();
+  }
+
+  /** Types the credentials without submitting (an empty string leaves the field empty). */
+  async fillCredentials(username: string, password: string): Promise<void> {
     await this.usernameInput.fill(username);
     await this.passwordInput.fill(password);
-    // Sign-in can take > 10 s on QA; the click waits for the navigation it starts.
+  }
+
+  /** Clicks Log in once. Sign-in can take > 10 s on QA; the click waits for the navigation it starts. */
+  async submit(): Promise<void> {
     await this.submitButton.click({ timeout: 30_000 });
+  }
+
+  /** Double-clicks Log in (duplicate-submission check). */
+  async submitWithDoubleClick(): Promise<void> {
+    await this.submitButton.dblclick({ timeout: 30_000 });
+  }
+
+  /** Empties both fields. */
+  async clearForm(): Promise<void> {
+    await this.usernameInput.clear();
+    await this.passwordInput.clear();
+  }
+
+  async setKeepMeLoggedIn(checked: boolean): Promise<void> {
+    await this.keepMeLoggedInCheckbox.setChecked(checked);
+  }
+
+  /** Clicks the show-password icon button (toggles the Password input type password ↔ text). */
+  async toggleShowPassword(): Promise<void> {
+    await this.showPasswordButton.click();
+  }
+
+  async openForgotPassword(): Promise<void> {
+    await this.forgotPasswordLink.click();
+  }
+
+  /** `href` of the Contact support link (never followed: third-party site). */
+  async contactSupportHref(): Promise<string> {
+    return (await this.contactSupportLink.getAttribute('href')) ?? '';
+  }
+
+  async login(
+    username: string,
+    password: string,
+    options: { keepMeLoggedIn?: boolean } = {},
+  ): Promise<void> {
+    await this.fillCredentials(username, password);
+    if (options.keepMeLoggedIn !== undefined) await this.setKeepMeLoggedIn(options.keepMeLoggedIn);
+    await this.submit();
   }
 
   /**

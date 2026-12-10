@@ -11,6 +11,7 @@ const { distribuHq, cakeAndWeddingCottage: cwc } = COMPANIES;
  * Read-only TCs use Distribu-HQ. State-changing TCs (@cascade) use Cake & Wedding Cottage (QA-safe),
  * run in the `serial-state` project (one worker, after the parallel suite), never remove the
  * SETUP-01 selection (Core Modules → Orders) and restore the original selection.
+ * 04-SU-MOD-05 stays failing while BUG-003 exists; 04-SU-MOD-06 stays failing while BUG-004 exists.
  */
 test.describe('Group 04 - Modules tab', { tag: ['@regression', '@su'] }, () => {
   test.use(useRole('super_user'));
@@ -50,7 +51,16 @@ test.describe('Group 04 - Modules tab', { tag: ['@regression', '@su'] }, () => {
 
     test(
       '04-SU-MOD-06: Module items are keyboard operable and expose their checked state',
-      { annotation: { type: 'tc', description: '04-SU-MOD-06' } },
+      {
+        annotation: [
+          { type: 'tc', description: '04-SU-MOD-06' },
+          {
+            type: 'bug',
+            description:
+              'BUG-004 — fails while the defect exists (module items not keyboard operable, no checked state)',
+          },
+        ],
+      },
       async ({ page }) => {
         // Precondition: no change is saved — the item is toggled back and the page is left unsaved.
         const { section, item: label } = SETUP_01_MODULE;
@@ -130,7 +140,17 @@ test.describe('Group 04 - Modules tab', { tag: ['@regression', '@su'] }, () => {
 
       test(
         '04-SU-MOD-05: Double-click on Save Modules saves once',
-        { tag: ['@cascade'], annotation: { type: 'tc', description: '04-SU-MOD-05' } },
+        {
+          tag: ['@cascade'],
+          annotation: [
+            { type: 'tc', description: '04-SU-MOD-05' },
+            {
+              type: 'bug',
+              description:
+                'BUG-003 — fails while the defect exists (double-click on Save Modules saves twice)',
+            },
+          ],
+        },
         async ({ page, companyListingPage, serverErrors }) => {
           // Precondition: selection unchanged.
           const detail = new CompanyDetailPage(page, cwc.id);

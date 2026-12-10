@@ -17,6 +17,11 @@ export class WelcomePage extends BasePage {
     this.loginLink = page.getByRole('link', { name: 'Login' });
   }
 
+  /** Clicks **Login** (→ `LOGIN_PATH`). */
+  async openLogin(): Promise<void> {
+    await this.loginLink.click();
+  }
+
   override async expectLoaded(): Promise<void> {
     await expect(this.heading).toBeVisible({ timeout: 30_000 });
     await expect(this.page).toHaveURL((url) => url.pathname === '/');

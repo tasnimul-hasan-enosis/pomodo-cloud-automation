@@ -1,11 +1,11 @@
 {
-  "runId": "RUN-20261210T113251",
+  "runId": "RUN-20261210T142535",
   "kind": "run",
-  "suite": "@rbac|@rtl",
+  "suite": "@home",
   "status": "failed",
-  "startedAt": "2026-12-10T11:32:52.286Z",
-  "finishedAt": "2026-12-10T11:40:55.027Z",
-  "durationSec": 481.4,
+  "startedAt": "2026-12-10T14:25:37.422Z",
+  "finishedAt": "2026-12-10T14:29:30.436Z",
+  "durationSec": 231.5,
   "counts": {
     "passed": 50,
     "failed": 1,
@@ -16,42 +16,32 @@
   },
   "failures": [
     {
-      "title": "chromium › features\\multi-retailer\\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer",
-      "file": "tests/features/multi-retailer/company-selection.spec.ts",
-      "line": 173,
+      "title": "chromium › features\\home-navigation\\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out",
+      "file": "tests/features/home-navigation/session-cookies.spec.ts",
+      "line": 57,
       "project": "chromium",
       "tags": [
         "@regression",
-        "@rtl",
+        "@home",
         "@security"
       ],
       "testCaseIds": [
-        "03-RTL-SEL-13"
+        "02-HOME-NAV-21"
       ],
       "status": "failed",
       "retries": 1,
       "flaky": false,
-      "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('table').getByRole('row').filter({ has: getByRole('cell', { name: 'Select', exact: true }) }).filter({ has: getByRole('cell', { name: 'dishq', exact: true }) })\nExpected: 0\nReceived: 1\nTimeout:  10000ms\n\nCall log:",
+      "error": "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/Account\\/Login\\?(.*&)?ReturnUrl=%2FCustomers%2FIndex(&|$)/\nReceived string:  \"https://qa.pomodocloud.com/Account/SelectRetailer\"\nTimeout: 30000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 30000ms",
       "attachments": [
         {
           "name": "screenshot",
-          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/test-failed-1.png",
+          "path": "test-results/features-home-navigation-s-4e778-not-accepted-after-sign-out-chromium-retry1/test-failed-1.png",
           "contentType": "image/png"
         },
         {
-          "name": "video",
-          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/video.webm",
-          "contentType": "video/webm"
-        },
-        {
           "name": "error-context",
-          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/error-context.md",
+          "path": "test-results/features-home-navigation-s-4e778-not-accepted-after-sign-out-chromium-retry1/error-context.md",
           "contentType": "text/markdown"
-        },
-        {
-          "name": "trace",
-          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/trace.zip",
-          "contentType": "application/zip"
         }
       ]
     }
@@ -63,10 +53,10 @@
     {
       "phase": "parallel",
       "status": "failed",
-      "startedAt": "2026-12-10T11:32:52.286Z",
-      "durationSec": 77.5,
+      "startedAt": "2026-12-10T14:25:37.422Z",
+      "durationSec": 158.6,
       "counts": {
-        "passed": 35,
+        "passed": 48,
         "failed": 1,
         "flaky": 0,
         "skipped": 0,
@@ -77,10 +67,10 @@
     {
       "phase": "serial",
       "status": "passed",
-      "startedAt": "2026-12-10T11:34:11.141Z",
-      "durationSec": 403.9,
+      "startedAt": "2026-12-10T14:28:17.487Z",
+      "durationSec": 72.9,
       "counts": {
-        "passed": 15,
+        "passed": 2,
         "failed": 0,
         "flaky": 0,
         "skipped": 0,

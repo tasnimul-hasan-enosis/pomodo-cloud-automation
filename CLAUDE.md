@@ -32,6 +32,10 @@ QA team's assistant through single-purpose skills in `.claude/skills/`. Start wi
   baselined, retire test cases instead with a `> Deprecated YYYY-MM-DD: <reason>` stub so history stays visible.
 - **HITL gates:** never overwrite existing test cases without explicit approval (write `*.proposed.md`
   first), and never move a bug to `qa/bugs/verified/` without explicit approval.
+- **Git (manual only):** never run `git add`, `git commit` or `git push` (nor anything that stages, commits or
+  pushes, e.g. `git rm`, `git mv`, `git commit --amend`). The user reviews, stages, commits and pushes all
+  changes manually; leave every change unstaged in the working tree. Read-only git commands (`status`, `diff`,
+  `log`) are fine.
 - **Bug file names:** verified bugs are `qa/bugs/verified/BUG-NNN-<module>-<slug>.md` (lower-case area code +
   2-3-word slug, e.g. `BUG-001-rtl-retailer-bypass.md`); the bug ID stays `BUG-NNN`.
 - **Self-healing:** only locators/waits/test-data may change; never weaken or delete assertions to make

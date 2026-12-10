@@ -53,15 +53,44 @@ export class InactivityWarningComponent extends BaseComponent {
   async logOut(): Promise<void> {
     await this.logOutButton.click();
   }
+
+  /**
+   * Moves the fake clock past the automatic logout (warning at 239 idle minutes, logout tick at 240)
+   * without touching the page. Requires `page.clock.install()` before the page was opened.
+   */
+  async fastForwardToAutoLogout(): Promise<void> {
+    await this.page.clock.runFor('04:00:00');
+    await this.page.clock.runFor(5_000);
+  }
 }
 
 /**
- * Connection Issue (`#health-warning-modal`). Locators are DOM-evidenced in overlays.locators.md but were
- * not yet confirmed in an accessibility snapshot (the simulated failure closed before a snapshot).
+ * Connection modal (`#health-warning-modal`), confirmed in an accessibility snapshot 2026-12-10
+ * (overlays.locators.md → "Re-verification 2026-12-10"). It opens when the global AJAX loader has been
+ * visible for 120 s and a health request fails:
+ *  - `GET /Health/Ping` fails → **Connection Problem** (SERVER_UNREACHABLE), button **Close** only;
+ *  - Ping OK but `GET /Account/SessionHealthCheck` fails → **Request Taking Too Long** (SESSION_BLOCKED),
+ *    buttons **Wait** and **Log Out**.
+ * The title heading has no accessible name (aria-hidden), so titles are located by text in the root.
  */
 export class ConnectionIssueComponent extends BaseComponent {
+  /** Loader delay before the health ping (`healthPingStartDelayMs` = 120 s) plus 5 s for the request + fade. */
+  static readonly TRIGGER_DELAY = '02:05';
+  static readonly HEALTH_PING_ROUTE = '**/Health/Ping**';
+  static readonly SESSION_HEALTH_CHECK_ROUTE = '**/Account/SessionHealthCheck**';
+  /** Never-fulfilled stand-in for a data-intensive request (intercepted, never sent). */
+  static readonly LONG_REQUEST_PATH = '/qa-auto-long-running-request';
+  static readonly LONG_REQUEST_ROUTE = '**/qa-auto-long-running-request**';
+
   readonly title: Locator;
+  readonly requestTakingTooLongTitle: Locator;
+  readonly connectionProblemTitle: Locator;
+  readonly takingLongerText: Locator;
+  readonly cannotReachServerText: Locator;
+  readonly recoveryText: Locator;
   readonly waitButton: Locator;
+  /** Same element as Wait, relabelled "Close" in the Connection Problem state. */
+  readonly closeButton: Locator;
   readonly logOutButton: Locator;
 
   constructor(page: Page) {
@@ -71,11 +100,62 @@ export class ConnectionIssueComponent extends BaseComponent {
     this.title = this.root.getByText(
       /^(Connection Issue|Connection Problem|Request Taking Too Long|Signing out\.\.\.)$/,
     );
+    this.requestTakingTooLongTitle = this.root.getByText('Request Taking Too Long', {
+      exact: true,
+    });
+    this.connectionProblemTitle = this.root.getByText('Connection Problem', { exact: true });
+    this.takingLongerText = this.root.getByText('Your request is taking longer than expected.');
+    this.cannotReachServerText = this.root.getByText(
+      'PomodoCloud cannot reach the server right now.',
+    );
+    this.recoveryText = this.root.getByText(
+      'To recover: clear PomodoCloud site cookies and sign in again.',
+    );
     this.waitButton = this.root.getByRole('button', { name: 'Wait', includeHidden: true });
+    this.closeButton = this.root.getByRole('button', { name: 'Close', includeHidden: true });
     this.logOutButton = this.root.getByRole('button', { name: 'Log Out', includeHidden: true });
+  }
+
+  /** Client-side only: `GET /Health/Ping` fails for this page (→ Connection Problem). */
+  async failHealthPing(): Promise<void> {
+    await this.page.route(ConnectionIssueComponent.HEALTH_PING_ROUTE, (route) => route.abort());
+  }
+
+  /** Client-side only: `GET /Account/SessionHealthCheck` fails for this page (→ Request Taking Too Long). */
+  async failSessionHealthCheck(): Promise<void> {
+    await this.page.route(ConnectionIssueComponent.SESSION_HEALTH_CHECK_ROUTE, (route) =>
+      route.abort(),
+    );
+  }
+
+  /**
+   * Simulates a long-running request: keeps the global loader visible (`ajaxLoaderStart()`, page script)
+   * and starts a jQuery request that never completes, then moves the fake clock past the 120 s
+   * health-ping delay. Requires `page.clock.install()` before the page was opened.
+   *
+   * The pending request is what keeps the modal open: the page hides the loader *and* the modal on
+   * `$(document).ajaxStop` (fires when no jQuery request is pending), and the health requests themselves
+   * are jQuery requests (page script, verified via MCP 2026-12-10). The request is held by `page.route`
+   * and never fulfilled, so it never reaches the server (client-side only).
+   */
+  async simulateLongRunningRequest(): Promise<void> {
+    await this.page.route(ConnectionIssueComponent.LONG_REQUEST_ROUTE, () => undefined);
+    await this.page.evaluate((url) => {
+      const w = window as unknown as {
+        ajaxLoaderStart: () => void;
+        $: { ajax: (options: { url: string; cache: boolean }) => unknown };
+      };
+      w.ajaxLoaderStart();
+      w.$.ajax({ url, cache: false });
+    }, ConnectionIssueComponent.LONG_REQUEST_PATH);
+    await this.page.clock.runFor(ConnectionIssueComponent.TRIGGER_DELAY);
   }
 
   async wait(): Promise<void> {
     await this.waitButton.click();
+  }
+
+  async close(): Promise<void> {
+    await this.closeButton.click();
   }
 }

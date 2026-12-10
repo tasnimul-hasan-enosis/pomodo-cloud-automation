@@ -1,4 +1,4 @@
-# Locators — Select a Company as the HQ tech user  (`/Account/SelectRetailer`)   · verified 2026-12-10 via Playwright MCP · role: master_retailer
+# Locators — Select a Company as the HQ tech user  (`/Account/SelectRetailer`)   · verified 2026-12-10 via Playwright MCP (re-verified ~12:10 UTC, Slice 4) · role: master_retailer
 
 Read-only for data: only **Select** (session context) and **Change Location/Company** were used; nothing was saved. The session
 was returned to **Distribu-HQ** at the end. Complements `select-a-company.locators.md` (sub_retailer_1, 2026-12-09).
@@ -34,3 +34,12 @@ shows **Current Selection** on the active row.
 - `qa/exploration/screenshots/2026-12-10-rtl-hq-select-a-company-three-rows.png` — 3 rows with Select buttons.
 - `qa/exploration/screenshots/2026-12-10-rtl-hq-selected-distribu-houston-dashboard.png` — HQ login working in Distribu-Houston
   (user menu open: Change Location/Company).
+
+## Slice 4 re-check 2026-12-10 (~12:10 UTC)
+- `master_retailer` sign-in (316 ms) → `/Account/SelectRetailer`, 3 rows `dishq` Distribu-HQ, `dismn` Distribu-Houston,
+  `diswh` Evolve, each with cell "Select"; navbar before selection: Home, Reports, Inventory, Orders (`/Orders/Index`),
+  Configuration, Support. All locators above unchanged.
+- Alt+P, then **Select** in the Distribu-HQ row → `/` "My Pomodo Dashboard"; navbar Home, Reports, Customers, Inventory,
+  **Orders** (plain link → `/Orders/Index`, title "Orders"), Configuration, Support; user menu "Tech Support Distribu-HQ" →
+  e-mail, Profile, **Change Location/Company**, Sign out. Landing pages Inventory / Customers / Configuration / Reports open
+  without an error page.

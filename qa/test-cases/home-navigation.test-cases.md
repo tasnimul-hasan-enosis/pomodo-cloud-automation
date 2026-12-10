@@ -62,23 +62,28 @@ Source: `qa/requirements/home-navigation.md`, §1. Group precondition: Browser h
 ### 01-HOME-SIN-04 - Sign in as Master Retailer lands on the dashboard
 
 > Revised 2026-12-09 per review: assert the page title **My Pomodo Dashboard** (not a heading).
+>
+> Revised 2026-12-10 per review: while at least one sub-retailer is linked to Distribu-HQ (baseline: Distribu-Houston and Evolve), `master_retailer` first lands on **Select a Company** (`/Account/SelectRetailer`) and reaches the dashboard after **Select** in the Distribu-HQ row (live 2026-12-10). Press Alt+P before **Select** (MiniProfiler, OBS-003).
 
 | Field | Value |
 | --- | --- |
 | Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
 | Environment | `BASE_URL` + `LOGIN_PATH` |
-| Precondition | No session. Read-only. |
+| Precondition | No session. Baseline: Distribu-Houston and Evolve linked to Distribu-HQ. Read-only (**Select** only sets the session company). |
 | Requirements | REQ-HOME-002 |
 | Priority | P0 |
 | Tags | @regression @smoke @home |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open `LOGIN_PATH`, enter the `master_retailer` credentials and click **Log in**. | The browser lands on `/` with the page title **My Pomodo Dashboard**. |
+| 1 | Open `LOGIN_PATH`, enter the `master_retailer` credentials and click **Log in**. | `/Account/SelectRetailer` opens with the page title **Select a Company** and a row `dishq` / **Distribu-HQ**. |
+| 2 | Click **Select** in the Distribu-HQ row. | The browser lands on `/` with the page title **My Pomodo Dashboard** and the user menu "Tech Support Distribu-HQ". |
 
-### 01-HOME-SIN-05 - Sub Retailer signs in through company selection
+### 01-HOME-SIN-05 - Sub Retailer signs in directly to the dashboard
 
 > Revised 2026-12-09 per review: **Select a Company** is the page title of `/Account/SelectRetailer`; the **Select** action of the Evolve row is covered by the QA MiniProfiler panel (OBS-003) — hide it (Alt+P) or block it before clicking.
+>
+> Revised 2026-12-10 per review: a sub-retailer user no longer goes through company selection — `sub_retailer_1` lands straight on `/` (live 2026-12-10, also seen at the 08:53 and 19:02 checks). Title changed from "Sub Retailer signs in through company selection"; the Select step was removed.
 
 | Field | Value |
 | --- | --- |
@@ -91,8 +96,8 @@ Source: `qa/requirements/home-navigation.md`, §1. Group precondition: Browser h
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open `LOGIN_PATH`, enter the `sub_retailer_1` credentials and click **Log in**. | `/Account/SelectRetailer` opens with the page title **Select a Company** and a row `diswh` / **Evolve**. |
-| 2 | Click **Select** in the Evolve row. | The browser reaches `/` with the page title **My Pomodo Dashboard** and the user menu "Tech Support Evolve". |
+| 1 | Open `LOGIN_PATH`, enter the `sub_retailer_1` credentials and click **Log in**. | The browser lands on `/` with the page title **My Pomodo Dashboard**; **Select a Company** is not shown. |
+| 2 | Read the user menu toggle in the navbar. | It shows "Tech Support Evolve". |
 
 ### 01-HOME-SIN-06 - Super User lands on System Administration
 
@@ -111,6 +116,8 @@ Source: `qa/requirements/home-navigation.md`, §1. Group precondition: Browser h
 
 ### 01-HOME-SIN-07 - Forgot password link opens the reset page
 
+> Revised 2026-12-10 per review: the reset page heading **Forgot your password?** is asserted too (live label). Never click **Email Link** (sends a real e-mail).
+
 | Field | Value |
 | --- | --- |
 | Role | Unauthenticated visitor (no role, no credentials) |
@@ -122,7 +129,7 @@ Source: `qa/requirements/home-navigation.md`, §1. Group precondition: Browser h
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open `LOGIN_PATH` and click **Forgot password?**. | The browser navigates to `/Account/ForgotPassword`. |
+| 1 | Open `LOGIN_PATH` and click **Forgot password?**. | The browser navigates to `/Account/ForgotPassword` and the heading **Forgot your password?** with the field **Email** and the button **Email Link** is shown. |
 
 ### 01-HOME-SIN-08 - Contact support link targets an external site
 
@@ -176,55 +183,63 @@ Source: `qa/requirements/home-navigation.md`, §1. Group precondition: Browser h
 
 ### 01-HOME-SIN-11 - Keep me logged in changes session lifetime
 
-> Clarification needed: Q-HOME-004 — what does **Keep me logged in** change (persistent cookie, longer inactivity limit)?
-> Manual only: needs a browser restart and waiting past the inactivity period; expected behaviour is undefined.
+> Revised 2026-12-10 per review: Q-HOME-004 partly answered by live exploration — with **Keep me logged in** checked the sign-in cookie `.AspNet.ApplicationCookie` is persistent and expires 48 h after sign-in; unchecked it is a session cookie. The TC now reads the cookie expiry with `context.cookies()` (no browser restart), so "Manual only" was removed.
+
+> Revised 2026-12-10 per review (QA decision, Q-HOME-004): assert the observed behaviour — 48 h persistent cookie when checked, session cookie when unchecked.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `LOGIN_PATH` |
-| Precondition | No session. Read-only. |
+| Precondition | Fresh browser context, no session. Read-only. |
 | Requirements | REQ-HOME-008 |
 | Priority | P3 |
 | Tags | @regression @home |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Sign in with **Keep me logged in** checked, close and reopen the browser, open `/`. | Session lifetime per Q-HOME-004 (not asserted until answered). |
-| 2 | Repeat with **Keep me logged in** unchecked. | Difference in session lifetime documented per Q-HOME-004. |
+| 1 | Sign in as `tech_user` with **Keep me logged in** unchecked; read the cookies of `BASE_URL`. | `.AspNet.ApplicationCookie` is a session cookie (no expiry). |
+| 2 | In a new context sign in with **Keep me logged in** checked; read the cookies. | `.AspNet.ApplicationCookie` has an expiry about 48 h after the sign-in time. |
 
 ### 01-HOME-SIN-12 - Inactive company user cannot sign in
 
+> Revised 2026-12-10 per review: the baseline is Distribu-Houston **active** (QA decision Q-RTL-015); `sub_retailer_2` signs in to the dashboard today. The inactive path runs only inside `@cascade` (serial-state) with a temporary deactivation and a guaranteed `try/finally` restore. Deselecting Houston in Distribu-HQ's **Sub Retailers** did not block the login (automation run 2026-12-10), so the deactivation uses Distribu-Houston's own Super User **Active** and **Enabled** toggles.
+
+> Revised 2026-12-10 per review (QA decision, Q-RTL-016 resolved): deactivate Distribu-Houston by switching off its own **Active** and **Enabled** toggles on the Super User Details tab and saving; restore both in `try/finally` (switch **Active** on before **Enabled**, which is greyed out while Active is off).
+
 | Field | Value |
 | --- | --- |
-| Role | Sub Retailer 2 — Distribu-Houston (`sub_retailer_2`, credentials from .env) |
+| Role | Sub Retailer 2 — Distribu-Houston (`sub_retailer_2`, credentials from .env); Super User (`super_user`, credentials from .env) for the Status control |
 | Environment | `BASE_URL` + `LOGIN_PATH` |
-| Precondition | Distribu-Houston is still inactive (must run before RTL test `01-RTL-ENA-01` enables it, or after its restore step). Read-only. |
+| Precondition | Distribu-Houston active (baseline). Serial-state only. Restore (always, in `finally`): switch Distribu-Houston's **Active** then **Enabled** back on and **Save**; confirm `sub_retailer_2` can sign in. |
 | Requirements | REQ-HOME-003 |
 | Priority | P2 |
-| Tags | @regression @home |
+| Tags | @regression @home @cascade |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open `LOGIN_PATH`, enter the `sub_retailer_2` credentials and click **Log in**. | The user stays on the login page. |
-| 2 | Read the message. | The message begins "Your company's account is inactive" (full text: "Your company's account is inactive. If you feel this is incorrect, please call tech support."). |
+| 1 | As `super_user`, open Distribu-Houston (`/Admin/Details/<id>`), switch off **Enabled** and **Active** and **Save**. | The company is saved as inactive. |
+| 2 | In a fresh context open `LOGIN_PATH`, enter the `sub_retailer_2` credentials and click **Log in**. | The user stays on the login page. |
+| 3 | Read the message. | The message begins "Your company's account is inactive" (full text: "Your company's account is inactive. If you feel this is incorrect, please call tech support."). |
+| 4 | Restore: switch **Active** then **Enabled** back on, **Save**, sign in as `sub_retailer_2`. | `sub_retailer_2` lands on **My Pomodo Dashboard** ("Tech Support Distribu-Houston"). |
 
 ### 01-HOME-SIN-13 - Wrong password does not sign in
 
-> Clarification needed: Q-HOME-001 — what message is shown for a wrong password? Only "not authenticated, stays on sign-in" is asserted.
+> Revised 2026-12-10 per review: Q-HOME-001 answered by live exploration — a wrong password for a real account shows **Invalid login attempt.**, the same text as an unknown e-mail; the e-mail is kept and the password cleared. No "attempts remaining" or lockout text after one attempt (Q-HOME-005 still open for DevOps). Lockout safety (QA decision Q-HOME-005, 2026-12-10): repeated invalid-login checks use an unknown e-mail; this is the only test that types a wrong password for a real account — one attempt per run, `retries: 0`, followed by a successful sign-in of the same account.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `LOGIN_PATH` |
-| Precondition | No session. Read-only. Do not repeat many times (lockout risk, Q-HOME-005). |
+| Precondition | No session. Read-only. Serial-state project, `retries: 0`; never loop (lockout risk, Q-HOME-005). |
 | Requirements | REQ-HOME-004 |
 | Priority | P1 |
-| Tags | @regression @home |
+| Tags | @regression @home @cascade |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Enter the `tech_user` e-mail in **Email Address** and `QA-wrong-Pass-1` in **Password**; click **Log in**. | The user is not authenticated and stays on the sign-in page. |
+| 1 | Enter the `tech_user` e-mail in **Email Address** and `QA-wrong-Pass-1` in **Password**; click **Log in** once. | The user is not authenticated, stays on the sign-in page and **Invalid login attempt.** is shown; **Email Address** keeps the e-mail and **Password** is empty. |
+| 2 | Enter the correct `tech_user` password and click **Log in**. | The user lands on `/` (**My Pomodo Dashboard**) — the account is not locked. |
 
 ### 01-HOME-SIN-14 - Unknown e-mail does not sign in
 
@@ -264,6 +279,8 @@ Source: `qa/requirements/home-navigation.md`, §1. Group precondition: Browser h
 
 ### 01-HOME-SIN-16 - Script payload in e-mail is not executed
 
+> Revised 2026-12-10 per review: the payload is rejected by client-side validation: **The Email field is not a valid e-mail address.** is shown and the form is not posted (live 2026-12-10).
+
 | Field | Value |
 | --- | --- |
 | Role | Unauthenticated visitor (no role, no credentials) |
@@ -275,7 +292,7 @@ Source: `qa/requirements/home-navigation.md`, §1. Group precondition: Browser h
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Enter `<script>alert(1)</script>` in **Email Address**, `QA-Pass-123` in **Password** and click **Log in**. | Not authenticated; no script/dialog executes and no unescaped payload is rendered in any message. |
+| 1 | Enter `<script>alert(1)</script>` in **Email Address**, `QA-Pass-123` in **Password** and click **Log in**. | Not authenticated; **The Email field is not a valid e-mail address.** is shown; no dialog opens and no `POST /Account/Login` is sent; the payload is not rendered as markup anywhere. |
 
 ### 01-HOME-SIN-17 - Double-click on Log in signs in once
 
@@ -294,7 +311,7 @@ Source: `qa/requirements/home-navigation.md`, §1. Group precondition: Browser h
 
 ### 01-HOME-SIN-18 - E-mail with spaces and different case
 
-> Clarification needed: Q-HOME-012 — is the e-mail trimmed and case-insensitive at sign-in?
+> Revised 2026-12-10 per review: Q-HOME-012 answered by live exploration — the e-mail lookup is case-insensitive (UPPER-CASE e-mail + correct password signs in). Leading/trailing spaces are removed by the browser (`type=email` input) before submit, so server-side trimming cannot be tested through the UI.
 
 | Field | Value |
 | --- | --- |
@@ -307,7 +324,24 @@ Source: `qa/requirements/home-navigation.md`, §1. Group precondition: Browser h
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Enter the `tech_user` e-mail with leading and trailing spaces, then with upper-case letters, with the correct password; click **Log in**. | Outcome per Q-HOME-012 (not asserted until answered). |
+| 1 | Enter the `tech_user` e-mail converted to upper case with two leading and two trailing spaces, and the correct password; click **Log in**. | The value in **Email Address** has no leading/trailing spaces and the user lands on `/` (**My Pomodo Dashboard**). |
+
+### 01-HOME-SIN-19 - Invalid e-mail format shows a validation message
+
+> Revised 2026-12-10 per review: new test case for behaviour seen in live exploration (Q-HOME-002, format part).
+
+| Field | Value |
+| --- | --- |
+| Role | Unauthenticated visitor (no role, no credentials) |
+| Environment | `BASE_URL` + `LOGIN_PATH` |
+| Precondition | No session. Read-only. |
+| Requirements | REQ-HOME-004 |
+| Priority | P2 |
+| Tags | @regression @home |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Enter `qa-not-an-email` in **Email Address** and `QA-Pass-123` in **Password**; click **Log in**. | Not authenticated; stays on `LOGIN_PATH`; **The Email field is not a valid e-mail address.** is shown and **Email Address** is marked invalid; no `POST /Account/Login` is sent. |
 
 ## Group 02 - Navbar and user menu
 
@@ -339,11 +373,13 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 
 ### 02-HOME-NAV-07 - Orders link opens the Orders list
 
+> Revised 2026-12-10 per review: `master_retailer` first chooses Distribu-HQ on **Select a Company** (sub-retailers are linked); for Distribu-HQ **Orders** is a plain navbar link (no dropdown).
+
 | Field | Value |
 | --- | --- |
 | Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
 | Environment | `BASE_URL` |
-| Precondition | Signed in. Read-only. |
+| Precondition | Signed in and **Select** clicked in the Distribu-HQ row of **Select a Company**. Read-only. |
 | Requirements | REQ-HOME-012 |
 | Priority | P1 |
 | Tags | @regression @home |
@@ -384,28 +420,30 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 
 ### 02-HOME-NAV-11 - User menu for Master Retailer
 
+> Revised 2026-12-10 per review: the user menu of the HQ tech user also contains **Change Location/Company** (`/Account/SelectRetailer`) while sub-retailers are linked; the Distribu-HQ company is chosen first on **Select a Company**.
+
 | Field | Value |
 | --- | --- |
 | Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
 | Environment | `BASE_URL` |
-| Precondition | Signed in. Read-only. |
+| Precondition | Signed in and **Select** clicked in the Distribu-HQ row of **Select a Company**. Read-only. |
 | Requirements | REQ-HOME-014 |
 | Priority | P2 |
 | Tags | @regression @home |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open the user menu. | It shows **Tech Support** with **Distribu-HQ**, the e-mail, **Profile** and **Sign out**. |
+| 1 | Open the user menu. | It shows **Tech Support** with **Distribu-HQ**, the e-mail, **Profile**, **Change Location/Company** and **Sign out**. |
 
 ### 02-HOME-NAV-12 - Profile opens My Profile
 
-> Clarification needed: Q-HOME-009 — content of **My Profile**; only title and URL are asserted.
+> Revised 2026-12-10 per review: Q-HOME-009 answered by live exploration — **My Profile** shows the heading **Personal Information**, side links **Personal Information** and **Change Password**, and read-only values **First Name**, **Last Name**, **Phone** and **Email**. Editing is not tested (shared accounts).
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` |
-| Precondition | Signed in. Read-only; do not change profile data. |
+| Precondition | Signed in. Read-only; do not change profile data or the password. |
 | Requirements | REQ-HOME-023 |
 | Priority | P3 |
 | Tags | @regression @home |
@@ -413,6 +451,7 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Open the user menu and click **Profile**. | URL is `/Manage/Index` and the page title is **My Profile**. |
+| 2 | Inspect the page. | The heading **Personal Information**, the links **Personal Information** and **Change Password** (`/Manage/ChangePassword`) and the labels **First Name** (Tech), **Last Name** (Support), **Phone** and **Email** (the signed-in e-mail, any case) are shown. |
 
 ### 02-HOME-NAV-13 - Sign out ends the session
 
@@ -435,31 +474,31 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 ### 02-HOME-NAV-14 - Protected pages are not reachable after sign out
 
 > Revised 2026-12-09 per review: `/` without a session shows the signed-out Welcome page instead of redirecting; a protected route is used for the redirect check.
-
-> Clarification needed: Q-HOME-008 — exact redirect URL and whether the server session is invalidated.
+>
+> Revised 2026-12-10 per review: Q-HOME-008 (redirect part) answered by live exploration — Sign out posts `/Account/LogOff` and deletes the sign-in cookie; browser Back re-requests the protected page and redirects to `LOGIN_PATH?ReturnUrl=…`. The server-side invalidation question moved to the new 02-HOME-NAV-21.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` |
-| Precondition | Signed in with a fresh session (not the shared stored session). |
+| Precondition | Signed in with a fresh session (not the shared stored session), on `/Inventory/Index`. |
 | Requirements | REQ-HOME-015 |
 | Priority | P0 |
 | Tags | @regression @home |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Click **Sign out**, then press the browser Back button. | Protected content is not shown (no user menu, no module data). |
+| 1 | Click **Sign out**, then press the browser Back button. | `LOGIN_PATH?ReturnUrl=%2FInventory%2FIndex` is shown (heading **Welcome back**); no user menu, no module data. |
 | 2 | Open `/` directly. | The signed-out Welcome page (**Welcome to Your Pomodo Cloud!**) is shown, not the dashboard. |
 | 3 | Open `/Inventory/Index` directly. | The user is redirected to `LOGIN_PATH` with a `ReturnUrl`. |
 
 ### 02-HOME-NAV-15 - Unauthenticated direct URL redirects to sign-in
 
-> Clarification needed: Q-HOME-010 — is the user returned to the requested URL after sign-in (`ReturnUrl`)?
+> Revised 2026-12-10 per review: Q-HOME-010 answered by live exploration — the redirect carries `ReturnUrl=<encoded path>` and after sign-in the user lands on the requested page.
 
 | Field | Value |
 | --- | --- |
-| Role | Unauthenticated visitor (no role, no credentials) |
+| Role | Unauthenticated visitor; Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) for step 3 |
 | Environment | `BASE_URL` + `/Customers/Index` and `/Configuration/Index` |
 | Precondition | No session. Read-only. |
 | Requirements | REQ-HOME-012 |
@@ -468,12 +507,13 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open `/Customers/Index` without a session. | The page is not shown; the sign-in page is displayed. |
-| 2 | Open `/Configuration/Index` without a session. | The page is not shown; the sign-in page is displayed. |
+| 1 | Open `/Customers/Index` without a session. | The page is not shown; `LOGIN_PATH?ReturnUrl=%2FCustomers%2FIndex` is displayed. |
+| 2 | Open `/Configuration/Index` without a session. | The page is not shown; `LOGIN_PATH?ReturnUrl=%2FConfiguration%2FIndex` is displayed. |
+| 3 | On that page sign in as `tech_user`. | The browser lands on `/Configuration/Index` (page title **Pomodo Configuration**). |
 
 ### 02-HOME-NAV-16 - Unknown route shows a non-working-page response
 
-> Clarification needed: Q-HOME-011 — expected content of the 404 response; only "not a normal page" is asserted.
+> Revised 2026-12-10 per review: Q-HOME-011 answered as-is by live exploration — unknown routes return HTTP 404 with the default ASP.NET page "The resource cannot be found." (no stack trace; version info shown, OBS-002). Whether a custom 404 page is wanted stays a PO decision; the TC asserts today's safe minimum.
 
 | Field | Value |
 | --- | --- |
@@ -486,11 +526,13 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open `/DoesNotExist`. | A not-found/non-working-page response is shown (no application page, no stack trace); content per Q-HOME-011. |
+| 1 | Open `/DoesNotExist`. | The response status is 404, the heading **The resource cannot be found.** is shown, no application navbar is rendered and the text "Stack Trace" does not appear. |
 
 ### 02-HOME-NAV-17 - Refresh and Back/Forward keep the session
 
 > Revised 2026-12-09 per review: Q-HOME-013 answered visually — the active navbar item is rendered bold/underlined (no aria-current); still not asserted.
+>
+> Revised 2026-12-10 per review: the active item carries the CSS class `selected-header-menu` (no `aria-current`, OBS-018) — step 2 now asserts it on module pages (Home itself is not marked).
 
 | Field | Value |
 | --- | --- |
@@ -503,8 +545,8 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | On Home press F5; then open **Inventory** and the Virtual Terminal and press F5 on each. | The same page re-renders and the session stays valid. |
-| 2 | Navigate Home → **Inventory** → **Customers**, then use Back and Forward. | Each step shows the expected page; active-item styling is not asserted (Q-HOME-013). |
+| 1 | On Home press F5; then open **Inventory** and the Virtual Terminal (**Orders** dropdown) and press F5 on each. | The same page re-renders and the session stays valid. |
+| 2 | Navigate Home → **Inventory** → **Customers**, then use Back and Forward. | Each step shows the expected page (`/Inventory/Index` "Inventory", `/` "My Pomodo Dashboard", `/Customers/Index` "My Customers"); on module pages the matching navbar link has the class `selected-header-menu`. |
 
 ### 02-HOME-NAV-18 - Navbar and sign-in operable by keyboard
 
@@ -524,20 +566,25 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 
 ### 02-HOME-NAV-19 - Navbar usable at narrow viewport
 
-> Clarification needed: Q-HOME-015 — is the mobile/tablet project in scope? Run only if confirmed.
+> Revised 2026-12-10 per review: behaviour seen in live exploration — at 768 px and 375 px the navbar collapses to the logo and the button **Toggle navigation**; the expanded menu lists every entry, the **Orders** dropdown and the user menu work, and there is no horizontal scroll. Proposed default for Q-HOME-015: run in the desktop `chromium` project with `setViewportSize` (the `mobile` project stays off).
+
+> Revised 2026-12-10 per review (QA decision, Q-HOME-015): in scope — run at 768 px and 375 px in the desktop `chromium` project.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` |
-| Precondition | Signed in. Read-only. |
+| Precondition | Signed in. Read-only. Restore the desktop viewport afterwards. |
 | Requirements | REQ-HOME-009 |
 | Priority | P3 |
 | Tags | @regression @home |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Resize the viewport to 768 px, then 375 px wide. | The navbar remains usable (collapse/menu) and all items are reachable. |
+| 1 | Resize the viewport to 768 × 1024 and open Home. | The navbar shows **Toggle navigation** instead of the entries; the page has no horizontal scroll. |
+| 2 | Click **Toggle navigation**. | Every navbar entry shown on desktop for this company and the user menu are listed and reachable. |
+| 3 | Open **Orders** and click **Virtual Terminal** (when shown). | `/VirtualTerminal/ProcessCCTransaction` opens. |
+| 4 | Resize to 375 × 812, open Home, click **Toggle navigation**, open the user menu. | **Profile** and **Sign out** are reachable (the panel may need scrolling); no horizontal scroll. |
 
 ### 02-HOME-NAV-20 - Long user or company name in the user menu
 
@@ -556,13 +603,33 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 | --- | --- | --- |
 | 1 | Open the user menu as the long-name user. | The text wraps or truncates without breaking the navbar layout. |
 
+### 02-HOME-NAV-21 - Sign-in cookie is not accepted after sign out
+
+> Revised 2026-12-10 per review: new test case — live exploration found that a pre-logout `.AspNet.ApplicationCookie` put back into the browser after **Sign out** is still accepted: `/Customers/Index` opens **Select a Company** with "An unexpected error occurred." instead of redirecting to `LOGIN_PATH` (suspected defect, OBS-017).
+
+> Revised 2026-12-10 per review (QA decision, Q-HOME-008): sign-out must invalidate the sign-in cookie on the server. Automated as a security test that is expected to fail until the defect is fixed; a bug draft is logged.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Fresh isolated context signed in as `tech_user` (not the shared stored session). Read-only. The saved cookie never leaves the test process and is never logged or attached. |
+| Requirements | REQ-HOME-015 |
+| Priority | P1 |
+| Tags | @regression @home |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Save the `.AspNet.ApplicationCookie` from the context, open the user menu and click **Sign out**. | The Welcome page is shown and the cookie is gone from the context. |
+| 2 | Add the saved cookie back to the context and open `/Customers/Index`. | The user is redirected to `LOGIN_PATH` with a `ReturnUrl`; no application page (Select a Company, module page) is served. |
+
 ## Group 03 - Home page and tiles
 
 Source: `qa/requirements/home-navigation.md`, §3. Group precondition: User is signed in and on Home `/`. Read-only.
 
 ### 03-HOME-TIL-01 - Home shows date/time heading and user name
 
-> Clarification needed: Q-HOME-014 — which timezone/locale drives the heading; only the format pattern is asserted.
+> Revised 2026-12-10 per review: Q-HOME-014 answered by live exploration — the heading shows the **company's** local time (server value `retailerTimeString`, e.g. CWC US Eastern, Evolve US Central; the browser time zone is ignored) in the moment format `dddd, MMMM Do, LTS`. The greeting (h3) first shows only the name; the "Good Morning/Afternoon/Evening/Night" prefix is added a moment later — use auto-retrying assertions.
 
 | Field | Value |
 | --- | --- |
@@ -575,7 +642,8 @@ Source: `qa/requirements/home-navigation.md`, §3. Group precondition: User is s
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open Home. | A heading with a date/time in the observed pattern (e.g. "Wednesday, December 9th, 2:08:57 AM") and the signed-in user's name are shown. Assert the pattern, never an exact string. |
+| 1 | Open Home. | A level-4 heading matches the pattern "<Weekday>, <Month> <day><st/nd/rd/th>, <h>:<mm>:<ss> <AM/PM>" (e.g. "Thursday, December 10th, 7:05:14 AM"). Assert the pattern, never an exact string. |
+| 2 | Read the level-3 heading. | It reads "Good Morning", "Good Afternoon", "Good Evening" or "Good Night" followed by the signed-in user's name (**Tech Support**). |
 
 ### 03-HOME-TIL-02 - Home date/time heading keeps updating
 
@@ -613,6 +681,43 @@ Source: `qa/requirements/home-navigation.md`, §3. Group precondition: User is s
 | 4 | Return Home and click **POS Z Reports**. | URL is `/MyHub/ZReports`. |
 | 5 | Return Home and click **User Configuration**. | URL is `/Configuration/Employees`. |
 
+### 03-HOME-TIL-08 - New Order tile is shown without being clicked
+
+> Revised 2026-12-10 per review: new test case for behaviour seen in the page script (live 2026-12-10): **New Order** (`href="#"`) sends `POST /Orders/CreateOrder` and opens `/Orders/Edit/<id>` — it creates a real order (OBS-019). Not clicked during exploration.
+
+> Revised 2026-12-10 per review (QA decision, Q-HOME-021): automation never clicks **New Order** (no clean-up for the created order); only the tile's presence is asserted. Title changed from "New Order tile creates an order and opens it".
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Signed in; the **New Order** tile is shown for the company. Read-only: never click the tile. |
+| Requirements | REQ-HOME-018 |
+| Priority | P2 |
+| Tags | @regression @home |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open Home and find the **New Order** tile. | The tile is visible (when shown for the company). Do not click it in read-only runs. |
+
+### 03-HOME-TIL-09 - Dashboard tile opens the widget dashboard
+
+> Revised 2026-12-10 per review: new test case — Q-HOME-019 mostly answered by live exploration: `/Home/Dashboard` shows the widget view (date heading, greeting and widget panels such as **Today's Sales Total**, **Today's Audit Info**, **Register Info**, **Today's Top Sellers**) instead of the Quick Links tiles. The widget set may depend on the user's **Home Widgets** settings, so only "at least one widget" is asserted.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Signed in. Read-only. |
+| Requirements | REQ-HOME-018, REQ-HOME-016 |
+| Priority | P3 |
+| Tags | @regression @home |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | On Home click the **Dashboard** tile. | URL is `/Home/Dashboard`, the page title is **My Pomodo Dashboard** and the date/time heading is shown. |
+| 2 | Wait for the widgets to load. | At least one widget heading (e.g. **Today's Sales Total**) is shown and the Quick Links tiles (**Purchase Orders**, **User Configuration**) are not shown. |
+
 ## Group 04 - Module landing pages
 
 Source: `qa/requirements/home-navigation.md`, §4. Group precondition: User is signed in. Read-only. Page contents are verified in the INV, CUS, CFG and RPT test cases.
@@ -637,28 +742,32 @@ Source: `qa/requirements/home-navigation.md`, §4. Group precondition: User is s
 
 ### 04-HOME-LND-02 - Landing pages open for Master Retailer
 
+> Revised 2026-12-10 per review: `master_retailer` first chooses Distribu-HQ on **Select a Company** (sub-retailers are linked). Titles seen live: Inventory, My Customers, Pomodo Configuration, Pomodo Reports.
+
 | Field | Value |
 | --- | --- |
 | Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
 | Environment | `BASE_URL` |
-| Precondition | Signed in. Read-only. |
+| Precondition | Signed in and **Select** clicked in the Distribu-HQ row of **Select a Company**. Read-only. |
 | Requirements | REQ-HOME-019 |
 | Priority | P2 |
 | Tags | @regression @home |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open **Inventory**, **Customers**, **Configuration** and **Reports** from the navbar. | Each opens at its route (`/Inventory/Index`, `/Customers/Index`, `/Configuration/Index`, `/MyHub/Index`) without an error page. |
+| 1 | Open **Inventory**, **Customers**, **Configuration** and **Reports** from the navbar (each when shown). | Each opens at its route (`/Inventory/Index`, `/Customers/Index`, `/Configuration/Index`, `/MyHub/Index`) without an error page. |
 
 ### 04-HOME-LND-03 - Sub Retailer direct URL to Inventory
 
 > Revised 2026-12-09 per review: Q-HOME-006 answered — SETUP-02 enables Evolve's operational modules, so each landing page must open (was: undefined; HTTP 500 observed before setup, suspected D1, not drafted as a bug).
+>
+> Revised 2026-12-10 per review: `sub_retailer_1` signs in straight to the dashboard — "company selected" was removed from the precondition. Re-verified: no HTTP 500 on any Evolve landing page.
 
 | Field | Value |
 | --- | --- |
 | Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/Index` |
-| Precondition | SETUP-02 applied (`07-SU-SET-02`). Signed in and company selected. Read-only. |
+| Precondition | SETUP-02 applied (`07-SU-SET-02`). Signed in. Read-only. |
 | Requirements | REQ-HOME-011, REQ-HOME-019 |
 | Priority | P1 |
 | Tags | @regression @home |
@@ -666,7 +775,7 @@ Source: `qa/requirements/home-navigation.md`, §4. Group precondition: User is s
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Open `/Inventory/Index` directly. | The Inventory page renders; no HTTP 500 and no stack trace is shown. |
-| 2 | Open **Customers**, **Orders**, **Configuration** and **Reports** from the navbar. | Each opens at its route (`/Customers/Index`, `/Orders/Index`, `/Configuration/Index`, `/MyHub/Index`) without an error page. |
+| 2 | Open **Customers**, **Orders**, **Configuration** and **Reports** from the navbar (each when shown). | Each opens at its route (`/Customers/Index`, `/Orders/Index`, `/Configuration/Index`, `/MyHub/Index`) without an error page. |
 
 ## Group 05 - Virtual Terminal
 
@@ -674,20 +783,25 @@ Source: `qa/requirements/home-navigation.md`, §5. Group precondition: Signed in
 
 ### 05-HOME-VTM-01 - Virtual Terminal page shows fields and buttons
 
+> Deferred 2026-12-10 (QA decision): not automated in Slice 4; the live labels and locators are recorded for a later slice.
+
+> Revised 2026-12-10 per review: the Virtual Terminal is opened from the **Orders** dropdown, and the page now starts on an invoice step: **\* Transaction Type**, **\* Dollar Amount**, **Other Charge Rate (%)** (was "Rate (%)"), **Other Charge** and **Total Amount** (display values), with the buttons **Process** and **Close**. Cardholder Name, Address (House Number only), Zip Code, Gratuity Amount, Manual, Swipe and Override Duplicate are hidden until **Process** opens the card step (not reachable read-only). REQ-HOME-020 needs a PO update.
+
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/VirtualTerminal/ProcessCCTransaction` |
-| Precondition | Signed in. Read-only; no card is processed. |
+| Precondition | Signed in. Read-only; no card is processed; never click **Process** or **Close**. |
 | Requirements | REQ-HOME-020 |
 | Priority | P2 |
 | Tags | @regression @smoke @home |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Click **Virtual Terminal** in the navbar. | The page **Pomodo Virtual Credit Card Terminal** opens. |
-| 2 | Inspect the form. | The fields **Transaction Type**, **Dollar Amount**, **Rate (%)**, **Gratuity Amount**, **Total Amount**, **Cardholder Name**, **Address** (House Number only) and **Zip Code** are visible; **Transaction Type** and **Dollar Amount** are marked with *. |
-| 3 | Inspect the buttons. | The buttons **Manual**, **Swipe**, **Process** and **Override Duplicate** are visible. Do not click them. |
+| 1 | Open the **Orders** dropdown in the navbar and click **Virtual Terminal**. | The page **Pomodo Virtual Credit Card Terminal** opens (level-3 heading and page title). |
+| 2 | Inspect the **Transaction Information** group. | The combobox **\* Transaction Type** (option **Sale**), the number fields **\* Dollar Amount** and **Other Charge Rate (%)**, and the values **Other Charge** and **Total Amount** ($0.00) are visible. |
+| 3 | Inspect the buttons. | **Process** is visible and disabled, and **Close** is visible. Do not click them. |
+| 4 | Select **Sale** in **\* Transaction Type**. | **Process** becomes enabled. Do not click it. |
 
 ## Group 06 - Session behaviour
 
@@ -777,20 +891,38 @@ Source: `qa/requirements/home-navigation.md`, §6. Group precondition: User is s
 | --- | --- | --- |
 | 1 | Sign in as `super_user` and wait for the redirect (about 6.5 s observed in discovery, under 1 s on 2026-12-09) using an extended navigation timeout. | The sign-in completes on **System Administration**; the UI shows no duplicate submission or error. |
 
-### 06-HOME-SES-06 - Connection Issue overlay offers Wait and keeps the session
+### 06-HOME-SES-06 - Request Taking Too Long overlay offers Wait and keeps the session
 
-> Clarification needed: no requirement covers the Connection Issue overlay yet (proposed new REQ in `home-navigation.analysis.md`); behaviour recorded from the page script on 2026-12-09. The modal markup was read from the DOM but not yet captured in an accessibility snapshot.
+> Revised 2026-12-10 per review: Q-HOME-017 answered by live exploration and the page script. **Wait** and **Log Out** appear in the "Request Taking Too Long" state, when `GET /Health/Ping` succeeds but `GET /Account/SessionHealthCheck` fails. Aborting `/Health/Ping` instead shows "Connection Problem" with **Close** only (new 06-HOME-SES-07). The modal was confirmed in an accessibility snapshot. Its title heading has no accessible name (`aria-hidden`), so the TC locates it by text inside `#health-warning-modal`. Title changed from "Connection Issue overlay offers Wait and keeps the session". Requirement REQ-HOME-024 added at sync (QA decision 2026-12-10).
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` |
-| Precondition | Fresh signed-in page with `page.clock` installed before navigation; `GET /Health/Ping` aborted with `page.route` (client-side only, no server change). Read-only. |
-| Requirements | REQ-HOME-021 |
+| Precondition | Fresh signed-in page with `page.clock` installed before navigation; `GET /Account/SessionHealthCheck` aborted with `page.route` (client-side only, no server change). Read-only. |
+| Requirements | REQ-HOME-021, REQ-HOME-024 |
 | Priority | P3 |
 | Tags | @regression @home |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Keep a long-running request busy (global loader visible) and advance the clock by 2 min 5 s. | The modal `#health-warning-modal` appears with a title such as **Connection Problem** / **Connection Issue** and the buttons **Wait** and **Log Out**. |
+| 1 | Keep the global loader visible (`ajaxLoaderStart()`) and advance the clock by 2 min 5 s. | `#health-warning-modal` shows **Request Taking Too Long**, "Your request is taking longer than expected." and the buttons **Wait** and **Log Out**. |
 | 2 | Click **Wait**. | The modal closes and the user stays signed in on the same page. |
+
+### 06-HOME-SES-07 - Connection Problem overlay explains recovery and closes
+
+> Revised 2026-12-10 per review: new test case for the SERVER_UNREACHABLE state seen in live exploration (Q-HOME-017).
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Fresh signed-in page with `page.clock` installed before navigation; `GET /Health/Ping` aborted with `page.route` (client-side only). Read-only. |
+| Requirements | REQ-HOME-021, REQ-HOME-024 |
+| Priority | P3 |
+| Tags | @regression @home |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Keep the global loader visible and advance the clock by 2 min 5 s. | `#health-warning-modal` shows **Connection Problem**, "PomodoCloud cannot reach the server right now." and "To recover: clear PomodoCloud site cookies and sign in again." with only the button **Close** (no **Log Out**). |
+| 2 | Click **Close**. | The modal closes; the page is unchanged. |

@@ -1,5 +1,9 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { NavbarComponent } from '../components/navbar.component';
+import {
+  ConnectionIssueComponent,
+  InactivityWarningComponent,
+} from '../components/session-overlays.component';
 import { ToastComponent } from '../components/toast.component';
 
 /**
@@ -16,6 +20,9 @@ export abstract class BasePage {
   readonly page: Page;
   readonly navbar: NavbarComponent;
   readonly toast: ToastComponent;
+  /** Global session overlays rendered into every signed-in page (overlays.locators.md). */
+  readonly inactivityWarning: InactivityWarningComponent;
+  readonly connectionModal: ConnectionIssueComponent;
 
   /** Route relative to BASE_URL, e.g. "/login". */
   abstract readonly path: string;
@@ -24,6 +31,8 @@ export abstract class BasePage {
     this.page = page;
     this.navbar = new NavbarComponent(page);
     this.toast = new ToastComponent(page);
+    this.inactivityWarning = new InactivityWarningComponent(page);
+    this.connectionModal = new ConnectionIssueComponent(page);
   }
 
   async goto(): Promise<this> {
@@ -48,6 +57,12 @@ export abstract class BasePage {
     await this.page.goto(this.path);
   }
 
+  /** Opens the route and returns the HTTP status of the final document response (0 when none). */
+  async visitForStatus(): Promise<number> {
+    const response = await this.page.goto(this.path);
+    return response?.status() ?? 0;
+  }
+
   async reload(): Promise<void> {
     await this.page.reload();
   }
@@ -55,6 +70,73 @@ export abstract class BasePage {
   /** Browser Back button. */
   async goBack(): Promise<void> {
     await this.page.goBack();
+  }
+
+  /** Browser Forward button. */
+  async goForward(): Promise<void> {
+    await this.page.goForward();
+  }
+
+  /** Presses a key on the focused element (keyboard-only flows). */
+  async pressKey(key: string): Promise<void> {
+    await this.page.keyboard.press(key);
+  }
+
+  /**
+   * Keyboard-only navigation: presses Tab until `target` has focus (at most `maxPresses` times) and
+   * returns the number of presses used, or -1 when the target was never reached. Assert the focus with
+   * `toBeFocused()` in the spec.
+   */
+  async tabUntilFocused(target: Locator, maxPresses = 40): Promise<number> {
+    for (let presses = 0; presses <= maxPresses; presses++) {
+      if (await target.evaluate((el) => el === el.ownerDocument.activeElement).catch(() => false))
+        return presses;
+      if (presses < maxPresses) await this.page.keyboard.press('Tab');
+    }
+    return -1;
+  }
+
+  /** True when the document is wider than the viewport (horizontal scroll bar). */
+  async hasHorizontalScroll(): Promise<boolean> {
+    return this.page.evaluate(
+      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
+    );
+  }
+
+  /** Types text into the focused element (keyboard-only flows). */
+  async typeText(text: string): Promise<void> {
+    await this.page.keyboard.type(text);
+  }
+
+  /** Current viewport size (null when the context has no fixed viewport). */
+  viewport(): { width: number; height: number } | null {
+    return this.page.viewportSize();
+  }
+
+  /**
+   * Resizes the viewport, e.g. to 768 × 1024 / 375 × 812 inside the desktop project (Q-HOME-015).
+   * `null` (a context without a fixed viewport) leaves it unchanged.
+   */
+  async resize(size: { width: number; height: number } | null): Promise<void> {
+    if (size) await this.page.setViewportSize(size);
+  }
+
+  /** Installs Playwright's fake clock; call before the page is opened (session timers, Q-HOME-003). */
+  async installFakeClock(): Promise<void> {
+    await this.page.clock.install();
+  }
+
+  /**
+   * ASP.NET "Server Error in '/' Application." page (yellow screen) — absent on a working page.
+   * Locator: login.locators.md → unknown route / RestrictedRoutePage.SERVER_ERROR.
+   */
+  get serverErrorPage(): Locator {
+    return this.page.getByText(/Server Error in '\/' Application/);
+  }
+
+  /** "Stack Trace" text of a detailed ASP.NET error page — must never be shown (02-HOME-NAV-16). */
+  get stackTraceText(): Locator {
+    return this.page.getByText('Stack Trace');
   }
 
   /** Override to assert a landmark that proves this page has rendered. */

@@ -11,6 +11,7 @@ export class RestrictedRoutePage extends BasePage {
   static readonly NOT_VALID_FOR_HQ = 'This option is not valid for HQ';
   /** ASP.NET yellow screen of death title (login.locators.md → unknown route). */
   static readonly SERVER_ERROR = /Server Error in '\/' Application/;
+  static readonly RESOURCE_NOT_FOUND = 'The resource cannot be found.';
 
   readonly path: string;
 
@@ -19,6 +20,8 @@ export class RestrictedRoutePage extends BasePage {
   /** Inputs of a working module page — absent when only the denial renders. */
   readonly formControls: Locator;
   readonly serverErrorText: Locator;
+  /** Default ASP.NET 404 page heading (login.locators.md → unknown route, OBS-002). */
+  readonly resourceNotFoundHeading: Locator;
 
   constructor(page: Page, path: string) {
     super(page);
@@ -36,6 +39,10 @@ export class RestrictedRoutePage extends BasePage {
       .or(page.getByRole('combobox'))
       .or(page.getByRole('spinbutton'));
     this.serverErrorText = page.getByText(RestrictedRoutePage.SERVER_ERROR);
+    this.resourceNotFoundHeading = page.getByRole('heading', {
+      name: RestrictedRoutePage.RESOURCE_NOT_FOUND,
+      level: 2,
+    });
   }
 
   /** Buttons whose name suggests an import / upload control (absent on a denied import page). */

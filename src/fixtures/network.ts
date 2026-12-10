@@ -1,4 +1,4 @@
-import type { BrowserContext, Page, Response } from '@playwright/test';
+import type { BrowserContext, Cookie, Page, Response } from '@playwright/test';
 
 /**
  * The QA build renders the StackExchange MiniProfiler panel pinned top-left on every page. It intercepts
@@ -32,4 +32,38 @@ export function trackDialogs(page: Page): string[] {
     void dialog.dismiss().catch(() => undefined);
   });
   return messages;
+}
+
+/**
+ * Counts the requests the page sends with the given method to URLs whose path matches `path`
+ * (e.g. form posts of `POST /Account/Login` for duplicate-submission / "no POST sent" checks).
+ * The returned array grows as requests are sent; only method + path are kept (no headers, no body).
+ */
+export function trackRequests(page: Page, method: string, path: string | RegExp): string[] {
+  const seen: string[] = [];
+  page.on('request', (request) => {
+    const { pathname } = new URL(request.url());
+    const matches = typeof path === 'string' ? pathname === path : path.test(pathname);
+    if (request.method() === method && matches) seen.push(`${method} ${pathname}`);
+  });
+  return seen;
+}
+
+/** ASP.NET sign-in cookie (login.locators.md → "Cookies"). */
+export const AUTH_COOKIE_NAME = '.AspNet.ApplicationCookie';
+
+/**
+ * The context's sign-in cookie, or undefined. The cookie value is a credential: keep the object in
+ * memory only — never log it, attach it or put it into an assertion message (02-HOME-NAV-21).
+ */
+export async function findAuthCookie(context: BrowserContext): Promise<Cookie | undefined> {
+  return (await context.cookies()).find((cookie) => cookie.name === AUTH_COOKIE_NAME);
+}
+
+/**
+ * Puts a previously saved sign-in cookie back into the context (security check that sign-out
+ * invalidates it, 02-HOME-NAV-21). The value is never logged.
+ */
+export async function replayCookie(context: BrowserContext, cookie: Cookie): Promise<void> {
+  await context.addCookies([cookie]);
 }
