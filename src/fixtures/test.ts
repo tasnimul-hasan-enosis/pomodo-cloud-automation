@@ -9,6 +9,15 @@ import { CompanyListingPage } from '../pages/company-listing.page';
 import { CompanyDetailPage } from '../pages/company-detail.page';
 import { AdminOptionsPage } from '../pages/admin-options.page';
 import { GlobalSettingsPage } from '../pages/global-settings.page';
+import { InventoryPage } from '../pages/inventory.page';
+import { ConfigurationPage } from '../pages/configuration.page';
+import { ReportsPage } from '../pages/reports.page';
+import { CustomersPage } from '../pages/customers.page';
+import { R2RCopyProductsPage } from '../pages/r2r-copy-products.page';
+import { AccountDetailsPage } from '../pages/account-details.page';
+import { RetailerCompanyDetailsPage } from '../pages/retailer-company-details.page';
+import { LocationQuantitiesPage } from '../pages/location-quantities.page';
+import { UsersPage } from '../pages/users.page';
 import { blockMiniProfiler, trackDialogs, trackServerErrors } from './network';
 
 /**
@@ -38,6 +47,15 @@ type PageFixtures = {
   companyDetailPage: CompanyDetailPage;
   adminOptionsPage: AdminOptionsPage;
   globalSettingsPage: GlobalSettingsPage;
+  inventoryPage: InventoryPage;
+  configurationPage: ConfigurationPage;
+  reportsPage: ReportsPage;
+  customersPage: CustomersPage;
+  r2rCopyProductsPage: R2RCopyProductsPage;
+  accountDetailsPage: AccountDetailsPage;
+  retailerCompanyDetailsPage: RetailerCompanyDetailsPage;
+  locationQuantitiesPage: LocationQuantitiesPage;
+  usersPage: UsersPage;
 };
 
 type RoleFixtures = {
@@ -95,6 +113,33 @@ export const test = base.extend<PageFixtures & RoleFixtures & DiagnosticFixtures
   },
   globalSettingsPage: async ({ page }, use) => {
     await use(new GlobalSettingsPage(page));
+  },
+  inventoryPage: async ({ page }, use) => {
+    await use(new InventoryPage(page));
+  },
+  configurationPage: async ({ page }, use) => {
+    await use(new ConfigurationPage(page));
+  },
+  reportsPage: async ({ page }, use) => {
+    await use(new ReportsPage(page));
+  },
+  customersPage: async ({ page }, use) => {
+    await use(new CustomersPage(page));
+  },
+  r2rCopyProductsPage: async ({ page }, use) => {
+    await use(new R2RCopyProductsPage(page));
+  },
+  accountDetailsPage: async ({ page }, use) => {
+    await use(new AccountDetailsPage(page));
+  },
+  retailerCompanyDetailsPage: async ({ page }, use) => {
+    await use(new RetailerCompanyDetailsPage(page));
+  },
+  locationQuantitiesPage: async ({ page }, use) => {
+    await use(new LocationQuantitiesPage(page));
+  },
+  usersPage: async ({ page }, use) => {
+    await use(new UsersPage(page));
   },
 
   serverErrors: async ({ page }, use) => {

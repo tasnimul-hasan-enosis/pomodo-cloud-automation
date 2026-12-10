@@ -1,0 +1,63 @@
+{
+  "runId": "RUN-20261210T100052",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "@rtl|@rbac",
+  "status": "failed",
+  "startedAt": "2026-12-10T10:00:53.822Z",
+  "finishedAt": "2026-12-10T10:02:45.402Z",
+  "durationSec": 111.6,
+  "counts": {
+    "passed": 37,
+    "failed": 1,
+    "flaky": 0,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\multi-retailer\\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer",
+      "file": "tests/features/multi-retailer/company-selection.spec.ts",
+      "line": 187,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rtl",
+        "@security"
+      ],
+      "testCaseIds": [
+        "03-RTL-SEL-13"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('table').getByRole('row').filter({ has: getByRole('cell', { name: 'Select', exact: true }) }).filter({ has: getByRole('cell', { name: 'dishq', exact: true }) })\nExpected: 0\nReceived: 1\nTimeout:  10000ms\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [],
+  "skippedTests": [],
+  "didNotRun": []
+}

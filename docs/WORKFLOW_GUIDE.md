@@ -161,7 +161,7 @@ Claude re-runs each failure, inspects the live page via MCP, and classifies it:
   - Drafts are *unverified* — they never go to JIRA.
 - **Finalize**: Claude re-runs the test 3× and **walks the steps verbatim in the live app** (Playwright
   MCP) as the stated role. It then sets the confidence score, checks the evidence, and **asks you to
-  approve**. Only then does it move the report to `qa/bugs/verified/BUG-007.md`, renaming the
+  approve**. Only then does it move the report to `qa/bugs/verified/BUG-007-<module>-<slug>.md` (e.g. `BUG-007-ord-total-rounding.md`), renaming the
   attachments to `BUG-007-1.png`, `BUG-007.mp4` and so on.
 - Filing: create a Bug in JIRA, paste everything **above** the `Internal tracking` marker, and attach the
   files listed under Attachment(s). The Tracking section stays in the repo.

@@ -68,6 +68,10 @@ Features are configured **per company** (QA). The test companies are Cake & Wedd
 1. The same user may be signed in from several browsers at once; earlier sessions stay valid (verified for super_user).
 2. An **Inactivity Warning** dialog ("You will be logged out in 1 minute due to inactivity…", **Resume** / **Log Out**)
    and a **Connection Issue** dialog (**Wait** / **Log Out**) exist in the layout.
+3. **QA decision 2026-12-10:** **Sign out** lands on the **Welcome** page (`/`, heading "Welcome to Your Pomodo Cloud!"
+   with a **Login** link top-right), not directly on the login page; Back must not reveal a protected page.
+4. **Test data (QA decision 2026-12-10):** POS login is not needed for `non_tech_user` (Cake & Wedding Cottage); its
+   **Enable POS Login** is switched off so the POS PIN validation does not block saving the user.
 
 ## 7. Open questions
 

@@ -9,7 +9,10 @@ import type { BrowserContext, Page, Response } from '@playwright/test';
 export const MINI_PROFILER_PATTERN = '**/mini-profiler-resources/**';
 
 export async function blockMiniProfiler(context: BrowserContext): Promise<void> {
-  await context.route(MINI_PROFILER_PATTERN, (route) => route.abort());
+  // A page-level route added/removed at the same moment (CompanyDetailPage.saveDetails) can make
+  // Playwright report "Route is already handled!" for this fire-and-forget block; that request is gone
+  // either way, so the rejection is ignored (seen in 01-RTL-ENA-01 verify-run 2026-12-10).
+  await context.route(MINI_PROFILER_PATTERN, (route) => route.abort().catch(() => undefined));
 }
 
 /** Collects every response with HTTP status >= 500 seen by the page (for "no server error" checks). */

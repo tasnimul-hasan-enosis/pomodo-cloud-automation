@@ -28,6 +28,8 @@ QA team's assistant through single-purpose skills in `.claude/skills/`. Start wi
   (tags stay in the `tag` option; ESLint enforces the prefix in `tests/features` and `tests/setup`). IDs are never renumbered or reused.
 - **HITL gates:** never overwrite existing test cases without explicit approval (write `*.proposed.md`
   first), and never move a bug to `qa/bugs/verified/` without explicit approval.
+- **Bug file names:** verified bugs are `qa/bugs/verified/BUG-NNN-<module>-<slug>.md` (lower-case area code +
+  2-3-word slug, e.g. `BUG-001-rtl-retailer-bypass.md`); the bug ID stays `BUG-NNN`.
 - **Self-healing:** only locators/waits/test-data may change; never weaken or delete assertions to make
   a test pass.
 - **Templates are the contract:** always use `templates/*.template.md` formats; teams may edit them.

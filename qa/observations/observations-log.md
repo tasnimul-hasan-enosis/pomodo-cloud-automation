@@ -286,3 +286,45 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 **Suggestion:** Return a grid-specific DTO (name, username, number, flags, last activity) with no identity-store fields.
 
 ---
+
+### OBS-014: User role toggles cannot be reached with the keyboard
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-10 |
+| Page / URL | /Configuration/Employees → user dialog → Cloud User Roles/Permissions |
+| Category | Accessibility |
+| Impact | Medium |
+| Role | tech_user |
+| Related REQ / TC | REQ-RBAC-014, REQ-RBAC-015, REQ-RBAC-016, 04-RBAC-USR-05, 05-RBAC-CAS-02 |
+| Status | New |
+| Evidence | `qa/exploration/screenshots/2026-12-10-rbac-cwc-user-roles-permissions-tab.png`, `qa/exploration/cwc-users-permissions.locators.md` |
+
+**What we observed:** The User Roles, Menu Roles and Specific Roles items, and the Enable Web Login and Active toggles, are `<a class="btn …">` elements with no href. They have no role, are not focusable (Tab moves from the tab list straight to the Special Permissions buttons), and show their on/off state only through a CSS class (`toggle-active`). The Special Permissions items in the same dialog are real buttons and are focusable.
+
+**Why it matters:** A keyboard or screen-reader user cannot grant or remove roles, and assistive technology cannot read whether a role is on. Automation also has to fall back to CSS plus a class check.
+
+**Suggestion:** Render the toggles as `<button aria-pressed>` (or checkboxes) like the Special Permissions items. This is the same pattern as D9 in the Super User Modules tab and extends OBS-011.
+
+---
+
+### OBS-015: User dialog and two Users filters have no accessible name
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-10 |
+| Page / URL | /Configuration/Employees |
+| Category | Accessibility |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-RBAC-012, 04-RBAC-USR-01, 04-RBAC-USR-06 |
+| Status | New |
+| Evidence | `qa/exploration/cwc-users-permissions.locators.md` |
+
+**What we observed:** The user dialog has no aria-label or aria-labelledby (its "User Details: …" heading is not linked to it). On the filter bar, the POS Login Enabled and Active comboboxes have no accessible name, and the Web Login Enabled combobox is named "Web Login Enabled POS Login Enabled Active", because all three labels point to it.
+
+**Why it matters:** Screen readers announce unnamed controls, or the wrong name. Automation must scope through the visible label text, not use `getByLabel`.
+
+**Suggestion:** Give each `<label for>` a unique target id, and add `aria-labelledby` from the modal to its heading. Related: OBS-006 (Bootstrap modals have no accessible name) and OBS-011 (toggle buttons do not expose their state).
+
+---

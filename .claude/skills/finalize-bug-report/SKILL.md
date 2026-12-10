@@ -70,11 +70,13 @@ Format rules: header comment of `templates/bug-report.template.md`.
       *Approve as verified / Edit first (tell me what) / Reject (not a bug) / Keep as draft*.
       Right after the answer run `node scripts/progress.mjs step bug-report "<answer> — <ID>"`.
    9. **Approve** → three resumable steps (never rename or delete files by hand):
-      1. `node scripts/qa-files.mjs promote-bug prepare <BUG-DRAFT-ID> --by "<QA name>"` picks the next
+      1. Choose the file-name suffix `<module>-<slug>`: `<module>` = lower-case area code of the linked
+         TC/REQ (e.g. `rtl`, `rbac`, `su`), `<slug>` = 2-3 lower-case words naming the defect (e.g.
+         `retailer-bypass`). Run `node scripts/qa-files.mjs promote-bug prepare <BUG-DRAFT-ID> --by "<QA name>" --name <module>-<slug>`; it picks the next
          `BUG-<NNN>` and copies the attachments to `qa/bugs/attachments/BUG-<NNN>/` with renamed files. It
          rewrites the draft in place (IDs and paths, `Verification status: Verified by …`, plus a
          `Promoted from:` line).
-      2. Read the rewritten draft and write it unchanged to `qa/bugs/verified/BUG-<NNN>.md` with the
+      2. Read the rewritten draft and write it unchanged to `qa/bugs/verified/BUG-<NNN>-<module>-<slug>.md` (path printed by prepare) with the
          Write tool (Claude Code will prompt for permission on this folder; that second gate is expected).
       3. `node scripts/qa-files.mjs promote-bug finish <BUG-DRAFT-ID>` deletes the draft and the old
          attachments folder only after it finds the verified report.

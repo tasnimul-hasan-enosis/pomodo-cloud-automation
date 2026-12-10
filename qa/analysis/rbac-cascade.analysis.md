@@ -21,6 +21,8 @@ Save), so the first level of the cascade is testable in serial `@cascade` tests.
 Evolve are safe for stateful tests with restore. After the setup prerequisites SETUP-01 (Orders for CWC) and SETUP-02
 (operational modules for Evolve) the expected navbar baseline changes (REQ-RBAC-002, -004, -005).
 
+
+**QA decision 2026-12-10 (Slice 3 review):** `05-RBAC-CAS-*` may temporarily modify the `non_tech_user` roles at Cake & Wedding Cottage only inside the `@cascade` (`serial-state`) phase, restoring the baseline (**User Roles** = **Manager** only, no Menu/Specific Roles) in a guaranteed `try/finally` / `afterEach` cleanup verified by `04-RBAC-USR-13`.
 ## 2. Requirements Inventory
 Priority: P0 = release-blocking smoke, P1 = core flow, P2 = secondary, P3 = low. Company scope: CWC = Cake & Wedding Cottage
 (`tech_user`, `non_tech_user`), Distribu-HQ (`master_retailer`), Evolve (`sub_retailer_1`).
@@ -102,7 +104,7 @@ Scenarios that change state are marked **[stateful]** and need a restore step (s
 | SC-RBAC-034 | REQ-RBAC-014, REQ-RBAC-015, REQ-RBAC-016 | **[stateful, blocked]** Select combinations: only Admin; Admin + all Menu Roles removed; Cashier + Price Change. | Effect on menus documented; no assertion until Q-RBAC-003 and Q-RBAC-011 answered. |
 | SC-RBAC-035 | REQ-RBAC-012 | Users grid with the filters Active (Yes/No), Web Login Enabled, POS Login Enabled, Roles combined; Reset. | Result is the intersection; Reset clears filters. |
 | SC-RBAC-036 | REQ-RBAC-007, REQ-RBAC-009 | As `tech_user`, open each of the 6 Tech Control links and R2R Copy Products (open only, no submit). | Each page renders its own controls and never "This option is not valid for current user." (positive counterpart of SC-RBAC-019..021). |
-| SC-RBAC-037 | REQ-RBAC-010 | (implicit C4) Sign out from a retailer user; press browser Back. | Protected page not revealed; redirect to login. |
+| SC-RBAC-037 | REQ-RBAC-010 | (implicit C4) Sign out from a retailer user; press browser Back. | Sign out lands on the **Welcome** page (`/`, **Login** link top-right; QA decision 2026-12-10); Back does not reveal the protected page. |
 | SC-RBAC-038 | REQ-RBAC-022 | (implicit C8) Change a permission as tech_user in tab 1; in tab 2 as the same tech_user keep using the app. | No logout; no data corruption; recorded. |
 | SC-RBAC-039 | REQ-RBAC-023 | (implicit F5) Inactivity Warning dialog: keyboard focus, Esc, Tab trap. | Dialog traps focus; buttons keyboard operable; Esc behaviour recorded. |
 | SC-RBAC-040 | REQ-RBAC-019 | (implicit A10) Change a field in the user dialog and press Esc/click outside. | Unsaved-change behaviour recorded (silent discard or warning). |

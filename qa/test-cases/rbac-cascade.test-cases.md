@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/rbac-cascade.analysis.md` · Last synced with live app: 2026-12-09 (discovery) · Owner: QA
+Source analysis: `qa/analysis/rbac-cascade.analysis.md` · Last synced with live app: 2026-12-10 (Stage 3 exploration, applied by QA review 2026-12-10) · Owner: QA
 
 ## Group 01 - Visibility matrix by role and company
 
@@ -271,6 +271,8 @@ Source: `qa/requirements/rbac-cascade.md`, §3.4, §5.1-§5.3. Group preconditio
 
 ### 03-RBAC-DEN-07 - Sign out then Back does not reveal a protected page
 
+> Revised 2026-12-10 per review (QA decision): **Sign out** lands on the **Welcome** page with a **Login** link top-right (was: the login page).
+
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
@@ -282,8 +284,8 @@ Source: `qa/requirements/rbac-cascade.md`, §3.4, §5.1-§5.3. Group preconditio
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Use the user menu **Sign out**. | The login page is shown. |
-| 2 | Press the browser Back button. | The protected page is not revealed; the login page is shown. |
+| 1 | Use the user menu **Sign out**. | The signed-out **Welcome** page is shown at `/` (heading "Welcome to Your Pomodo Cloud!", **Login** link top-right). |
+| 2 | Press the browser Back button. | The protected page is not revealed; a signed-out page (Welcome or login) is shown and no company data is displayed. |
 
 ### 03-RBAC-DEN-08 - Sub-Retailer 1 opens routes missing from its navbar
 
@@ -381,6 +383,8 @@ Source: `qa/requirements/rbac-cascade.md`, §4.1-§4.4. Group precondition: Cake
 
 ### 04-RBAC-USR-01 - Users page shows filters, buttons and grid columns
 
+> Revised 2026-12-10 per review: Stage 3 — CWC has **no Roles filter** (it exists only in the Super User Users tab); the last grid column is **Last Activity Time(Web)** (was: Roles filter listed, "Last Activity Time"); the allotted-users counter was added.
+
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
@@ -392,10 +396,12 @@ Source: `qa/requirements/rbac-cascade.md`, §4.1-§4.4. Group precondition: Cake
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open **Configuration** > **Users**. | Filters **First Name**, **Last Name**, **User Name**, **User Number**, **Web Login Enabled**, **POS Login Enabled**, **Active**, **Roles** and buttons **Add User**, **Search**, **Reset** are present. |
-| 2 | Read the grid header and rows. | Columns **Last Name**, **First Name**, **User Name**, **User Number**, **Active**, **Web Login Enabled**, **POS Login Enabled**, **Last Activity Time** are shown; the company users are listed and the signed-in Tech User is not among them. |
+| 1 | Open **Configuration** > **Users**. | Heading **Users**; **Add User** with "Number of Allotted Users: <n>"; filters **First Name**, **Last Name**, **User Name**, **User Number**, **Web Login Enabled** (default Both), **POS Login Enabled** (default Both), **Active** (default Active) and buttons **Search**, **Reset** are present; there is no **Roles** filter. |
+| 2 | Read the grid header and rows. | Columns **Last Name**, **First Name**, **User Name**, **User Number**, **Active**, **Web Login Enabled**, **POS Login Enabled**, **Last Activity Time(Web)** are shown; the company users are listed ("Showing 1 - 7 of 7" on 2026-12-10) and the signed-in Tech User is not among them. |
 
 ### 04-RBAC-USR-02 - Combined user filters return the intersection and Reset clears them
+
+> Revised 2026-12-10 per review: the **Roles** filter does not exist at CWC; step 1 uses the three status filters only.
 
 | Field | Value |
 | --- | --- |
@@ -408,7 +414,7 @@ Source: `qa/requirements/rbac-cascade.md`, §4.1-§4.4. Group precondition: Cake
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Set **Active**, **Web Login Enabled**, **POS Login Enabled** and **Roles** filters and click **Search**. | Only users matching all filters are listed. |
+| 1 | Set **Active** = Active, **Web Login Enabled** = Yes and **POS Login Enabled** = Yes and click **Search**. | Only users matching all three filters are listed (on 2026-12-10: the two users with Web Login Enabled = Yes). |
 | 2 | Click **Reset**. | The filters are cleared. |
 
 ### 04-RBAC-USR-03 - User search with no match shows an empty grid
@@ -443,6 +449,8 @@ Source: `qa/requirements/rbac-cascade.md`, §4.1-§4.4. Group precondition: Cake
 
 ### 04-RBAC-USR-05 - User record shows roles, permissions and logon settings
 
+> Revised 2026-12-10 per review: Stage 3 at CWC — Special Permissions → Orders has three items; **Allow Changing Customer Payment Term on Cloud Order** is not offered at CWC (Distribu-HQ shows it, so the list is company-dependent). Exact group names and the Specific Roles inclusion hints were added.
+
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
@@ -454,11 +462,11 @@ Source: `qa/requirements/rbac-cascade.md`, §4.1-§4.4. Group precondition: Cake
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open a user record and read **User Roles**. | **Admin**, **Manager**, **Associate Manager**, **Sales Rep**, **Shipping Rep**, **Cashier**, **Purchasing** are present. |
+| 1 | Open a user record (heading "User Details: <username>"), open the **Cloud User Roles/Permissions** tab and read **User Roles**. | **Admin**, **Manager**, **Associate Manager**, **Sales Rep**, **Shipping Rep**, **Cashier**, **Purchasing** are present. |
 | 2 | Read **Menu Roles**. | **Customers**, **Products**, **Reporting**, **Purchase Order** are present. |
-| 3 | Read **Specific Roles**. | **Accounting**, **Price Change**, **Price Check**, **AR**, **Edit Physical Inventory**, **Commit Physical Inventory**, **Cloud Credit Cards**, **Cloud Credit Card Transaction Report**, **Edit Time Clock**, **Print Bar Code** are present. |
-| 4 | Read **Special Permissions**. | Orders: **Only Show My Orders**, **Allow Manual Discount On Order**, **Allow Changing Customer Price Level on Cloud Order**, **Allow Changing Customer Payment Term on Cloud Order**; Customers: **Allow Editing Account Numbers for Existing Customers**; Purchase Orders: **Allow Purchase Order Imports**; Inventory: **Allow Kit Price/Cost Changes**, **Allow User to Edit Other User's Line-Item on Transfer**. |
-| 5 | Read the logon section. | **Pomodo Cloud Logon** with **Username**, **Cloud Password** and **Enable Web Login**, and an **Active** setting are present. |
+| 3 | Read **Specific Roles**. | **Accounting**, **Price Change**, **Price Check**, **AR**, **Edit Physical Inventory**, **Commit Physical Inventory**, **Cloud Credit Cards**, **Cloud Credit Card Transaction Report**, **Edit Time Clock**, **Print Bar Code** are present, each with its hint (e.g. Accounting "Requires the Reports role.", Price Change "Included in Admin, Manager, Associate Manager, Products"). |
+| 4 | Read **Special Permissions**. | The note "Users must have at least one role in order to use special permissions." and the groups Orders: **Only Show My Orders**, **Allow Manual Discount On Order**, **Allow Changing Customer Price Level on Cloud Order**; Customers: **Allow Editing Account Numbers for Existing Customers**; Purchase Orders: **Allow Purchase Order Imports**; Inventory: **Allow Kit Price/Cost Changes**, **Allow User to Edit Other User's Line-Item on Transfer**. |
+| 5 | Open the **Details** tab and read the logon section. | Group **Pomodo Cloud Logon** with **Username**, **Cloud Password** ("- Managed by User") and the **Enable Web Login** toggle; group **Cloud and POS** with the **Active** toggle. |
 
 ### 04-RBAC-USR-06 - User dialog shows its four tabs
 
@@ -583,9 +591,31 @@ Source: `qa/requirements/rbac-cascade.md`, §4.1-§4.4. Group precondition: Cake
 | 2 | Try to sign in as the Non-Tech User (fresh context). | Sign-in is refused. |
 | 3 | Restore **Enable Web Login** (and **Active** if changed) and sign in again. | Sign-in succeeds. |
 
+### 04-RBAC-USR-13 - Non-Tech User permission baseline matches the recorded state
+
+> Revised 2026-12-10 per review: new TC — Stage 3 recorded the `non_tech_user` baseline; cascade TCs (Group 05) restore to it and use this TC as the restore check.
+>
+> Revised 2026-12-10 per review (QA decision): POS login is not needed — **Enable POS Login** is switched off on `non_tech_user` (one-time test-data change) so the POS PIN validation ("The point of sale PIN must contain only digits and be 4 digits in length.") no longer blocks saving; the baseline now includes it (read on the **POS User Options** tab, step 3).
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/Employees` |
+| Precondition | Signed in as Tech User. Read-only: open the `non_tech_user` record, close it with **Cancel**. |
+| Requirements | REQ-RBAC-014, REQ-RBAC-015, REQ-RBAC-016, REQ-RBAC-017, REQ-RBAC-018 |
+| Priority | P1 |
+| Tags | @regression @rbac |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Click the Non-Tech User's row (Cathy C, User Number 5) and read the **Details** tab. | **Enable Web Login** on and **Active** on; Home Page **Show Quick Links on home page** on, **Show Dashboard on home page** off. |
+| 2 | Open **Cloud User Roles/Permissions**. | **User Roles**: only **Manager** selected; **Menu Roles**: none selected; **Specific Roles**: none selected; **Special Permissions**: only **Allow User to Edit Other User's Line-Item on Transfer** selected. |
+| 3 | Open the **POS User Options** tab and read **POS Logon Details**. | **Enable POS Login** is off. |
+| 4 | Click **Cancel**. | The dialog closes; nothing is saved. |
+
 ## Group 05 - Permission cascade
 
-Source: `qa/requirements/rbac-cascade.md`, §1.1-§1.3, §4.5, §7. Group precondition: All TCs change shared permission or module state and run serially in `serial-state`. QA 2026-12-09: Cake & Wedding Cottage is the QA-safe company (Q-RBAC-012) and Super User module toggles control visibility (Q-RBAC-004). Permission TCs change the `non_tech_user` record and restore it; module TCs never remove **Orders** (SETUP-01).
+Source: `qa/requirements/rbac-cascade.md`, §1.1-§1.3, §4.5, §7. Group precondition: All TCs change shared permission or module state and run serially in `serial-state`. QA 2026-12-09: Cake & Wedding Cottage is the QA-safe company (Q-RBAC-012) and Super User module toggles control visibility (Q-RBAC-004). Permission TCs change the `non_tech_user` record and restore it; module TCs never remove **Orders** (SETUP-01). **QA decision 2026-12-10:** `05-RBAC-CAS-*` may temporarily change the `non_tech_user` roles at Cake & Wedding Cottage only inside the `@cascade` (`serial-state`) phase; every such TC restores the baseline (**User Roles** = **Manager** only, no Menu or Specific Roles) in a guaranteed `try/finally` / `afterEach` cleanup and verifies it with `04-RBAC-USR-13`.
 
 ### 05-RBAC-CAS-01 - Super User disables a module and company users lose it
 
@@ -613,78 +643,86 @@ Source: `qa/requirements/rbac-cascade.md`, §1.1-§1.3, §4.5, §7. Group precon
 > Clarification needed: Q-RBAC-003 — role-to-menu mapping is unknown.
 >
 > Revised 2026-12-09 per review: Q-RBAC-012 answered — the `non_tech_user` record in Cake & Wedding Cottage (QA-safe) is used with a verified restore.
+>
+> Revised 2026-12-10 per review: Stage 3 — the `non_tech_user` baseline has **no Menu Roles** (User Roles = **Manager** only, `04-RBAC-USR-13`), so there is nothing to remove, and **Manager** would keep the modules visible anyway (Specific Roles hints: "Included in Admin, Manager, …"). The TC now sets up a Menu-Role-only user first (was: "remove one Menu Roles entry"). Toggles are `<a>` elements without role; see `qa/exploration/cwc-users-permissions.locators.md`.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) then Non-Tech User — Cake & Wedding Cottage (`non_tech_user`, credentials from .env) |
 | Environment | `BASE_URL` |
-| Precondition | The `non_tech_user` record with original roles recorded. Restore: re-grant the removed role and verify. |
+| Precondition | `04-RBAC-USR-13` passes (baseline: **Manager** only, no Menu Roles). Setup: deselect **Manager**, select **Menu Roles** → **Customers** and **Reporting**, **Save**; as the user confirm **Customers** and **Reports** are in the navbar. Restore: select **Manager** only (no Menu Roles), **Save**, and re-run `04-RBAC-USR-13`. |
 | Requirements | REQ-RBAC-021, REQ-RBAC-015 |
 | Priority | P1 |
 | Tags | @regression @rbac @cascade |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | As Tech User remove one **Menu Roles** entry from the user and click **Save**. | The change is saved. |
-| 2 | As that user (fresh page) read the navbar and open a route of the removed role directly. | The related menu entries are hidden and the direct URL is denied. |
-| 3 | Restore the role and verify. | The original menu is shown again. |
+| 1 | As Tech User open the user, **Cloud User Roles/Permissions** tab, deselect **Menu Roles** → **Customers** and click **Save**. | The change is saved (reopening the user shows **Customers** off, **Reporting** on). |
+| 2 | As that user (fresh page) read the navbar and open `/Customers/Index` directly. | **Customers** is hidden and the direct URL is denied; **Reports** is still shown. |
+| 3 | Restore the baseline and verify. | `04-RBAC-USR-13` passes and the original navbar is shown again. |
 
 ### 05-RBAC-CAS-03 - Removing all Menu Roles of a user
 
 > Clarification needed: Q-RBAC-003 — the expected state with no visible modules is undefined.
+>
+> Revised 2026-12-10 per review: the baseline already has no Menu Roles (`04-RBAC-USR-13`); the boundary case is now "no roles at all", reached by deselecting the only User Role **Manager** (was: "remove all Menu Roles"). The dialog notes "Users must have at least one role in order to use special permissions."
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) then Non-Tech User — Cake & Wedding Cottage (`non_tech_user`, credentials from .env) |
 | Environment | `BASE_URL` |
-| Precondition | The `non_tech_user` record (CWC, QA-safe) with original roles recorded. Restore: add all roles back and verify. |
+| Precondition | `04-RBAC-USR-13` passes. Restore: select **Manager** only, **Save**, and re-run `04-RBAC-USR-13`. |
 | Requirements | REQ-RBAC-021 |
 | Priority | P2 |
 | Tags | @regression @rbac @cascade |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Remove all **Menu Roles** and save. | The change is saved. |
-| 2 | As the user open the app. | The resulting menu and Home are recorded. |
-| 3 | Restore all roles. | The original menu is shown. |
+| 1 | Deselect **User Roles** → **Manager** (no User, Menu or Specific Role remains) and click **Save**. | The save outcome is recorded (saved, or a validation message). |
+| 2 | As the user open the app. | The resulting menu and Home are recorded; the Special Permission **Allow User to Edit Other User's Line-Item on Transfer** has no effect without a role. |
+| 3 | Restore the baseline. | `04-RBAC-USR-13` passes and the original menu is shown. |
 
 ### 05-RBAC-CAS-04 - Permission change takes effect for a signed-in user
 
 > Clarification needed: Q-RBAC-001 — timing of the effect is unknown.
+>
+> Revised 2026-12-10 per review: same setup as `05-RBAC-CAS-02` (baseline has no Menu Roles to remove).
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) then Non-Tech User — Cake & Wedding Cottage (`non_tech_user`, credentials from .env) |
 | Environment | `BASE_URL` |
-| Precondition | The Non-Tech User (CWC, QA-safe) is signed in. Restore: re-grant the removed permission. |
+| Precondition | Setup as in `05-RBAC-CAS-02` (**Menu Roles** → **Customers** and **Reporting** only); the Non-Tech User is signed in. Restore: select **Manager** only, **Save**, and re-run `04-RBAC-USR-13`. |
 | Requirements | REQ-RBAC-021 |
 | Priority | P2 |
 | Tags | @regression @rbac @cascade |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | While the user is signed in, remove a **Menu Roles** entry as Tech User. | The change is saved. |
-| 2 | In the user session reload, navigate, then sign in again. | The point where the change takes effect is recorded. |
+| 1 | While the user is signed in, deselect **Menu Roles** → **Customers** as Tech User and click **Save**. | The change is saved. |
+| 2 | In the user session reload, navigate, then sign in again. | The point where **Customers** disappears is recorded. |
 
 ### 05-RBAC-CAS-05 - User, Menu and Specific Role combinations
 
-> Clarification needed: Q-RBAC-003 — role-to-menu mapping unknown.
+> Clarification needed: Q-RBAC-003 — role-to-menu mapping unknown beyond the hints the dialog shows.
 >
 > Clarification needed: Q-RBAC-011 — effect and combination of User Roles unknown.
+>
+> Revised 2026-12-10 per review: the Specific Roles hints shown in the dialog are recorded as the documented part of the mapping; restore is the `04-RBAC-USR-13` baseline (was: "original roles").
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) then Non-Tech User — Cake & Wedding Cottage (`non_tech_user`, credentials from .env) |
 | Environment | `BASE_URL` |
-| Precondition | The `non_tech_user` record (CWC, QA-safe) with original roles recorded. Restore: set the original roles and verify. |
+| Precondition | `04-RBAC-USR-13` passes. Restore: select **Manager** only, **Save**, and re-run `04-RBAC-USR-13`. |
 | Requirements | REQ-RBAC-014, REQ-RBAC-015, REQ-RBAC-016 |
 | Priority | P3 |
 | Tags | @regression @rbac @cascade |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Select only **Admin**; then **Admin** with all **Menu Roles** removed; then **Cashier** with **Price Change**; check the menu after each. | The menu effect is documented per combination. |
-| 2 | Restore the original roles. | The original menu is shown. |
+| 1 | Select only **Admin**; then **Admin** with all **Menu Roles** off; then **Cashier** with **Price Change**; check the menu after each. | The menu effect is documented per combination and compared with the hints (Price Change "Included in Admin, Manager, Associate Manager, Products"; Price Check "Included in Admin, Manager, Associate Manager, Products, Purchasing, Sales Rep, Price Change"; Cloud Credit Cards "Included in Admin, Manager, Associate Manager (Enables Order Credit Cards and/or Virtual Terminal)"). |
+| 2 | Restore the baseline. | `04-RBAC-USR-13` passes and the original menu is shown. |
 
 ### 05-RBAC-CAS-06 - Permission change in a second tab does not corrupt the first session
 

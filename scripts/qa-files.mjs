@@ -12,12 +12,14 @@
  *       Delete a qa/test-cases/*.proposed.md proposal, or a qa/bugs/drafts/BUG-DRAFT-NNN.md draft
  *       (add --with-attachments to also delete qa/bugs/attachments/BUG-DRAFT-NNN/).
  *
- *   node scripts/qa-files.mjs promote-bug prepare <BUG-DRAFT-NNN> --by "<QA name>"
+ *   node scripts/qa-files.mjs promote-bug prepare <BUG-DRAFT-NNN> --by "<QA name>" --name <module>-<slug>
  *       Step 1 of promoting an APPROVED draft. Picks the next BUG-NNN (or reuses the one chosen by
  *       an earlier, interrupted attempt), copies the attachments to qa/bugs/attachments/BUG-NNN/
  *       with renamed files, and rewrites the draft in place: IDs/paths → BUG-NNN, Verification
  *       status → Verified, plus a "Promoted from" Tracking line.
- *       The skill then writes qa/bugs/verified/BUG-NNN.md with the Write tool (Claude Code asks
+ *       --name is the searchable suffix of the verified file: lower-case <module>-<2-3-word-slug>, e.g.
+ *       `rtl-retailer-bypass` → qa/bugs/verified/BUG-001-rtl-retailer-bypass.md (module = the TC/REQ area code).
+ *       The skill then writes qa/bugs/verified/BUG-NNN-<module>-<slug>.md with the Write tool (Claude Code asks
  *       the QA engineer for permission — that second gate is intentional).
  *
  *   node scripts/qa-files.mjs promote-bug finish <BUG-DRAFT-NNN>
@@ -89,7 +91,7 @@ function nextBugId() {
   const used = fs.existsSync(VERIFIED)
     ? fs
         .readdirSync(VERIFIED)
-        .map((f) => f.match(/^BUG-(\d+)\.md$/)?.[1])
+        .map((f) => f.match(/^BUG-(\d+)(?:-[a-z0-9-]+)?\.md$/)?.[1])
         .filter(Boolean)
         .map(Number)
     : [];
@@ -103,10 +105,14 @@ function nextBugId() {
   return `BUG-${String(Math.max(0, ...used, ...attachUsed) + 1).padStart(3, '0')}`;
 }
 
-function promotePrepare(draftId, by) {
+const NAME_RE = /^[a-z0-9]{2,8}(?:-[a-z0-9]+){2,3}$/;
+
+function promotePrepare(draftId, by, name) {
   if (!/^BUG-DRAFT-\d{3,}$/.test(draftId || ''))
-    die('usage: promote-bug prepare BUG-DRAFT-NNN --by "<QA name>"');
+    die('usage: promote-bug prepare BUG-DRAFT-NNN --by "<QA name>" --name <module>-<slug>');
   if (!by) die('--by "<QA name>" is required (who approved the bug)');
+  if (!NAME_RE.test(name || ''))
+    die('--name <module>-<2-3-word-slug> is required, lower-case, e.g. rtl-retailer-bypass');
   const draftFile = path.join(DRAFTS, `${draftId}.md`);
   if (!fs.existsSync(draftFile)) die(`${rel(draftFile)} not found`);
   let text = fs.readFileSync(draftFile, 'utf8');
@@ -142,7 +148,7 @@ function promotePrepare(draftId, by) {
   console.log(`[qa-files] prepared ${draftId} → ${bugId}`);
   console.log(`  attachments: ${rel(newDir)}/`);
   console.log(
-    `  NEXT: write qa/bugs/verified/${bugId}.md with the exact content of ${rel(draftFile)},`,
+    `  NEXT: write qa/bugs/verified/${bugId}-${name}.md with the exact content of ${rel(draftFile)},`,
   );
   console.log(`        then run: node scripts/qa-files.mjs promote-bug finish ${draftId}`);
 }
@@ -181,7 +187,7 @@ switch (cmd) {
     discard(args[0], args.includes('--with-attachments'));
     break;
   case 'promote-bug':
-    if (args[0] === 'prepare') promotePrepare(args[1], flag('--by'));
+    if (args[0] === 'prepare') promotePrepare(args[1], flag('--by'), flag('--name'));
     else if (args[0] === 'finish') promoteFinish(args[1]);
     else die('usage: promote-bug <prepare|finish> BUG-DRAFT-NNN');
     break;

@@ -1,0 +1,163 @@
+import { test, expect, useRole } from '../../../src/fixtures/test';
+import { getRole } from '../../../src/config/roles';
+import { AccountDetailsPage } from '../../../src/pages/account-details.page';
+import { LocationQuantitiesPage } from '../../../src/pages/location-quantities.page';
+import { R2RCopyProductsPage } from '../../../src/pages/r2r-copy-products.page';
+import { restoreHoustonBaseline } from './houston-state';
+import { COMPANIES, DIS_CODE, HQ_SELECTABLE_CODES, techSupportLabel } from './multi-retailer.data';
+
+const { distribuHq, distribuHouston, evolve, cakeAndWeddingCottage: cwc } = COMPANIES;
+const PRODUCT_SECTION = 'Product & Inventory Control';
+const R2R_LINK = 'R2R Copy Products';
+
+/**
+ * qa/test-cases/multi-retailer.test-cases.md — Group 04 - Master Retailer data scope.
+ * Signed in as Master Retailer with Distribu-HQ selected (saved session); read-only, no copy is run.
+ * Not automated (callout "Clarification needed"): 04-RTL-MST-07 (Q-RTL-012).
+ * 04-RTL-MST-04 runs in `@cascade` (serial-state) after the activation TCs; the Distribu-Houston
+ * baseline (selected in Distribu-HQ's Sub Retailers) is re-asserted in a guaranteed afterEach.
+ */
+test.describe('Group 04 - Master Retailer data scope', { tag: ['@regression', '@rtl'] }, () => {
+  test.use(useRole('master_retailer'));
+
+  test(
+    '04-RTL-MST-01: Your Pomodo Account Details lists Distribu-HQ and its linked Sub-Retailers',
+    { tag: ['@smoke'], annotation: { type: 'tc', description: '04-RTL-MST-01' } },
+    async ({ accountDetailsPage }) => {
+      await accountDetailsPage.goto();
+      expect(await accountDetailsPage.grid.headerNames()).toEqual([...AccountDetailsPage.COLUMNS]);
+      expect(await accountDetailsPage.companyCodes()).toEqual([
+        distribuHouston.code,
+        distribuHq.code,
+        evolve.code,
+      ]);
+      await accountDetailsPage.grid.expectRange(1, 3, 3);
+    },
+  );
+
+  test(
+    '04-RTL-MST-02: Account Details search returns only companies in the Distribu-HQ hierarchy',
+    { annotation: { type: 'tc', description: '04-RTL-MST-02' } },
+    async ({ accountDetailsPage }) => {
+      await accountDetailsPage.goto();
+
+      // Company Code `dis` → the three linked companies.
+      await accountDetailsPage.search({ companyCode: DIS_CODE });
+      expect((await accountDetailsPage.companyCodes()).sort()).toEqual(
+        [...HQ_SELECTABLE_CODES].sort(),
+      );
+
+      // Company Name `Evolve` → Evolve only.
+      await accountDetailsPage.search({ companyName: evolve.name });
+      expect(await accountDetailsPage.companyNames()).toEqual([evolve.name]);
+
+      // Company Name `Houston` → Distribu-Houston only.
+      await accountDetailsPage.search({ companyName: 'Houston' });
+      expect(await accountDetailsPage.companyNames()).toEqual([distribuHouston.name]);
+    },
+  );
+
+  test(
+    '04-RTL-MST-03: Location Quantities shows quantity columns per linked company',
+    { annotation: { type: 'tc', description: '04-RTL-MST-03' } },
+    async ({ locationQuantitiesPage }) => {
+      await locationQuantitiesPage.goto();
+      expect(await locationQuantitiesPage.grid.headerNames()).toEqual([
+        ...LocationQuantitiesPage.BASE_COLUMNS,
+        ...LocationQuantitiesPage.quantityColumns(distribuHouston.name),
+        ...LocationQuantitiesPage.quantityColumns(evolve.name),
+        ...LocationQuantitiesPage.quantityColumns(distribuHq.name),
+      ]);
+    },
+  );
+
+  test.describe('Distribu-Houston enabled (serial-state)', () => {
+    test.afterEach(async ({ asRole }) => {
+      await restoreHoustonBaseline(await asRole('super_user'));
+    });
+
+    test(
+      '04-RTL-MST-04: Location Quantities with Distribu-Houston enabled',
+      { tag: ['@cascade'], annotation: { type: 'tc', description: '04-RTL-MST-04' } },
+      async ({ asRole, locationQuantitiesPage }) => {
+        // Precondition: Distribu-Houston active and selected in Distribu-HQ's Sub Retailers (baseline).
+        await restoreHoustonBaseline(await asRole('super_user'));
+
+        // Step 1: the three Distribu-Houston quantity columns are shown.
+        await locationQuantitiesPage.goto();
+        const headers = await locationQuantitiesPage.grid.headerNames();
+        expect(headers).toEqual(
+          expect.arrayContaining([...LocationQuantitiesPage.quantityColumns(distribuHouston.name)]),
+        );
+      },
+    );
+  });
+
+  test(
+    '04-RTL-MST-05: Master Retailer user menu offers Change Location/Company',
+    { annotation: { type: 'tc', description: '04-RTL-MST-05' } },
+    async ({ page, homePage, inventoryPage, selectCompanyPage }) => {
+      const { username } = getRole('master_retailer');
+      const { navbar } = homePage;
+      const expectUserMenu = async (where: string): Promise<void> => {
+        await navbar.userMenu.open();
+        await expect(navbar.userMenu.label(techSupportLabel(distribuHq.name)), where).toBeVisible();
+        await expect(navbar.userMenu.emailLink(username), where).toBeVisible();
+        await expect(navbar.userMenu.profileLink, where).toBeVisible();
+        await expect(navbar.userMenu.changeCompanyLink, where).toBeVisible();
+        await expect(navbar.userMenu.signOutLink, where).toBeVisible();
+        await expect(navbar.switchers(), where).toHaveCount(0);
+      };
+
+      // Step 1: Home, Inventory > Products and Orders.
+      await homePage.goto();
+      await expectUserMenu('Home');
+
+      await navbar.goTo('Inventory');
+      await inventoryPage.expectLoaded();
+      await inventoryPage.sidebarLink('Products').click();
+      await expect(page).toHaveURL(/\/Inventory\/Products/);
+      await expectUserMenu('Inventory > Products');
+
+      await navbar.goTo('Orders');
+      await expect(page).toHaveURL(/\/Orders\/Index/);
+      await expectUserMenu('Orders');
+
+      // Step 2: Change Location/Company → Select a Company with the three linked companies.
+      await navbar.userMenu.changeCompanyLink.click();
+      await selectCompanyPage.expectLoaded();
+      expect(await selectCompanyPage.companyCodes()).toEqual([...HQ_SELECTABLE_CODES]);
+
+      // Keep the shared session on its precondition (Distribu-HQ selected).
+      await selectCompanyPage.selectCompany(distribuHq.code);
+      await homePage.expectLoaded();
+    },
+  );
+
+  test(
+    '04-RTL-MST-06: R2R Copy Products page offers Select Retailer to Copy From',
+    { annotation: { type: 'tc', description: '04-RTL-MST-06' } },
+    async ({ configurationPage, r2rCopyProductsPage, asRole }) => {
+      const expectR2RPage = async (r2r: R2RCopyProductsPage): Promise<void> => {
+        await r2r.expectLoaded();
+        for (const tab of R2RCopyProductsPage.TABS) await expect(r2r.tab(tab), tab).toBeVisible();
+        await expect(r2r.selectRetailerLabel).toBeVisible();
+        await expect(r2r.retailerSelect).toBeVisible();
+      };
+
+      // Step 1: Master Retailer → Configuration > R2R Copy Products (opened only, no copy).
+      await configurationPage.goto();
+      await configurationPage.openLink(PRODUCT_SECTION, R2R_LINK);
+      await expectR2RPage(r2rCopyProductsPage);
+      await expect(
+        r2rCopyProductsPage.navbar.userMenu.label(techSupportLabel(distribuHq.name)),
+      ).toBeVisible();
+
+      // Step 2: CWC Tech User → same page, scoped to Cake & Wedding Cottage.
+      const techR2R = new R2RCopyProductsPage(await asRole('tech_user'));
+      await techR2R.goto();
+      await expectR2RPage(techR2R);
+      await expect(techR2R.navbar.userMenu.label(techSupportLabel(cwc.name))).toBeVisible();
+    },
+  );
+});

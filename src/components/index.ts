@@ -9,3 +9,6 @@ export { ModulesTabComponent } from './modules-tab.component';
 export { InactivityWarningComponent, ConnectionIssueComponent } from './session-overlays.component';
 export { FormComponent } from './form.component';
 export { ToastComponent } from './toast.component';
+export { SidebarMenuComponent } from './sidebar-menu.component';
+export { SubRetailersComponent } from './sub-retailers.component';
+export { UserDialogComponent } from './user-dialog.component';

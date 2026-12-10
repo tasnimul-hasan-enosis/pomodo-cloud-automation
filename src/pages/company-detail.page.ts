@@ -1,5 +1,6 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page, type Response, type Route } from '@playwright/test';
 import { ModulesTabComponent } from '../components/modules-tab.component';
+import { SubRetailersComponent } from '../components/sub-retailers.component';
 import { BasePage } from './base.page';
 
 /**
@@ -24,6 +25,7 @@ export class CompanyDetailPage extends BasePage {
   ] as const;
 
   readonly path: string;
+  readonly companyId?: number | string;
 
   readonly tablist: Locator;
   readonly tabs: Locator;
@@ -42,11 +44,15 @@ export class CompanyDetailPage extends BasePage {
   readonly infoButton: Locator;
   readonly companyImageHeading: Locator;
   readonly chooseFileButton: Locator;
+  // Details tab — Sub Retailers (HQ only) and the Save action below it
+  readonly subRetailers: SubRetailersComponent;
+  readonly detailsSaveButton: Locator;
   // Modules tab
   readonly modules: ModulesTabComponent;
 
   constructor(page: Page, companyId?: number | string) {
     super(page);
+    this.companyId = companyId;
     this.path = `/Admin/Details/${companyId ?? ''}`;
     this.tablist = page.getByRole('tablist');
     this.tabs = this.tablist.getByRole('tab');
@@ -71,6 +77,10 @@ export class CompanyDetailPage extends BasePage {
       name: 'Company Image (Displayed only on receipts)',
     });
     this.chooseFileButton = page.getByRole('button', { name: 'Choose File' });
+    this.subRetailers = new SubRetailersComponent(page);
+    // Not a button role: <a class="btn" data-bind="click: SaveChanges"> without href
+    // (su-hq-sub-retailers.locators.md). Exact text excludes "Save & Continue".
+    this.detailsSaveButton = this.activePanel.getByText('Save', { exact: true });
     this.modules = new ModulesTabComponent(page);
   }
 
@@ -79,6 +89,147 @@ export class CompanyDetailPage extends BasePage {
     await expect(this.tablist).toBeVisible({ timeout: 30_000 });
     // Company data loads behind the global AJAX loader, which intercepts tab clicks until it hides.
     await this.waitForIdle();
+  }
+
+  /**
+   * Opens the company and waits until its Details data is applied: the Sub Retailers toggles are set
+   * only after `POST /Admin/RetailerData/<id>` and both `POST /Admin/RetailerListByType` calls (master and
+   * sub list) have finished (`$.when(getData, getMaster, getSub)`, retailer-module-pages.locators.md).
+   * Reading the toggles earlier returns a false `toggle-inactive`. Requires a company id.
+   */
+  async openWithSubRetailers(): Promise<SubRetailersComponent> {
+    await this.openWithCompanyData();
+    await expect(this.subRetailers.heading).toBeVisible();
+    return this.subRetailers;
+  }
+
+  /**
+   * Opens the company and waits for its data (`RetailerData`) and both retailer lists; afterwards the
+   * Status buttons and Sub Retailers toggles show the saved state. Requires a company id.
+   */
+  async openWithCompanyData(): Promise<void> {
+    if (this.companyId === undefined) throw new Error('openWithCompanyData() needs a company id');
+    const dataPath = `/Admin/RetailerData/${this.companyId}`;
+    const isPost = (response: Response, pathname: string): boolean =>
+      response.request().method() === 'POST' && new URL(response.url()).pathname === pathname;
+    // Web-first wait on the real responses (registered before the navigation starts) instead of polling
+    // an event counter: resolves as soon as RetailerData and both RetailerListByType calls answered.
+    let lists = 0;
+    const dataLoaded = this.page.waitForResponse((r) => isPost(r, dataPath), { timeout: 30_000 });
+    const listsLoaded = this.page.waitForResponse(
+      (r) => {
+        if (isPost(r, '/Admin/RetailerListByType')) lists += 1;
+        return lists >= 2;
+      },
+      { timeout: 30_000 },
+    );
+    await Promise.all([dataLoaded, listsLoaded, this.goto()]);
+    await this.waitForIdle();
+  }
+
+  /**
+   * Details tab → **Status** → **Enabled** and **Active** (Q-RTL-016 activation control). Idempotently
+   * brings both buttons to `on`: clicks only the differing ones, saves once, reopens the company and
+   * verifies the class after the data reload. Returns true when something was saved. Requires a company
+   * id. Locators: qa/exploration/distribu-houston-status.locators.md.
+   */
+  async setStatusOn(on: boolean): Promise<boolean> {
+    await this.openWithCompanyData();
+    // "Enabled" is disabled while "Active" is off (`enable: RetailerEnabledButtonEnabled`, verified via
+    // MCP 2026-12-10): switch on Active → Enabled, switch off Enabled → Active.
+    const buttons = on
+      ? [this.activeButton, this.enabledButton]
+      : [this.enabledButton, this.activeButton];
+    const differing: Locator[] = [];
+    for (const button of buttons) {
+      if (((await this.statusState(button)) === 'toggle-active') !== on) differing.push(button);
+    }
+    if (differing.length === 0) return false;
+    for (const button of differing) {
+      await expect(button).toBeEnabled();
+      await button.click();
+      await this.expectStatus(button, on);
+    }
+    await this.saveDetails();
+    await this.openWithCompanyData();
+    for (const button of buttons) await this.expectStatus(button, on);
+    return true;
+  }
+
+  async expectStatus(button: Locator, on: boolean): Promise<void> {
+    await expect(button).toHaveClass(on ? /\btoggle-active\b/ : /\btoggle-inactive\b/);
+  }
+
+  /** True when both Status buttons (Enabled, Active) are on — read after `openWithCompanyData()`. */
+  async isStatusOn(): Promise<boolean> {
+    return (
+      (await this.statusState(this.enabledButton)) === 'toggle-active' &&
+      (await this.statusState(this.activeButton)) === 'toggle-active'
+    );
+  }
+
+  /**
+   * Details tab **Save** → `POST /Admin/SaveRetailer` (success toast "Account successfully updated")
+   * → redirect to the Company Listing (`goBackToList`). Fails when the save response is not a success.
+   */
+  async saveDetails(): Promise<void> {
+    // SaveRetailer is followed by a redirect to /Admin/Index, after which the browser drops the
+    // response body. The request is passed through a route so the JSON is read before the redirect.
+    const isSave = (url: URL): boolean => url.pathname === '/Admin/SaveRetailer';
+    let status = 0;
+    let body: { Success?: boolean; Message?: string } | undefined;
+    const passThrough = async (route: Route): Promise<void> => {
+      const response = await route.fetch();
+      body = (await response.json().catch(() => undefined)) as typeof body;
+      status = response.status();
+      await route.fulfill({ response });
+    };
+    await this.page.route(isSave, passThrough);
+    try {
+      await this.detailsSaveButton.click();
+      await expect.poll(() => status, { timeout: 30_000 }).not.toBe(0);
+    } finally {
+      await this.page.unroute(isSave, passThrough);
+    }
+    expect(status, 'POST /Admin/SaveRetailer status').toBeLessThan(400);
+    expect(body?.Success, `SaveRetailer: ${body?.Message ?? ''}`).toBe(true);
+    await expect(this.page).toHaveURL(/\/Admin\/Index/, { timeout: 30_000 });
+  }
+
+  /**
+   * Idempotently brings one Sub Retailers toggle of this HQ to the wanted state: saves only when it
+   * differs, then reopens the company and verifies the class after the data reload.
+   * Returns true when something was saved.
+   */
+  async setSubRetailerSelected(name: string, selected: boolean): Promise<boolean> {
+    return this.setSubRetailersSelected({ [name]: selected });
+  }
+
+  /**
+   * Same as `setSubRetailerSelected` for several Sub Retailers toggles with one Save
+   * (e.g. `{ 'Distribu-Houston': false, Evolve: false }`). Returns true when something was saved.
+   */
+  async setSubRetailersSelected(wanted: Readonly<Record<string, boolean>>): Promise<boolean> {
+    const subRetailers = await this.openWithSubRetailers();
+    const entries = Object.entries(wanted);
+    let changed = false;
+    for (const [name, selected] of entries) {
+      if ((await subRetailers.isSelected(name)) === selected) continue;
+      await subRetailers.toggle(name);
+      await subRetailers.expectSelected(name, selected);
+      changed = true;
+    }
+    if (!changed) return false;
+    await this.saveDetails();
+    await this.openWithSubRetailers();
+    for (const [name, selected] of entries) await subRetailers.expectSelected(name, selected);
+    return true;
+  }
+
+  /** Class-based state of a Details-tab Status button ("Enabled" / "Active"). */
+  async statusState(button: Locator): Promise<'toggle-active' | 'toggle-inactive'> {
+    const classes = (await button.getAttribute('class')) ?? '';
+    return /\btoggle-active\b/.test(classes) ? 'toggle-active' : 'toggle-inactive';
   }
 
   /** Company name heading (an empty h2 precedes it on every SU page, so always pass the name). */

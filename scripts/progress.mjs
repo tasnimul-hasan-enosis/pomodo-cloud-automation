@@ -72,9 +72,27 @@ function save(state) {
   fs.mkdirSync(DIR, { recursive: true });
   state.updatedAt = new Date().toISOString();
   state.events = state.events.slice(-MAX_EVENTS);
+  const json = JSON.stringify(state, null, 2);
   const tmp = `${FILE}.${process.pid}.tmp`;
-  fs.writeFileSync(tmp, JSON.stringify(state, null, 2));
-  fs.renameSync(tmp, FILE); // atomic replace so readers never see half a file
+  fs.writeFileSync(tmp, json);
+  try {
+    // Atomic replace so readers never see half a file. On Windows the rename fails with
+    // EPERM/EBUSY/EACCES while another process (e.g. the dashboard) has the file open, so retry
+    // briefly, then fall back to a direct write. The tmp file is always removed.
+    for (let attempt = 0; ; attempt++) {
+      try {
+        fs.renameSync(tmp, FILE);
+        return;
+      } catch (err) {
+        if (!['EPERM', 'EBUSY', 'EACCES'].includes(err.code)) throw err;
+        if (attempt >= 5) break;
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, 50 * (attempt + 1));
+      }
+    }
+    fs.writeFileSync(FILE, json);
+  } finally {
+    fs.rmSync(tmp, { force: true });
+  }
 }
 
 const STATUS_FOR = {

@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { escapeRegExp } from '../pages/base.page';
 import { BaseComponent } from './base.component';
 
 /**
@@ -10,6 +11,8 @@ export class UserMenuComponent extends BaseComponent {
   readonly toggle: Locator;
   readonly profileLink: Locator;
   readonly signOutLink: Locator;
+  /** Company switcher for HQ users (hq-select-a-company.locators.md) → `/Account/SelectRetailer`. */
+  readonly changeCompanyLink: Locator;
 
   /** @param navbar the navbar root the menu lives in */
   constructor(page: Page, navbar: Locator) {
@@ -17,6 +20,18 @@ export class UserMenuComponent extends BaseComponent {
     this.toggle = navbar.getByRole('link', { name: /^User Image / });
     this.profileLink = navbar.getByRole('link', { name: 'Profile' });
     this.signOutLink = navbar.getByRole('link', { name: 'Sign out' });
+    this.changeCompanyLink = navbar.getByRole('link', { name: 'Change Location/Company' });
+  }
+
+  /** Signed-in e-mail link; the app shows the stored casing, so match case-insensitively. */
+  emailLink(username: string): Locator {
+    return this.root.getByRole('link', { name: new RegExp(`^${escapeRegExp(username)}$`, 'i') });
+  }
+
+  /** Opens the menu and clicks Change Location/Company. */
+  async changeCompany(): Promise<void> {
+    await this.open();
+    await this.changeCompanyLink.click();
   }
 
   /** Visible label text of the toggle, e.g. "Super User PomodoTech". */

@@ -57,7 +57,7 @@ spec  ──uses──►  Page object  ──composes──►  Components
 | Page class / file | `PascalCase` + `Page` / `kebab-case.page.ts` | `CheckoutPage` / `checkout.page.ts` |
 | Component | `PascalCase` + `Component` / `kebab-case.component.ts` | `DatePickerComponent` |
 | Spec | `tests/features/<feature>/<flow>.spec.ts` | `tests/features/cart/add-to-cart.spec.ts` |
-| Requirement / Test case / Bug | `REQ-AREA-NNN` / `NN-AREA-SUB-NN` / `BUG-NNN` | `REQ-ADM-004` / `01-ADM-MOD-01` |
+| Requirement / Test case / Bug | `REQ-AREA-NNN` / `NN-AREA-SUB-NN` / `BUG-NNN` (file `BUG-NNN-<module>-<slug>.md`) | `REQ-ADM-004` / `01-ADM-MOD-01` / `BUG-001-rtl-retailer-bypass.md` |
 | Test-case file | `qa/test-cases/<doc-kebab>.test-cases.md` (one per requirement document) | `admin-portal-srs.test-cases.md` |
 | Tags | `@smoke`, `@regression`, `@<feature>`, `@mobile` | `@checkout` |
 

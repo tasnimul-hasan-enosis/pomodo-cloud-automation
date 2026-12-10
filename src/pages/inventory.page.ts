@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { glyphName } from '../components/sidebar-menu.component';
 import { BasePage } from './base.page';
 
 /**
@@ -14,6 +15,14 @@ export class InventoryPage extends BasePage {
   constructor(page: Page) {
     super(page);
     this.heading = page.getByRole('heading', { name: 'Inventory', exact: true, level: 3 });
+  }
+
+  /**
+   * Sub-module link of the Inventory sidebar (plain links, names end with a glyph), e.g. "Products",
+   * "Location Quantities" (retailer-module-pages.locators.md → "Inventory sidebar").
+   */
+  sidebarLink(name: string): Locator {
+    return this.page.getByRole('link', { name: glyphName(name) });
   }
 
   override async expectLoaded(): Promise<void> {

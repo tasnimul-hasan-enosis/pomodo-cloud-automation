@@ -1,0 +1,210 @@
+{
+  "runId": "RUN-20261210T074841",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "@rtl|@rbac",
+  "status": "failed",
+  "startedAt": "2026-12-10T07:48:42.536Z",
+  "finishedAt": "2026-12-10T07:50:39.031Z",
+  "durationSec": 116.5,
+  "counts": {
+    "passed": 33,
+    "failed": 5,
+    "flaky": 0,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\multi-retailer\\company-selection.spec.ts › Group 03 - Company selection after login › Signed out at start › 03-RTL-SEL-03: Navbar on Select a Company shows only Home and Support",
+      "file": "tests/features/multi-retailer/company-selection.spec.ts",
+      "line": 75,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rtl"
+      ],
+      "testCaseIds": [
+        "03-RTL-SEL-03"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/Account\\/SelectRetailer/\nReceived string:  \"https://qa.pomodocloud.com/\"\nTimeout: 10000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-multi-retailer-co-d1bc1-shows-only-Home-and-Support-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-multi-retailer-co-d1bc1-shows-only-Home-and-Support-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-multi-retailer-co-d1bc1-shows-only-Home-and-Support-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-multi-retailer-co-d1bc1-shows-only-Home-and-Support-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\multi-retailer\\company-selection.spec.ts › Group 03 - Company selection after login › Signed out at start › 03-RTL-SEL-01: Sub-Retailer sees the Select a Company grid after login",
+      "file": "tests/features/multi-retailer/company-selection.spec.ts",
+      "line": 42,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rtl",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "03-RTL-SEL-01"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/Account\\/SelectRetailer/\nReceived string:  \"https://qa.pomodocloud.com/\"\nTimeout: 10000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-multi-retailer-co-14b4d--a-Company-grid-after-login-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-multi-retailer-co-14b4d--a-Company-grid-after-login-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-multi-retailer-co-14b4d--a-Company-grid-after-login-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-multi-retailer-co-14b4d--a-Company-grid-after-login-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\multi-retailer\\company-selection.spec.ts › Group 03 - Company selection after login › Signed out at start › 03-RTL-SEL-02: Choosing Select opens the dashboard for the company",
+      "file": "tests/features/multi-retailer/company-selection.spec.ts",
+      "line": 59,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rtl",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "03-RTL-SEL-02"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/Account\\/SelectRetailer/\nReceived string:  \"https://qa.pomodocloud.com/\"\nTimeout: 10000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-multi-retailer-co-a7f0b-e-dashboard-for-the-company-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-multi-retailer-co-a7f0b-e-dashboard-for-the-company-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-multi-retailer-co-a7f0b-e-dashboard-for-the-company-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-multi-retailer-co-a7f0b-e-dashboard-for-the-company-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\multi-retailer\\company-selection.spec.ts › Group 03 - Company selection after login › Own fresh session › 03-RTL-SEL-08: Select a Company is shown on every login (no switcher)",
+      "file": "tests/features/multi-retailer/company-selection.spec.ts",
+      "line": 205,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rtl"
+      ],
+      "testCaseIds": [
+        "03-RTL-SEL-08"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/Account\\/SelectRetailer/\nReceived string:  \"https://qa.pomodocloud.com/\"\nTimeout: 10000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-multi-retailer-co-7e0d6-on-every-login-no-switcher--chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-multi-retailer-co-7e0d6-on-every-login-no-switcher--chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-multi-retailer-co-7e0d6-on-every-login-no-switcher--chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\rbac\\direct-url-access.spec.ts › Group 03 - Direct URL denial and access › Own fresh session › 03-RBAC-DEN-07: Sign out then Back does not reveal a protected page",
+      "file": "tests/features/rbac/direct-url-access.spec.ts",
+      "line": 75,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rbac"
+      ],
+      "testCaseIds": [
+        "03-RBAC-DEN-07"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/Account\\/Login/\nReceived string:  \"https://qa.pomodocloud.com/\"\nTimeout: 10000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-rbac-direct-url-a-12a91-not-reveal-a-protected-page-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-rbac-direct-url-a-12a91-not-reveal-a-protected-page-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-rbac-direct-url-a-12a91-not-reveal-a-protected-page-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [],
+  "skippedTests": [],
+  "didNotRun": []
+}

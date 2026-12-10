@@ -26,7 +26,7 @@ Company ids (live): Cake & Wedding Cottage **191** (Single), Distribu-HQ **282**
 | Status: Active | getByRole('button', { name: 'Active', exact: true }) | button " Active" | toggle button |
 | Status: Info | getByRole('button', { name: 'Info' }) | button " Info" | help |
 | Company Image | getByRole('heading', { name: 'Company Image (Displayed only on receipts)' }) + getByRole('button', { name: 'Choose File' }) | heading + button "Choose File"; "Change" / "Remove" are generics | |
-| Sub Retailers (HQ only) | getByRole('heading', { name: 'Sub Retailers', level: 4 }) | heading "Sub Retailers" + 122 toggle items | on Distribu-HQ **none** is selected, not even Evolve / Distribu-Houston (see drift) |
+| Sub Retailers (HQ only) | getByRole('heading', { name: 'Sub Retailers', level: 4 }) | heading "Sub Retailers" + 122 toggle items | on Distribu-HQ **none** is selected, not even Evolve / Distribu-Houston (see drift). **2026-12-10:** Distribu-Houston + Evolve selected; this is the QA-confirmed enabling control (Q-RTL-014) — item locators in `su-hq-sub-retailers.locators.md` |
 
 ## Modules tab
 

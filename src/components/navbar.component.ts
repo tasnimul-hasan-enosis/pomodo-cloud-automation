@@ -47,6 +47,11 @@ export class NavbarComponent extends BaseComponent {
     await this.link(name).click();
   }
 
+  /** Select / list controls inside the navbar (a company switcher would be one); none exist today. */
+  switchers(): Locator {
+    return this.root.getByRole('combobox').or(this.root.getByRole('listbox'));
+  }
+
   /** Opens the user/account menu. */
   async openUserMenu(): Promise<void> {
     await this.userMenu.open();

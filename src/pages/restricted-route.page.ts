@@ -1,0 +1,54 @@
+import { expect, type Locator, type Page } from '@playwright/test';
+import { BasePage } from './base.page';
+
+/**
+ * Any retailer route opened by typing its URL, to check the in-page denial the app renders instead of
+ * the module (e.g. `/Configuration/TechUserOptions` for a non-tech user, `/Inventory/PriceCheck` for HQ).
+ * Locators: qa/exploration/retailer-module-pages.locators.md → "Denied routes".
+ */
+export class RestrictedRoutePage extends BasePage {
+  static readonly NOT_VALID_FOR_USER = 'This option is not valid for current user.';
+  static readonly NOT_VALID_FOR_HQ = 'This option is not valid for HQ';
+  /** ASP.NET yellow screen of death title (login.locators.md → unknown route). */
+  static readonly SERVER_ERROR = /Server Error in '\/' Application/;
+
+  readonly path: string;
+
+  readonly notValidForUser: Locator;
+  readonly notValidForHq: Locator;
+  /** Inputs of a working module page — absent when only the denial renders. */
+  readonly formControls: Locator;
+  readonly serverErrorText: Locator;
+
+  constructor(page: Page, path: string) {
+    super(page);
+    this.path = path;
+    this.notValidForUser = page.getByRole('heading', {
+      name: RestrictedRoutePage.NOT_VALID_FOR_USER,
+      level: 2,
+    });
+    this.notValidForHq = page.getByRole('heading', {
+      name: RestrictedRoutePage.NOT_VALID_FOR_HQ,
+      level: 2,
+    });
+    this.formControls = page
+      .getByRole('textbox')
+      .or(page.getByRole('combobox'))
+      .or(page.getByRole('spinbutton'));
+    this.serverErrorText = page.getByText(RestrictedRoutePage.SERVER_ERROR);
+  }
+
+  /** Buttons whose name suggests an import / upload control (absent on a denied import page). */
+  importControls(): Locator {
+    return this.page.getByRole('button', { name: /import|upload|choose file/i });
+  }
+
+  /** Tab of a working page, e.g. Tech User Config Options → "PO Import" (hq-sub-retailer-controls.locators.md). */
+  tab(name: string): Locator {
+    return this.page.getByRole('tab', { name, exact: true });
+  }
+
+  override async expectLoaded(): Promise<void> {
+    await expect(this.page).toHaveURL((url) => url.pathname === this.path, { timeout: 30_000 });
+  }
+}

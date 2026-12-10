@@ -210,3 +210,108 @@ Newest runs at the bottom. Written by `src/reporters/execution-log.reporter.ts`;
 **Failures** (pending triage):
 
 - [ ] `tests/features/super-user/modules-tab.spec.ts:51` — chromium › features\super-user\modules-tab.spec.ts › Group 04 - Modules tab › Distribu-HQ (read only) › 04-SU-MOD-06: Module items are keyboard operable and expose their checked state (chromium) [04-SU-MOD-06]
+
+## RUN-20261210T074841 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-10T07:48:42.536Z |
+| Duration | 977.4s |
+| Suite / grep | `@rtl|@rbac` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 37 / 11 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 33 / 5 / 0 / 0 / 0 |
+| serial | failed | 4 / 6 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/multi-retailer/company-selection.spec.ts:75` — chromium › features\multi-retailer\company-selection.spec.ts › Group 03 - Company selection after login › Signed out at start › 03-RTL-SEL-03: Navbar on Select a Company shows only Home and Support (chromium) [03-RTL-SEL-03]
+- [x] `tests/features/multi-retailer/company-selection.spec.ts:42` — chromium › features\multi-retailer\company-selection.spec.ts › Group 03 - Company selection after login › Signed out at start › 03-RTL-SEL-01: Sub-Retailer sees the Select a Company grid after login (chromium) [03-RTL-SEL-01]
+- [x] `tests/features/multi-retailer/company-selection.spec.ts:59` — chromium › features\multi-retailer\company-selection.spec.ts › Group 03 - Company selection after login › Signed out at start › 03-RTL-SEL-02: Choosing Select opens the dashboard for the company (chromium) [03-RTL-SEL-02]
+- [x] `tests/features/multi-retailer/company-selection.spec.ts:205` — chromium › features\multi-retailer\company-selection.spec.ts › Group 03 - Company selection after login › Own fresh session › 03-RTL-SEL-08: Select a Company is shown on every login (no switcher) (chromium) [03-RTL-SEL-08]
+- [x] `tests/features/rbac/direct-url-access.spec.ts:75` — chromium › features\rbac\direct-url-access.spec.ts › Group 03 - Direct URL denial and access › Own fresh session › 03-RBAC-DEN-07: Sign out then Back does not reveal a protected page (chromium) [03-RBAC-DEN-07]
+- [x] `tests/features/multi-retailer/company-hierarchy.spec.ts:20` — serial-state › features\multi-retailer\company-hierarchy.spec.ts › Group 02 - Company hierarchy and state in Super User portal › Distribu-Houston temporarily deactivated (serial-state) › 02-RTL-HIE-01: Listing shows inactive Sub-Retailer only with Inactive or Both (serial-state) [02-RTL-HIE-01]
+- [x] `tests/features/multi-retailer/sub-retailer-activation.spec.ts:32` — serial-state › features\multi-retailer\sub-retailer-activation.spec.ts › Group 01 - Sub-retailer activation › Distribu-Houston temporarily deactivated (serial-state) › 01-RTL-ENA-02: Inactive Sub-Retailer user cannot sign in (serial-state) [01-RTL-ENA-02]
+- [x] `tests/features/multi-retailer/sub-retailer-activation.spec.ts:53` — serial-state › features\multi-retailer\sub-retailer-activation.spec.ts › Group 01 - Sub-retailer activation › Distribu-Houston temporarily deactivated (serial-state) › 01-RTL-ENA-04: Refused inactive login leaves no session (serial-state) [01-RTL-ENA-04]
+- [x] `tests/features/multi-retailer/sub-retailer-activation.spec.ts:70` — serial-state › features\multi-retailer\sub-retailer-activation.spec.ts › Group 01 - Sub-retailer activation › Distribu-Houston temporarily deactivated (serial-state) › 01-RTL-ENA-06: Enabling an already enabled Sub-Retailer is harmless (serial-state) [01-RTL-ENA-06]
+- [x] `tests/features/rbac/permission-cascade.spec.ts:90` — serial-state › features\rbac\permission-cascade.spec.ts › Group 05 - Permission cascade › non_tech_user permission change › 05-RBAC-CAS-06: Permission change in a second tab does not corrupt the first session (serial-state) [05-RBAC-CAS-06]
+- [x] `tests/features/rbac/users-and-roles.spec.ts:226` — serial-state › features\rbac\users-and-roles.spec.ts › Group 04 - Users and role definitions › non_tech_user contact change (serial-state) › 04-RBAC-USR-10: Double-click on Save creates one change only (serial-state) [04-RBAC-USR-10]
+
+### Triage — RUN-20261210T074841 (2026-12-10)
+
+Input: explicit QA decisions of 2026-12-10 (A–E); test cases, requirements and analysis were already updated and approved — specs aligned, `qa/test-cases/` not edited.
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/multi-retailer/company-selection.spec.ts:75` | 03-RTL-SEL-03 | REQUIREMENT_DRIFT (resolved by QA) | `toHaveURL(/SelectRetailer/)` got `/`; MCP 08:53 UTC: `sub_retailer_1` lands on My Pomodo Dashboard. TC **Deprecated** 2026-12-10 | Spec removed per QA decision A2 (Deprecated TC; logged in the spec header "Not automated … Deprecated") | n/a — removed (QA-approved) |
+| `tests/features/multi-retailer/company-selection.spec.ts:42` | 03-RTL-SEL-01 | REQUIREMENT_DRIFT (resolved by QA) | same URL error; MCP shows dashboard after login | Rewritten to revised TC "Sub-Retailer goes straight to the dashboard after login" (now `:49`) | ✅ 3/3 |
+| `tests/features/multi-retailer/company-selection.spec.ts:59` | 03-RTL-SEL-02 | REQUIREMENT_DRIFT (resolved by QA) | same | Rewritten to "Sub-Retailer dashboard is scoped to its own company" (now `:154`, `useRole('sub_retailer_1')`) | ✅ 3/3 |
+| `tests/features/multi-retailer/company-selection.spec.ts:205` | 03-RTL-SEL-08 | REQUIREMENT_DRIFT (resolved by QA) | same | Rewritten to "Sub-Retailer goes straight to the dashboard on every login" (now `:224`); SEL-07 precondition comment updated | ✅ 3/3 (SEL-07 ✅ 3/3) |
+| `tests/features/rbac/direct-url-access.spec.ts:75` | 03-RBAC-DEN-07 | REQUIREMENT_DRIFT (resolved by QA) | `toHaveURL(/Account\/Login/)` got `/`; MCP: Sign out → Welcome ("Welcome to Your Pomodo Cloud!", Login link), Back → `/Account/Login?ReturnUrl=…` | Step 1 asserts `WelcomePage` + Login link; step 2 asserts Welcome **or** login page, users heading hidden, 0 rows | ✅ 3/3 |
+| `tests/features/multi-retailer/company-hierarchy.spec.ts:20` | 02-RTL-HIE-01 | REQUIREMENT_DRIFT (resolved by QA, Q-RTL-016) | Houston still listed as Active: the helper only unlinked it (Sub Retailers), which never deactivates | `useTemporaryHoustonDeactivation()` now switches Houston's own Status → Active + Enabled off/on (`CompanyDetailPage.setStatusOn`) | ✅ 3/3 |
+| `tests/features/multi-retailer/sub-retailer-activation.spec.ts:32` | 01-RTL-ENA-02 | REQUIREMENT_DRIFT (resolved by QA, Q-RTL-016) | inactive-account message never shown (same cause) | Same helper rework | ✅ 3/3 |
+| `tests/features/multi-retailer/sub-retailer-activation.spec.ts:53` | 01-RTL-ENA-04 | REQUIREMENT_DRIFT (resolved by QA, Q-RTL-016) | same | Same helper rework | ✅ 3/3 |
+| `tests/features/multi-retailer/sub-retailer-activation.spec.ts:70` | 01-RTL-ENA-06 | FLAKY_TIMING | Trace: every `openWithCompanyData` poll passed in 3–5 s; the **60 s test timeout** expired during the 5th reload (beforeEach save + 2 saves + 5 reloads + 10.5 s login) | Test moved to the linking describe (no deactivation hook, no deselect step, guaranteed restore of the recorded link state); `openWithCompanyData` now uses `page.waitForResponse` for RetailerData + 2× RetailerListByType registered before `goto` (no event-counter poll); per-test `test.slow()` (measured 29–56 s) | ✅ 3/3 (twice) |
+| `tests/features/rbac/permission-cascade.spec.ts:90` | 05-RBAC-CAS-06 | TEST_DATA | Screenshot: toast "The point of sale PIN must contain only digits and be 4 digits in length." blocks Save | QA-approved data fix (B): MCP 08:52 UTC found Cathy C (No. 5) **Enable POS Login already off** (`toggle-inactive`, grid "POS Login Enabled" = No, Last Modified 12/10/2026 2:40:31 PM) — verified, nothing saved, nothing else changed. Baseline check (04-RBAC-USR-13) now asserts it | ✅ 3/3 |
+| `tests/features/rbac/users-and-roles.spec.ts:226` | 04-RBAC-USR-10 | TEST_DATA | same toast; Address Line 2 left clean (empty) | Same data fix verified | ✅ 3/3 |
+
+New / reworked specs (QA decisions A–D):
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `sub-retailer-activation.spec.ts:42` | 01-RTL-ENA-01 | newly automatable (clarification removed) | MCP: Status buttons flip class client-side, no confirm dialog; **Enabled is disabled while Active is off** | New `@smoke @cascade` spec, `test.slow()`; ensures link baseline, ends Master Retailer on Distribu-HQ | ✅ 3/3 (1 earlier flake fixed, see follow-ups) |
+| `sub-retailer-activation.spec.ts:166` | 01-RTL-ENA-05 | newly automatable | — | New `@cascade` spec with guaranteed afterEach restore | ✅ 3/3 ×2 |
+| `sub-retailer-activation.spec.ts:197` | 01-RTL-ENA-07 | newly automatable | — | New `@cascade` spec (listing default/Inactive, restore + default search) | ✅ 3/3 ×2 |
+| `sub-retailer-activation.spec.ts:235` | 01-RTL-ENA-09 | REQUIREMENT_DRIFT (Q-RTL-016) | — | Now records/restores Houston **Status** (activation), not the link | ✅ 3/3 |
+| `sub-retailer-activation.spec.ts:342` | 01-RTL-ENA-13 | new TC | — | New `@cascade` spec: unlink → Master grid `dishq, diswh`; Houston stays listed Active; `sub_retailer_2` signs in; re-link + grid lists `dismn` | ✅ 3/3 |
+| `company-selection.spec.ts:253` | 03-RTL-SEL-12 | new TC | — | New `@cascade` spec, `useTemporaryUnlink([Houston, Evolve])` with guaranteed restore of both | ✅ 3/3 (`test.slow()` added afterwards: measured 33–60 s) |
+| `company-selection.spec.ts:187` | 03-RTL-SEL-13 | PRODUCT_DEFECT | MCP 08:53 UTC (read-only, no Select clicked): `sub_retailer_1` opens `/Account/SelectRetailer` → rows "dishq Distribu-HQ" (Select) and "diswh Evolve" (Current Selection) | New `@security` spec asserting REQ-RTL-016, annotated `bug: BUG-DRAFT-001`; **stays failing** (no skip/fail markers). Drafted `qa/bugs/drafts/BUG-DRAFT-001.md` | ❌ 3/3 on the defect (expected) · ⏳ awaiting verification |
+
+**Self-heal changes:**
+- `src/pages/company-detail.page.ts` — `openWithCompanyData()` waits on real responses (`waitForResponse`, registered before `goto`) instead of polling a `requestfinished` counter; new `setStatusOn()` (Active → Enabled on, Enabled → Active off, `toBeEnabled` before click), `expectStatus()`, `isStatusOn()`; `setSubRetailersSelected()` (several toggles, one Save).
+- `src/pages/select-company.page.ts` — `waitUntilSettled(ownCode)` (absence checks only after the grid loaded or the route was left); doc comment updated (sub-retailers no longer see the page).
+- `src/components/user-dialog.component.ts` — `posLogonGroup`, `enablePosLoginButton` (POS User Options → "POS Logon Details" → button "Enable POS Login", verified via MCP).
+- `src/fixtures/network.ts` — MiniProfiler block ignores the "Route is already handled!" rejection (race with `saveDetails`' page route; failed ENA-01 once).
+- `tests/features/multi-retailer/houston-state.ts` — activation helpers (`houstonStatus`, `restoreHoustonActive`, `useTemporaryHoustonDeactivation` now Status-based), linking helpers (`houstonToggle`, `restoreLinked`, `useTemporaryUnlink`), `restoreHoustonBaseline` = active + linked.
+- Specs: `sub-retailer-activation.spec.ts`, `company-selection.spec.ts`, `company-hierarchy.spec.ts` (comment), `direct-url-access.spec.ts`, `rbac.data.ts` (`verifyNonTechUserBaseline` asserts Enable POS Login off).
+- Locator maps: `distribu-houston-status.locators.md`, `cwc-users-permissions.locators.md`, `select-a-company.locators.md`.
+
+**Follow-ups:**
+- `/finalize-bug-report` for **BUG-DRAFT-001** (security, S1; Select on another company deliberately not clicked).
+- `/sync-test-cases`: 04-RBAC-USR-13 step 1 says "Enable POS Login off … Details tab", but the control is on the **POS User Options** tab (group "POS Logon Details") — spec reads it there.
+- `/sync-test-cases` (observation): at 08:53 UTC Distribu-Houston was found **unlinked** in Distribu-HQ's Sub Retailers and its own **HQ Retailer** combobox read "Select a Master" (off the approved baseline; not caused by this triage — the run's cleanups had re-linked it). ENA-13 / SEL-12 cleanups restored the link.
+- Incident: the first status verify attempt clicked **Enabled** before **Active** when re-activating; the cleanup failed and Distribu-Houston stayed inactive ~09:05–09:23 UTC. Restored via MCP at 09:23 UTC (Active on, Enabled on, Save, verified) and the helper order fixed.
+- End state checked via MCP 09:57 UTC (read-only): Distribu-Houston Enabled + Active `toggle-active`; Distribu-HQ Sub Retailers: Distribu-Houston and Evolve `toggle-active`. `non_tech_user` baseline 04-RBAC-USR-13 ✅ after the cascades.
+- `/run-tests` (`@rtl|@rbac`) to confirm the heals in a full run. 03-RTL-SEL-13 is expected to fail until BUG-DRAFT-001 is fixed.
+
+## RUN-20261210T100052 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-10T10:00:53.822Z |
+| Duration | 765s |
+| Suite / grep | `@rtl|@rbac` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 52 / 1 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 37 / 1 / 0 / 0 / 0 |
+| serial | passed | 15 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/multi-retailer/company-selection.spec.ts:187` — chromium › features\multi-retailer\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer (chromium) [03-RTL-SEL-13]
+
+### Triage — BUG-DRAFT-001 verification (2026-12-10)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/multi-retailer/company-selection.spec.ts:187` | 03-RTL-SEL-13 | PRODUCT_DEFECT | verify-run fails 3/3 ("Expected: 0, Received: 1" dishq row); MCP walk as sub_retailer_1 ~10:28 UTC: Select a Company lists Distribu-HQ, Distribu-Houston, Evolve, each with **Select** (read-only, nothing clicked) | Updated `qa/bugs/drafts/BUG-DRAFT-001.md` in place (title, steps 2/4/5, observed, Tracking, confidence 92%); added `BUG-DRAFT-001-3.png` | ⏳ awaiting QA approval in `/finalize-bug-report` |
+
+**Self-heal changes:** none (no test or src changes).
+**Follow-ups:**
+- QA approval gate for BUG-DRAFT-001. Two earlier verify-run attempts aborted in auth setup with trace-file ENOENT because a concurrent verify-run from another session shared `test-results/` (ENVIRONMENT, not related to the bug); the third run, started after the other one finished, was clean.

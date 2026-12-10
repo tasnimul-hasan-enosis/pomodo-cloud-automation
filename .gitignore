@@ -19,6 +19,8 @@ playwright/.cache/
 # ---- Framework runtime state ----
 .qa-progress/
 qa/execution/verify/
+# Playwright traces record network traffic (cookies, login posts) — keep local only
+qa/bugs/attachments/**/*trace*.zip
 
 # ---- Claude Code personal settings ----
 .claude/settings.local.json

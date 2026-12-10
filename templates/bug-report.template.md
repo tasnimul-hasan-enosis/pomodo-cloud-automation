@@ -7,7 +7,8 @@
   (text in angle brackets is treated as an HTML tag and hidden). Replace each one with real values.
 
   Lifecycle (file name = bug ID):
-    qa/bugs/drafts/BUG-DRAFT-NNN.md   →   qa/bugs/verified/BUG-NNN.md
+    qa/bugs/drafts/BUG-DRAFT-NNN.md   →   qa/bugs/verified/BUG-NNN-<module>-<slug>.md
+    (e.g. BUG-001-rtl-retailer-bypass.md: module = lower-case area code, slug = 2-3 words; the ID stays BUG-NNN)
   Attachments (one folder per bug, files prefixed with the bug ID):
     qa/bugs/attachments/BUG-ID/BUG-ID-1.png, BUG-ID-2.png …   screenshots
     qa/bugs/attachments/BUG-ID/BUG-ID.mp4                      video (H.264, from npm run videos:convert)
