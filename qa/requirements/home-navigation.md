@@ -23,7 +23,8 @@
 2. Navbar links (when the entry is shown): Home → `/`, Reports → `/MyHub/Index`, Customers → `/Customers/Index`, Inventory → `/Inventory/Index`,
    Orders → `/Orders/Index`, Virtual Terminal → `/VirtualTerminal/ProcessCCTransaction`, Configuration →
    `/Configuration/Index`.
-3. **Support** opens the external Pomodo resources site (Google Sites), outside the application.
+3. **Support** opens the external Pomodo resources site (Google Sites), outside the application. **QA decision
+   2026-12-10:** not automated (external site; the Support module is out of scope).
 4. The user menu shows "<user name> <company name>", the user's e-mail, **Profile** (`/Manage/Index`, page "My
    Profile") and **Sign out**. Sign out ends the session.
 

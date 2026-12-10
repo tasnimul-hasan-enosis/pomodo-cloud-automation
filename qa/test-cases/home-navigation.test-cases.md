@@ -352,21 +352,6 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 | --- | --- | --- |
 | 1 | Click **Orders** in the navbar. | URL is `/Orders/Index` and the page title is **Orders**. |
 
-### 02-HOME-NAV-08 - Support opens the external resources site
-
-| Field | Value |
-| --- | --- |
-| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
-| Environment | `BASE_URL` |
-| Precondition | Signed in. Read-only. Check link target/new tab only; do not automate the third-party site. |
-| Requirements | REQ-HOME-013 |
-| Priority | P2 |
-| Tags | @regression @home |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | Activate **Support** in the navbar. | The external Pomodo resources (Google Sites) page opens (new tab or outside the app); the application page is unchanged. |
-
 ### 02-HOME-NAV-09 - User menu for Tech User
 
 | Field | Value |

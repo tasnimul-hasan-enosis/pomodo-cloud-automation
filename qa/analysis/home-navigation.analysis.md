@@ -31,7 +31,7 @@ the Virtual Terminal is out of scope.
 | REQ-HOME-010 | **Superseded 2026-12-10 (QA decision):** fixed per-company module lists are not tested — Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. | §2.1 | P1 | master_retailer (Distribu-HQ) |
 | REQ-HOME-011 | **Superseded 2026-12-10 (QA decision):** fixed per-company module lists are not tested — Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. | §2.1 | P1 | sub_retailer_1 (Evolve) |
 | REQ-HOME-012 | Navbar links navigate to: Home → `/`, Reports → `/MyHub/Index`, Customers → `/Customers/Index`, Inventory → `/Inventory/Index`, Orders → `/Orders/Index`, Virtual Terminal → `/VirtualTerminal/ProcessCCTransaction`, Configuration → `/Configuration/Index`. | §2.2 | P1 | tech_user, non_tech_user, master_retailer |
-| REQ-HOME-013 | "Support" opens the external Pomodo resources site (Google Sites) outside the application. | §2.3 | P2 | all retailer roles |
+| REQ-HOME-013 | **Out of scope 2026-12-10 (QA decision):** "Support" opens the external Pomodo resources site (Google Sites) outside the application; the Support module and its external link are not automated. | §2.3 | P2 | all retailer roles |
 | REQ-HOME-014 | The user menu shows "<user name> <company name>", the user's e-mail, a "Profile" link (`/Manage/Index`) and "Sign out". | §2.4 | P1 | all retailer roles |
 | REQ-HOME-015 | "Sign out" ends the session: the user is returned to the sign-in page and protected pages are no longer accessible without signing in again. (Redirect target and back-button behaviour: implicit, Q-HOME-008.) | §2.4 | P0 | all retailer roles |
 | REQ-HOME-016 | The Home page shows the current date and time as a heading (format e.g. "Wednesday, December 9th, 2:08:57 AM") and the signed-in user's name. | §3.1 | P2 | tech_user, non_tech_user, master_retailer |
@@ -58,7 +58,6 @@ the Virtual Terminal is out of scope.
 | SC-HOME-009 | REQ-HOME-007 | Click the show-password icon button after typing a password. | Password field reveals/hides the typed value (behaviour to confirm, Q-HOME-007). |
 | SC-HOME-014 | REQ-HOME-012 | Click each navbar link as `tech_user` (Home, Reports, Customers, Inventory, Virtual Terminal, Configuration). | URL matches the mapped route and the page renders without an error page. |
 | SC-HOME-015 | REQ-HOME-012 | As `master_retailer`, click Orders. | URL is `/Orders/Index`, page title "Orders". |
-| SC-HOME-016 | REQ-HOME-013 | Activate Support (verify target URL/new-tab; do not automate the third-party site). | Opens the external Pomodo resources (Google Sites) page; the application page is unchanged. |
 | SC-HOME-017 | REQ-HOME-014 | Open the user menu as `tech_user`. | Shows "Tech Support" + "Cake & Wedding Cottage", the e-mail, "Profile" and "Sign out". |
 | SC-HOME-018 | REQ-HOME-014 | Open the user menu as `non_tech_user` and `master_retailer`. | Shows the user name + company ("Cathy C" / Cake & Wedding Cottage; "Tech Support" / Distribu-HQ), e-mail, Profile, Sign out. |
 | SC-HOME-019 | REQ-HOME-015 | Click "Sign out". | Session ends; sign-in page is shown. |
@@ -132,7 +131,7 @@ the Virtual Terminal is out of scope.
 | D2 Deep links / refresh | Yes | No | SC-HOME-064, SC-HOME-070 |
 | D3 404 page | Yes | No | SC-HOME-049; Q-HOME-011 |
 | D4 Active nav item | Yes | No | SC-HOME-065; Q-HOME-013 |
-| D5 External links safe | Yes (Support, Contact support) | Partially (REQ-HOME-006/013) | SC-HOME-008, SC-HOME-016 (check new tab and `rel`) |
+| D5 External links safe | Yes (Contact support; Support is out of scope) | Partially (REQ-HOME-006) | SC-HOME-008 (check new tab and `rel`) |
 | E1–E4 Responsive | Unknown (tablet use not confirmed) | No | SC-HOME-069; Q-HOME-015 |
 | E5 Cross-browser | Yes (critical flows) | No | Execution-level concern; sign-in and navbar on Chromium/Firefox/WebKit if projects are enabled |
 | F1 Keyboard | Yes | No | SC-HOME-068 |
@@ -175,7 +174,8 @@ the Virtual Terminal is out of scope.
 
 ## 6. Out of Scope / Not Testable
 - Processing a card in the Virtual Terminal (Process, Swipe, Manual submit, Override Duplicate) — real payment gateway; not automated.
-- Third-party Google Sites "pomodo-resources" content and the external "Contact support" site — outside the application (only link target is checked).
+- The navbar **Support** link and its Google Sites "pomodo-resources" site — not automated (QA decision 2026-12-10).
+- The external "Contact support" site content — outside the application (only the link target is checked).
 - Super User portal pages after login (Company Listing, Modules, Options) — covered by the SU analysis.
 - Per-role module visibility matrix, direct-URL denial and permission cascade — covered by the RBAC analysis.
 - Company selection and sub-retailer activation flow beyond the sign-in step — covered by the multi-retailer (RTL) analysis.
@@ -191,5 +191,5 @@ the Virtual Terminal is out of scope.
 - **Dynamic content:** the date/time heading changes every second; assert a pattern, never an exact string.
 - **Environment noise:** QA has an expired / mismatched TLS certificate (handled by `ignoreHTTPSErrors`), a MiniProfiler widget on every page, console messages ("unload is not allowed", MiniProfiler 500) that should be treated as known baseline when checking console errors (I4).
 - **Role scoping:** features are company-specific (QA 2026-12-09). CWC covers `tech_user` / `non_tech_user`; Distribu-HQ covers `master_retailer`; Evolve covers `sub_retailer_1`. Visibility appears to be per user, not a strict role tier (non_tech_user sees an item tech_user does not elsewhere), so navbar assertions are baselines per named user.
-- **External links:** verify Support / Contact support by target and opening behaviour only; the external site is not stable test ground.
+- **External links:** verify Contact support by target and opening behaviour only (Support is out of scope); the external site is not stable test ground.
 - **Recommended next step:** `/create-test-cases` for `home-navigation` (groups SIN sign-in, NAV navbar/user menu, TIL tiles, LND landing pages, VTM virtual terminal, SES session).

@@ -177,7 +177,7 @@ selection and saves only when something is missing.
 | P6 Customers | `CUS` | P5 | tech (CWC), master (HQ) | Customer List (search, filters, grid options, export, add). Other sub-modules only for companies where enabled (none of the `.env` companies today) | Customer list + search |
 | P7 Orders | `ORD` | P5, P6 (products, customers); SETUP-01 for CWC | master (Distribu-HQ); tech (CWC after SETUP-01) | Orders queue tabs, filters, grid actions, New Order tile; Add Quote/Return/Shipment only if enabled for a test company | Orders list + tab switch |
 | P8 Reports | `RPT` | P5–P7 data | tech, non-tech, master | Report catalogue, parameters, run/export, retailer scoping | Report list loads |
-| P9 Bumpbar & Support | `BMP`, `SPT` | P7 | tech (CWC) | Bumpbar Configuration (CWC; "not valid for HQ"), Delivery Bumpbar reports (My Trips, Activity Log, Status Report); Support external link | Bumpbar config loads; Support link |
+| P9 Bumpbar | `BMP` | P7 | tech (CWC) | Bumpbar Configuration (CWC; "not valid for HQ"), Delivery Bumpbar reports (My Trips, Activity Log, Status Report) | Bumpbar config loads |
 | P10 Future Modules | new AREA per module | registry (§1.5) | per module | Registry entry + requirements brief + TC file + page object | Module opens |
 
 **Entry criteria per phase:** previous phase's `@smoke` green; locator maps for the phase's pages verified
@@ -192,7 +192,7 @@ single-session limits, the expired TLS certificate, and Bumpbar real-time update
 ### 3.2 Tags
 
 `@regression` on every test, `@smoke` on 1–3 per group, plus the area tag: `@su`, `@rbac`, `@retailer`, `@home`,
-`@config`, `@inventory`, `@customers`, `@orders`, `@reports`, `@bumpbar`, `@support`. Execution tags: `@cascade`,
+`@config`, `@inventory`, `@customers`, `@orders`, `@reports`, `@bumpbar`. Execution tags: `@cascade`,
 `@retailer-switch` (→ `serial-state` project), `@mobile`.
 
 ### 3.3 Test case file structure (next step)
@@ -212,7 +212,7 @@ file per brief, so every ID stays traceable:
 | `customers.md` → … | `CUS` | `01-CUS-LST-01` … | Operational |
 | `orders.md` → … | `ORD` | `01-ORD-ADD-01`, `02-ORD-FLT-01`, `03-ORD-QUE-01`, `04-ORD-BAT-01` | Operational |
 | `reports.md` → … | `RPT` | `01-RPT-RUN-01` | Operational |
-| `bumpbar.md`, `support.md` → … | `BMP`, `SPT` | `01-BMP-QUE-01`, `01-SPT-HLP-01` | Operational |
+| `bumpbar.md` → … | `BMP` | `01-BMP-QUE-01` | Operational |
 
 - Group `00` remains reserved for the framework smoke tests (`00-SMK-APP-NN`).
 - Every TC uses `templates/test-case.template.md`. **Role** is written as e.g.
@@ -272,7 +272,7 @@ Locators below are evidence for planning only. Stage 3 (`/explore-live-app`) sti
 | Configuration (`/Configuration/Index`) | 9 accordions, 53 links incl. **Tech Control** (Tech User Config Options, Product / Product Pricing / Product Markup / Vendor / Customer Import) and **R2R Copy Products** | 8 accordions: **no Tech Control, no R2R Copy Products**; the rest identical | 9 accordions (Tech Control present) | not in navbar |
 | Reports (`/MyHub/Index`) | 9 categories: Sales, Customer, Inventory, E-mail, POS, User, Accounting, Delivery Bumpbar, Custom | same | not opened | not in navbar |
 | Orders (`/Orders/Index`) | not in navbar | not in navbar | Tabs Open Orders / Complete / Quotes / Deleted (all 0); filters Customer, Order #, Ref, Order Source, Order Date, Date Created, Last Updated, Shipping Carrier/Method, Total / Qty / Back-ordered comparisons, Customer Note, Item Code/Description; grid actions Search, Clear, Export Grid, Export Bill-to / Ship-to Address, Search All Tabs, Print, Print Both, Print Packing List, Copy Order, Select All, Uncheck Selected Items | not in navbar |
-| Support | External link to the Google Sites "pomodo-resources" page (leaves the app) | same | same | same |
+| Support | External link to the Google Sites "pomodo-resources" page (leaves the app). **Not automated** (QA decision 2026-12-10: external site, no Support module in scope) | same | same | same |
 | User menu | name + company, e-mail, **Profile** (`/Manage/Index`), **Sign out** (posts `logoutForm`) | same | same | same |
 
 **Brief vs live:**
