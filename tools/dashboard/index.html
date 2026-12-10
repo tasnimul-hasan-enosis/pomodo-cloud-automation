@@ -267,6 +267,13 @@
       .conn.live .d {
         background: var(--ok);
       }
+      .conn.idle .d {
+        background: var(--ok);
+        opacity: 0.55;
+      }
+      .conn.stalled .d {
+        background: var(--wait);
+      }
       .conn.live .d::after {
         content: '';
         position: absolute;
@@ -746,6 +753,15 @@
         width: 12px;
         height: 12px;
         stroke-width: 2.2;
+      }
+      .st-ico.superseded {
+        color: var(--muted);
+        background: transparent;
+        opacity: 0.6;
+      }
+      .ev .msg .stl.superseded {
+        color: var(--muted);
+        opacity: 0.7;
       }
       .st-ico.running {
         color: var(--run);
@@ -1404,6 +1420,10 @@
       let selected = null;
       let filterStatus = '';
       let filterStage = '';
+      let connected = false; // SSE socket state
+      let everConnected = false;
+      let feedShown = 0;
+      let feedTotal = 0;
 
       const stageState = (id) => state.stages?.[id] || { status: 'pending' };
       const shortOf = (m) => m.short || m.label;
@@ -1458,6 +1478,35 @@
         );
       }
 
+      // ------------------------------------------------------------------ connection badge
+      // "Live" means a stage is actively running/waiting AND updates are arriving; a connected stream
+      // with nothing running reads "Connected" (the run pill already says Completed / Idle).
+      function updateConn() {
+        const conn = $('conn');
+        const active = meta.stages.some((m) => ACTIVE.includes(stageState(m.id).status));
+        const stalled =
+          active && state.updatedAt && Date.now() - new Date(state.updatedAt) > STALL_MS;
+        let cls = '';
+        let text = everConnected ? 'Reconnecting…' : 'Connecting…';
+        let tip = 'Waiting for the dashboard server';
+        if (connected) {
+          if (active && !stalled) {
+            [cls, text, tip] = ['live', 'Live', 'Streaming: a stage is running or waiting'];
+          } else if (active) {
+            [cls, text, tip] = [
+              'stalled',
+              'No updates',
+              'A stage is active but nothing was reported recently',
+            ];
+          } else {
+            [cls, text, tip] = ['idle', 'Connected', 'Stream connected — no stage is running'];
+          }
+        }
+        conn.className = `conn ${cls}`.trim();
+        conn.title = tip;
+        $('connText').textContent = text;
+      }
+
       // ------------------------------------------------------------------ header
       function renderHeader() {
         $('logo').innerHTML = svg('logo');
@@ -1473,6 +1522,7 @@
         $('themeBtn').innerHTML = svg(
           document.documentElement.dataset.theme === 'dark' ? 'sun' : 'moon',
         );
+        updateConn();
       }
 
       // ------------------------------------------------------------------ pipeline stepper
@@ -1552,8 +1602,8 @@
       }
 
       // ------------------------------------------------------------------ metric strip
-      const metric = (label, value, sub) =>
-        `<div class="metric"><div class="m-label">${label}</div><div class="m-val">${value}</div><div class="m-sub">${sub}</div></div>`;
+      const metric = (label, value, sub, tip = '') =>
+        `<div class="metric"><div class="m-label">${label}</div><div class="m-val">${value}</div><div class="m-sub"${tip ? ` title="${esc(tip)}"` : ''}>${sub}</div></div>`;
       function renderMetrics() {
         const k = metrics;
         if (!k) {
@@ -1579,7 +1629,8 @@
           metric(
             'Requirements',
             r.reqIds,
-            `${r.analyzed}/${r.docs || r.analyzed} docs analyzed · ${r.questions} open Qs`,
+            `${r.covered ?? '—'} with TCs · ${r.questions} open Qs`,
+            `${r.reqIds} requirements defined in the analyses; ${r.covered ?? '—'} are referenced by at least one test case (the traceability matrix count). ${r.analyzed}/${r.docs || r.analyzed} docs analyzed · ${r.questions} of ${r.questionsTotal ?? '—'} questions still open.`,
           ),
           metric(
             'Test Cases',
@@ -1589,14 +1640,18 @@
           metric(
             'Automation Coverage',
             a.coverage != null ? `${a.coverage}%` : '—',
-            `${a.specs} specs · ${a.covered}/${a.automatable} TCs mapped`,
+            `${a.covered} / ${a.automatable} automatable TCs`,
+            `${a.covered} of ${a.automatable} automatable test cases (not Manual only, no open clarification) have an automated test · ${a.specs} feature specs.`,
           ),
           metric(
             'Pass Rate',
             e?.passRate != null ? `<span style="color:${rateColor}">${e.passRate}%</span>` : '—',
             e
-              ? `${e.counts.passed || 0} passed · ${e.counts.failed || 0} failed · ${esc(ago(e.startedAt))}`
+              ? `${e.executed} / ${t.active} executed · ${e.counts.failed || 0} failed · ${esc(ago(e.startedAt))}`
               : 'No run yet',
+            e
+              ? `${e.runId}${e.suite && e.suite !== '/.*/' ? ` (${e.suite} only — not the full suite)` : ''}: ${e.counts.passed || 0} passed, ${e.counts.failed || 0} failed, ${e.counts.flaky || 0} flaky. Counts Playwright tests (including auth setup and smoke), compared with ${t.active} active test cases.`
+              : '',
           ),
           metric('Verified Bugs', b.verified, `${b.drafts} drafts · ${b.observations} UX notes`),
         ].join('');
@@ -1635,8 +1690,9 @@
       function renderFilters(evs) {
         $('filters').hidden = !evs.length;
         if (!evs.length) return;
+        const scoped = filterStage ? evs.filter((e) => e.stage === filterStage) : evs;
         $('statusFilters').innerHTML = FILTERS.map(([k, label, fn]) => {
-          const n = evs.filter(fn).length;
+          const n = scoped.filter(fn).length;
           return `<button type="button" class="chip" data-f="${k}" aria-pressed="${filterStatus === k}">${label}<span class="n">${n}</span></button>`;
         }).join('');
         const sel = $('stageFilter');
@@ -1644,10 +1700,26 @@
           for (const m of meta.stages) sel.add(new Option(`${m.num}. ${shortOf(m)}`, m.id));
         sel.value = filterStage;
       }
+      const TERMINAL = ['done', 'failed', 'skipped', 'interrupted'];
+      function paintFeedCount() {
+        if (!feedTotal) return;
+        $('feedCount').textContent =
+          `${feedShown === feedTotal ? feedTotal : `${feedShown} of ${feedTotal}`} events · updated ${ago(state.updatedAt)}`;
+      }
       function renderFeed() {
-        const all = (state.events || []).slice().reverse();
+        const chrono = state.events || [];
+        // A RUNNING event is superseded once the same stage later reports a terminal status.
+        const lastEnd = {};
+        chrono.forEach((e, i) => {
+          if (TERMINAL.includes(e.status)) lastEnd[e.stage] = i;
+        });
+        const superseded = new Set(
+          chrono.filter((e, i) => e.status === 'running' && i < (lastEnd[e.stage] ?? -1)),
+        );
+        const all = chrono.slice().reverse();
         renderFilters(all);
         if (!all.length) {
+          feedShown = feedTotal = 0;
           $('feedCount').textContent = '';
           const arrow = `<li class="arrow" aria-hidden="true">${svg('chevron')}</li>`;
           $('feed').innerHTML =
@@ -1661,8 +1733,9 @@
           return;
         }
         const evs = all.filter((e) => matchStatus(e) && (!filterStage || e.stage === filterStage));
-        $('feedCount').textContent =
-          `${evs.length === all.length ? all.length : `${evs.length} of ${all.length}`} events · updated ${ago(state.updatedAt)}`;
+        feedShown = evs.length;
+        feedTotal = all.length;
+        paintFeedCount();
         $('feedCount').title = state.runStartedAt
           ? `Run started ${new Date(state.runStartedAt).toLocaleString()} · reset with /qa-workflow reset`
           : '';
@@ -1670,10 +1743,11 @@
           ? evs
               .map((e) => {
                 const m = meta.stages.find((x) => x.id === e.stage);
+                const sup = superseded.has(e);
                 return `<div class="ev"><span class="t" title="${esc(new Date(e.ts).toLocaleString())}">${hhmmss(e.ts)}</span>
-                  <span class="st-ico ${e.status}" title="${STATUS_TEXT[e.status] || e.status}">${svg(STATUS_ICON[e.status] || 'dot')}</span>
+                  <span class="st-ico ${sup ? 'superseded' : e.status}" title="${sup ? 'Finished — this stage has since completed' : STATUS_TEXT[e.status] || e.status}">${svg(STATUS_ICON[e.status] || 'dot')}</span>
                   <span class="stage-badge">${m ? `<span class="sn">${String(m.num).padStart(2, '0')}</span><span>${esc(shortOf(m))}</span>` : esc(e.stage)}</span>
-                  <div class="msg"><span class="stl" style="color:var(--${TONE_VAR[e.status] || 'muted'})">${STATUS_TEXT[e.status] || e.status}</span>${esc(e.detail)}${tagsFor(e.detail)}</div></div>`;
+                  <div class="msg"><span class="stl${sup ? ' superseded' : ''}"${sup ? '' : ` style="color:var(--${TONE_VAR[e.status] || 'muted'})"`}>${STATUS_TEXT[e.status] || e.status}</span>${esc(e.detail)}${tagsFor(e.detail)}</div></div>`;
               })
               .join('')
           : '<div class="nomatch">No events match these filters.</div>';
@@ -1854,10 +1928,9 @@
 
       function connect() {
         const es = new EventSource('/events');
-        const conn = $('conn');
         es.onopen = () => {
-          conn.classList.add('live');
-          $('connText').textContent = 'Live';
+          connected = everConnected = true;
+          updateConn();
         };
         es.addEventListener('progress', (e) => {
           try {
@@ -1876,8 +1949,8 @@
           }
         });
         es.onerror = () => {
-          conn.classList.remove('live');
-          $('connText').textContent = 'Reconnecting…';
+          connected = false;
+          updateConn();
         };
       }
 
@@ -1890,8 +1963,14 @@
           connect();
         });
       // Tick live timers once a second (status bar + open drawer only).
+      let tick = 0;
       setInterval(() => {
         if (!meta.stages.length) return;
+        updateConn(); // flips Live → No updates when an active stage goes quiet
+        if (++tick % 30 === 0) {
+          paintFeedCount(); // keep "updated Xm ago" / "Xm ago" honest while idle
+          renderMetrics();
+        }
         const m = focusStage();
         if (m && ACTIVE.includes(stageState(m.id).status)) renderStatus();
         if (selected && ACTIVE.includes(stageState(selected).status)) {

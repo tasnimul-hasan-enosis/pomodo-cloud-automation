@@ -127,17 +127,31 @@ function metrics() {
   );
   const analyses = listFiles(p('qa', 'analysis'), /\.analysis\.md$/);
   const reqIds = new Set();
+  // Questions are the table rows `| Q-<AREA>-NNN | … | <status> |` (or legacy `Q-NNN`). A question is
+  // open while its status column starts with "Open" or "Partly" (answered / decided / resolved = closed).
   const questions = new Set();
+  const openQuestions = new Set();
   for (const f of analyses) {
     const t = readText(f);
     for (const m of t.matchAll(/\bREQ-[A-Z0-9]+-\d{3}\b/g)) reqIds.add(m[0]);
-    for (const m of t.matchAll(/\bQ-\d{3}\b/g)) questions.add(m[0]);
+    for (const line of t.split(/\r?\n/)) {
+      const id = line.match(/^\|\s*(Q-(?:[A-Z0-9]+-)?\d{3,})\s*\|/)?.[1];
+      if (!id) continue;
+      const key = `${path.basename(f)}:${id}`;
+      questions.add(key);
+      const cells = line
+        .trim()
+        .replace(/^\||\|$/g, '')
+        .split('|');
+      if (/^[*\s]*(open|partly)/i.test(cells[cells.length - 1].trim())) openQuestions.add(key);
+    }
   }
 
   // Test cases
   const tcFiles = listFiles(p('qa', 'test-cases'), /\.test-cases\.md$/);
   const proposals = listFiles(p('qa', 'test-cases'), /\.proposed\.md$/).length;
   const tcs = [];
+  const coveredReqs = new Set(); // REQ-IDs referenced by at least one test case (same rule as the CSV export)
   for (const f of tcFiles) {
     const t = readText(f);
     const synced = /Last synced with live app:\s*\d{4}-\d{2}-\d{2}/.test(t);
@@ -145,6 +159,8 @@ function metrics() {
     for (const part of parts) {
       const id = part.match(/^(\d{2}-[A-Z0-9]+-[A-Z0-9]+-\d{2})\b/)?.[1];
       if (!id) continue;
+      const reqRow = part.match(/^\|\s*Requirements\s*\|(.*)\|\s*$/m)?.[1] ?? '';
+      for (const m of reqRow.matchAll(/\bREQ-[A-Z0-9]+-\d{3}\b/g)) coveredReqs.add(m[0]);
       const head = part.split(/^\|/m)[0];
       tcs.push({
         id,
@@ -185,6 +201,7 @@ function metrics() {
       startedAt: r.startedAt,
       durationSec: r.durationSec,
       counts: c,
+      executed,
       passRate: executed
         ? Math.round((((c.passed || 0) + (c.flaky || 0)) / executed) * 1000) / 10
         : null,
@@ -195,7 +212,8 @@ function metrics() {
 
   // Bugs & observations
   const drafts = listFiles(p('qa', 'bugs', 'drafts'), /^BUG-DRAFT-\d+\.md$/).length;
-  const verified = listFiles(p('qa', 'bugs', 'verified'), /^BUG-\d+\.md$/).length;
+  // BUG-001.md or BUG-001-<module>-<slug>.md (naming convention, see CLAUDE.md)
+  const verified = listFiles(p('qa', 'bugs', 'verified'), /^BUG-\d+(?:-[a-z0-9-]+)?\.md$/).length;
   const observations = new Set(
     [...readText(p('qa', 'observations', 'observations-log.md')).matchAll(/\bOBS-\d{3}\b/g)].map(
       (m) => m[0],
@@ -207,7 +225,9 @@ function metrics() {
       docs: reqDocs.length,
       analyzed: analyses.length,
       reqIds: reqIds.size,
-      questions: questions.size,
+      covered: [...coveredReqs].filter((id) => reqIds.has(id)).length,
+      questions: openQuestions.size,
+      questionsTotal: questions.size,
     },
     testCases: { total: tcs.length, active, synced, deprecated, proposals, files: tcFiles.length },
     automation: {
