@@ -45,7 +45,7 @@ test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl
         tag: ['@smoke', '@cascade'],
         annotation: { type: 'tc', description: '01-RTL-ENA-01' },
       },
-      async ({ asRole, page, loginPage, homePage, selectCompanyPage }) => {
+      async ({ asRole, page, loginPage, homePage, selectCompanyPage, welcomePage }) => {
         // Five steps with four logins and two Super User saves (each 3-5 s on QA): per-test budget.
         test.slow();
         const superUserPage = await asRole('super_user');
@@ -82,6 +82,8 @@ test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl
 
         // Step 4: Master Retailer → Select a Company lists dishq, dismn, diswh; Select dismn.
         await homePage.navbar.userMenu.signOut();
+        // Sign out redirects to the Welcome page; wait for it so the next goto is not aborted by that redirect.
+        await welcomePage.expectLoaded();
         const master = getRole('master_retailer');
         await loginPage.goto();
         await loginPage.login(master.username, master.password);

@@ -1,0 +1,109 @@
+{
+  "runId": "RUN-20261210T111537",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "@rbac|@rtl",
+  "status": "failed",
+  "startedAt": "2026-12-10T11:15:39.352Z",
+  "finishedAt": "2026-12-10T11:17:26.008Z",
+  "durationSec": 106.7,
+  "counts": {
+    "passed": 38,
+    "failed": 1,
+    "flaky": 3,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\multi-retailer\\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer",
+      "file": "tests/features/multi-retailer/company-selection.spec.ts",
+      "line": 173,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rtl",
+        "@security"
+      ],
+      "testCaseIds": [
+        "03-RTL-SEL-13"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('table').getByRole('row').filter({ has: getByRole('cell', { name: 'Select', exact: true }) }).filter({ has: getByRole('cell', { name: 'dishq', exact: true }) })\nExpected: 0\nReceived: 1\nTimeout:  10000ms\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [
+    {
+      "title": "setup › auth\\auth.setup.ts › authenticate as tech_user",
+      "file": "tests/auth/auth.setup.ts",
+      "line": 76,
+      "project": "setup",
+      "tags": [],
+      "testCaseIds": [],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    },
+    {
+      "title": "setup › auth\\auth.setup.ts › authenticate as non_tech_user",
+      "file": "tests/auth/auth.setup.ts",
+      "line": 76,
+      "project": "setup",
+      "tags": [],
+      "testCaseIds": [],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    },
+    {
+      "title": "chromium › features\\multi-retailer\\company-selection.spec.ts › Group 03 - Company selection after login › Signed out at start › 03-RTL-SEL-04: Master Retailer company selection after login",
+      "file": "tests/features/multi-retailer/company-selection.spec.ts",
+      "line": 56,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rtl",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "03-RTL-SEL-04"
+      ],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    }
+  ],
+  "skippedTests": [],
+  "didNotRun": []
+}

@@ -15,44 +15,5 @@ export const techSupportLabel = (company: string): string => `Tech Support ${com
 /** Select a Company rows of the HQ tech user in grid order (Q-RTL-014 baseline). */
 export const HQ_SELECTABLE_CODES = ['dishq', 'dismn', 'diswh'] as const;
 
-/** Navbar of `master_retailer` on Select a Company (before a company is chosen). */
-export const HQ_SELECT_COMPANY_NAVBAR = [
-  'Home',
-  'Reports',
-  'Inventory',
-  'Orders',
-  'Configuration',
-  'Support',
-] as const;
-
-/** Module entries a sub-retailer must not see on Select a Company (only Home and Support). */
-export const NON_SELECT_COMPANY_MODULES = [
-  'Reports',
-  'Customers',
-  'Inventory',
-  'Orders',
-  'Configuration',
-] as const;
-
-/** Navbar of a selected Distribu company (Distribu-Houston / Distribu-HQ). */
-export const DISTRIBU_COMPANY_NAVBAR = [
-  'Home',
-  'Reports',
-  'Customers',
-  'Inventory',
-  'Orders',
-  'Configuration',
-  'Support',
-] as const;
-
-/** Home tiles with Distribu-Houston selected (no Product Quick Add). */
-export const HOUSTON_TILES = [
-  'Dashboard',
-  'New Order',
-  'Purchase Orders',
-  'POS Z Reports',
-  'User Configuration',
-] as const;
-
 /** Link / control names that would indicate a sub-retailer enable / status control (01-RTL-ENA-11). */
 export const STATUS_CONTROL_PATTERN = /sub.?retailer|activat|status|enable|disable/i;

@@ -8,7 +8,10 @@ import type { UsersPage } from '../../../src/pages/users.page';
  */
 export { COMPANIES, SETUP_02_MODULES } from '../super-user/super-user.data';
 
-/** Top-level navbar entries that can appear for a retailer role (Virtual Terminal sits in Orders ▾ at CWC). */
+/**
+ * Candidate navbar entries used only to RECORD what a user sees (01-RBAC-VIS-05). Not an expected set: modules
+ * are configured per company by the Super User (QA decision 2026-12-10). Virtual Terminal sits in Orders ▾ at CWC.
+ */
 export const NAVBAR_CANDIDATES = [
   'Home',
   'Reports',
@@ -20,20 +23,7 @@ export const NAVBAR_CANDIDATES = [
   'Support',
 ] as const;
 
-/** CWC Tech User top-level navbar after SETUP-01 (Virtual Terminal moved into the Orders dropdown). */
-export const CWC_NAVBAR = [
-  'Home',
-  'Reports',
-  'Customers',
-  'Inventory',
-  'Orders',
-  'Configuration',
-  'Support',
-] as const;
-
-/** Distribu-HQ (master_retailer) navbar — no Virtual Terminal (01-RBAC-VIS-03). */
-export const HQ_NAVBAR = CWC_NAVBAR;
-
+/** Candidate Home tiles used only to record what a user sees (01-RBAC-VIS-05); not an expected set. */
 export const TILE_CANDIDATES = [
   'Dashboard',
   'New Order',
@@ -41,31 +31,6 @@ export const TILE_CANDIDATES = [
   'Product Quick Add',
   'POS Z Reports',
   'User Configuration',
-] as const;
-
-/** Home tiles every CWC user sees (01-RBAC-VIS-01/02). */
-export const CWC_TILES = [
-  'Dashboard',
-  'Purchase Orders',
-  'Product Quick Add',
-  'POS Z Reports',
-  'User Configuration',
-] as const;
-
-/** Distribu-HQ Home tiles (01-RBAC-VIS-03). */
-export const HQ_TILES = [...CWC_TILES, 'New Order'] as const;
-
-/** Report categories = Reports sidebar sections (TC: Sales, Customer, … Custom). */
-export const REPORT_CATEGORIES = [
-  'Sales Reports',
-  'Customer Reports',
-  'Inventory Reports',
-  'E-mail Reports',
-  'POS Reports',
-  'User Reports',
-  'Accounting Reports',
-  'Delivery Bumpbar',
-  'Custom Reports',
 ] as const;
 
 export const CUSTOMER_SUB_MODULES = ['Customer List'] as const;

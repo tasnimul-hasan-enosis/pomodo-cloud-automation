@@ -63,7 +63,8 @@ Two separate Super User controls exist (QA decision Q-RTL-016, 2026-12-10):
 
 ## 5. Known state (observed)
 
-1. Evolve (active) has only Home and Support in the navbar; opening `/Inventory/Index` returns HTTP 500 (recorded
+1. Evolve (active) had only Home and Support in the navbar on 2026-12-09, before SETUP-02 (its modules are configured
+   per company by the Super User); opening `/Inventory/Index` returns HTTP 500 (recorded
    as D1 in the plan; no bug report in this phase).
 
 ## 6. Open questions

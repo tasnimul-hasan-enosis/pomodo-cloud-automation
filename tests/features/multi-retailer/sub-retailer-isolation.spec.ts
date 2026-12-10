@@ -4,7 +4,8 @@ import { RestrictedRoutePage } from '../../../src/pages/restricted-route.page';
 /**
  * qa/test-cases/multi-retailer.test-cases.md — Group 05 - Sub-retailer isolation and Evolve baseline.
  * Not automated: 05-RTL-ISO-01..03 ("Clarification needed", record / module [TBD]),
- * 05-RTL-ISO-04 (expected navbar / tiles "[exact set and tiles TBD]").
+ * Deprecated 2026-12-10: 05-RTL-ISO-04 (fixed navbar / tile set; modules are configured per company by the
+ * Super User).
  */
 test.describe(
   'Group 05 - Sub-retailer isolation and Evolve baseline',

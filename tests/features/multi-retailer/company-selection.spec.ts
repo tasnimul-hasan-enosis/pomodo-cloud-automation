@@ -10,14 +10,7 @@ import {
   restoreLinked,
   useTemporaryUnlink,
 } from './houston-state';
-import {
-  COMPANIES,
-  DISTRIBU_COMPANY_NAVBAR,
-  HOUSTON_TILES,
-  HQ_SELECTABLE_CODES,
-  HQ_SELECT_COMPANY_NAVBAR,
-  techSupportLabel,
-} from './multi-retailer.data';
+import { COMPANIES, HQ_SELECTABLE_CODES, techSupportLabel } from './multi-retailer.data';
 
 const { distribuHq, distribuHouston, evolve } = COMPANIES;
 const SELECT_A_COMPANY = 'Select a Company';
@@ -64,12 +57,10 @@ test.describe('Group 03 - Company selection after login', { tag: ['@regression',
       '03-RTL-SEL-04: Master Retailer company selection after login',
       { tag: ['@smoke'], annotation: { type: 'tc', description: '03-RTL-SEL-04' } },
       async ({ loginPage, selectCompanyPage, homePage }) => {
-        // Step 1: Select a Company with dishq, dismn, diswh; HQ navbar + "Tech Support Select a Company".
+        // Step 1: Select a Company with dishq, dismn, diswh and "Tech Support Select a Company" (no fixed navbar:
+        // modules are configured per company by the Super User, QA decision 2026-12-10).
         await signInToSelectCompany(loginPage, selectCompanyPage, 'master_retailer');
         expect(await selectCompanyPage.companyCodes()).toEqual([...HQ_SELECTABLE_CODES]);
-        for (const item of HQ_SELECT_COMPANY_NAVBAR) {
-          await expect(selectCompanyPage.navbar.link(item), item).toBeVisible();
-        }
         await expect(
           selectCompanyPage.navbar.userMenu.label(techSupportLabel(SELECT_A_COMPANY)),
         ).toBeVisible();
@@ -119,18 +110,13 @@ test.describe('Group 03 - Company selection after login', { tag: ['@regression',
         }
 
         try {
-          // Step 2: Select dismn → Distribu-Houston dashboard, navbar and tiles.
+          // Step 2: Select dismn → Distribu-Houston dashboard (no fixed navbar / tiles: modules are configured
+          // per company by the Super User, QA decision 2026-12-10).
           await selectCompanyPage.selectCompany(distribuHouston.code);
           await homePage.expectLoaded();
           await expect(
             homePage.navbar.userMenu.label(techSupportLabel(distribuHouston.name)),
           ).toBeVisible();
-          for (const item of DISTRIBU_COMPANY_NAVBAR) {
-            await expect(homePage.navbar.link(item), item).toBeVisible();
-          }
-          for (const tile of HOUSTON_TILES) {
-            await expect(homePage.tile(tile), tile).toBeVisible();
-          }
 
           // Step 3: Change Location/Company → grid with "Current Selection" on dismn.
           await homePage.navbar.userMenu.changeCompany();

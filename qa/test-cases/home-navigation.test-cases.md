@@ -315,6 +315,8 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 
 ### 02-HOME-NAV-01 - Tech User navbar items
 
+> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
+>
 > Revised 2026-12-09 per review: SETUP-01 adds **Orders** for Cake & Wedding Cottage.
 >
 > Revised 2026-12-09 per review: after SETUP-01 (applied 2026-12-09) **Orders** is a dropdown that contains **Orders** and **Virtual Terminal**; Virtual Terminal is no longer a top-level item.
@@ -335,6 +337,8 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 
 ### 02-HOME-NAV-02 - Non-Tech User navbar items
 
+> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
+>
 > Clarification needed: Q-ORD-017 — after SETUP-01, whether the Non-Tech User sees **Orders** may depend on the user record (Special Permissions: Orders); Orders is recorded, not asserted, until answered.
 >
 > Revised 2026-12-09 per review: SETUP-01 adds **Orders** for Cake & Wedding Cottage.
@@ -354,6 +358,8 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 
 ### 02-HOME-NAV-03 - Master Retailer navbar items
 
+> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
+
 | Field | Value |
 | --- | --- |
 | Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
@@ -369,6 +375,8 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 
 ### 02-HOME-NAV-04 - Sub Retailer 1 navbar items
 
+> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
+>
 > Revised 2026-12-10 per review: Q-SU-017 resolved — enabling the sub-retailer from its Master Retailer (Distribu-HQ) is the expected workflow; after it `sub_retailer_1` sees the operational modules. Unblocked.
 >
 > Revised 2026-12-09 per review: Q-HOME-006 answered — SETUP-02 enables Evolve's operational modules (was: Home and Support only, observed before setup). Priority raised P2 → P1.
@@ -388,6 +396,8 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 
 ### 02-HOME-NAV-05 - Company-specific items are absent
 
+> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
+>
 > Revised 2026-12-09 per review: Virtual Terminal now sits inside the **Orders** dropdown for CWC.
 >
 > Revised 2026-12-09 per review: SETUP-01 enables Orders for Cake & Wedding Cottage, so step 1 now checks that the Tech User **has** Orders (was: Orders not present). Absence of Orders is covered by `01-ORD-ADD-03` while Orders is disabled.
@@ -409,6 +419,8 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 ### 02-HOME-NAV-06 - Navbar links open the mapped routes
 
 > Revised 2026-12-09 per review: after SETUP-01 Virtual Terminal is reached through the **Orders** dropdown.
+>
+> Revised 2026-12-10 per review (QA decision): each step applies only when that entry is shown for the signed-in company — modules are configured per company by the Super User; the TC checks the link → route mapping, not which modules exist.
 
 | Field | Value |
 | --- | --- |
@@ -700,6 +712,8 @@ Source: `qa/requirements/home-navigation.md`, §3. Group precondition: User is s
 
 ### 03-HOME-TIL-03 - Home tiles for Tech User
 
+> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
+>
 > Revised 2026-12-09 per review: Stage 3 recording after SETUP-01 — **New Order** is shown as the second tile.
 
 | Field | Value |
@@ -717,6 +731,8 @@ Source: `qa/requirements/home-navigation.md`, §3. Group precondition: User is s
 
 ### 03-HOME-TIL-04 - Home tiles for Non-Tech User
 
+> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
+
 | Field | Value |
 | --- | --- |
 | Role | Non-Tech User — Cake & Wedding Cottage (`non_tech_user`, credentials from .env) |
@@ -731,6 +747,8 @@ Source: `qa/requirements/home-navigation.md`, §3. Group precondition: User is s
 | 1 | List the Home quick tiles. | **Dashboard**, **Purchase Orders**, **Product Quick Add**, **POS Z Reports**, **User Configuration** are shown; **New Order** per the Stage 3 recording after SETUP-01 [TBD — verify in exploration] (was: not shown, before setup). |
 
 ### 03-HOME-TIL-05 - Home tiles for Master Retailer
+
+> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
 
 | Field | Value |
 | --- | --- |
@@ -747,6 +765,8 @@ Source: `qa/requirements/home-navigation.md`, §3. Group precondition: User is s
 
 ### 03-HOME-TIL-06 - Home tiles for Sub Retailer 1
 
+> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
+>
 > Clarification needed: Q-HOME-019 — is the tile set user-configurable (Show Dashboard / Show Quick Links on home page)?
 >
 > Revised 2026-12-10 per review: Q-SU-017 resolved — enabling the sub-retailer from its Master Retailer (Distribu-HQ) is the expected workflow; after it `sub_retailer_1` sees the operational modules. Unblocked. Tile set recorded live 2026-12-10 (`qa/exploration/app-shell.locators.md`).
@@ -767,6 +787,8 @@ Source: `qa/requirements/home-navigation.md`, §3. Group precondition: User is s
 | 1 | List the Home quick tiles. | **Dashboard**, **New Order**, **Purchase Orders**, **POS Z Reports** and **User Configuration** are shown. |
 
 ### 03-HOME-TIL-07 - Home tiles open their target pages
+
+> Revised 2026-12-10 per review (QA decision): each step applies only when that tile is shown — module-dependent tiles are configured per company by the Super User; the TC checks the tile → route mapping, not which tiles exist.
 
 | Field | Value |
 | --- | --- |

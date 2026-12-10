@@ -16,13 +16,11 @@
 
 ## 2. Top navbar (dynamic per company and user)
 
-1. The navbar shows only the modules available to the signed-in user's company and permissions:
-   - CWC (tech and non-tech): Home, Reports, Customers, Inventory, Virtual Terminal, Configuration, Support, plus
-     **Orders** after setup prerequisite SETUP-01 (QA 2026-12-09).
-   - Distribu-HQ: Home, Reports, Customers, Inventory, Orders, Configuration, Support.
-   - Evolve: Home, Support (observed 2026-12-09). **QA 2026-12-09:** after SETUP-02 Evolve also has its operational
-     modules **Inventory, Customers, Orders, Reports, Configuration**.
-2. Navbar links: Home → `/`, Reports → `/MyHub/Index`, Customers → `/Customers/Index`, Inventory → `/Inventory/Index`,
+1. The navbar shows only the modules available to the signed-in user's company and permissions. **QA decision
+   2026-12-10:** Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. No fixed per-company or per-role list is specified. (For reference only: on 2026-12-09/10 CWC
+   and Distribu-HQ showed Home, Reports, Customers, Inventory, Orders, Configuration, Support; Virtual Terminal sits in
+   the CWC **Orders** dropdown; Evolve shows its SETUP-02 modules.)
+2. Navbar links (when the entry is shown): Home → `/`, Reports → `/MyHub/Index`, Customers → `/Customers/Index`, Inventory → `/Inventory/Index`,
    Orders → `/Orders/Index`, Virtual Terminal → `/VirtualTerminal/ProcessCCTransaction`, Configuration →
    `/Configuration/Index`.
 3. **Support** opens the external Pomodo resources site (Google Sites), outside the application.
@@ -32,11 +30,9 @@
 ## 3. Home (My Pomodo Dashboard)
 
 1. Shows the current date and time as a heading (e.g. "Wednesday, December 9th, 2:08:57 AM") and the user's name.
-2. Quick tiles (per company):
-   - CWC: **Dashboard**, **Purchase Orders**, **Product Quick Add**, **POS Z Reports**, **User Configuration**.
-   - Distribu-HQ: the same plus **New Order**.
-   - Evolve: **Dashboard** (observed 2026-12-09, before SETUP-02; re-recorded in Stage 3 after setup).
-3. Tile targets: Dashboard → `/Home/Dashboard`, Purchase Orders → `/Inventory/PurchaseOrders`, Product Quick Add →
+2. Quick tiles depend on the company's enabled modules (e.g. **New Order** needs Orders) and are configured per
+   company by the Super User (QA decision 2026-12-10); no fixed tile set is specified.
+3. Tile targets (when the tile is shown): Dashboard → `/Home/Dashboard`, Purchase Orders → `/Inventory/PurchaseOrders`, Product Quick Add →
    `/Inventory/ProductQuickAdd`, POS Z Reports → `/MyHub/ZReports`, User Configuration → `/Configuration/Employees`.
 
 ## 4. Module landing pages

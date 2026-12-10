@@ -4,10 +4,12 @@ Source analysis: `qa/analysis/rbac-cascade.analysis.md` · Last synced with live
 
 ## Group 01 - Visibility matrix by role and company
 
-Source: `qa/requirements/rbac-cascade.md`, §2.1-§2.4, §3.1, §3.3. Group precondition: Baseline = state after the QA setup prerequisites SETUP-01 (Orders for Cake & Wedding Cottage) and SETUP-02 (operational modules for Evolve), `07-SU-SET-01/02` (QA 2026-12-09); re-recorded in Stage 3. Read-only. Roles sign in with their saved sessions.
+Source: `qa/requirements/rbac-cascade.md`, §2.1-§2.4, §3.1, §3.3. Group precondition: Baseline = state after the QA setup prerequisites SETUP-01 (Orders for Cake & Wedding Cottage) and SETUP-02 (operational modules for Evolve), `07-SU-SET-01/02` (QA 2026-12-09); re-recorded in Stage 3. Read-only. **QA decision 2026-12-10:** Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Group 01 therefore keeps only role-invariant checks (`01-RBAC-VIS-05` parity, `01-RBAC-VIS-06` Inventory Snapshot); fixed per-company lists (`-01`…`-04`) are deprecated.. Roles sign in with their saved sessions.
 
 ### 01-RBAC-VIS-01 - CWC Tech User navbar, tiles, Reports and Customers
 
+> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
+>
 > Revised 2026-12-09 per review: SETUP-01 enables Orders for Cake & Wedding Cottage, so the navbar now includes **Orders** (was: no Orders entry).
 
 | Field | Value |
@@ -28,6 +30,8 @@ Source: `qa/requirements/rbac-cascade.md`, §2.1-§2.4, §3.1, §3.3. Group prec
 
 ### 01-RBAC-VIS-02 - CWC Non-Tech User navbar, tiles and Inventory Snapshot
 
+> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
+>
 > Clarification needed: Q-ORD-017 — after SETUP-01, whether the Non-Tech User also sees **Orders** may depend on the user record (Special Permissions: Orders); the Orders entry is recorded, not asserted, until answered.
 >
 > Revised 2026-12-09 per review: SETUP-01 enables Orders for Cake & Wedding Cottage (was: no Orders entry asserted).
@@ -49,6 +53,8 @@ Source: `qa/requirements/rbac-cascade.md`, §2.1-§2.4, §3.1, §3.3. Group prec
 
 ### 01-RBAC-VIS-03 - Distribu-HQ Master Retailer navbar and tiles
 
+> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
+
 | Field | Value |
 | --- | --- |
 | Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
@@ -65,6 +71,8 @@ Source: `qa/requirements/rbac-cascade.md`, §2.1-§2.4, §3.1, §3.3. Group prec
 
 ### 01-RBAC-VIS-04 - Evolve Sub-Retailer navbar and tiles
 
+> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
+>
 > Revised 2026-12-09 per review: Q-RBAC-008 answered — SETUP-02 enables operational modules for Evolve (was: only Home and Support, observed 2026-12-09 before setup).
 
 | Field | Value |
@@ -83,6 +91,8 @@ Source: `qa/requirements/rbac-cascade.md`, §2.1-§2.4, §3.1, §3.3. Group prec
 
 ### 01-RBAC-VIS-05 - Tech and Non-Tech Users see the same CWC navbar, tiles, Reports and Customers
 
+> Revised 2026-12-10 per review (QA decision): compares Tech vs Non-Tech **dynamically** — whatever navbar entries and Home tiles the Tech User sees (from the candidate set) must match for the Non-Tech User; no module list is hardcoded. Reports categories and Customers sub-modules are compared only when that module is shown to both users.
+
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) then Non-Tech User — Cake & Wedding Cottage (`non_tech_user`, credentials from .env) |
@@ -94,8 +104,8 @@ Source: `qa/requirements/rbac-cascade.md`, §2.1-§2.4, §3.1, §3.3. Group prec
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | As Tech User record navbar, Home tiles, Reports categories and Customers sub-modules. | Values recorded. |
-| 2 | As Non-Tech User record the same four sets. | Navbar, tiles, Reports categories and Customers sub-modules are identical to Tech User (a difference in **Orders** only is recorded per Q-ORD-017, not failed). |
+| 1 | As Tech User record which navbar entries and Home tiles are shown; if **Reports** / **Customers** are shown, record the Reports categories / Customers sub-modules. | Values recorded (no fixed set is expected). |
+| 2 | As Non-Tech User record the same sets. | Navbar, tiles, Reports categories and Customers sub-modules are identical to Tech User (a difference in **Orders** only is recorded per Q-ORD-017, not failed). |
 
 ### 01-RBAC-VIS-06 - Inventory Snapshot menu entry differs per user
 

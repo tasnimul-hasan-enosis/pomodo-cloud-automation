@@ -94,6 +94,8 @@ Source: `qa/requirements/bumpbar.md`, §1 and §2.1. Group precondition: Page `/
 ### 01-BMP-CFG-06 - sub_retailer_1 has no Bumpbar Configuration
 
 > Clarification needed: Q-BMP-004 — expected direct-URL outcome is undefined (sub_retailer_1 Inventory returns HTTP 500, D1); asserted: no 500, no data.
+>
+> Revised 2026-12-10 per review (QA decision): step 1 ("no **Configuration** navbar entry") removed — Configuration is a module configured per company by the Super User (SETUP-02 enables it for Evolve); the direct-URL check is kept as step 1.
 
 | Field | Value |
 | --- | --- |
@@ -106,8 +108,7 @@ Source: `qa/requirements/bumpbar.md`, §1 and §2.1. Group precondition: Page `/
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Log in as Sub Retailer 1 and read the navbar. | No **Configuration** entry is present. |
-| 2 | Open `BASE_URL` + `/Configuration/BumpbarConfigure` directly. | No unhandled 500 or stack trace; a defined denial per Q-BMP-004. |
+| 1 | Log in as Sub Retailer 1 and open `BASE_URL` + `/Configuration/BumpbarConfigure` directly. | No unhandled 500 or stack trace; a defined denial per Q-BMP-004. |
 
 ### 01-BMP-CFG-07 - Anonymous access to Bumpbar Configuration redirects to login
 

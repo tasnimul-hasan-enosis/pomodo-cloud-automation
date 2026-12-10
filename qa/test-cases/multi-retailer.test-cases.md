@@ -410,6 +410,8 @@ Source: `qa/requirements/multi-retailer.md`, §3.1-§3.4. Group precondition: **
 > Revised 2026-12-10 per review (QA decision): REQ-RTL-008 updated to the linked Master Retailer state (Distribu-HQ linked to Distribu-Houston and Evolve through the Super User **Sub Retailers** section); Q-RTL-015 answered.
 >
 > Revised 2026-12-10 per review: expected result follows the live app (was: "My Pomodo Dashboard opens directly; Select a Company is not shown"); title changed from "Master Retailer goes straight to the dashboard".
+>
+> Revised 2026-12-10 per review (QA decision): the hardcoded navbar list was removed from step 1 — the HQ's modules are configured per company by the Super User.
 
 | Field | Value |
 | --- | --- |
@@ -422,7 +424,7 @@ Source: `qa/requirements/multi-retailer.md`, §3.1-§3.4. Group precondition: **
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Sign in as Master Retailer. | `/Account/SelectRetailer` opens (title **Select a Company**) with rows `dishq` Distribu-HQ, `dismn` Distribu-Houston, `diswh` Evolve; the navbar shows **Home**, **Reports**, **Inventory**, **Orders**, **Configuration**, **Support** and the user menu "Tech Support Select a Company". |
+| 1 | Sign in as Master Retailer. | `/Account/SelectRetailer` opens (title **Select a Company**) with rows `dishq` Distribu-HQ, `dismn` Distribu-Houston, `diswh` Evolve; the user menu reads "Tech Support Select a Company". |
 | 2 | Click **Select** in the `dishq` row. | **My Pomodo Dashboard** opens; the user menu reads "Tech Support Distribu-HQ". |
 
 ### 03-RTL-SEL-05 - Unauthenticated user cannot open Select a Company
@@ -535,6 +537,8 @@ Source: `qa/requirements/multi-retailer.md`, §3.1-§3.4. Group precondition: **
 ### 03-RTL-SEL-11 - Master Retailer opens an enabled Sub-Retailer with Select and switches back
 
 > Revised 2026-12-10 per review: new TC — QA answer to Q-RTL-014: once a sub-retailer is enabled in Distribu-HQ's Super User **Sub Retailers** section, the HQ tech user reaches it from **Select a Company** with its **Select** button. Observed read-only on 2026-12-10 (`qa/exploration/hq-select-a-company.locators.md`).
+>
+> Revised 2026-12-10 per review (QA decision): the hardcoded navbar and Home-tile lists were removed from step 2 — Distribu-Houston's modules are configured per company by the Super User.
 
 | Field | Value |
 | --- | --- |
@@ -548,7 +552,7 @@ Source: `qa/requirements/multi-retailer.md`, §3.1-§3.4. Group precondition: **
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Sign in as Master Retailer and read **Select a Company**. | Title **Select a Company**; rows `dishq` Distribu-HQ, `dismn` Distribu-Houston, `diswh` Evolve, each with a **Select** button; the 4th column is empty. |
-| 2 | Click **Select** in the `dismn` row. | **My Pomodo Dashboard** opens; user menu "Tech Support Distribu-Houston"; navbar **Home**, **Reports**, **Customers**, **Inventory**, **Orders**, **Configuration**, **Support**; tiles **Dashboard**, **New Order**, **Purchase Orders**, **POS Z Reports**, **User Configuration**. |
+| 2 | Click **Select** in the `dismn` row. | **My Pomodo Dashboard** opens; user menu "Tech Support Distribu-Houston". |
 | 3 | Open the user menu and click **Change Location/Company**. | `/Account/SelectRetailer` opens; the `dismn` row shows **Current Selection**. |
 | 4 | Click **Select** in the `dishq` row. | **My Pomodo Dashboard** opens with user menu "Tech Support Distribu-HQ". |
 
@@ -785,6 +789,8 @@ Source: `qa/requirements/multi-retailer.md`, §4.4, §5.1. Group precondition: I
 
 ### 05-RTL-ISO-04 - Evolve navbar and tiles baseline
 
+> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
+>
 > Revised 2026-12-09 per review: baseline is the state after SETUP-02 (was: Home and Support only, observed 2026-12-09 before setup).
 
 | Field | Value |

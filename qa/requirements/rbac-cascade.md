@@ -14,20 +14,21 @@ Access follows a cascade:
 Features are configured **per company** (QA). The test companies are Cake & Wedding Cottage (CWC: `tech_user`,
 `non_tech_user`), Distribu-HQ (`master_retailer`) and Evolve (`sub_retailer_1`).
 
-## 2. Per-company module baseline (observed)
+## 2. Per-company modules are dynamic (QA decision 2026-12-10)
 
-1. CWC navbar: **Home, Reports, Customers, Inventory, Virtual Terminal, Configuration, Support** (no Orders).
-2. Distribu-HQ navbar: **Home, Reports, Customers, Inventory, Orders, Configuration, Support** (no Virtual Terminal).
-3. Evolve navbar: **Home, Support** only.
-4. Home tiles CWC: Dashboard, Purchase Orders, Product Quick Add, POS Z Reports, User Configuration. Distribu-HQ adds
-   **New Order**. Evolve: Dashboard only.
-5. **After the QA setup prerequisites (QA 2026-12-09, plan §2.4):** CWC also shows **Orders** (SETUP-01); Evolve shows
-   its operational modules — Inventory, Customers, Orders, Reports, Configuration (SETUP-02). Items 1–4 are the
-   2026-12-09 observation before setup; the matrix baseline is re-recorded in Stage 3 after setup.
+1. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role.
+2. Tests must not assert a fixed list of navbar modules or module-dependent Home tiles for a company or role. Module
+   visibility is tested only by changing a module on the Super User **Modules** tab and restoring it in a guaranteed
+   `try/finally` (e.g. `05-RBAC-CAS-01`), or by the QA setup prerequisites that enable modules themselves
+   (SETUP-01 Orders for CWC, SETUP-02 operational modules for Evolve).
+3. For reference only (not acceptance criteria): on 2026-12-09/10 CWC showed Home, Reports, Customers, Inventory,
+   Orders (after SETUP-01, with Virtual Terminal in its dropdown), Configuration, Support; Distribu-HQ the same without
+   Virtual Terminal; Evolve its SETUP-02 modules.
 
 ## 3. Tech User vs Non-Tech User (same company, CWC)
 
-1. Navbar, Home tiles, Reports categories and Customers sub-modules are identical for both.
+1. Whatever navbar entries, Home tiles, Reports categories and Customers sub-modules the company has enabled are
+   identical for both users (compared dynamically; no fixed set).
 2. Configuration: the tech user sees 9 sections including **Tech Control** (Tech User Config Options, Product Import,
    Product Pricing Import, Product Markup Import, Vendor Import, Customer Import) and **R2R Copy Products**; the non-tech
    user sees 8 sections without Tech Control and without R2R Copy Products.

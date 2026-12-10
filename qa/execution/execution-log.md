@@ -315,3 +315,74 @@ New / reworked specs (QA decisions A–D):
 **Self-heal changes:** none (no test or src changes).
 **Follow-ups:**
 - QA approval gate for BUG-DRAFT-001. Two earlier verify-run attempts aborted in auth setup with trace-file ENOENT because a concurrent verify-run from another session shared `test-results/` (ENVIRONMENT, not related to the bug); the third run, started after the other one finished, was clean.
+
+## RUN-20261210T104316 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-10T10:43:18.552Z |
+| Duration | 780.7s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 83 / 4 / 1 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 67 / 2 / 1 / 0 / 0 |
+| serial | failed | 16 / 2 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/multi-retailer/company-selection.spec.ts:187` — chromium › features\multi-retailer\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer (chromium) [03-RTL-SEL-13]
+- [ ] `tests/features/super-user/modules-tab.spec.ts:51` — chromium › features\super-user\modules-tab.spec.ts › Group 04 - Modules tab › Distribu-HQ (read only) › 04-SU-MOD-06: Module items are keyboard operable and expose their checked state (chromium) [04-SU-MOD-06]
+- [ ] `tests/features/multi-retailer/sub-retailer-activation.spec.ts:42` — serial-state › features\multi-retailer\sub-retailer-activation.spec.ts › Group 01 - Sub-retailer activation › Distribu-Houston temporarily deactivated (serial-state) › 01-RTL-ENA-01: Super User activates Sub-Retailer, Sub-Retailer logs in (serial-state) [01-RTL-ENA-01]
+- [ ] `tests/features/super-user/modules-tab.spec.ts:131` — serial-state › features\super-user\modules-tab.spec.ts › Group 04 - Modules tab › Cake & Wedding Cottage (QA-safe, state-changing) › Save Modules persistence › 04-SU-MOD-05: Double-click on Save Modules saves once (serial-state) [04-SU-MOD-05]
+
+**Flaky** (passed on retry):
+
+- `tests/features/super-user/company-listing.spec.ts:300` — chromium › features\super-user\company-listing.spec.ts › Group 02 - Company Listing › 02-SU-LST-14: Combined filters return the intersection
+
+## RUN-20261210T111537 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-10T11:15:39.352Z |
+| Duration | 548.1s |
+| Suite / grep | `@rbac|@rtl` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 52 / 2 / 3 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 38 / 1 / 3 / 0 / 0 |
+| serial | failed | 14 / 1 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/multi-retailer/company-selection.spec.ts:173` — chromium › features\multi-retailer\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer (chromium) [03-RTL-SEL-13]
+- [ ] `tests/features/multi-retailer/sub-retailer-activation.spec.ts:42` — serial-state › features\multi-retailer\sub-retailer-activation.spec.ts › Group 01 - Sub-retailer activation › Distribu-Houston temporarily deactivated (serial-state) › 01-RTL-ENA-01: Super User activates Sub-Retailer, Sub-Retailer logs in (serial-state) [01-RTL-ENA-01]
+
+**Flaky** (passed on retry):
+
+- `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as tech_user
+- `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as non_tech_user
+- `tests/features/multi-retailer/company-selection.spec.ts:56` — chromium › features\multi-retailer\company-selection.spec.ts › Group 03 - Company selection after login › Signed out at start › 03-RTL-SEL-04: Master Retailer company selection after login
+
+## RUN-20261210T113251 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-10T11:32:52.286Z |
+| Duration | 481.4s |
+| Suite / grep | `@rbac|@rtl` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 50 / 1 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 35 / 1 / 0 / 0 / 0 |
+| serial | passed | 15 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/multi-retailer/company-selection.spec.ts:173` — chromium › features\multi-retailer\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer (chromium) [03-RTL-SEL-13]

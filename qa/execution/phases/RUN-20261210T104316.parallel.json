@@ -1,0 +1,121 @@
+{
+  "runId": "RUN-20261210T104316",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "/.*/",
+  "status": "failed",
+  "startedAt": "2026-12-10T10:43:18.552Z",
+  "finishedAt": "2026-12-10T10:47:19.236Z",
+  "durationSec": 240.7,
+  "counts": {
+    "passed": 67,
+    "failed": 2,
+    "flaky": 1,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\multi-retailer\\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer",
+      "file": "tests/features/multi-retailer/company-selection.spec.ts",
+      "line": 187,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rtl",
+        "@security"
+      ],
+      "testCaseIds": [
+        "03-RTL-SEL-13"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('table').getByRole('row').filter({ has: getByRole('cell', { name: 'Select', exact: true }) }).filter({ has: getByRole('cell', { name: 'dishq', exact: true }) })\nExpected: 0\nReceived: 1\nTimeout:  10000ms\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\super-user\\modules-tab.spec.ts › Group 04 - Modules tab › Distribu-HQ (read only) › 04-SU-MOD-06: Module items are keyboard operable and expose their checked state",
+      "file": "tests/features/super-user/modules-tab.spec.ts",
+      "line": 51,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@su"
+      ],
+      "testCaseIds": [
+        "04-SU-MOD-06"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: module item receives keyboard focus\n\nexpect(locator).toBeFocused() failed\n\nLocator:  getByRole('tabpanel').locator('div').filter({ has: getByRole('heading', { name: 'Core Modules', exact: true, level: 4 }) }).last().locator('a').filter({ hasText: /^\\s*Orders\\s*$/ })\nExpected: focused\nReceived: inactive\nTimeout:  10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-super-user-module-eb1ed--expose-their-checked-state-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-super-user-module-eb1ed--expose-their-checked-state-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-super-user-module-eb1ed--expose-their-checked-state-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-super-user-module-eb1ed--expose-their-checked-state-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [
+    {
+      "title": "chromium › features\\super-user\\company-listing.spec.ts › Group 02 - Company Listing › 02-SU-LST-14: Combined filters return the intersection",
+      "file": "tests/features/super-user/company-listing.spec.ts",
+      "line": 300,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@su"
+      ],
+      "testCaseIds": [
+        "02-SU-LST-14"
+      ],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    }
+  ],
+  "skippedTests": [],
+  "didNotRun": []
+}

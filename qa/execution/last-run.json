@@ -1,13 +1,13 @@
 {
-  "runId": "RUN-20261210T100052",
+  "runId": "RUN-20261210T113251",
   "kind": "run",
-  "suite": "@rtl|@rbac",
+  "suite": "@rbac|@rtl",
   "status": "failed",
-  "startedAt": "2026-12-10T10:00:53.822Z",
-  "finishedAt": "2026-12-10T10:13:40.157Z",
-  "durationSec": 765,
+  "startedAt": "2026-12-10T11:32:52.286Z",
+  "finishedAt": "2026-12-10T11:40:55.027Z",
+  "durationSec": 481.4,
   "counts": {
-    "passed": 52,
+    "passed": 50,
     "failed": 1,
     "flaky": 0,
     "skipped": 0,
@@ -18,7 +18,7 @@
     {
       "title": "chromium › features\\multi-retailer\\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer",
       "file": "tests/features/multi-retailer/company-selection.spec.ts",
-      "line": 187,
+      "line": 173,
       "project": "chromium",
       "tags": [
         "@regression",
@@ -63,10 +63,10 @@
     {
       "phase": "parallel",
       "status": "failed",
-      "startedAt": "2026-12-10T10:00:53.822Z",
-      "durationSec": 111.6,
+      "startedAt": "2026-12-10T11:32:52.286Z",
+      "durationSec": 77.5,
       "counts": {
-        "passed": 37,
+        "passed": 35,
         "failed": 1,
         "flaky": 0,
         "skipped": 0,
@@ -77,8 +77,8 @@
     {
       "phase": "serial",
       "status": "passed",
-      "startedAt": "2026-12-10T10:02:46.713Z",
-      "durationSec": 653.4,
+      "startedAt": "2026-12-10T11:34:11.141Z",
+      "durationSec": 403.9,
       "counts": {
         "passed": 15,
         "failed": 0,
