@@ -33,8 +33,10 @@ Target: `$ARGUMENTS` (default: every `qa/test-cases/*.proposed.md`).
       app:` in the line under the H1 to today, then remove the proposal with
       `node scripts/qa-files.mjs discard <proposal path>`.
       Keep every ID unchanged: changed TCs get a `> Revised YYYY-MM-DD per review: <what>` callout,
-      new TCs are appended to their group, and removed TCs stay with a
-      `> Deprecated YYYY-MM-DD: <reason>` callout (never delete or reuse an ID).
+      new TCs are appended to their group, and removed TCs are retired per CLAUDE.md "Retiring test
+      cases": during the initial setup phase delete the section (plus its spec and analysis scenario) and
+      leave the ID as a gap; after baselining keep a `> Deprecated YYYY-MM-DD: <reason>` stub. Never
+      renumber or reuse an ID.
       **Apply some** → apply only the listed TC IDs, and remove the applied ones from the proposal
       (Edit) so a re-run continues with the rest.
       **Reject** → note the decision in the drift report, then `node scripts/qa-files.mjs discard <proposal path>`.

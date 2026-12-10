@@ -62,7 +62,6 @@ marked `[label TBD — verify in exploration]`.
 | SC-RTL-004 | REQ-RTL-003, REQ-RTL-004 | As `super_user`, code `dis`: default Active vs Active? = Inactive vs Both. | Default: Distribu-HQ, Evolve; Inactive: Distribu-Houston; Both: all three. |
 | SC-RTL-005 | REQ-RTL-005 | Sign in as `sub_retailer_1`. | `/Account/SelectRetailer` "Select a Company" with a grid of Code and Name: `diswh` / Evolve and a **Select** action. |
 | SC-RTL-006 | REQ-RTL-006 | On Select a Company, choose **Select** for Evolve. | Dashboard "My Pomodo Dashboard" opens; user menu reads "Tech Support Evolve". |
-| SC-RTL-007 | REQ-RTL-007 | Read the navbar on Select a Company. | Only Home, Support and the user menu "Tech Support Select a Company". |
 | SC-RTL-008 | REQ-RTL-008 | Sign in as `master_retailer`. | Select a Company lists `dishq`, `dismn`, `diswh` with **Select**; Select `dishq` opens the dashboard (revised 2026-12-10). |
 | SC-RTL-009 | REQ-RTL-009 | As `master_retailer`, open `/Configuration/Locations`. | Distribu-Houston, Distribu-HQ and Evolve are listed ("Showing 1 - 3 of 3") with Code, Name, Address, City, State, # of Registers (revised 2026-12-10). |
 | SC-RTL-010 | REQ-RTL-010 | As `master_retailer`, open `/Inventory/LocationQuantities`. | Qty on Hand / Qty Committed / Qty Available columns for Distribu-Houston, Evolve and Distribu-HQ (revised 2026-12-10). |
@@ -81,7 +80,6 @@ marked `[label TBD — verify in exploration]`.
 | SC-RTL-019 | REQ-RTL-012 | **[after SETUP-02 + 01-RTL-ENA-01]** As `sub_retailer_2` open a sub-retailer-1 `QA-AUTO-` record URL by id. | Not found or denied; no data of sub 1 shown. |
 | SC-RTL-020 | REQ-RTL-012 | **[after SETUP-02 + 01-RTL-ENA-01]** As `sub_retailer_1` search for a record owned by sub 2 (Distribu-Houston is read-only; use an existing record identified in Stage 3). | No result. |
 | SC-RTL-021 | REQ-RTL-005 | (implicit C2) Not signed in, open `/Account/SelectRetailer`. | Redirect to login; no company list shown. |
-| SC-RTL-022 | REQ-RTL-005, REQ-RTL-006 | As `sub_retailer_1` after sign-in, open `/` without choosing a company. | Behaviour recorded (redirect to Select a Company, error or dashboard); Q-RTL-009. |
 | SC-RTL-023 | REQ-RTL-009 | As `master_retailer`, search Account Details by Company Code `dis` / Name `Evolve` and `Houston`. | Only companies in the Distribu-HQ hierarchy are returned (revised 2026-12-10). |
 
 ### 3.3 Edge / boundary
@@ -110,7 +108,7 @@ marked `[label TBD — verify in exploration]`.
 | B3 Error state | Yes (Evolve 500) | Observed (REQ-RTL-014) | SC-RTL-015, Q-RTL-004 |
 | B6 Success feedback after enabling | Yes | No | SC-RTL-001, Q-RTL-001 |
 | B7 Disabled vs hidden controls | Yes (no switcher, Evolve navbar) | Yes (REQ-RTL-011) | SC-RTL-011, SC-RTL-015 |
-| C1 Each role sees permitted menus | Yes | Yes (REQ-RTL-007, -009, -014) | SC-RTL-007, SC-RTL-009, SC-RTL-015 |
+| C1 Each role sees permitted menus | Yes | Yes (REQ-RTL-009, -014) | SC-RTL-009, SC-RTL-015 |
 | C2 Direct URL blocked | Yes | Partly (REQ-RTL-012) | SC-RTL-017, -019, -021, -022 |
 | C3 IDOR across sub-retailers | **Yes (core)** | Yes (REQ-RTL-012), after SETUP-02 + 01-RTL-ENA-01 | SC-RTL-014, -019, -020 |
 | C4 Logout / back button | Yes | No | SC-RTL-028, -029 |

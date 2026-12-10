@@ -14,7 +14,7 @@ Source analysis: `qa/analysis/{{doc}}.analysis.md` · Last synced with live app:
                    > Clarification needed: …        (blocked → not automated yet)
                    > Revised YYYY-MM-DD per review: … (history note)
                    > Manual only: <reason>           (never automated)
-                   > Deprecated YYYY-MM-DD: <reason> (retired → not automated, ID never reused)
+                   > Deprecated YYYY-MM-DD: <reason> (retired after baselining → not automated, ID never reused)
     * Metadata table with header | Field | Value | and the rows
                    Role, Environment, Precondition, Requirements, Priority, Tags
     * Steps table with header | # | Steps | Expected result |
@@ -25,7 +25,8 @@ Source analysis: `qa/analysis/{{doc}}.analysis.md` · Last synced with live app:
     * <NN> group serial = the group number (Group 01 → 01-…). <AREA> = the REQ area (REQ-ADM-… → ADM).
       <SUB> = 2–4 letter sub-feature code. Last <NN> = sequence inside the group (01, 02 …).
     * One group = one AREA-SUB. New groups and new test cases are appended at the end.
-    * Never renumber or reuse an ID. Retire a test case with a `> Deprecated …` callout instead.
+    * Never renumber or reuse an ID. Retiring: during initial framework setup delete the section (the ID stays a
+      gap); after baselining use a `> Deprecated …` callout instead (CLAUDE.md "Retiring test cases").
     * Group 00 is reserved for the framework's own smoke tests (00-SMK-APP-NN).
 
   FIELD RULES:

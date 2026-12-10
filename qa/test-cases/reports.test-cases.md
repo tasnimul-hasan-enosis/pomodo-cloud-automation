@@ -77,26 +77,6 @@ Source: `qa/requirements/reports.md`, §1.1, §1.3, §1.4. Group precondition: R
 | 2 | Read the title/heading. | It reads **Z Report**. |
 | 3 | Check the navigation. | The same category navigation as the Reports hub is present. |
 
-### 01-RPT-HUB-05 - sub_retailer_1 has no Reports entry
-
-> Deprecated 2026-12-09: SETUP-02 enables Reports for Evolve (QA decision), so the entry is no longer absent. Replaced by `01-RPT-HUB-08`.
->
-> Clarification needed: Q-RPT-009 — expected outcome for a direct `/MyHub/Index` visit by sub_retailer_1 is undefined; asserted: no unhandled 500 and no data.
-
-| Field | Value |
-| --- | --- |
-| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
-| Environment | `BASE_URL` + `/MyHub/Index` |
-| Precondition | Logged in; read-only, no data changed. |
-| Requirements | REQ-RPT-017 |
-| Priority | P2 |
-| Tags | @regression @rpt |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | Log in as Sub Retailer 1 and read the navbar. | Only **Home** and **Support** are present; no **Reports**. |
-| 2 | Open `BASE_URL` + `/MyHub/Index` directly. | No unhandled HTTP 500 or stack trace; no report data is shown. |
-
 ### 01-RPT-HUB-06 - Anonymous access to the Reports pages redirects to login
 
 | Field | Value |

@@ -69,7 +69,8 @@ You are running as an isolated task with the Playwright MCP browser. Focus: `$AR
    `[label TBD — verify in exploration]`, changed steps marked with a
    `> Revised YYYY-MM-DD per review: <what changed>` callout, new TCs for undocumented behaviour
    appended to their group with the next free ID, and removed behaviour marked with a
-   `> Deprecated YYYY-MM-DD: <reason>` callout. Never renumber or reuse an ID.
+   `> Deprecated YYYY-MM-DD: <reason>` callout in the proposal (at sync time, during the initial setup phase, the
+   TC is deleted instead — see CLAUDE.md "Retiring test cases"). Never renumber or reuse an ID.
    **Never edit the original TC files.**
 9. **Observations:** append each UX/improvement finding to `qa/observations/observations-log.md`
    using `templates/observation.template.md` (continue the OBS-### numbering).

@@ -60,11 +60,6 @@ Scenarios that change state are marked **[stateful]** and need a restore step (s
 ### 3.1 Functional (happy path)
 | Scenario ID | REQ-ID(s) | Scenario | Expected outcome |
 |---|---|---|---|
-| SC-RBAC-001 | REQ-RBAC-002 | Sign in as `tech_user`; read the navbar. | Superseded 2026-12-10 — fixed module lists are not tested (modules are configured per company). |
-| SC-RBAC-002 | REQ-RBAC-002, REQ-RBAC-006 | Sign in as `non_tech_user`; read the navbar. | Superseded 2026-12-10 — fixed module lists are not tested (modules are configured per company). |
-| SC-RBAC-003 | REQ-RBAC-003 | Sign in as `master_retailer`; read the navbar. | Superseded 2026-12-10 — fixed module lists are not tested (modules are configured per company). |
-| SC-RBAC-004 | REQ-RBAC-004 | Sign in as `sub_retailer_1` (select Evolve); read the navbar. | Superseded 2026-12-10 — fixed module lists are not tested (modules are configured per company). |
-| SC-RBAC-005 | REQ-RBAC-005 | Read the Home tiles for tech_user, non_tech_user, master_retailer, sub_retailer_1. | Superseded 2026-12-10 — fixed module lists are not tested (modules are configured per company). |
 | SC-RBAC-006 | REQ-RBAC-006 | Compare, for tech vs non-tech, the navbar entries and Home tiles shown and — when the module is shown — Reports categories and Customers sub-modules. | Identical sets. |
 | SC-RBAC-007 | REQ-RBAC-007 | **Smoke.** Open Configuration as `tech_user` and `non_tech_user`; list sections and Tech Control links. | tech: 9 sections incl. Tech Control (6 links) and R2R Copy Products; non-tech: 8 sections, neither present. |
 | SC-RBAC-008 | REQ-RBAC-008 | Open the Inventory menu as `tech_user` then `non_tech_user`. | Inventory Snapshot appears only for non_tech_user. |
@@ -125,7 +120,7 @@ Scenarios that change state are marked **[stateful]** and need a restore step (s
 | B3 Error state | Yes (Evolve 500, suspected D1) | No | SC-RBAC-024, Q-RBAC-007 |
 | B6 Success feedback | Yes (Save user) | No | SC-RBAC-013, Q-RBAC-001 |
 | B7 Disabled vs hidden controls | **Yes (core)** | Yes (REQ-RBAC-007, -009) | SC-RBAC-007, -019, -031; Q-RBAC-006 |
-| C1 Each role sees permitted menus | **Yes (core)** | Yes (REQ-RBAC-002..008) | SC-RBAC-001..008 |
+| C1 Each role sees permitted menus | **Yes (core)** | Yes (REQ-RBAC-006..008; modules dynamic per company) | SC-RBAC-006..008 |
 | C2 Direct URL blocked | **Yes (core)** | Partly (REQ-RBAC-009..011) | SC-RBAC-019..025; Q-RBAC-005, -006, -007 |
 | C3 IDOR / privilege escalation | Yes | No | SC-RBAC-026, Q-RBAC-009 |
 | C4 Logout / back button | Yes | No | SC-RBAC-037 |

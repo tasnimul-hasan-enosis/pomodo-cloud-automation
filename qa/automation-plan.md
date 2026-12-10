@@ -206,7 +206,7 @@ file per brief, so every ID stays traceable:
 | `super-user-portal.md` → `qa/test-cases/super-user-portal.test-cases.md` | `SU` | Group 01 Retailer list → `01-SU-RET-01`; Group 02 Module enablement → `02-SU-MOD-01` | Separate portal and POM pages |
 | `rbac-cascade.md` → `rbac-cascade.test-cases.md` | `RBAC` | `01-RBAC-MTX-01` (matrix), `02-RBAC-CAS-01` (cascade) | Cross-role; runs serially |
 | `multi-retailer.md` → `multi-retailer.test-cases.md` | `RTL` | `01-RTL-ISO-01`, `02-RTL-SWT-01` | Cross-retailer data rules |
-| `home-navigation.md` → `home-navigation.test-cases.md` | `HOME` | `01-HOME-TIL-01`, `02-HOME-NAV-01` | Operational |
+| `home-navigation.md` → `home-navigation.test-cases.md` | `HOME` | `01-HOME-TIL-01`, `02-HOME-NAV-06` | Operational |
 | `configuration.md` → … | `CFG` | one group per accordion: `01-CFG-COM-01` … `09-CFG-TEC-01` | Operational |
 | `inventory.md` → … | `INV` | one group per sub-module: `01-INV-PRD-01` … | Operational |
 | `customers.md` → … | `CUS` | `01-CUS-LST-01` … | Operational |

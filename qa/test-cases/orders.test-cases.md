@@ -57,25 +57,6 @@ Source: `qa/requirements/orders.md`, §1 and §3. Group precondition: Orders is 
 | 2 | Repeat as the Non-Tech User (`non_tech_user`, Cake & Wedding Cottage). | Neither is present. |
 | 3 | Restore Orders for Cake & Wedding Cottage as Super User and sign in again as the Tech User. | **Orders** is shown in the navbar. |
 
-### 01-ORD-ADD-04 - Orders is absent for Sub Retailer 1
-
-> Deprecated 2026-12-09: SETUP-02 enables Orders for Evolve (QA decision), so Orders is no longer absent. Replaced by `01-ORD-ADD-11`.
->
-> Clarification needed: Q-ORD-009 — the navbar for Evolve is Home and Support only (suspected D6); the absence of Orders is asserted, the wider navbar is not.
-
-| Field | Value |
-| --- | --- |
-| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
-| Environment | `BASE_URL` |
-| Precondition | Signed in and company selected. Read-only. |
-| Requirements | REQ-ORD-002 |
-| Priority | P2 |
-| Tags | @regression @ord |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | Look for **Orders** in the navbar and a **New Order** tile. | Neither is present. |
-
 ### 01-ORD-ADD-05 - Direct URL to Orders without the module
 
 > Clarification needed: Q-ORD-009 — expected denial/redirect when a user whose company lacks Orders opens `/Orders/Index` directly.

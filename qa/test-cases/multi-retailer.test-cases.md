@@ -388,23 +388,6 @@ Source: `qa/requirements/multi-retailer.md`, §3.1-§3.4. Group precondition: **
 | --- | --- | --- |
 | 1 | Read the dashboard heading and the user menu. | **My Pomodo Dashboard** is shown and the user menu reads "Tech Support Evolve". |
 
-### 03-RTL-SEL-03 - Navbar on Select a Company shows only Home and Support
-
-> Deprecated 2026-12-10: sub-retailer users no longer see Select a Company (QA decision), so REQ-RTL-007 has no subject; the Master Retailer's navbar on Select a Company is covered by `03-RTL-SEL-04`.
-
-| Field | Value |
-| --- | --- |
-| Role | Sub-Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
-| Environment | `BASE_URL` + `/Account/SelectRetailer` |
-| Precondition | Signed in as Sub-Retailer 1 on **Select a Company**. |
-| Requirements | REQ-RTL-007 |
-| Priority | P2 |
-| Tags | @regression @rtl |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | Read the navbar. | Only **Home**, **Support** and the user menu "Tech Support Select a Company" are shown. |
-
 ### 03-RTL-SEL-04 - Master Retailer company selection after login
 
 > Revised 2026-12-10 per review (QA decision): REQ-RTL-008 updated to the linked Master Retailer state (Distribu-HQ linked to Distribu-Houston and Evolve through the Super User **Sub Retailers** section); Q-RTL-015 answered.
@@ -441,25 +424,6 @@ Source: `qa/requirements/multi-retailer.md`, §3.1-§3.4. Group precondition: **
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Open `/Account/SelectRetailer` while not signed in. | The login page is shown and no company list is displayed. |
-
-### 03-RTL-SEL-06 - Opening the app before choosing a company
-
-> Clarification needed: Q-RTL-009 — expected result of opening `/` before Select (redirect to Select, error or dashboard) is undefined.
->
-> Deprecated 2026-12-10: sub-retailer users no longer see Select a Company (QA decision), so there is no "before choosing a company" state for them.
-
-| Field | Value |
-| --- | --- |
-| Role | Sub-Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
-| Environment | `BASE_URL` |
-| Precondition | Signed in as Sub-Retailer 1 on **Select a Company**; no company chosen. |
-| Requirements | REQ-RTL-005, REQ-RTL-006 |
-| Priority | P3 |
-| Tags | @regression @rtl |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | Open `/` directly without choosing a company. | The outcome is recorded; no dashboard data for an unselected company is shown. |
 
 ### 03-RTL-SEL-07 - Dashboard stays on the selected company after refresh and Back
 
@@ -786,25 +750,6 @@ Source: `qa/requirements/multi-retailer.md`, §4.4, §5.1. Group precondition: I
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | As Sub-Retailer 1 search for a record owned by Sub-Retailer 2. | No result is returned. |
-
-### 05-RTL-ISO-04 - Evolve navbar and tiles baseline
-
-> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
->
-> Revised 2026-12-09 per review: baseline is the state after SETUP-02 (was: Home and Support only, observed 2026-12-09 before setup).
-
-| Field | Value |
-| --- | --- |
-| Role | Sub-Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
-| Environment | `BASE_URL` + `/` |
-| Precondition | SETUP-02 applied (`07-SU-SET-02`). Signed in as Sub-Retailer 1 with Evolve selected. |
-| Requirements | REQ-RTL-014 |
-| Priority | P2 |
-| Tags | @regression @rtl |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | Read the navbar and Home tiles. | Navbar shows **Home**, **Support** and the operational modules **Inventory**, **Customers**, **Orders**, **Reports**, **Configuration** [exact set and tiles TBD — verify in exploration after SETUP-02]. |
 
 ### 05-RTL-ISO-05 - Evolve Inventory page does not return a server error
 

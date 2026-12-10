@@ -43,8 +43,8 @@ Target: `$ARGUMENTS` (default: every `qa/analysis/*.analysis.md` with no matchin
    `# <Application name> test cases`, followed by the `Source analysis · Last synced · Owner` line.
    IDs must be unique across all files: check existing `*.test-cases.md` before choosing AREA-SUB codes.
 5. **⚠️ HITL GATE — existing files:** if the target file already exists, do NOT overwrite it. Keep
-   every existing ID unchanged (append new groups/TCs at the end; retire removed TCs with
-   `> Deprecated YYYY-MM-DD: <reason>` instead of deleting them).
+   every existing ID unchanged (append new groups/TCs at the end; retire removed TCs per CLAUDE.md "Retiring test cases": during initial setup delete the
+   section and leave the ID as a gap; after baselining add `> Deprecated YYYY-MM-DD: <reason>`).
    Write `qa/test-cases/<doc-kebab>.test-cases.proposed.md` instead, run
    `node scripts/progress.mjs wait test-cases "Approval needed: overwrite <file>?"`, show the user a
    summary of added/changed/removed TCs, and ask with AskUserQuestion:

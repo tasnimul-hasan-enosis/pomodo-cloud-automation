@@ -26,6 +26,10 @@ QA team's assistant through single-purpose skills in `.claude/skills/`. Start wi
 - **Traceability:** REQ-IDs (`REQ-AREA-NNN`) → test case IDs (`NN-AREA-SUB-NN`, e.g. `01-ADM-MOD-01`, in
   `qa/test-cases/<doc>.test-cases.md`) → spec `annotation: { type: 'tc' }`. Test titles start with the exact TC ID: `'04-SU-MOD-06: <TC title>'`
   (tags stay in the `tag` option; ESLint enforces the prefix in `tests/features` and `tests/setup`). IDs are never renumbered or reused.
+- **Retiring test cases:** during the **initial framework setup phase** (current), an obsolete or unneeded test
+  case is **deleted cleanly**: remove its `###` section, its automated test and its analysis scenario row, then
+  `npm run tc:export`. Leave the ID as a gap (never renumber, never reuse). Once the team declares the suite
+  baselined, retire test cases instead with a `> Deprecated YYYY-MM-DD: <reason>` stub so history stays visible.
 - **HITL gates:** never overwrite existing test cases without explicit approval (write `*.proposed.md`
   first), and never move a bug to `qa/bugs/verified/` without explicit approval.
 - **Bug file names:** verified bugs are `qa/bugs/verified/BUG-NNN-<module>-<slug>.md` (lower-case area code +

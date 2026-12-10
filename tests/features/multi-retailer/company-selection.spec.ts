@@ -19,8 +19,7 @@ const SELECT_A_COMPANY = 'Select a Company';
  * qa/test-cases/multi-retailer.test-cases.md — Group 03 - Company selection after login.
  * QA decision 2026-12-10: Select a Company is shown only to the Master Retailer while ≥1 sub-retailer is
  * linked; sub-retailer users sign in straight to the dashboard.
- * Not automated: 03-RTL-SEL-09 (Q-RTL-011), 03-RTL-SEL-10 (Q-RTL-009) ("Clarification needed");
- * 03-RTL-SEL-03 and 03-RTL-SEL-06 (Deprecated 2026-12-10).
+ * Not automated: 03-RTL-SEL-09 (Q-RTL-011), 03-RTL-SEL-10 (Q-RTL-009) ("Clarification needed").
  * 03-RTL-SEL-13 asserts REQ-RTL-016 and stays failing while BUG-001 exists.
  */
 test.describe('Group 03 - Company selection after login', { tag: ['@regression', '@rtl'] }, () => {

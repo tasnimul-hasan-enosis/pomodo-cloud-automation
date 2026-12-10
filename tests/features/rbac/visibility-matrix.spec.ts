@@ -52,7 +52,7 @@ async function recordVisibility(page: Page): Promise<VisibilityRecord> {
 /**
  * qa/test-cases/rbac-cascade.test-cases.md — Group 01 - Visibility matrix by role and company.
  * QA decision 2026-12-10: top-level modules and module-dependent Home tiles are configured per company by
- * the Super User, so no fixed navbar / tile list is asserted. Deprecated: 01-RBAC-VIS-01 … -04.
+ * the Super User, so no fixed navbar / tile list is asserted.
  * Not automated: 01-RBAC-VIS-06 ("Clarification needed" Q-RBAC-002).
  */
 test.describe(

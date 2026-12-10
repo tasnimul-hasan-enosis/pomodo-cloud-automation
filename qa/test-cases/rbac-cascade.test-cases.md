@@ -4,90 +4,7 @@ Source analysis: `qa/analysis/rbac-cascade.analysis.md` · Last synced with live
 
 ## Group 01 - Visibility matrix by role and company
 
-Source: `qa/requirements/rbac-cascade.md`, §2.1-§2.4, §3.1, §3.3. Group precondition: Baseline = state after the QA setup prerequisites SETUP-01 (Orders for Cake & Wedding Cottage) and SETUP-02 (operational modules for Evolve), `07-SU-SET-01/02` (QA 2026-12-09); re-recorded in Stage 3. Read-only. **QA decision 2026-12-10:** Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Group 01 therefore keeps only role-invariant checks (`01-RBAC-VIS-05` parity, `01-RBAC-VIS-06` Inventory Snapshot); fixed per-company lists (`-01`…`-04`) are deprecated.. Roles sign in with their saved sessions.
-
-### 01-RBAC-VIS-01 - CWC Tech User navbar, tiles, Reports and Customers
-
-> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
->
-> Revised 2026-12-09 per review: SETUP-01 enables Orders for Cake & Wedding Cottage, so the navbar now includes **Orders** (was: no Orders entry).
-
-| Field | Value |
-| --- | --- |
-| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
-| Environment | `BASE_URL` + `/` |
-| Precondition | SETUP-01 applied (`07-SU-SET-01`). Signed in as Tech User on **My Pomodo Dashboard**. |
-| Requirements | REQ-RBAC-002, REQ-RBAC-005 |
-| Priority | P1 |
-| Tags | @regression @smoke @rbac |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | Read the navbar. | **Home**, **Reports**, **Customers**, **Inventory**, **Orders**, **Virtual Terminal**, **Configuration**, **Support** are shown. |
-| 2 | Read the Home tiles. | Tiles **Dashboard**, **Purchase Orders**, **Product Quick Add**, **POS Z Reports**, **User Configuration** are shown. |
-| 3 | Open **Reports**. | Nine categories are shown: Sales, Customer, Inventory, E-mail, POS, User, Accounting, Delivery Bumpbar, Custom. |
-| 4 | Open **Customers**. | The **Customer List** sub-module is shown. |
-
-### 01-RBAC-VIS-02 - CWC Non-Tech User navbar, tiles and Inventory Snapshot
-
-> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
->
-> Clarification needed: Q-ORD-017 — after SETUP-01, whether the Non-Tech User also sees **Orders** may depend on the user record (Special Permissions: Orders); the Orders entry is recorded, not asserted, until answered.
->
-> Revised 2026-12-09 per review: SETUP-01 enables Orders for Cake & Wedding Cottage (was: no Orders entry asserted).
-
-| Field | Value |
-| --- | --- |
-| Role | Non-Tech User — Cake & Wedding Cottage (`non_tech_user`, credentials from .env) |
-| Environment | `BASE_URL` + `/` |
-| Precondition | SETUP-01 applied (`07-SU-SET-01`). Signed in as Non-Tech User on **My Pomodo Dashboard**. |
-| Requirements | REQ-RBAC-002, REQ-RBAC-005, REQ-RBAC-008 |
-| Priority | P1 |
-| Tags | @regression @smoke @rbac |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | Read the navbar. | **Home**, **Reports**, **Customers**, **Inventory**, **Virtual Terminal**, **Configuration**, **Support** are shown; presence of **Orders** is recorded (Q-ORD-017). |
-| 2 | Read the Home tiles. | Tiles **Dashboard**, **Purchase Orders**, **Product Quick Add**, **POS Z Reports**, **User Configuration** are shown. |
-| 3 | Open the **Inventory** menu. | The menu includes **Inventory Snapshot**. |
-
-### 01-RBAC-VIS-03 - Distribu-HQ Master Retailer navbar and tiles
-
-> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
-
-| Field | Value |
-| --- | --- |
-| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
-| Environment | `BASE_URL` + `/` |
-| Precondition | Signed in as Master Retailer on **My Pomodo Dashboard**. |
-| Requirements | REQ-RBAC-003, REQ-RBAC-005 |
-| Priority | P1 |
-| Tags | @regression @smoke @rbac |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | Read the navbar. | **Home**, **Reports**, **Customers**, **Inventory**, **Orders**, **Configuration**, **Support** are shown; there is no **Virtual Terminal** entry. |
-| 2 | Read the Home tiles. | Tiles **Dashboard**, **Purchase Orders**, **Product Quick Add**, **POS Z Reports**, **User Configuration** and **New Order** are shown. |
-
-### 01-RBAC-VIS-04 - Evolve Sub-Retailer navbar and tiles
-
-> Deprecated 2026-12-10: asserted a hardcoded navbar / Home-tile set. Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Visibility is covered dynamically by the toggle-and-restore tests (`05-RBAC-CAS-01`, `04-SU-MOD-07`, `01-ORD-ADD-03`), the setup checks (`07-SU-SET-01/02`) and the Tech vs Non-Tech parity check (`01-RBAC-VIS-05`) (QA decision).
->
-> Revised 2026-12-09 per review: Q-RBAC-008 answered — SETUP-02 enables operational modules for Evolve (was: only Home and Support, observed 2026-12-09 before setup).
-
-| Field | Value |
-| --- | --- |
-| Role | Sub-Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
-| Environment | `BASE_URL` + `/` |
-| Precondition | SETUP-02 applied (`07-SU-SET-02`). Signed in as Sub-Retailer 1 and **Evolve** selected on **Select a Company**. |
-| Requirements | REQ-RBAC-004, REQ-RBAC-005 |
-| Priority | P1 |
-| Tags | @regression @rbac |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | Read the navbar. | **Home**, **Inventory**, **Customers**, **Orders**, **Reports**, **Configuration** and **Support** are shown [exact set TBD — verify in exploration after SETUP-02]. |
-| 2 | Read the Home tiles. | The tile set matches the Stage 3 recording after SETUP-02 [tiles TBD — verify in exploration]. |
+Source: `qa/requirements/rbac-cascade.md`, §2.1-§2.4, §3.1, §3.3. Group precondition: Baseline = state after the QA setup prerequisites SETUP-01 (Orders for Cake & Wedding Cottage) and SETUP-02 (operational modules for Evolve), `07-SU-SET-01/02` (QA 2026-12-09); re-recorded in Stage 3. Read-only. **QA decision 2026-12-10:** Top-level retailer modules (navbar entries such as Orders, Virtual Terminal, Inventory, Customers, Reports, Configuration) and the module-dependent Home tiles are configured **per company by the Super User** (Super User → company → **Modules** tab) and can change at any time; they are not fixed per role. Group 01 therefore contains only role-invariant checks (`01-RBAC-VIS-05` parity, `01-RBAC-VIS-06` Inventory Snapshot); no fixed per-company module list is tested.. Roles sign in with their saved sessions.
 
 ### 01-RBAC-VIS-05 - Tech and Non-Tech Users see the same CWC navbar, tiles, Reports and Customers
 
@@ -332,26 +249,6 @@ Source: `qa/requirements/rbac-cascade.md`, §3.4, §5.1-§5.3. Group preconditio
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Open `/Inventory/Index` directly and from the **Inventory** navbar entry. | The Inventory page renders with its sub-module list; no HTTP 500 and no stack trace is shown. |
-
-### 03-RBAC-DEN-10 - Tech User opens Orders and Master Retailer opens Virtual Terminal by URL
-
-> Deprecated 2026-12-09: SETUP-01 enables Orders for Cake & Wedding Cottage, so step 1 no longer tests a missing module. Replaced by `03-RBAC-DEN-12` (Master Retailer → Virtual Terminal) and `01-ORD-ADD-05` (Orders by URL while disabled for CWC).
->
-> Clarification needed: Q-RBAC-007 — expected denial behaviour is undefined; the Virtual Terminal route is `/VirtualTerminal/ProcessCCTransaction`.
-
-| Field | Value |
-| --- | --- |
-| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) then Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
-| Environment | `BASE_URL` |
-| Precondition | Each role signed in separately. |
-| Requirements | REQ-RBAC-002, REQ-RBAC-003 |
-| Priority | P2 |
-| Tags | @regression @rbac |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | As Tech User open `/Orders/Index` directly. | No working Orders page is shown. |
-| 2 | As Master Retailer open the Virtual Terminal route `/VirtualTerminal/ProcessCCTransaction` directly. | No working Virtual Terminal page is shown. |
 
 ### 03-RBAC-DEN-11 - Tech User opens Inventory Snapshot by URL
 

@@ -114,23 +114,6 @@ Source: `qa/requirements/customers.md`, §1 and §2. Group precondition: User is
 | --- | --- | --- |
 | 1 | Look for **Pending Shipment Invoices**, **Payments**, **Statements**, **AR Summary**, **Auto Apply AR Credits**, **Age Verification**. | None of them is listed; only **Customer List** is shown. |
 
-### 01-CUS-LST-08 - Customers is absent for Sub Retailer 1
-
-> Deprecated 2026-12-09: SETUP-02 enables Customers for Evolve (QA decision), so the module is no longer absent. Replaced by `01-CUS-LST-13`.
-
-| Field | Value |
-| --- | --- |
-| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
-| Environment | `BASE_URL` |
-| Precondition | Signed in and company selected. Read-only. |
-| Requirements | REQ-CUS-012 |
-| Priority | P3 |
-| Tags | @regression @cus |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | Read the navbar. | **Customers** is not present. |
-
 ### 01-CUS-LST-09 - Direct URL to Customers as Sub Retailer 1
 
 > Revised 2026-12-09 per review: Q-CUS-010 answered — SETUP-02 enables Customers for Evolve, so the page is expected to open (was: behaviour undefined).

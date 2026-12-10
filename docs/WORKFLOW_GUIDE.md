@@ -101,7 +101,8 @@ server** — accept both. Type `/mcp` to confirm `playwright` shows as connected
   plus `qa/test-cases/_export/test-cases.csv` and a REQ→TC traceability matrix.
 - Every test case links back to its REQ-IDs (the `Requirements` row). Notes for reviewers go in
   callouts under the heading: `> Clarification needed: …`, `> Revised YYYY-MM-DD per review: …`,
-  `> Manual only: …` (never automated) or `> Deprecated YYYY-MM-DD: …` (retired; the ID is never reused). If a file already exists, Claude writes a
+  `> Manual only: …` (never automated) or `> Deprecated YYYY-MM-DD: …` (retired; the ID is never reused). During the initial framework setup phase an
+  obsolete test case is deleted instead of deprecated, leaving its ID as a gap (CLAUDE.md "Retiring test cases"). If a file already exists, Claude writes a
   `.proposed.md` instead and **asks you before overwriting** ⏸.
 
 ### ③ Explore the live app — `/explore-live-app [module]`

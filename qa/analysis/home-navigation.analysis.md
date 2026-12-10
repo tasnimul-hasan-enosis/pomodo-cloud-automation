@@ -56,10 +56,6 @@ the Virtual Terminal is out of scope.
 | SC-HOME-007 | REQ-HOME-005 | Click "Forgot password?". | Browser navigates to `/Account/ForgotPassword`. |
 | SC-HOME-008 | REQ-HOME-006 | Activate "Contact support" (check href / new tab only; no third-party interaction). | Link targets an external site; the app session is not affected. |
 | SC-HOME-009 | REQ-HOME-007 | Click the show-password icon button after typing a password. | Password field reveals/hides the typed value (behaviour to confirm, Q-HOME-007). |
-| SC-HOME-010 | REQ-HOME-009 | As `tech_user`, read the navbar. | Superseded 2026-12-10 — fixed module/tile lists are not tested (modules are configured per company). |
-| SC-HOME-011 | REQ-HOME-009 | As `non_tech_user`, read the navbar. | Superseded 2026-12-10 — fixed module/tile lists are not tested (modules are configured per company). |
-| SC-HOME-012 | REQ-HOME-010 | As `master_retailer`, read the navbar. | Superseded 2026-12-10 — fixed module/tile lists are not tested (modules are configured per company). |
-| SC-HOME-013 | REQ-HOME-011 | As `sub_retailer_1`, read the navbar. | Superseded 2026-12-10 — fixed module/tile lists are not tested (modules are configured per company). |
 | SC-HOME-014 | REQ-HOME-012 | Click each navbar link as `tech_user` (Home, Reports, Customers, Inventory, Virtual Terminal, Configuration). | URL matches the mapped route and the page renders without an error page. |
 | SC-HOME-015 | REQ-HOME-012 | As `master_retailer`, click Orders. | URL is `/Orders/Index`, page title "Orders". |
 | SC-HOME-016 | REQ-HOME-013 | Activate Support (verify target URL/new-tab; do not automate the third-party site). | Opens the external Pomodo resources (Google Sites) page; the application page is unchanged. |
@@ -67,9 +63,6 @@ the Virtual Terminal is out of scope.
 | SC-HOME-018 | REQ-HOME-014 | Open the user menu as `non_tech_user` and `master_retailer`. | Shows the user name + company ("Cathy C" / Cake & Wedding Cottage; "Tech Support" / Distribu-HQ), e-mail, Profile, Sign out. |
 | SC-HOME-019 | REQ-HOME-015 | Click "Sign out". | Session ends; sign-in page is shown. |
 | SC-HOME-020 | REQ-HOME-016 | Open Home as `tech_user`. | A date/time heading in the observed format and the user's name are shown (assert pattern, not an exact time). |
-| SC-HOME-021 | REQ-HOME-017 | As `tech_user` and `non_tech_user`, list the Home tiles. | Superseded 2026-12-10 — fixed module/tile lists are not tested (modules are configured per company). |
-| SC-HOME-022 | REQ-HOME-017 | As `master_retailer`, list the Home tiles. | Superseded 2026-12-10 — fixed module/tile lists are not tested (modules are configured per company). |
-| SC-HOME-023 | REQ-HOME-017 | As `sub_retailer_1`, list the Home tiles. | Superseded 2026-12-10 — fixed module/tile lists are not tested (modules are configured per company). |
 | SC-HOME-024 | REQ-HOME-018 | Click each tile as `tech_user` (Dashboard, Purchase Orders, Product Quick Add, POS Z Reports, User Configuration). | Navigates to `/Home/Dashboard`, `/Inventory/PurchaseOrders`, `/Inventory/ProductQuickAdd`, `/MyHub/ZReports`, `/Configuration/Employees` respectively. |
 | SC-HOME-025 | REQ-HOME-019 | Open each module landing page (Inventory, Customers, Configuration, Reports) as `tech_user`. | Each opens at its route; Customers shows the title "My Customers"; Configuration shows collapsible sections; Reports shows report categories; Inventory lists sub-module links. |
 | SC-HOME-026 | REQ-HOME-019 | Open Inventory, Customers, Configuration, Reports as `master_retailer`. | Each opens at its route without an error page. |
@@ -89,7 +82,6 @@ the Virtual Terminal is out of scope.
 | SC-HOME-044 | REQ-HOME-003 | Sign in as `sub_retailer_2` while Distribu-Houston is inactive. | Stays on the login page with "Your company's account is inactive. If you feel this is incorrect, please call tech support." |
 | SC-HOME-045 | REQ-HOME-015 | After "Sign out", press the browser Back button and also open `/` directly. | Protected content is not shown; the user is redirected to sign-in (C4). |
 | SC-HOME-046 | REQ-HOME-012 | Unauthenticated, open `/Customers/Index` and `/Configuration/Index` directly. | Page is not shown; redirect to sign-in (observed pattern: `ReturnUrl` parameter, Q-HOME-010). |
-| SC-HOME-047 | REQ-HOME-009, REQ-HOME-010 | As `tech_user` verify Orders is absent; as `master_retailer` verify Virtual Terminal is absent. | Superseded 2026-12-10 — fixed module/tile lists are not tested (modules are configured per company). |
 | SC-HOME-048 | REQ-HOME-004 | Sign in with a special-character / script payload in the e-mail field (A6), e.g. `<script>` text. | Not authenticated; the payload is not executed or rendered unescaped in any message. |
 | SC-HOME-049 | REQ-HOME-012 | Open an unknown route (e.g. `/DoesNotExist`) while signed in (D3). | A non-working-page response is shown; exact 404 content not specified (Q-HOME-011). |
 | SC-HOME-050 | REQ-HOME-011 | As `sub_retailer_1`, open `/Inventory/Index` directly. | Baseline today is an HTTP 500 (suspected defect D1, risk only). Expected behaviour per Q-HOME-006; do not assert a pass until answered. |
@@ -127,8 +119,8 @@ the Virtual Terminal is out of scope.
 | B3 Error state | Yes | No | SC-HOME-049, SC-HOME-050; Q-HOME-011 |
 | B4 Long text | Yes (user menu) | No | SC-HOME-067 |
 | B6 Success feedback | Not applicable | — | — |
-| B7 Disabled vs hidden controls | Yes (module items hidden per company) | Yes (REQ-HOME-009/010/011) | SC-HOME-047 |
-| C1 Role sees permitted menus | Yes | Yes (REQ-HOME-009–011) | SC-HOME-010..013; full matrix in RBAC |
+| B7 Disabled vs hidden controls | Yes (module items hidden per company) | Dynamic per company (QA 2026-12-10) | Module visibility is tested by toggle-and-restore (RBAC `05-RBAC-CAS-01`, SU `04-SU-MOD-07`) |
+| C1 Role sees permitted menus | Yes | Dynamic per company (QA 2026-12-10) | No fixed list; Tech vs Non-Tech parity in RBAC (SC-RBAC-006) |
 | C2 Direct URL to forbidden pages | Yes | No | SC-HOME-046, SC-HOME-050; RBAC analysis |
 | C3 IDOR | Not applicable | — | — |
 | C4 Logout clears session, back button | Yes | Partially (REQ-HOME-015) | SC-HOME-045; Q-HOME-008 |

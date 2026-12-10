@@ -8,7 +8,7 @@ import { TECH_USER_OPTIONS_TABS } from './rbac.data';
 /**
  * qa/test-cases/rbac-cascade.test-cases.md — Group 03 - Direct URL denial and access.
  * Routes are opened by typing the URL; denials must render without the page controls.
- * Not automated: 03-RBAC-DEN-03, -05, -08, -11, -12 ("Clarification needed"), 03-RBAC-DEN-10 (Deprecated).
+ * Not automated: 03-RBAC-DEN-03, -05, -08, -11, -12 ("Clarification needed").
  */
 test.describe('Group 03 - Direct URL denial and access', { tag: ['@regression', '@rbac'] }, () => {
   test.describe('Non-Tech User', () => {
