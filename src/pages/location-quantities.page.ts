@@ -21,18 +21,24 @@ export class LocationQuantitiesPage extends BasePage {
     'Sub Type',
   ] as const;
   static readonly QUANTITY_KINDS = ['Qty on Hand', 'Qty Committed', 'Qty Available'] as const;
+  static readonly BEFORE_SEARCH = 'Click search to find the matching products.';
+  static readonly SEARCH_ERROR =
+    'An unexpected error occurred while fetching the location quantities products grid data.';
 
   readonly path = '/Inventory/LocationQuantities';
 
   readonly heading: Locator;
   readonly grid: DataGridComponent;
   readonly searchButton: Locator;
+  /** Error toast when the grid request fails (suspected defect INV-D2, inventory.locators.md). */
+  readonly searchErrorText: Locator;
 
   constructor(page: Page) {
     super(page);
     this.heading = page.getByRole('heading', { name: 'Location Quantities', level: 3 });
     // Name carries an icon glyph; the regexp keeps "Product Search Grid Options" out.
     this.searchButton = page.getByRole('button', { name: /^\W*Search$/ });
+    this.searchErrorText = page.getByText(LocationQuantitiesPage.SEARCH_ERROR);
     this.grid = new DataGridComponent(
       page,
       page
@@ -65,6 +71,21 @@ export class LocationQuantitiesPage extends BasePage {
     await expect(this.grid.rangeLabel).toBeVisible({
       timeout: LocationQuantitiesPage.REFRESH_TIMEOUT,
     });
+  }
+
+  /**
+   * Clicks Search and waits only for the grid request to finish (not for rows), so a failed request can be
+   * asserted by the caller (12-INV-LQT-01).
+   */
+  async submitSearch(): Promise<void> {
+    const response = this.page.waitForResponse(
+      (r) =>
+        r.url().includes('/Inventory/LocationQuantitiesProductsGridData') &&
+        r.request().method() === 'POST',
+      { timeout: LocationQuantitiesPage.REFRESH_TIMEOUT },
+    );
+    await this.searchButton.click();
+    await (await response).finished();
   }
 
   columnHeader(name: string): Locator {

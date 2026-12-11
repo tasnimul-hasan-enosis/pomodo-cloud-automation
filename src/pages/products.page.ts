@@ -1,0 +1,197 @@
+import { expect, type Locator, type Page } from '@playwright/test';
+import { DataGridComponent } from '../components/data-grid.component';
+import { SelectCategoriesDialogComponent } from '../components/select-categories-dialog.component';
+import { glyphName } from '../components/sidebar-menu.component';
+import { InventoryModulePage, oneOfTexts } from './inventory-module.page';
+
+/**
+ * Inventory → Products (`/Inventory/Products`): filter panel, Product Search Grid Options panel and the
+ * product grid (GRID-INV-01). The grid stays empty until Search; every search / sort is a
+ * `POST /Inventory/ProductsData` of ≈11 s at CWC, and at Distribu-HQ it fails after ≈30 s (INV-D1).
+ *
+ * Locators: qa/exploration/inventory-products.locators.md (filters, Grid Options, modal) and
+ * inventory.locators.md → "Products", "master_retailer (Distribu-HQ) — Products", "Automation-stage verification".
+ */
+export class ProductsPage extends InventoryModulePage {
+  static readonly BEFORE_SEARCH = 'Click search to find the matching products.';
+  static readonly NO_MATCH = 'There are no products matching your search.';
+  static readonly SEARCH_ERROR = 'Unexpected error while fetching product data.';
+  static readonly GRID_REQUEST = '/Inventory/ProductsData';
+  /** Each search / sort takes ≈11 s at CWC; allow head-room for a slow QA server. */
+  static readonly REQUEST_TIMEOUT = 90_000;
+
+  /** Optional grid columns and the Product Search Grid Options toggle that shows each one (02-INV-PRD-07). */
+  static readonly OPTIONAL_COLUMNS = [
+    { column: 'Primary Vendor', toggle: 'Show Vendor' },
+    { column: 'Vendor Re-order Number', toggle: 'Show Vendor Re-order Number' },
+    { column: 'Sub Type', toggle: 'Show Sub Type' },
+    { column: 'Qty Available', toggle: 'Show Qty Available' },
+    { column: 'Weighted Average Cost', toggle: 'Show Weighted Average Cost' },
+    { column: 'Email Low Stock', toggle: 'Show Email Low Stock' },
+  ] as const;
+
+  readonly path = '/Inventory/Products';
+
+  // Filter panel (scoped to the filter group).
+  readonly itemCodeInput: Locator;
+  readonly descriptionInput: Locator;
+  /** Accessible name is polluted ("Department Tax Group" at CWC, "Department Manufacturer" at HQ). */
+  readonly departmentSelect: Locator;
+  readonly categorySelect: Locator;
+  /** Multi-Category picker button ("Categories:" + "Select Categories" / "Selected n"). */
+  readonly categoriesButton: Locator;
+  readonly subCategorySelect: Locator;
+  readonly productTypeSelect: Locator;
+  readonly packageTypeSelect: Locator;
+  readonly activeSelect: Locator;
+  readonly qtyOnHandInput: Locator;
+  readonly qtyCommittedInput: Locator;
+  readonly qtyOnOrderInput: Locator;
+  readonly priceInput: Locator;
+  readonly taxGroupSelect: Locator;
+  readonly automaticDiscountSelect: Locator;
+  readonly vendorReorderInput: Locator;
+  readonly manufacturerSelect: Locator;
+
+  // Buttons.
+  readonly addLink: Locator;
+  readonly clearFilterButton: Locator;
+  readonly exportGridButton: Locator;
+  readonly multiCategoryButton: Locator;
+  readonly gridOptionsToggle: Locator;
+  readonly gridOptionsGroup: Locator;
+  readonly gridOptionsSaveButton: Locator;
+
+  readonly searchErrorText: Locator;
+  readonly selectCategoriesDialog: SelectCategoriesDialogComponent;
+  readonly grid: DataGridComponent;
+
+  constructor(page: Page) {
+    super(page, {
+      title: 'Products',
+      heading: 'Products',
+      gridRequest: ProductsPage.GRID_REQUEST,
+      requestTimeout: ProductsPage.REQUEST_TIMEOUT,
+      buttonsInFilterGroup: true,
+    });
+    const filters = this.filterGroup;
+    this.itemCodeInput = filters.getByRole('textbox', { name: 'Item Code', exact: true });
+    this.descriptionInput = filters.getByRole('textbox', { name: 'Description', exact: true });
+    this.departmentSelect = filters.getByRole('combobox', { name: /^Department/ });
+    this.categorySelect = filters.getByRole('combobox', { name: 'Category', exact: true });
+    this.categoriesButton = filters.getByRole('button', { name: 'Categories:' });
+    this.subCategorySelect = filters.getByRole('combobox', { name: 'Sub Category' });
+    this.productTypeSelect = filters.getByRole('combobox', { name: 'Product Type' });
+    this.packageTypeSelect = filters.getByRole('combobox', { name: 'Package Type' });
+    this.activeSelect = filters.getByRole('combobox', { name: 'Active?' });
+    this.qtyOnHandInput = filters.getByRole('spinbutton', { name: /^Qty on Hand/ });
+    // CSS justified: the Qty Committed label points at no element, so the input has no accessible name
+    // (inventory-products.locators.md → "Qty Committed").
+    // eslint-disable-next-line playwright/no-raw-locators
+    this.qtyCommittedInput = filters.locator('#qty-committed-filter');
+    // CSS justified: its label `for` points at the Qty on Hand input → no accessible name of its own.
+    // eslint-disable-next-line playwright/no-raw-locators
+    this.qtyOnOrderInput = filters.locator('#qty-on-order-filter');
+    this.priceInput = filters.getByRole('spinbutton', { name: 'Price', exact: true });
+    // No accessible name (its label points at Department): found by its placeholder option.
+    this.taxGroupSelect = filters
+      .getByRole('combobox')
+      .filter({ has: page.getByRole('option', { name: 'Select Tax' }) });
+    this.automaticDiscountSelect = filters.getByRole('combobox', { name: 'Automatic Discount' });
+    this.vendorReorderInput = filters.getByRole('textbox', { name: 'Vendor Reorder #' });
+    // HQ only; no accessible name (label not associated): found by its placeholder option.
+    this.manufacturerSelect = filters
+      .getByRole('combobox')
+      .filter({ has: page.getByRole('option', { name: 'Select Manufacturer' }) });
+
+    this.addLink = page.getByRole('link', { name: glyphName('Add') });
+    this.clearFilterButton = page.getByRole('button', { name: glyphName('Clear Filter') });
+    this.exportGridButton = page.getByRole('button', { name: glyphName('Export Grid') });
+    this.multiCategoryButton = page.getByRole('button', { name: glyphName('Multi-Category') });
+    this.gridOptionsToggle = page.getByRole('button', { name: 'Product Search Grid Options' });
+    this.gridOptionsGroup = page.getByRole('group', {
+      name: 'Default Options (Click "Save" to remember the settings for future)',
+    });
+    this.gridOptionsSaveButton = this.gridOptionsGroup.getByRole('button', {
+      name: glyphName('Save'),
+    });
+
+    this.searchErrorText = page.getByText(ProductsPage.SEARCH_ERROR);
+    this.selectCategoriesDialog = new SelectCategoriesDialogComponent(page);
+    this.grid = new DataGridComponent(
+      page,
+      page
+        .getByRole('table')
+        .filter({ has: page.getByRole('columnheader', { name: /^Item Code/ }) }),
+      oneOfTexts(ProductsPage.BEFORE_SEARCH, ProductsPage.NO_MATCH),
+    );
+  }
+
+  /**
+   * Opens the page and waits until the saved Grid Options have been applied to the header
+   * (`GetProductGridShowHideOptions`) and the filters have loaded (Active? is the last one).
+   */
+  override async goto(): Promise<this> {
+    const optionsLoaded = this.page.waitForResponse(
+      (response) => response.url().includes('GetProductGridShowHideOptions'),
+      { timeout: 30_000 },
+    );
+    await this.page.goto(this.path);
+    await (await optionsLoaded).finished();
+    await this.expectLoaded();
+    return this;
+  }
+
+  override async expectLoaded(): Promise<void> {
+    await super.expectLoaded();
+    await expect(this.activeSelect).toBeVisible({ timeout: 30_000 });
+  }
+
+  /** Enters an Item Code and clicks Search. */
+  async searchByItemCode(itemCode: string): Promise<void> {
+    await this.itemCodeInput.fill(itemCode);
+    await this.search();
+  }
+
+  async selectDepartment(label: string): Promise<void> {
+    await this.departmentSelect.selectOption({ label });
+  }
+
+  /** Switches the Category filter to the Multi-Category picker. */
+  async useMultiCategory(): Promise<void> {
+    // A running grid request (page-open load) covers the filters with its loading overlay.
+    await this.grid.waitUntilIdle();
+    // Auto-waits until the overlay no longer intercepts the click (slow QA server under parallel load).
+    await this.multiCategoryButton.click({ timeout: 30_000 });
+    await expect(this.categoriesButton).toBeVisible();
+  }
+
+  /** Opens the Select Categories modal from the Multi-Category "Categories:" button. */
+  async openSelectCategories(): Promise<SelectCategoriesDialogComponent> {
+    await this.categoriesButton.click();
+    await expect(this.selectCategoriesDialog.root).toBeVisible();
+    return this.selectCategoriesDialog;
+  }
+
+  /** Expands the Product Search Grid Options panel (inline, not a modal). */
+  async openGridOptions(): Promise<void> {
+    if ((await this.gridOptionsToggle.getAttribute('aria-expanded')) !== 'true') {
+      await this.gridOptionsToggle.click();
+    }
+    await expect(this.gridOptionsGroup).toBeVisible();
+  }
+
+  /** A "Show …" toggle of the Grid Options panel. */
+  gridOptionToggle(name: string): Locator {
+    return this.gridOptionsGroup.getByRole('button', { name: glyphName(name) });
+  }
+
+  /**
+   * Whether a Grid Options toggle is on. The state is only exposed as the class `toggle-active` /
+   * `toggle-inactive` (OBS-011, inventory.locators.md → "Grid Options toggle state").
+   */
+  async isGridOptionOn(name: string): Promise<boolean> {
+    const classes = (await this.gridOptionToggle(name).getAttribute('class')) ?? '';
+    return /\btoggle-active\b/.test(classes);
+  }
+}

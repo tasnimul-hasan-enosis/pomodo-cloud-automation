@@ -28,7 +28,7 @@ Format rules: header comment of `templates/bug-report.template.md`.
    **Hand off verification.** `progress step bug-report "Verifying <ID> (qa-triager)"`, then call the
    Agent tool with `subagent_type: qa-triager`. In the prompt, give the draft path and ask it to do
    steps 2.1–2.6 below **exactly as written**, update the draft in `qa/bugs/drafts/` in place, never
-   write to `qa/bugs/verified/`, run `browser_close` when done, and reply **only** with this record:
+   write to `qa/bugs/verified/`, never run `scripts/progress.mjs` (you report progress, not the subagent), run `browser_close` when done, and reply **only** with this record:
    ```
    ID: <BUG-DRAFT-ID>
    Re-run: <x>/3 | not automated

@@ -1,0 +1,108 @@
+import { test, expect, useRole } from '../../../src/fixtures/test';
+import { PriceCheckPage } from '../../../src/pages/price-check.page';
+import { ProductsPage } from '../../../src/pages/products.page';
+import { NO_MATCH, PRICE_CHECK_SORT_COLUMNS } from './inventory.data';
+
+/**
+ * qa/test-cases/inventory.test-cases.md — Group 04 - Price Check/Change (read-only: no price is saved).
+ * Automated here: 04-INV-PRC-02, -07, -08.
+ * Not automated (callout "Clarification needed"): 04-INV-PRC-03 (Q-INV-001/-009/-026).
+ */
+test.describe('Group 04 - Price Check/Change', { tag: ['@regression', '@inv'] }, () => {
+  test.use(useRole('tech_user'));
+
+  test(
+    '04-INV-PRC-02: Full Product Search filters and Reset in Price Check',
+    { tag: ['@smoke'], annotation: { type: 'tc', description: '04-INV-PRC-02' } },
+    async ({ priceCheckPage, asRole }) => {
+      test.setTimeout(180_000);
+
+      const checkFullProductSearch = async (priceCheck: PriceCheckPage, role: string) => {
+        // Step 1: expand Full Product Search → filters, toggles and buttons; the grid asks for a search.
+        await priceCheck.goto();
+        await priceCheck.expandFullProductSearch();
+        for (const [name, control] of Object.entries({
+          'Item Code': priceCheck.itemCodeInput,
+          Description: priceCheck.descriptionInput,
+          Department: priceCheck.departmentSelect,
+          Category: priceCheck.categorySelect,
+          'Package Type': priceCheck.packageTypeSelect,
+          'Product Type': priceCheck.productTypeSelect,
+          'Active?': priceCheck.activeSelect,
+          'Vendor Reorder #': priceCheck.vendorReorderInput,
+          'Only Show Sellable Products': priceCheck.onlySellableToggle,
+          'Include All Products in Package Family': priceCheck.includePackageFamilyToggle,
+          'Multi-Category': priceCheck.multiCategoryButton,
+          Search: priceCheck.searchButton,
+          Reset: priceCheck.resetButton,
+        })) {
+          await expect(control, `${role}: ${name}`).toBeVisible();
+        }
+        expect(
+          await priceCheck.isToggleOn(priceCheck.onlySellableToggle),
+          `${role}: Only Show Sellable Products is on by default`,
+        ).toBe(true);
+        await priceCheck.grid.expectEmptyMessage(PriceCheckPage.BEFORE_SEARCH);
+
+        // Step 2: Search with Only Show Sellable Products on → "Showing 1 - 10 of N".
+        await priceCheck.search();
+        await priceCheck.grid.expectRange(1, 10);
+        const total = await priceCheck.grid.total();
+
+        // Step 3: a Description, then Reset → inputs back to defaults; the grid keeps its last result.
+        await priceCheck.enterDescription('Cake');
+        await priceCheck.reset();
+        await expect(priceCheck.descriptionInput).toHaveValue('');
+        await expect(priceCheck.itemCodeInput).toHaveValue('');
+        expect(await priceCheck.isToggleOn(priceCheck.onlySellableToggle)).toBe(true);
+        await priceCheck.grid.expectRange(1, 10, total);
+      };
+
+      await checkFullProductSearch(priceCheckPage, 'tech_user');
+      await checkFullProductSearch(
+        new PriceCheckPage(await asRole('non_tech_user')),
+        'non_tech_user',
+      );
+    },
+  );
+
+  test(
+    '04-INV-PRC-07: Price Check Search Results columns sort and toggle',
+    { annotation: { type: 'tc', description: '04-INV-PRC-07' } },
+    async ({ priceCheckPage }) => {
+      test.setTimeout(600_000);
+
+      // Precondition: Full Product Search expanded, Search with the defaults.
+      await priceCheckPage.goto();
+      await priceCheckPage.expandFullProductSearch();
+      await priceCheckPage.search();
+      await expect(priceCheckPage.grid.rows.first()).toBeVisible();
+
+      // Steps 1-2: each column flips (Item Code is sorted ascending by default; Pkg Type icon-only).
+      await priceCheckPage.grid.expectColumnsSortable(PRICE_CHECK_SORT_COLUMNS, {
+        timeout: ProductsPage.REQUEST_TIMEOUT,
+      });
+
+      // Step 3: the unnamed action column (Edit / Go to Product) has no sort link.
+      await priceCheckPage.grid.expectNotSortable('');
+    },
+  );
+
+  test(
+    '04-INV-PRC-08: Price Check search with no match shows an informational message',
+    { annotation: { type: 'tc', description: '04-INV-PRC-08' } },
+    async ({ priceCheckPage }) => {
+      test.setTimeout(180_000);
+
+      // Step 1: expanded, no search yet → "Please click the Search button to search."
+      await priceCheckPage.goto();
+      await priceCheckPage.expandFullProductSearch();
+      await priceCheckPage.grid.expectEmptyMessage(PriceCheckPage.BEFORE_SEARCH);
+
+      // Step 2: Item Code QA-AUTO-NOMATCH-0000 + Search → no rows, no-match message, no range label.
+      await expect(priceCheckPage.itemCodeInput).toBeEditable();
+      await priceCheckPage.searchByItemCode(NO_MATCH.productItemCode);
+      await priceCheckPage.grid.expectEmptyMessage(ProductsPage.NO_MATCH);
+    },
+  );
+});

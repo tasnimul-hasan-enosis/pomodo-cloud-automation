@@ -1,4 +1,9 @@
-# Locators — Inventory › Products  (`/Inventory/Products`)   · verified 2026-12-09 via Playwright MCP · role: tech_user (Cake & Wedding Cottage)
+# Locators — Inventory › Products  (`/Inventory/Products`)   · verified 2026-12-09 via Playwright MCP · role: tech_user (Cake & Wedding Cottage) · re-verified 2026-12-11
+
+> Re-verified 2026-12-11 (Slice 6): filter bar, buttons and Grid Options locators unchanged. The grid columns follow the
+> **saved** Product Search Grid Options, which changed since 2026-12-09 (Vendor, Vendor Re-order Number, Sub Type, Qty
+> Available, Weighted Average Cost and Email Low Stock are off at CWC). Current columns, the sort sweep (GRID-INV-01) and
+> the Distribu-HQ / Evolve findings are in `inventory.locators.md`.
 
 Representative **data grid + filter bar + modal** for the shared components (`src/components/data-grid.component.ts`,
 `src/components/filter-bar.component.ts`, `src/components/modal.component.ts`). Read-only: nothing saved.

@@ -24,3 +24,4 @@ Hard rules:
 - REQUIREMENT_DRIFT → do not change the test; record it for the `sync-test-cases` skill.
 - Log every decision in `qa/execution/execution-log.md` using `templates/execution-log-entry.template.md`.
 - Report progress with `node scripts/progress.mjs <start|step|done|fail> triage "<detail>"`.
+- **Exception — draft verification:** when called by `finalize-bug-report` to verify a draft, do **not** run `scripts/progress.mjs` at all. The caller owns the `bug-report` stage; a `step triage` from here would silently start the Triage stage and leave it `running` forever.

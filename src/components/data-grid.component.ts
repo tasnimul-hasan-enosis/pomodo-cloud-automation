@@ -64,6 +64,8 @@ export class DataGridComponent extends BaseComponent {
   readonly previousPageLink: Locator;
   readonly nextPageLink: Locator;
   readonly lastPageLink: Locator;
+  /** Loading overlay of the Knockout grid, visible only while a grid request runs (count 0 when idle). */
+  readonly loadingOverlay: Locator;
 
   constructor(page: Page, table: Locator, emptyStateText: string | RegExp) {
     super(page, table);
@@ -73,11 +75,27 @@ export class DataGridComponent extends BaseComponent {
     // links, which have no accessible name (super-user-company-listing.locators.md).
     // eslint-disable-next-line playwright/no-raw-locators
     this.pager = page.locator('.table-paging');
-    this.rangeLabel = page.getByText(/Showing\s+\d+\s+-\s+\d+\s+of\s+\d+/);
+    // Only the visible label: tabbed pages keep the pager of the hidden tab in the DOM
+    // (Departments & Categories, inventory.locators.md → "Automation-stage verification").
+    this.rangeLabel = page
+      .getByText(/Showing\s+\d+\s+-\s+\d+\s+of\s+\d+/)
+      .filter({ visible: true });
     this.firstPageLink = this.iconLink('fa-angle-double-left');
     this.previousPageLink = this.iconLink('fa-angle-left');
     this.nextPageLink = this.iconLink('fa-angle-right');
     this.lastPageLink = this.iconLink('fa-angle-double-right');
+    // CSS justified: `<div class="loading" data-bind="visible: activelyFetching">` has no role, name or text; it sits
+    // next to the table in the grid panel and intercepts clicks while a request runs (inventory.locators.md →
+    // "Grid loading overlay", triage RUN-20261211T131159). Page-scoped, visible copies only (tabbed pages).
+    // eslint-disable-next-line playwright/no-raw-locators
+    this.loadingOverlay = page
+      .locator('div.loading[data-bind*="activelyFetching"]')
+      .filter({ visible: true });
+  }
+
+  /** Waits until no grid request is running (the loading overlay is hidden). */
+  async waitUntilIdle(timeout = 30_000): Promise<void> {
+    await expect(this.loadingOverlay, 'Grid request still running').toHaveCount(0, { timeout });
   }
 
   private iconLink(iconClass: string): Locator {
@@ -161,7 +179,30 @@ export class DataGridComponent extends BaseComponent {
 
   /** Order of the rows currently shown, judged on the cell texts of one column. */
   async currentOrder(column: string, kind: SortKind = 'text'): Promise<ObservedOrder> {
-    return observeOrder(await this.columnValues(column), kind);
+    return observeOrder(await this.sortValues(column), kind);
+  }
+
+  /**
+   * Like `columnValues`, but a value stored with a leading blank keeps one leading space, because the server
+   * sorts the stored value (ordinal: ' ' before '#'). `innerText` collapses that blank, so it is read from the
+   * cell's raw text: blanks directly before the first character (markup indentation starts with a line break
+   * and is ignored). Seen on CWC product " Thanksgiving 12ct" (OBS-031, triage RUN-20261211T131159).
+   */
+  private async sortValues(column: string): Promise<string[]> {
+    const index = (await this.headerNames()).indexOf(column);
+    if (index < 0) throw new Error(`Column "${column}" not found in the grid header.`);
+    const values: string[] = [];
+    for (const row of await this.rows.all()) {
+      const cells = await row
+        .getByRole('cell')
+        .evaluateAll((elements) =>
+          elements.map((cell) => [(cell as HTMLElement).innerText, cell.textContent ?? '']),
+        );
+      const [inner = '', raw = ''] = cells[index] ?? [];
+      const value = cleanText(inner);
+      values.push(value !== '' && /^[ \u00a0]+\S/.test(raw) ? ` ${value}` : value);
+    }
+    return values;
   }
 
   /**
@@ -206,6 +247,8 @@ export class DataGridComponent extends BaseComponent {
   ): Promise<void> {
     const link = (await this.headerCell(column)).getByRole('link');
     await expect(link, `Header "${column}" must be a sort link (REQ-GRID-001-e)`).toHaveCount(1);
+    // A running grid request (on-load fetch or the previous sort) covers the header with its loading overlay.
+    await this.waitUntilIdle(Math.max(options.timeout ?? 0, 30_000));
     if (options.dispatch) await link.dispatchEvent('click');
     else await link.click({ timeout: options.timeout });
   }
@@ -226,6 +269,8 @@ export class DataGridComponent extends BaseComponent {
     await expect
       .poll(
         async () => {
+          // Judge the rows only once the request has finished, so stale rows are never read.
+          if ((await this.loadingOverlay.count()) > 0) return 'grid request still running';
           const { direction, data } = await this.sortState(column, kind);
           if (direction !== 'asc' && direction !== 'desc') return `no direction (${direction})`;
           if (expected && direction !== expected) return `unchanged (${direction})`;
@@ -234,7 +279,8 @@ export class DataGridComponent extends BaseComponent {
           return direction;
         },
         {
-          timeout: options.timeout ?? 15_000,
+          // The grid request itself can take >15 s on the QA server under parallel load (same budget as the pre-click idle wait).
+          timeout: Math.max(options.timeout ?? 0, 30_000),
           message: `REQ-GRID-001: ${description} on "${column}" (${kind}) should ${expected ? `give ${expected}` : 'sort the column'}`,
         },
       )

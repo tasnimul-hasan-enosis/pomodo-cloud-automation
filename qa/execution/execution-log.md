@@ -521,3 +521,243 @@ New / reworked specs (QA decisions A–D):
 
 **Self-heal changes:** none
 **Follow-ups:** QA approval gate for BUG-DRAFT-006; REQ-GRID-002-b "may share a message" wording could be tightened with the team.
+
+## RUN-20261211T131159 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-11T13:12:00.896Z |
+| Duration | 539.8s |
+| Suite / grep | `@inv` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 26 / 12 / 2 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 26 / 12 / 2 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:40` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 07 - Buy Down and Price Changes › 07-INV-BDN-05: Buy Down search with no match shows an informational message (chromium) [07-INV-BDN-05]
+- [x] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:74` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 08 - Vendors › 08-INV-VND-04: Vendors search with no match shows an informational message (chromium) [08-INV-VND-04]
+- [x] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:59` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 08 - Vendors › 08-INV-VND-03: Vendors grid columns sort and toggle (chromium) [08-INV-VND-03]
+- [x] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:21` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 07 - Buy Down and Price Changes › 07-INV-BDN-04: Buy Down product grid columns sort and toggle (chromium) [07-INV-BDN-04]
+- [x] `tests/features/inventory/product-quick-add.spec.ts:15` — chromium › features\inventory\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-01: Quick Add page shows the entry controls (chromium) [03-INV-QAD-01]
+- [x] `tests/features/inventory/price-check.spec.ts:91` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-08: Price Check search with no match shows an informational message (chromium) [04-INV-PRC-08]
+- [x] `tests/features/inventory/product-quick-add.spec.ts:59` — chromium › features\inventory\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-10: Quick Add lookup with an unknown Item Code shows an informational message (chromium) [03-INV-QAD-10]
+- [x] `tests/features/inventory/products.spec.ts:173` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-13: Search with an Item Code that matches nothing (chromium) [02-INV-PRD-13]
+- [x] `tests/features/inventory/purchase-orders-transfers.spec.ts:16` — chromium › features\inventory\purchase-orders-transfers.spec.ts › Group 05 - Purchase Orders › 05-INV-PO-06: Purchase Orders grid columns sort and toggle (chromium) [05-INV-PO-06]
+- [x] `tests/features/inventory/price-check.spec.ts:69` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-07: Price Check Search Results columns sort and toggle (chromium) [04-INV-PRC-07]
+- [x] `tests/features/inventory/product-quick-add.spec.ts:39` — chromium › features\inventory\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-09: Quick Add Search Results columns sort and toggle (chromium) [03-INV-QAD-09]
+- [x] `tests/features/inventory/products.spec.ts:188` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-24: Products grid columns sort and toggle (chromium) [02-INV-PRD-24]
+
+**Flaky** (passed on retry):
+
+- `tests/features/inventory/location-quantities-physical.spec.ts:24` — chromium › features\inventory\location-quantities-physical.spec.ts › Group 12 - Location Quantities › 12-INV-LQT-01: Location Quantities is empty until Search, then shows per-location quantities
+- `tests/features/inventory/inventory-snapshot.spec.ts:111` — chromium › features\inventory\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Tech User (Cake & Wedding Cottage) › 11-INV-SNP-05: Inventory Snapshot grid columns sort and toggle
+
+### Triage — RUN-20261211T131159 (2026-12-11)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:40` | 07-INV-BDN-05 | PRODUCT_DEFECT | verify 3/3 failed; after Only Show Current Buy Downs + Search the grid keeps "Click search to find the matching products." (no-match text was seen live at ~12:01 UTC the same day) | Drafted `BUG-DRAFT-007` (Inventory grids keep the before-search text after a no-match search) | ⏳ awaiting verification |
+| `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:74` | 08-INV-VND-04 | PRODUCT_DEFECT | verify 3/3 failed (waitForResponse `VendorsData` on open times out); MCP: Vendors sends no grid request on open and shows "There are no vendors in the system yet." (143 vendors exist); Name `zzzz-no-such` + Search → `VendorsData` 200 `Success:true`, 0 items, grid still "There are no vendors in the system yet." | Added to `BUG-DRAFT-007`; precondition drift (no on-open load) noted for /sync-test-cases | ⏳ awaiting verification |
+| `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:59` | 08-INV-VND-03 | REQUIREMENT_DRIFT | verify 3/3 failed at the TC precondition "Wait for the grid to load on open": MCP shows no `VendorsData` request on open (twice); Search with empty filters loads "Showing 1 - 10 of 143". REQ-INV-034 does not require an on-open load | No code change; precondition change recorded for /sync-test-cases (open: intentional or part of BUG-DRAFT-007) | ⏸ awaiting TC sync |
+| `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:21` | 07-INV-BDN-04 | TEST_DATA | Error-context: after the first Description click the first row is item 38865 "Thanksgiving 12ct"; MCP DOM: stored text `" Thanksgiving 12ct"` (leading blank, char 32), which sorts before "#0 …" in ordinal order (OBS-031, correct per REQ-GRID-001-c). The helper read `innerText`, which drops the blank, and judged the rows "unsorted" | Helper reads the stored leading blank for sort checks (`src/components/data-grid.component.ts` `sortValues`, `src/components/grid-sort.ts` `sortKey`) — order check unchanged, still strict | ✅ passes 3/3 (`--workers=1`) |
+| `tests/features/inventory/product-quick-add.spec.ts:15` | 03-INV-QAD-01 | SELECTOR_BROKEN | verify 3/3 failed: strict-mode violation, 2 labels "Scan Barcode or Enter Item Code followed by "Enter"" (`#product-search` visible, `#product-information` hidden step 2); MCP snapshot + DOM check confirm one visible copy | `src/pages/product-quick-add.page.ts` barcodeHint → `.filter({ visible: true })`; `qa/exploration/inventory.locators.md` row updated | ✅ passes 3/3 |
+| `tests/features/inventory/price-check.spec.ts:91` | 04-INV-PRC-08 | PRODUCT_DEFECT | verify 3/3 failed: after Search with Item Code `QA-AUTO-NOMATCH-0000` the grid keeps "Please click the Search button to search." (neither the no-match text nor a range label appears in 30 s) | Added to `BUG-DRAFT-007` | ⏳ awaiting verification |
+| `tests/features/inventory/product-quick-add.spec.ts:59` | 03-INV-QAD-10 | PRODUCT_DEFECT | verify 3/3 failed: after the unknown code + Enter the Search Results grid keeps "Click search to find the matching products." | Added to `BUG-DRAFT-007` | ⏳ awaiting verification |
+| `tests/features/inventory/products.spec.ts:173` | 02-INV-PRD-13 | PRODUCT_DEFECT | verify 3/3 failed; MCP: Item Code `QA-AUTO-NOMATCH-0000` + Search → `ProductsData` 200 `{"Items":[],"TotalCount":0,"Success":true}`, grid keeps "Click search to find the matching products." (recorded as "There are no products matching your search." on 2026-12-09 and at ~11:42 UTC today) | Drafted `BUG-DRAFT-007` (screenshots -1 Products, -2 Vendors) | ⏳ awaiting verification |
+| `tests/features/inventory/purchase-orders-transfers.spec.ts:16` | 05-INV-PO-06 | PRODUCT_DEFECT | Run + retry and verify (1 of 3 reached PO #, the other 2 hit server-load timeouts first) fail "icon asc but rows are unsorted" on PO #; MCP: first click → icon `fa-sort-alpha-asc`, values 0, 1, 10, 100, 101, 102, 102320, 103 … (suspected INV-D3; Q-INV-024 still open) | Drafted `BUG-DRAFT-008` (confidence 65% until Q-INV-024 is answered) | ⏳ awaiting verification |
+| `tests/features/inventory/price-check.spec.ts:69` | 04-INV-PRC-07 | TEST_DATA | Same first row " Thanksgiving 12ct" after the first Description click (see BDN-04) | Same helper change | ✅ passes 3/3 (`--workers=1`) |
+| `tests/features/inventory/product-quick-add.spec.ts:39` | 03-INV-QAD-09 | TEST_DATA | Same first row " Thanksgiving 12ct" after the first Description click | Same helper change | ✅ passes 3/3 (`--workers=1`) |
+| `tests/features/inventory/products.spec.ts:188` | 02-INV-PRD-24 | TEST_DATA | Same first row " Thanksgiving 12ct" after the first Description click | Same helper change | ✅ passes 3/3 (`--workers=1`) |
+| `tests/features/inventory/location-quantities-physical.spec.ts:24` (flaky) | 12-INV-LQT-01 | PRODUCT_DEFECT | Run: failed first, passed on retry; verify 0/3 (2 × toast "An unexpected error occurred while fetching the location quantities products grid data.", 1 × page-load timeout under load); MCP as master_retailer (Distribu-HQ): Search → `LocationQuantitiesProductsGridData` 200 `Success:false` after ≈25 s, same toast (suspected INV-D2) | Drafted `BUG-DRAFT-009` (intermittent, confidence 65%) | ⏳ awaiting verification |
+| `tests/features/inventory/inventory-snapshot.spec.ts:111` (flaky) | 11-INV-SNP-05 | FLAKY_TIMING | verify (parallel, server under load) 0/3: header click timed out because `<div class="loading" data-bind="visible: activelyFetching">` intercepts pointer events while a grid request runs; MCP: overlay `display:block` during the on-load request, `none` after | `DataGridComponent.waitUntilIdle()` (overlay count 0) before every header click; the sort poll ignores rows while the overlay shows; overlay recorded in `qa/exploration/inventory.locators.md` | ✅ passes 3/3 (`--workers=1`) |
+
+**Self-heal changes:**
+- `src/pages/product-quick-add.page.ts` — `barcodeHint` keeps only the visible copy of the label (`.filter({ visible: true })`).
+- `src/components/grid-sort.ts` — `sortKey('text')` keeps one leading blank so a value stored with a leading blank sorts first (ordinal), as the server does; header comment documents the rule (OBS-031).
+- `src/components/data-grid.component.ts` — new private `sortValues()` (used by `currentOrder`) marks a stored leading blank read from the cell's raw text (`columnValues` is unchanged); new `loadingOverlay` locator (CSS justified) + `waitUntilIdle()`; `clickHeader` waits for it; the sort poll returns "grid request still running" while it is shown.
+- `qa/exploration/inventory.locators.md` — Barcode hint row healed; new row "Grid loading overlay".
+- No assertion was weakened, removed or inverted; no test was skipped.
+
+**Verification runs (console only):** verify 1 (7 non-sort failures, parallel): all 7 failed 3/3. Verify 2 (sort + flaky, parallel): many `page.goto` / `waitForResponse` 30 s timeouts on unrelated steps while 8 heavy tests ran at once (ENVIRONMENT noise; each healed test failed only on such a timeout, 2/3 passed). Verify 3 (`--workers=1`, 6 healed tests): 18/18 passed. `qa/execution/verify/last-verify.json` was **not** refreshed by these runs (passing `--reporter=line` replaced the configured reporters); the `test-results/` artifacts of RUN-20261211T131159 were cleared by verify 1, so bug evidence was taken live with MCP.
+
+**Follow-ups:**
+- QA verification of `BUG-DRAFT-007`, `BUG-DRAFT-008`, `BUG-DRAFT-009` via `/finalize-bug-report` (drafts only; nothing promoted).
+- `/sync-test-cases`: 08-INV-VND-03 (and the 08-INV-VND-04 spec setup) precondition "Wait for the grid to load on open (143 active vendors)" — on 2026-12-11 13:24 UTC Vendors no longer loads on open and needs **Search**; confirm with the PO whether this is intentional (then revise the TC and `VendorsPage.gotoAndWaitForGrid` use) or part of BUG-DRAFT-007.
+- Q-INV-024 (PO # number vs text) decides whether BUG-DRAFT-008 stays a defect or becomes drift for 05-INV-PO-06.
+- Possible regression window for BUG-DRAFT-007: between the exploration (~11:42–12:05 UTC) and this run (13:12 UTC); ask DevOps whether a build was deployed. Build number was not readable as tech_user.
+- INV-D1 (HQ Products search) and INV-D4 (a11y names) had no failing test in this run (01-INV-NAV-09 is not automated, blocked by INV-D1); they remain undrafted suspected defects in `qa/exploration/drift-report-2026-12-11.md`.
+- Spec annotations in `purchase-orders-transfers.spec.ts:24` and `location-quantities-physical.spec.ts:33` still say "not drafted"; they can point to BUG-DRAFT-008 / BUG-DRAFT-009 at the next automation pass.
+- OBS-031 suggests cleaning the " Thanksgiving 12ct" record and trimming on save; its "automated checks must trim" note is superseded (the helper now keeps the stored blank).
+- Optional: `node scripts/verify-run.mjs tests/features/inventory/products.spec.ts:173 --workers=1` to regenerate a trace for BUG-DRAFT-007.
+
+### Bug verification — BUG-DRAFT-007 (2026-12-11)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/inventory/products.spec.ts:173` | 02-INV-PRD-13 | PRODUCT_DEFECT | verify 3/3 failed (no-match cell missing, before-search text kept); MCP as tech_user: ProductsData 0 items, grid keeps "Click search to find the matching products." | Steps walked verbatim; screenshot `BUG-DRAFT-007-3.png`; `BUG-DRAFT-007.mp4` from this run | ⏳ awaiting QA approval |
+| `tests/features/inventory/product-quick-add.spec.ts:59` | 03-INV-QAD-10 | PRODUCT_DEFECT | verify 3/3 failed; MCP: first lookup on a fresh page keeps the before-search text (0 items); after a lookup with rows, the no-match text does appear | Observed Behavior narrowed to the first lookup; screenshot `BUG-DRAFT-007-7.png` | ⏳ awaiting QA approval |
+| `tests/features/inventory/price-check.spec.ts:91` | 04-INV-PRC-08 | PRODUCT_DEFECT | verify 3/3 failed; MCP: ProductsData 0 items, "Please click the Search button to search." kept | Screenshot `BUG-DRAFT-007-5.png` | ⏳ awaiting QA approval |
+| `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:40` | 07-INV-BDN-05 | PRODUCT_DEFECT | verify 3/3 failed; MCP: GetBuyDownProductsData 0 items, before-search text kept | Screenshot `BUG-DRAFT-007-6.png` | ⏳ awaiting QA approval |
+| `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:74` | 08-INV-VND-04 | PRODUCT_DEFECT (+ possible REQUIREMENT_DRIFT on on-open load) | verify 3/3 failed on `waitForResponse` (no on-open grid request); MCP: "There are no vendors in the system yet." on open and after "zzzz-no-such" (0 items); Clear Filter + Search → 143 vendors | Screenshot `BUG-DRAFT-007-4.png`; on-open load question stays with `/sync-test-cases` | ⏳ awaiting QA approval |
+
+**Self-heal changes:** none (verification only; no test or assertion changed).
+**Follow-ups:** confidence set to 85% in the draft; QA approval via `/finalize-bug-report`.
+
+### Bug verification — BUG-DRAFT-008 (2026-12-11)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/inventory/purchase-orders-transfers.spec.ts:16` | 05-INV-PO-06 | PRODUCT_DEFECT (pending Q-INV-024; drift if PO # is a free-text code) | verify 3/3 failed on the same assertion (PO # icon asc, rows unsorted by value); MCP as tech_user: asc 0, 1, 10, 100, 101, 102, 102320, 103, 104, 105 (`fa-sort-alpha-asc`), desc 99 … 90 (`fa-sort-alpha-desc`) | Steps walked verbatim (no change); screenshot `BUG-DRAFT-008-2.png`; `BUG-DRAFT-008.mp4` from this run; build 1.0.7.1 read from the start page | ⏳ awaiting QA approval |
+
+**Self-heal changes:** none (verification only; no test or assertion changed).
+**Follow-ups:** confidence set to 68% (Probable, capped by open Q-INV-024); QA approval via `/finalize-bug-report`.
+
+### Bug verification — BUG-DRAFT-009 (2026-12-11)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/inventory/location-quantities-physical.spec.ts:24` | 12-INV-LQT-01 | PRODUCT_DEFECT (unconfirmed, intermittent) + FLAKY_TIMING in the test | verify 1/3 passed, 0/3 showed the error toast: 2 failures were `locator.click` on **Search** timing out after 10 s (`ajax-loader` overlay intercepts pointer events in `LocationQuantitiesPage.submitSearch`); MCP as master_retailer: 3/3 searches `Success:true`, 1054 products, ≈20 s | Steps walked verbatim (no change; MiniProfiler panel blocked as in fixtures); build 1.0.7.1 read; confidence lowered to 40%; no video (verify videos show the overlay timeout, not the defect) | ❌ not reproduced — keep as draft, recommend `/triage-failures` |
+
+**Self-heal changes:** none (verification only; no test or assertion changed).
+**Follow-ups:** `/triage-failures` for the Search-click wait in `src/pages/location-quantities.page.ts` (`submitSearch`, wait for the loading overlay to clear); re-verify BUG-DRAFT-009 when the server is under normal and heavy load.
+
+### Triage — RUN-20261211T142006 verify (2026-12-11)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:59` | 08-INV-VND-03 | REQUIREMENT_DRIFT (standard REQ-GRID-001-c, not the TC) | After the new Search precondition, verify 3/3 failed at the same point: `REQ-GRID-001: second click (was asc) on "Account Number" (text) should give desc` → `icon desc but rows are unsorted`. MCP as tech_user (CWC, 143 vendors), all 15 pages read: **asc** (`fa-sort-alpha-asc`) = 84 blanks, then 0000417, 0000417, 000645 … 4105290, **410-529-0200**, 483997 … 99133, C006, C03-0011, C545, CABMD, **CAK070, CAK-4260**, CAKE00, CIN0027, MD0001, MD6447, MNMC00833; **desc** page 1 (`fa-sort-alpha-desc`) = MNMC00833, MD6447, MD0001, CIN0027, CAKE00, CAK-4260, CAK070, CABMD, C545, C03-0011 (exact reverse of asc). Values mix digits and letters, have leading zeros and blanks, and contain hyphens. Checked offline: ordinal case-insensitive order has 2 violations (`4105290 > 410-529-0200`, `CAK070 > CAK-4260`); with hyphens ignored there are 0. The server sorts with a culture-aware ("word sort") collation that ignores hyphens; `grid-sort.ts` implements REQ-GRID-001-c "ordinal", which does not cover that ("server-side collation beyond the observed rules" is out of scope). Column type `text` is correct (number/date would misread `CAK-4260`, `C03-0011`); no type, wait or data change can fix it. Not a product defect: both directions are consistent mirrors and the total stays 143 | No code change (the comparer is the shared REQ-GRID-001 oracle; standards are edited with the team). `VENDORS_SORT_COLUMNS` and the GRID-INV-07 register row unchanged (type stays text) | ⏸ awaiting team decision on REQ-GRID-001-c |
+
+**Self-heal changes:** none (no test, locator, wait, data or assertion changed).
+**Follow-ups:**
+- Team decision on REQ-GRID-001-c (`qa/standards/grid-standards.md`): add the observed rule "hyphens are ignored in text order" (e.g. `CAK070` before `CAK-4260`, `4105290` before `410-529-0200`, Vendors Account Number, CWC). If accepted, the oracle change is one line in `src/components/grid-sort.ts` `sortKey` (text branch: drop `-` before lower-casing), still strict for every other character; then re-verify `buy-down-vendors-manufacturers.spec.ts:59` and the other text-sort tests 3/3.
+- `/sync-test-cases`: the 08-INV-VND-03 precondition (Search with empty filters instead of on-open load) from RUN-20261211T131159 is still pending.
+- The asc direction of Account Number is only icon-verified on page 1 (10 blanks); only the desc step checks rows.
+
+## RUN-20261211T142245 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-11T14:22:46.970Z |
+| Duration | 469.3s |
+| Suite / grep | `@inv` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 30 / 9 / 1 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 30 / 9 / 1 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:40` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 07 - Buy Down and Price Changes › 07-INV-BDN-05: Buy Down search with no match shows an informational message (chromium) [07-INV-BDN-05]
+- [ ] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:75` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 08 - Vendors › 08-INV-VND-04: Vendors search with no match shows an informational message (chromium) [08-INV-VND-04]
+- [ ] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:59` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 08 - Vendors › 08-INV-VND-03: Vendors grid columns sort and toggle (chromium) [08-INV-VND-03]
+- [ ] `tests/features/inventory/location-quantities-physical.spec.ts:24` — chromium › features\inventory\location-quantities-physical.spec.ts › Group 12 - Location Quantities › 12-INV-LQT-01: Location Quantities is empty until Search, then shows per-location quantities (chromium) [12-INV-LQT-01]
+- [ ] `tests/features/inventory/price-check.spec.ts:91` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-08: Price Check search with no match shows an informational message (chromium) [04-INV-PRC-08]
+- [ ] `tests/features/inventory/product-quick-add.spec.ts:59` — chromium › features\inventory\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-10: Quick Add lookup with an unknown Item Code shows an informational message (chromium) [03-INV-QAD-10]
+- [ ] `tests/features/inventory/products.spec.ts:24` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-01: Products page shows all filters and buttons (chromium) [02-INV-PRD-01]
+- [ ] `tests/features/inventory/products.spec.ts:173` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-13: Search with an Item Code that matches nothing (chromium) [02-INV-PRD-13]
+- [ ] `tests/features/inventory/purchase-orders-transfers.spec.ts:16` — chromium › features\inventory\purchase-orders-transfers.spec.ts › Group 05 - Purchase Orders › 05-INV-PO-06: Purchase Orders grid columns sort and toggle (chromium) [05-INV-PO-06]
+
+**Flaky** (passed on retry):
+
+- `tests/features/inventory/price-check.spec.ts:69` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-07: Price Check Search Results columns sort and toggle
+
+## RUN-20261211T152649 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-11T15:26:51.387Z |
+| Duration | 495.4s |
+| Suite / grep | `@inv` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 30 / 9 / 1 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 30 / 9 / 1 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:40` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 07 - Buy Down and Price Changes › 07-INV-BDN-05: Buy Down search with no match shows an informational message (chromium) [07-INV-BDN-05]
+- [ ] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:75` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 08 - Vendors › 08-INV-VND-04: Vendors search with no match shows an informational message (chromium) [08-INV-VND-04]
+- [ ] `tests/features/inventory/inventory-snapshot.spec.ts:111` — chromium › features\inventory\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Tech User (Cake & Wedding Cottage) › 11-INV-SNP-05: Inventory Snapshot grid columns sort and toggle (chromium) [11-INV-SNP-05]
+- [ ] `tests/features/inventory/location-quantities-physical.spec.ts:24` — chromium › features\inventory\location-quantities-physical.spec.ts › Group 12 - Location Quantities › 12-INV-LQT-01: Location Quantities is empty until Search, then shows per-location quantities (chromium) [12-INV-LQT-01]
+- [ ] `tests/features/inventory/product-quick-add.spec.ts:59` — chromium › features\inventory\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-10: Quick Add lookup with an unknown Item Code shows an informational message (chromium) [03-INV-QAD-10]
+- [ ] `tests/features/inventory/price-check.spec.ts:91` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-08: Price Check search with no match shows an informational message (chromium) [04-INV-PRC-08]
+- [ ] `tests/features/inventory/products.spec.ts:137` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-10: Select Categories and Multi-Category choose several categories (chromium) [02-INV-PRD-10]
+- [ ] `tests/features/inventory/products.spec.ts:173` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-13: Search with an Item Code that matches nothing (chromium) [02-INV-PRD-13]
+- [ ] `tests/features/inventory/purchase-orders-transfers.spec.ts:16` — chromium › features\inventory\purchase-orders-transfers.spec.ts › Group 05 - Purchase Orders › 05-INV-PO-06: Purchase Orders grid columns sort and toggle (chromium) [05-INV-PO-06]
+
+**Flaky** (passed on retry):
+
+- `tests/features/inventory/price-check.spec.ts:14` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-02: Full Product Search filters and Reset in Price Check
+
+## RUN-20261211T154431 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-11T15:44:33.198Z |
+| Duration | 520.9s |
+| Suite / grep | `@inv` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 31 / 8 / 1 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 31 / 8 / 1 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:40` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 07 - Buy Down and Price Changes › 07-INV-BDN-05: Buy Down search with no match shows an informational message (chromium) [07-INV-BDN-05]
+- [ ] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:75` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 08 - Vendors › 08-INV-VND-04: Vendors search with no match shows an informational message (chromium) [08-INV-VND-04]
+- [ ] `tests/features/inventory/location-quantities-physical.spec.ts:24` — chromium › features\inventory\location-quantities-physical.spec.ts › Group 12 - Location Quantities › 12-INV-LQT-01: Location Quantities is empty until Search, then shows per-location quantities (chromium) [12-INV-LQT-01]
+- [ ] `tests/features/inventory/price-check.spec.ts:91` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-08: Price Check search with no match shows an informational message (chromium) [04-INV-PRC-08]
+- [ ] `tests/features/inventory/product-quick-add.spec.ts:39` — chromium › features\inventory\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-09: Quick Add Search Results columns sort and toggle (chromium) [03-INV-QAD-09]
+- [ ] `tests/features/inventory/product-quick-add.spec.ts:59` — chromium › features\inventory\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-10: Quick Add lookup with an unknown Item Code shows an informational message (chromium) [03-INV-QAD-10]
+- [ ] `tests/features/inventory/products.spec.ts:173` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-13: Search with an Item Code that matches nothing (chromium) [02-INV-PRD-13]
+- [ ] `tests/features/inventory/purchase-orders-transfers.spec.ts:16` — chromium › features\inventory\purchase-orders-transfers.spec.ts › Group 05 - Purchase Orders › 05-INV-PO-06: Purchase Orders grid columns sort and toggle (chromium) [05-INV-PO-06]
+
+**Flaky** (passed on retry):
+
+- `tests/features/inventory/inventory-snapshot.spec.ts:111` — chromium › features\inventory\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Tech User (Cake & Wedding Cottage) › 11-INV-SNP-05: Inventory Snapshot grid columns sort and toggle
+
+## RUN-20261211T161332 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-11T16:13:34.054Z |
+| Duration | 544.8s |
+| Suite / grep | `@inv` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 35 / 7 / 4 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 35 / 7 / 4 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:40` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 07 - Buy Down and Price Changes › 07-INV-BDN-05: Buy Down search with no match shows an informational message (chromium) [07-INV-BDN-05]
+- [ ] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:75` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 08 - Vendors › 08-INV-VND-04: Vendors search with no match shows an informational message (chromium) [08-INV-VND-04]
+- [ ] `tests/features/inventory/location-quantities-physical.spec.ts:24` — chromium › features\inventory\location-quantities-physical.spec.ts › Group 12 - Location Quantities › 12-INV-LQT-01: Location Quantities is empty until Search, then shows per-location quantities (chromium) [12-INV-LQT-01]
+- [ ] `tests/features/inventory/price-check.spec.ts:91` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-08: Price Check search with no match shows an informational message (chromium) [04-INV-PRC-08]
+- [ ] `tests/features/inventory/product-quick-add.spec.ts:59` — chromium › features\inventory\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-10: Quick Add lookup with an unknown Item Code shows an informational message (chromium) [03-INV-QAD-10]
+- [ ] `tests/features/inventory/products.spec.ts:173` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-13: Search with an Item Code that matches nothing (chromium) [02-INV-PRD-13]
+- [ ] `tests/features/inventory/purchase-orders-transfers.spec.ts:16` — chromium › features\inventory\purchase-orders-transfers.spec.ts › Group 05 - Purchase Orders › 05-INV-PO-06: Purchase Orders grid columns sort and toggle (chromium) [05-INV-PO-06]
+
+**Flaky** (passed on retry):
+
+- `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as super_user
+- `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as master_retailer
+- `tests/features/inventory/price-check.spec.ts:14` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-02: Full Product Search filters and Reset in Price Check
+- `tests/features/inventory/products.spec.ts:24` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-01: Products page shows all filters and buttons

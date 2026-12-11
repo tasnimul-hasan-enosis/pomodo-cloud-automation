@@ -28,6 +28,17 @@ import { ProductImportPage } from '../pages/product-import.page';
 import { CustomerLoyaltyPage } from '../pages/customer-loyalty.page';
 import { AccountReceivablePage } from '../pages/account-receivable.page';
 import { BumpbarConfigurationPage } from '../pages/bumpbar-configuration.page';
+import { ProductsPage } from '../pages/products.page';
+import { ProductQuickAddPage } from '../pages/product-quick-add.page';
+import { PriceCheckPage } from '../pages/price-check.page';
+import { PurchaseOrdersPage } from '../pages/purchase-orders.page';
+import { InventoryTransfersPage } from '../pages/inventory-transfers.page';
+import { BuyDownPage } from '../pages/buy-down.page';
+import { VendorsPage } from '../pages/vendors.page';
+import { ManufacturersPage } from '../pages/manufacturers.page';
+import { DepartmentsPage } from '../pages/departments.page';
+import { InventorySnapshotPage } from '../pages/inventory-snapshot.page';
+import { PhysicalInventoryPage } from '../pages/physical-inventory.page';
 import { blockMiniProfiler, trackDialogs, trackServerErrors } from './network';
 
 /**
@@ -77,6 +88,17 @@ type PageFixtures = {
   customerLoyaltyPage: CustomerLoyaltyPage;
   accountReceivablePage: AccountReceivablePage;
   bumpbarConfigurationPage: BumpbarConfigurationPage;
+  productsPage: ProductsPage;
+  productQuickAddPage: ProductQuickAddPage;
+  priceCheckPage: PriceCheckPage;
+  purchaseOrdersPage: PurchaseOrdersPage;
+  inventoryTransfersPage: InventoryTransfersPage;
+  buyDownPage: BuyDownPage;
+  vendorsPage: VendorsPage;
+  manufacturersPage: ManufacturersPage;
+  departmentsPage: DepartmentsPage;
+  inventorySnapshotPage: InventorySnapshotPage;
+  physicalInventoryPage: PhysicalInventoryPage;
 };
 
 type RoleFixtures = {
@@ -192,6 +214,39 @@ export const test = base.extend<PageFixtures & RoleFixtures & DiagnosticFixtures
   },
   bumpbarConfigurationPage: async ({ page }, use) => {
     await use(new BumpbarConfigurationPage(page));
+  },
+  productsPage: async ({ page }, use) => {
+    await use(new ProductsPage(page));
+  },
+  productQuickAddPage: async ({ page }, use) => {
+    await use(new ProductQuickAddPage(page));
+  },
+  priceCheckPage: async ({ page }, use) => {
+    await use(new PriceCheckPage(page));
+  },
+  purchaseOrdersPage: async ({ page }, use) => {
+    await use(new PurchaseOrdersPage(page));
+  },
+  inventoryTransfersPage: async ({ page }, use) => {
+    await use(new InventoryTransfersPage(page));
+  },
+  buyDownPage: async ({ page }, use) => {
+    await use(new BuyDownPage(page));
+  },
+  vendorsPage: async ({ page }, use) => {
+    await use(new VendorsPage(page));
+  },
+  manufacturersPage: async ({ page }, use) => {
+    await use(new ManufacturersPage(page));
+  },
+  departmentsPage: async ({ page }, use) => {
+    await use(new DepartmentsPage(page));
+  },
+  inventorySnapshotPage: async ({ page }, use) => {
+    await use(new InventorySnapshotPage(page));
+  },
+  physicalInventoryPage: async ({ page }, use) => {
+    await use(new PhysicalInventoryPage(page));
   },
 
   serverErrors: async ({ page }, use) => {

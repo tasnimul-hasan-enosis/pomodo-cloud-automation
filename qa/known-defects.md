@@ -16,6 +16,9 @@ Status values:
 | D11 | Super User → company → Modules tab | Double-clicking **Save Modules** sends two save requests (no double-submit guard) | Confirmed (2026-12-10) | `04-SU-MOD-05` | 2026-12-09 |
 | D12 | Inventory → Location Quantities | First click on **Item Code** / **Description** shows the ascending icon but the rows are not in order (`BUG-005`) | Confirmed (2026-12-11) | `04-RTL-MST-08` | 2026-12-11 |
 | D13 | Super User → Options → Retailer Groups | A search with no match keeps "Click Search to find the matching groups." (`BUG-006`, OBS-009) | Confirmed (2026-12-11) | `05-SU-OPT-06` | 2026-12-09 |
+| D14 | Inventory → Products, Quick Add, Price Check, Buy Down, Vendors | A search with no match keeps the "click search" text (Vendors: "no vendors in the system yet") (`BUG-007`) | Confirmed (2026-12-11) | `02-INV-PRD-13`, `03-INV-QAD-10`, `04-INV-PRC-08`, `07-INV-BDN-05`, `08-INV-VND-04` | 2026-12-11 |
+| D15 | Inventory → Purchase Orders | **PO #** sorts as text (0, 1, 10, 100 …); PO # is numeric (`BUG-008`) | Confirmed (2026-12-11) | `05-INV-PO-06` | 2026-12-11 |
+| D16 | Inventory → Location Quantities (Distribu-HQ) | Search intermittently fails after ≈25–32 s with "An unexpected error occurred while fetching the location quantities products grid data." (`BUG-DRAFT-009`, INV-D2; kept as a draft, not reproduced on 2026-12-11 14:xx UTC in 3 re-runs and 3 manual searches) | Needs reproduction | `12-INV-LQT-01`, `04-RTL-MST-08`, `04-RTL-MST-09` | 2026-12-10 |
 
 ---
 
@@ -57,6 +60,12 @@ Status values:
   `test-results/serial-state/` for that run.
 - **Impact:** duplicate writes on a slow network; low risk for an idempotent save, but the same
   pattern elsewhere (orders, payments) would matter.
+
+## D14 / D15 / D16 — Inventory (Slice 6)
+
+- **D14 (`BUG-007`):** after a search with no match, Products, Product Quick Add (first lookup), Price Check/Change and Buy Down keep "Click search to find the matching products." / "Please click the Search button to search."; Vendors shows "There are no vendors in the system yet." (the page also no longer loads on open, OBS-033). Expected: "There are no … matching your search." (REQ-GRID-002). Tests: `02-INV-PRD-13`, `03-INV-QAD-10`, `04-INV-PRC-08`, `07-INV-BDN-05`, `08-INV-VND-04`.
+- **D15 (`BUG-008`):** Purchase Orders sorts **PO #** as text (asc 0, 1, 10, 100, 101 …; desc 99, 98 …). PO # is numeric (confirmed 2026-12-11). Test: `05-INV-PO-06`.
+- **D16 (`BUG-DRAFT-009`, INV-D2):** Location Quantities search at Distribu-HQ fails intermittently after ≈25–32 s with an "unexpected error" message. It did not reproduce on 2026-12-11 during verification (re-runs 1/3 passed with no error, 3 manual searches returned 1054 products in ≈20 s), so the draft stays in `qa/bugs/drafts/` (not promoted). Tests: `12-INV-LQT-01`, `04-RTL-MST-08`, `04-RTL-MST-09`.
 
 ## Related, not in this list
 

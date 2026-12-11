@@ -204,6 +204,25 @@ function main() {
   entry.updatedAt = now;
   if (detail) entry.detail = detail;
 
+  // Safety net: a sub-agent used by the bug-report stage (qa-triager) may have implicitly started
+  // `triage` with a `step` call. When bug-report ends, close such a stage so it cannot stay `running`.
+  if (stage === 'bug-report' && ['done', 'fail'].includes(cmd)) {
+    const tri = state.stages.triage;
+    if (
+      tri.status === 'running' &&
+      tri.startedAt &&
+      entry.startedAt &&
+      Date.parse(tri.startedAt) >= Date.parse(entry.startedAt)
+    ) {
+      tri.status = 'done';
+      tri.finishedAt = now;
+      tri.updatedAt = now;
+      tri.stale = false;
+      tri.detail = `Closed with bug-report (draft verification)${tri.detail ? `: ${tri.detail}` : ''}`;
+      state.events.push({ ts: now, stage: 'triage', status: 'done', detail: tri.detail });
+    }
+  }
+
   state.current = ['running', 'waiting'].includes(status)
     ? stage
     : state.current === stage

@@ -12,6 +12,8 @@ export class RestrictedRoutePage extends BasePage {
   /** ASP.NET yellow screen of death title (login.locators.md → unknown route). */
   static readonly SERVER_ERROR = /Server Error in '\/' Application/;
   static readonly RESOURCE_NOT_FOUND = 'The resource cannot be found.';
+  /** Module page of a module the company has not activated (inventory.locators.md → "Sub-modules not enabled"). */
+  static readonly NOT_ACTIVATED = 'This module is not activated. Please call for more details!';
 
   readonly path: string;
 
@@ -20,6 +22,9 @@ export class RestrictedRoutePage extends BasePage {
   /** Inputs of a working module page — absent when only the denial renders. */
   readonly formControls: Locator;
   readonly serverErrorText: Locator;
+  readonly notActivatedText: Locator;
+  /** Data grids of a working module page — absent when only the denial renders. */
+  readonly tables: Locator;
   /** Default ASP.NET 404 page heading (login.locators.md → unknown route, OBS-002). */
   readonly resourceNotFoundHeading: Locator;
 
@@ -39,10 +44,17 @@ export class RestrictedRoutePage extends BasePage {
       .or(page.getByRole('combobox'))
       .or(page.getByRole('spinbutton'));
     this.serverErrorText = page.getByText(RestrictedRoutePage.SERVER_ERROR);
+    this.notActivatedText = page.getByText(RestrictedRoutePage.NOT_ACTIVATED);
+    this.tables = page.getByRole('table');
     this.resourceNotFoundHeading = page.getByRole('heading', {
       name: RestrictedRoutePage.RESOURCE_NOT_FOUND,
       level: 2,
     });
+  }
+
+  /** h2 heading of a not-activated module page, e.g. "Manufacturers" (inventory.locators.md). */
+  moduleHeading(name: string): Locator {
+    return this.page.getByRole('heading', { name, exact: true, level: 2 });
   }
 
   /** Buttons whose name suggests an import / upload control (absent on a denied import page). */

@@ -1,0 +1,77 @@
+import { test, expect, useRole } from '../../../src/fixtures/test';
+import { LocationQuantitiesPage } from '../../../src/pages/location-quantities.page';
+import { PhysicalInventoryPage } from '../../../src/pages/physical-inventory.page';
+import { COMPANIES } from './inventory.data';
+
+const { distribuHq, distribuHouston, evolve } = COMPANIES;
+
+/** Qty on Hand / Qty Committed columns of the three Distribu locations (12-INV-LQT-01). */
+const PER_LOCATION_COLUMNS = [distribuHq, distribuHouston, evolve].flatMap((company) => [
+  `${company.name} Qty on Hand`,
+  `${company.name} Qty Committed`,
+]);
+
+/**
+ * qa/test-cases/inventory.test-cases.md — Group 12 - Location Quantities and Group 13 - Physical Inventory
+ * (read-only).
+ * Automated here: 12-INV-LQT-01 and 13-INV-PHY-04.
+ * Not automated: 13-INV-PHY-01, -02 (Clarification needed: Q-INV-007/-008/-015), 13-INV-PHY-03 (Blocked:
+ * fewer than 2 physical inventories in one company).
+ */
+test.describe('Group 12 - Location Quantities', { tag: ['@regression', '@inv'] }, () => {
+  test.use(useRole('master_retailer'));
+
+  test(
+    '12-INV-LQT-01: Location Quantities is empty until Search, then shows per-location quantities',
+    {
+      tag: ['@smoke'],
+      annotation: [
+        { type: 'tc', description: '12-INV-LQT-01' },
+        {
+          type: 'issue',
+          description:
+            'Suspected defect INV-D2 (not drafted): every search fails after ≈30 s with the toast "An unexpected error occurred while fetching the location quantities products grid data."; step 2 fails until it is fixed',
+        },
+      ],
+    },
+    async ({ locationQuantitiesPage: page }) => {
+      test.setTimeout(240_000);
+
+      // Step 1: per-location headers for Distribu-HQ, Distribu-Houston and Evolve; "Click search …".
+      await page.goto();
+      await expect
+        .poll(() => page.grid.headerNames(), { message: 'per-location quantity columns' })
+        .toEqual(expect.arrayContaining(PER_LOCATION_COLUMNS));
+      await page.grid.expectEmptyMessage(LocationQuantitiesPage.BEFORE_SEARCH);
+
+      // Step 2: Search (≥ 60 s allowed) → rows with quantities for all three locations, no error toast.
+      await page.submitSearch();
+      await expect(page.searchErrorText).toBeHidden();
+      await expect(page.grid.rows.first()).toBeVisible();
+      for (const column of PER_LOCATION_COLUMNS) {
+        const values = await page.grid.columnValues(column);
+        expect(values.length, column).toBeGreaterThan(0);
+        for (const value of values) expect(value, `${column} holds a quantity`).toMatch(/\d/);
+      }
+    },
+  );
+});
+
+test.describe('Group 13 - Physical Inventory', { tag: ['@regression', '@inv'] }, () => {
+  test.use(useRole('tech_user'));
+
+  test(
+    '13-INV-PHY-04: Physical Inventory grid without data shows an informational message',
+    { annotation: { type: 'tc', description: '13-INV-PHY-04' } },
+    async ({ physicalInventoryPage, serverErrors }) => {
+      // Step 1: CWC has no physical inventory → one message row.
+      await physicalInventoryPage.gotoAndWaitForGrid();
+      await physicalInventoryPage.grid.expectEmptyMessage(PhysicalInventoryPage.NONE_YET);
+
+      // Step 2: Search with the default filters → the same message, no range label, no error.
+      await physicalInventoryPage.search();
+      await physicalInventoryPage.grid.expectEmptyMessage(PhysicalInventoryPage.NONE_YET);
+      expect(serverErrors).toEqual([]);
+    },
+  );
+});

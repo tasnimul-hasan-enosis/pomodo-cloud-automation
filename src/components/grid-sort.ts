@@ -4,9 +4,13 @@
  *
  * Observed rules of the QA environment (grid-standards.md, REQ-GRID-001-c):
  * - text: case-insensitive, ordinal (`cwc+test@…` before `cwc-squeen`, `Distribu-Houston` before `Distribu-HQ`)
- * - number: by value (`$10`, `1,200` and `3.5%` are read as 10, 1200 and 3.5)
+ * - number: by value (`$10`, `1,200` and `3.5%` are read as 10, 1200 and 3.5; accounting negatives such as
+ *   `($7,814.83)` on Inventory Snapshot are read as -7814.83)
  * - date: by instant
  * - blank values sort together at the low end (first when ascending)
+ * - a text value stored with a leading blank sorts before every printable character (ordinal: ' ' < '#'),
+ *   e.g. CWC product " Thanksgiving 12ct" before "#0 Monogram" (OBS-031). The caller marks such a value with
+ *   one leading space (DataGridComponent reads it from the cell's raw text, which `innerText` collapses).
  */
 
 export type SortKind = 'text' | 'number' | 'date';
@@ -22,13 +26,17 @@ export function sortKey(value: string, kind: SortKind): SortKey {
   if (text === '') return null;
   if (kind === 'number') {
     const parsed = Number.parseFloat(text.replace(/[^0-9.+-]/g, ''));
-    return Number.isNaN(parsed) ? null : parsed;
+    if (Number.isNaN(parsed)) return null;
+    // Accounting style: a value in parentheses is negative (inventory.locators.md → GRID-INV-10).
+    return /^\(.*\)$/.test(text) ? -Math.abs(parsed) : parsed;
   }
   if (kind === 'date') {
     const parsed = Date.parse(text);
     return Number.isNaN(parsed) ? null : parsed;
   }
-  return text.toLowerCase();
+  // Text order follows the server's SQL (culture) collation: case-insensitive and hyphens are ignored
+  // (`CAK070` before `CAK-4260`, 08-INV-VND-03). One leading blank is kept so it sorts first (OBS-031).
+  return (/^\s/.test(value) ? ' ' : '') + text.toLowerCase().replace(/-/g, '');
 }
 
 export function compareKeys(a: SortKey, b: SortKey): number {

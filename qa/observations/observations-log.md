@@ -6,7 +6,7 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 
 | Summary | Count |
 |---|---|
-| New | 13 |
+| New | 33 |
 | Shared with team | 0 |
 | Accepted / Rejected | 0 / 0 |
 
@@ -578,5 +578,131 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 **Why it matters:** On a phone the user first sees only the menu and has to scroll to reach the page they opened.
 
 **Suggestion:** If mobile is in scope (Q-CFG-011), collapse the side list into a toggle or dropdown below 768 px.
+
+---
+
+### OBS-028: Barcode / Item Code boxes ignore a pasted or programmatically filled value on Enter
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-11 |
+| Page / URL | /Inventory/ProductQuickAdd, /Inventory/PriceCheck |
+| Category | UX |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-INV-019, REQ-INV-023 / 03-INV-QAD-02, 03-INV-QAD-10 |
+| Status | New |
+| Evidence | `qa/exploration/inventory.locators.md` (Product Quick Add, "Behaviour notes") |
+
+**What we observed:** When the **Bar Code / Item Code** box gets its value without key events (paste-like fill, then Enter), the lookup is sent **without** the Item Code and lists every product (4380 at CWC). Typed key by key, the same code is sent with `SearchExactItemCode=true` and returns the right result. Scanners and normal typing are not affected.
+
+**Why it matters:** A user who pastes an item code (or a browser autofill) gets the whole catalogue instead of the product, which looks like a wrong search result.
+
+**Suggestion:** Bind the value on `input`/`change` as well as on key events (Knockout `textInput` instead of `value` with `valueUpdate: 'keyup'`). Automation types the code key by key until then.
+
+---
+
+### OBS-029: Price Check dialog actions and row actions are not exposed as buttons or links
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-11 |
+| Page / URL | /Inventory/PriceCheck |
+| Category | Accessibility |
+| Impact | Medium |
+| Role | tech_user |
+| Related REQ / TC | REQ-INV-024 / 04-INV-PRC-03 |
+| Status | New |
+| Evidence | `qa/exploration/inventory.locators.md` (Price Check/Change: "Row Edit", "Dialog footer") |
+
+**What we observed:** The row actions **Edit** and **Go to Product**, and the dialog actions **Refresh**, **Save & Continue**, **Save** and **Cancel**, are anchors without `href` and have no button or link role. The dialog itself has no accessible name. The same pattern appears for **Add** on Purchase Orders and on the Sub Category tab, and for **Add Category** on Quick Add.
+
+**Why it matters:** Keyboard and screen-reader users cannot reach or identify the main price actions; tests must locate them by text instead of by role.
+
+**Suggestion:** Render these actions as `<button>` (or add `role="button"`, `tabindex="0"` and Enter/Space handling) and name the dialog via `aria-labelledby` on its heading.
+
+---
+
+### OBS-030: Vendors "Account #" filter accepts only digits although account numbers contain letters
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-11 |
+| Page / URL | /Inventory/Vendors |
+| Category | UX |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-INV-034 / 08-INV-VND-01 |
+| Status | New |
+| Evidence | `qa/exploration/inventory.locators.md` (Vendors, "Account #") |
+
+**What we observed:** The **Account #** filter is a number input (spinbutton), but the grid shows alphanumeric account numbers such as `CIN0027`, `MD6447` and `MNMC00833`. Letters cannot be typed, so those vendors cannot be found by account number.
+
+**Why it matters:** Users cannot search for most real account numbers with the filter meant for them.
+
+**Suggestion:** Make **Account #** a text input with partial matching, like **Code** and **Name**.
+
+---
+
+### OBS-031: A product Description with a leading blank sorts before all others
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-11 |
+| Page / URL | /Inventory/Products, /Inventory/ProductQuickAdd, /Inventory/PriceCheck |
+| Category | Copy/Content |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-GRID-001 / 02-INV-PRD-24, 03-INV-QAD-09, 04-INV-PRC-07 |
+| Status | New |
+| Evidence | `qa/exploration/inventory.locators.md` (GRID-INV-01, GRID-INV-02) |
+
+**What we observed:** Sorting by **Description** ascending puts "Thanksgiving 12ct" before "#0 Monogram": the stored value starts with a blank. The sort itself is correct for the stored data.
+
+**Why it matters:** The product appears out of place in alphabetical lists and in exports; automated row-order checks must trim values before comparing.
+
+**Suggestion:** Trim leading/trailing blanks when products are saved and clean up the existing record(s).
+
+---
+
+### OBS-032: Inventory grids briefly say "There are no … in the system yet." before their rows load
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-11 |
+| Page / URL | /Inventory/PurchaseOrders, /Inventory/Vendors, /Inventory/Departments, /Inventory/InventoryValueBatch |
+| Category | UX |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-GRID-002 / 05-INV-PO-07, 08-INV-VND-04, 10-INV-DPT-04, 11-INV-SNP-06 |
+| Status | New |
+| Evidence | `qa/exploration/inventory.locators.md` ("Empty (initial flash)" rows) |
+
+**What we observed:** On page open these grids show "There are no purchase orders in the system yet." (and the matching Vendors, Departments and Inventory Snapshots texts) for about a second until the first response arrives, then fill with hundreds of rows.
+
+**Why it matters:** Users on a slow connection may think their data is gone; automated empty-state checks can pass falsely if they do not wait for the grid request.
+
+**Suggestion:** Show a loading indicator (for example "Loading…") until the first response, and show the empty text only when the response is empty.
+
+---
+
+### OBS-033: Vendors no longer loads its grid when the page opens
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-11 |
+| Page / URL | /Inventory/Vendors |
+| Category | Behaviour |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-INV-034 / 08-INV-VND-03, 08-INV-VND-04 |
+| Status | New |
+| Evidence | `qa/bugs/verified/BUG-007-inv-empty-search-message.md` (Tracking) |
+
+**What we observed:** During exploration earlier on 2026-12-11 the Vendors grid loaded 143 vendors when the page opened. Later the same day it sends no grid request on open and shows "There are no vendors in the system yet." until **Search** is clicked. Decision 2026-12-11: logged as an observation, not a defect; the wrong "in the system yet" wording is part of BUG-007.
+
+**Why it matters:** Users see an empty list and may think the company has no vendors; automated tests must click **Search** first (08-INV-VND-03 now does).
+
+**Suggestion:** Load the vendor list on open as before, or show the "click search" hint instead of "no vendors in the system yet".
 
 ---
