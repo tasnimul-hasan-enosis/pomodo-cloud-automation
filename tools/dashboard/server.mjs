@@ -10,7 +10,8 @@
  *   event: metrics   → KPI numbers computed from qa/ and tests/ (recomputed when files change)
  * JSON endpoints:
  *   /api/meta                 → stages + model / run mode read from skill & agent frontmatter
- *   /api/artifacts?stage=<id> → generated files for one stage (paths + mtimes only, never contents)
+ *   /api/artifacts?stage=<id> → generated files for one stage, grouped by source dir (paths + mtimes
+ *                               only, never contents)
  *
  * Binds to 127.0.0.1 by default. Never reads .env secrets: only BASE_URL / ENV_NAME are extracted.
  */
@@ -190,6 +191,7 @@ function metrics() {
 
   // Execution
   let run = null;
+  let rawFailures = [];
   try {
     const r = JSON.parse(readText(p('qa', 'execution', 'last-run.json')));
     const c = r.counts || {};
@@ -202,23 +204,27 @@ function metrics() {
       durationSec: r.durationSec,
       counts: c,
       executed,
+      notExecuted: (c.skipped || 0) + (c.timedOut || 0) + (c.didNotRun || 0),
       passRate: executed
         ? Math.round((((c.passed || 0) + (c.flaky || 0)) / executed) * 1000) / 10
         : null,
     };
+    rawFailures = r.failures || [];
   } catch {
     /* no run yet */
   }
 
   // Bugs & observations
-  const drafts = listFiles(p('qa', 'bugs', 'drafts'), /^BUG-DRAFT-\d+\.md$/).length;
+  const draftFiles = listFiles(p('qa', 'bugs', 'drafts'), /^BUG-DRAFT-\d+\.md$/);
   // BUG-001.md or BUG-001-<module>-<slug>.md (naming convention, see CLAUDE.md)
-  const verified = listFiles(p('qa', 'bugs', 'verified'), /^BUG-\d+(?:-[a-z0-9-]+)?\.md$/).length;
+  const verifiedFiles = listFiles(p('qa', 'bugs', 'verified'), /^BUG-\d+(?:-[a-z0-9-]+)?\.md$/);
   const observations = new Set(
     [...readText(p('qa', 'observations', 'observations-log.md')).matchAll(/\bOBS-\d{3}\b/g)].map(
       (m) => m[0],
     ),
   ).size;
+
+  if (run) run.breakdown = failureBreakdown(rawFailures, draftFiles, verifiedFiles);
 
   return {
     requirements: {
@@ -238,25 +244,140 @@ function metrics() {
       coverage: automatable.length ? Math.round((covered / automatable.length) * 100) : null,
     },
     execution: run,
-    bugs: { drafts, verified, observations },
+    bugs: {
+      drafts: draftFiles.length,
+      verified: verifiedFiles.length,
+      observations,
+      severities: { verified: severityCounts(verifiedFiles), drafts: severityCounts(draftFiles) },
+    },
     computedAt: new Date().toISOString(),
   };
 }
 
+// A test case id (NN-AREA-SUB-NN, see CLAUDE.md traceability rule) anywhere in team-written prose.
+const TC_ID_RE = /\b\d{2}-[A-Z0-9]+-[A-Z0-9]+-\d{2}\b/g;
+
+// templates/bug-report.template.md's reporter-facing "**Severity:** S{n} - <Label>" field.
+const SEVERITY_RE = /^\*\*Severity:\*\*\s*(S[1-4])\s*-\s*([A-Za-z]+)/m;
+function parseSeverity(text) {
+  const m = text.match(SEVERITY_RE);
+  return m ? { level: m[1], label: m[2] } : null;
+}
+function severityCounts(files) {
+  const counts = { S1: 0, S2: 0, S3: 0, S4: 0, unset: 0 };
+  for (const f of files) {
+    const sev = parseSeverity(readText(f));
+    if (sev) counts[sev.level] += 1;
+    else counts.unset += 1;
+  }
+  return counts;
+}
+
+// Bug reports link back to the test case(s) that caught them in a "Linked test case / run: …" Tracking
+// line (see templates/bug-report.template.md). Map each linked TC id to the bug that already explains
+// it, so a failure that matches is a known app defect, not something still needing triage.
+function bugLinksByTestCase(draftFiles, verifiedFiles) {
+  const map = new Map();
+  const scan = (files, verified) => {
+    for (const f of files) {
+      const id = path.basename(f).match(/^(BUG-DRAFT-\d+|BUG-\d+)/)?.[1];
+      if (!id) continue;
+      const text = readText(f);
+      const severity = parseSeverity(text)?.level || null;
+      for (const line of text.split(/\r?\n/)) {
+        if (!/linked test case/i.test(line)) continue;
+        for (const m of line.matchAll(TC_ID_RE)) {
+          if (!map.has(m[0])) map.set(m[0], { id, verified, severity });
+        }
+      }
+    }
+  };
+  scan(draftFiles, false);
+  scan(verifiedFiles, true);
+  return map;
+}
+
+// qa/execution/execution-log.md's triage tables (written by /triage-failures) carry a Classification
+// column — the same taxonomy as the skill's SKILL.md (SELECTOR_BROKEN, FLAKY_TIMING, TEST_DATA,
+// ENVIRONMENT, REQUIREMENT_DRIFT, PRODUCT_DEFECT). Map each TC id to its most recent classification.
+function triageClassificationsByTestCase() {
+  const text = readText(p('qa', 'execution', 'execution-log.md'));
+  const map = new Map();
+  const rowRe = /^\|\s*`[^`]*`\s*\|\s*(\d{2}-[A-Z0-9]+-[A-Z0-9]+-\d{2})\s*\|\s*([A-Z_]+)\b/gm;
+  for (const m of text.matchAll(rowRe)) map.set(m[1], m[2]); // later (more recent) rows overwrite earlier
+  return map;
+}
+
+const AUTOMATION_CLASSES = new Set(['SELECTOR_BROKEN', 'TEST_DATA', 'REQUIREMENT_DRIFT']);
+const ENVIRONMENT_CLASSES = new Set(['ENVIRONMENT', 'FLAKY_TIMING']);
+
+// Root-causes the latest run's failures: a known bug report (app defect) beats a logged triage
+// classification, which beats "not looked at yet" — so the dashboard never invents a verdict
+// /triage-failures hasn't reached.
+function failureBreakdown(rawFailures, draftFiles, verifiedFiles) {
+  const failed = rawFailures.filter((f) => f.status === 'failed');
+  if (!failed.length) return null;
+  const bugs = bugLinksByTestCase(draftFiles, verifiedFiles);
+  const classes = triageClassificationsByTestCase();
+  const buckets = { defect: 0, automation: 0, environment: 0, untriaged: 0 };
+  const items = [];
+  for (const f of failed) {
+    const tcId = f.testCaseIds?.[0] || null;
+    const bug = tcId && bugs.get(tcId);
+    const cls = tcId && classes.get(tcId);
+    let bucket;
+    let note;
+    if (bug) {
+      bucket = 'defect';
+      note = `${bug.id}${bug.verified ? '' : ' (draft)'}`;
+    } else if (cls === 'PRODUCT_DEFECT') {
+      bucket = 'defect';
+      note = 'PRODUCT_DEFECT — no draft yet';
+    } else if (AUTOMATION_CLASSES.has(cls)) {
+      bucket = 'automation';
+      note = cls;
+    } else if (ENVIRONMENT_CLASSES.has(cls)) {
+      bucket = 'environment';
+      note = cls;
+    } else {
+      bucket = 'untriaged';
+      note = 'Pending /triage-failures';
+    }
+    buckets[bucket] += 1;
+    items.push({ tcId, file: f.file, bucket, note, severity: bug?.severity || null });
+  }
+  return { buckets, items };
+}
+
+// Grouped by source directory (in the stage's own artifact order) so e.g. qa/bugs/drafts and
+// qa/bugs/verified — or qa/test-cases and its CSV _export — never get shuffled together.
 function artifacts(stageId) {
   const stage = STAGES.find((s) => s.id === stageId);
   if (!stage) return null;
   const seen = new Set();
-  const files = [];
+  const groups = [];
   for (const [dir, re] of stage.artifacts || []) {
+    const files = [];
     for (const f of listFiles(p(...dir.split('/')), re)) {
       if (seen.has(f)) continue;
       seen.add(f);
       const st = fs.statSync(f);
-      files.push({ path: rel(f), size: st.size, mtime: st.mtime.toISOString() });
+      const entry = { path: rel(f), size: st.size, mtime: st.mtime.toISOString() };
+      // A bug report (qa/bugs/drafts or qa/bugs/verified, see CLAUDE.md naming) carries its own
+      // reporter-facing Severity field — surface it so the dashboard can badge it without the
+      // caller re-reading every file.
+      if (/^BUG-(?:DRAFT-)?\d+/.test(path.basename(f))) {
+        entry.severity = parseSeverity(readText(f))?.level || null;
+      }
+      files.push(entry);
     }
+    if (files.length)
+      groups.push({
+        dir,
+        files: files.sort((a, b) => b.mtime.localeCompare(a.mtime)).slice(0, 40),
+      });
   }
-  return files.sort((a, b) => b.mtime.localeCompare(a.mtime)).slice(0, 40);
+  return groups;
 }
 
 // ---------------------------------------------------------------- live streams

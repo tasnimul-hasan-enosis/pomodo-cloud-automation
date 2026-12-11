@@ -483,6 +483,16 @@
         font-weight: 500;
         margin-right: 4px;
       }
+      .step-cap {
+        font-size: 10px;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 100%;
+        line-height: 1.2;
+        margin-top: -4px;
+      }
       .step-state {
         font-size: 11px;
         line-height: 1.2;
@@ -649,12 +659,80 @@
         font-variant-numeric: tabular-nums;
         margin: 2px 0 1px;
       }
+      .m-sub-row {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
       .m-sub {
         font-size: 12px;
         color: var(--muted);
-        white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+        white-space: nowrap;
+        min-width: 0;
+        flex: 1;
+      }
+      .info-ico {
+        flex: none;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        border: 1px solid var(--border-strong);
+        background: var(--surface-2);
+        color: var(--muted);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        cursor: pointer;
+      }
+      .info-ico svg.i {
+        width: 10px;
+        height: 10px;
+      }
+      .info-ico:hover,
+      .info-ico[aria-expanded='true'] {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      .sev-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px;
+        margin-top: 6px;
+      }
+      .sev-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 20px;
+        height: 16px;
+        padding: 0 4px;
+        border-radius: 5px;
+        border: 1px solid;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+      .sev-n {
+        font-size: 11px;
+        color: var(--muted);
+        margin-right: 2px;
+      }
+      .m-pop {
+        grid-column: 1 / -1;
+        margin-top: 2px;
+        padding: 10px 20px 12px;
+        border-top: 1px solid var(--border);
+        background: var(--surface-2);
+        font-size: 12.5px;
+        line-height: 1.5;
+        color: var(--text-2);
+      }
+      .m-pop[hidden] {
+        display: none;
       }
 
       /* ---------- Activity ---------- */
@@ -950,9 +1028,15 @@
         flex: none;
       }
       .dr-head h3 {
-        margin: 1px 0 7px;
+        margin: 1px 0 2px;
         font-size: 17px;
         letter-spacing: -0.01em;
+      }
+      .dr-tagline {
+        margin: 0 0 7px;
+        font-size: 12px;
+        line-height: 1.4;
+        color: var(--muted);
       }
       .eyebrow {
         font-size: 11px;
@@ -1103,6 +1187,15 @@
       .files {
         display: grid;
         gap: 4px;
+      }
+      .art-group + .art-group {
+        margin-top: 12px;
+      }
+      .art-group-head {
+        font-family: var(--mono);
+        font-size: 11px;
+        color: var(--muted);
+        margin: 0 0 4px;
       }
       .file {
         display: flex;
@@ -1343,6 +1436,7 @@
         chevron: '<path d="m9 6 6 6-6 6"/>',
         inspect:
           '<path d="M4 6h16M4 12h8M4 18h6"/><circle cx="17" cy="16" r="3"/><path d="m19.2 18.2 1.8 1.8"/>',
+        info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.51v.01"/>',
       };
       const svg = (name, cls = '') =>
         `<svg class="i ${cls}" viewBox="0 0 24 24" aria-hidden="true">${P[name] || P.dot}</svg>`;
@@ -1413,6 +1507,45 @@
         gate: ['gate', 'gate', 'Approval Gate', 'Pauses for explicit QA approval'],
       };
       const STALL_MS = 15 * 60_000;
+      // One-line gist of a stage's purpose, for a step's tooltip and the drawer tagline.
+      const firstSentence = (s) => String(s || '').split(/(?<=[.!?])\s+/)[0];
+      // What a human needs to do next when a gated stage is "Needs Approval" (its skill has
+      // `gate: true` in scripts/stages.mjs) — shown in the status bar and the drawer alike.
+      const GATE_NEXT = {
+        'test-cases':
+          'Action needed: review the generated test cases, then tell Claude which to approve — approved ones are written to qa/test-cases/.',
+        sync: 'Action needed: review each proposed change (qa/test-cases/*.proposed.md) and tell Claude which to approve — approved drift is applied to qa/test-cases/.',
+        'bug-report':
+          'Action needed: review the draft bug report and confirm it — once approved it moves to qa/bugs/verified/.',
+      };
+      // Root-cause buckets for the latest run's failures (server-computed in metrics().execution.breakdown):
+      // label, status-color variable, icon, and the rule the dashboard applies to sort a failure into it.
+      const BUCKET_INFO = {
+        defect: [
+          'App Defects',
+          'fail',
+          'bug',
+          'The failing test case is already linked to a bug report (draft or verified) — the app, not the test, is at fault.',
+        ],
+        automation: [
+          'Automation / Selector',
+          'wait',
+          'code',
+          '/triage-failures classified this as a broken selector, stale test data, or requirement drift — fix the automation, not the app.',
+        ],
+        environment: [
+          'Environment / Timeout',
+          'skip',
+          'globe',
+          '/triage-failures classified this as an environment issue or flaky timing — rerun rather than change code.',
+        ],
+        untriaged: [
+          'Untriaged',
+          'pending',
+          'dot',
+          'Not yet linked to a bug report or classified by /triage-failures.',
+        ],
+      };
 
       let meta = { stages: [], root: '' };
       let state = { stages: {}, events: [] };
@@ -1546,9 +1679,10 @@
             const stateTxt = s.stale ? 'Previous cycle' : s.status === 'pending' ? '' : st;
             return `<li class="${s.status}${s.stale ? ' stale' : ''}">
               <button type="button" class="step ${s.status}${selected === m.id ? ' selected' : ''}" data-id="${m.id}"
-                aria-label="Stage ${m.num}: ${esc(m.label)} — ${st}${s.stale ? ' (previous cycle)' : ''}" title="${esc(m.label)}">
+                aria-label="Stage ${m.num}: ${esc(m.label)} — ${st}${s.stale ? ' (previous cycle)' : ''}" title="${esc(m.label)}: ${esc(firstSentence(m.description))}">
                 <span class="node">${svg(icon)}</span>
                 <span class="step-title"><span class="n">${String(m.num).padStart(2, '0')}</span>${esc(shortOf(m))}</span>
+                <span class="step-cap">${esc(m.caption || '')}</span>
                 <span class="step-state">${stateTxt}</span>
               </button></li>`;
           })
@@ -1556,11 +1690,14 @@
       }
 
       // ------------------------------------------------------------------ active status bar
+      // Shows the active stage (running/waiting/failed/interrupted) by default, but a clicked stage
+      // (the drawer's `selected`) takes over the banner even if it is merely pending — so its full
+      // 1-line description (and, once gated, its Action needed) is always on screen, not hover-only.
       function renderStatus() {
         const bar = $('statusbar');
         if (!meta.stages.length) return;
         const total = meta.stages.length;
-        const m = focusStage();
+        const m = (selected && meta.stages.find((x) => x.id === selected)) || focusStage();
         const [runLabel] = runStatus();
         const sep = '<span class="sep">·</span>';
         if (m) {
@@ -1576,13 +1713,16 @@
             interrupted: 'Interrupted',
             failed: 'Failed',
           }[st.status];
+          const tagline = esc(firstSentence(m.description));
           const detail =
             st.status === 'interrupted'
               ? 'Resume with <code>/qa-workflow resume</code>'
-              : esc(st.detail || '');
+              : waiting && GATE_NEXT[m.id]
+                ? `${esc(GATE_NEXT[m.id])}${st.detail ? ` — ${esc(st.detail)}` : ''}`
+                : esc(st.detail || '');
           bar.className = `statusbar ${st.status}`;
           bar.innerHTML = `<span class="sb-dot"></span>
-            <span class="sb-text">${lead ? `<span class="sb-lead">${lead}</span>${sep}` : ''}<b>Stage ${m.num}/${total}: ${esc(m.label)}</b>${detail ? `${sep}<span class="dim">${detail}</span>` : ''}${stalled ? `${sep}<span class="warn">No update for ${fmtDur((Date.now() - new Date(last)) / 1000)} — stalled?</span>` : ''}</span>
+            <span class="sb-text">${lead ? `<span class="sb-lead">${lead}</span>${sep}` : ''}<b>Stage ${m.num}/${total}: ${esc(m.label)}</b>${sep}<span class="dim">${tagline}</span>${detail ? `${sep}<span class="dim">${detail}</span>` : ''}${stalled ? `${sep}<span class="warn">No update for ${fmtDur((Date.now() - new Date(last)) / 1000)} — stalled?</span>` : ''}</span>
             ${ex ? `<span class="sb-model" title="Read from ${esc(ex.agent ? `.claude/agents/${ex.agent}.md` : `.claude/skills/${ex.skill}/SKILL.md`)}">${svg('cpu')}${esc(execLabel(ex, waiting))}</span>` : ''}
             ${sec != null ? `<span class="sb-timer" id="sbTimer">${clock(sec)}</span>` : ''}
             <button type="button" class="btn" data-inspect="${m.id}">${svg('inspect')}Inspect stage</button>`;
@@ -1602,14 +1742,46 @@
       }
 
       // ------------------------------------------------------------------ metric strip
-      const metric = (label, value, sub, tip = '') =>
-        `<div class="metric"><div class="m-label">${label}</div><div class="m-val">${value}</div><div class="m-sub"${tip ? ` title="${esc(tip)}"` : ''}>${sub}</div></div>`;
+      // Severity color: S1 red (critical) → S2 orange → S3 amber → S4 grey, same scale everywhere
+      // a severity shows up (KPI card, artifact file rows, failure breakdown).
+      const SEV_TONE = { S1: 'fail', S2: 'intr', S3: 'wait', S4: 'skip' };
+      const SEV_LABEL = { S1: 'Critical', S2: 'High', S3: 'Medium', S4: 'Low' };
+      const sevBadge = (level) => {
+        if (!level || !SEV_TONE[level]) return '';
+        const tone = SEV_TONE[level];
+        return `<span class="sev-badge" style="color:var(--${tone});border-color:var(--${tone});background:color-mix(in srgb, var(--${tone}) 16%, transparent)" title="${level} - ${SEV_LABEL[level]}">${level}</span>`;
+      };
+      const severityRow = (counts) => {
+        const chips = ['S1', 'S2', 'S3', 'S4']
+          .filter((k) => counts?.[k] > 0)
+          .map((k) => `${sevBadge(k)}<span class="sev-n">${counts[k]}</span>`);
+        return chips.length ? `<div class="sev-row">${chips.join('')}</div>` : '';
+      };
+      // Every KPI card shows its breakdown as always-visible micro-text (never hover-only); a ⓘ
+      // button next to it opens a click-toggled popover (full width, below the cards) with the
+      // formula/exclusions — so the explanation works on touch too, not just mouse hover.
+      const metric = (key, label, value, sub, tip = '') =>
+        `<div class="metric"><div class="m-label">${esc(label)}</div><div class="m-val">${value}</div>
+          <div class="m-sub-row"><div class="m-sub">${sub}</div>${
+            tip
+              ? `<button class="info-ico" type="button" data-pop="${key}" data-tip="${esc(tip)}" aria-expanded="false" aria-label="How ${esc(label)} is calculated">${svg('info')}</button>`
+              : ''
+          }</div></div>`;
+      function closeMetricPop() {
+        const pop = $('metricPop');
+        if (!pop || pop.hidden) return;
+        pop.hidden = true;
+        document
+          .querySelectorAll('.info-ico[aria-expanded="true"]')
+          .forEach((b) => b.setAttribute('aria-expanded', 'false'));
+      }
       function renderMetrics() {
         const k = metrics;
         if (!k) {
-          $('metrics').innerHTML = ['Requirements', 'Test Cases', 'Automation', 'Pass Rate', 'Bugs']
-            .map((l) => metric(l, '—', 'Loading…'))
-            .join('');
+          $('metrics').innerHTML =
+            ['Requirements', 'Test Cases', 'Automation', 'Pass Rate', 'Bugs']
+              .map((l) => metric(l.toLowerCase(), l, '—', 'Loading…'))
+              .join('') + '<div class="m-pop" id="metricPop" hidden></div>';
           return;
         }
         const r = k.requirements;
@@ -1625,36 +1797,46 @@
               : e.passRate >= 80
                 ? 'var(--wait)'
                 : 'var(--fail)';
-        $('metrics').innerHTML = [
-          metric(
-            'Requirements',
-            r.reqIds,
-            `${r.covered ?? '—'} with TCs · ${r.questions} open Qs`,
-            `${r.reqIds} requirements defined in the analyses; ${r.covered ?? '—'} are referenced by at least one test case (the traceability matrix count). ${r.analyzed}/${r.docs || r.analyzed} docs analyzed · ${r.questions} of ${r.questionsTotal ?? '—'} questions still open.`,
-          ),
-          metric(
-            'Test Cases',
-            t.active,
-            `${t.active} Active · ${t.synced} Synced${t.proposals ? ` · ${t.proposals} to sync` : t.deprecated ? ` · ${t.deprecated} Deprecated` : ''}`,
-          ),
-          metric(
-            'Automation Coverage',
-            a.coverage != null ? `${a.coverage}%` : '—',
-            `${a.covered} / ${a.automatable} automatable TCs`,
-            `${a.covered} of ${a.automatable} automatable test cases (not Manual only, no open clarification) have an automated test · ${a.specs} feature specs.`,
-          ),
-          metric(
-            'Pass Rate',
-            e?.passRate != null ? `<span style="color:${rateColor}">${e.passRate}%</span>` : '—',
-            e
-              ? `${e.executed} / ${t.active} executed · ${e.counts.failed || 0} failed · ${esc(ago(e.startedAt))}`
-              : 'No run yet',
-            e
-              ? `${e.runId}${e.suite && e.suite !== '/.*/' ? ` (${e.suite} only — not the full suite)` : ''}: ${e.counts.passed || 0} passed, ${e.counts.failed || 0} failed, ${e.counts.flaky || 0} flaky. Counts Playwright tests (including auth setup and smoke), compared with ${t.active} active test cases.`
-              : '',
-          ),
-          metric('Verified Bugs', b.verified, `${b.drafts} drafts · ${b.observations} UX notes`),
-        ].join('');
+        const bugsTip = `${b.verified} bug reports have been re-verified (test re-run + verbatim UI walk-through) and approved into qa/bugs/verified/. ${b.drafts} more are still unverified drafts in qa/bugs/drafts/, awaiting /finalize-bug-report. ${b.observations} separate non-bug UX observations were logged. Severity: S1 Critical, S2 High, S3 Medium, S4 Low (docs/WORKFLOW_GUIDE.md → "Bug severity scale").`;
+        $('metrics').innerHTML =
+          [
+            metric(
+              'req',
+              'Requirements',
+              r.reqIds,
+              `${r.covered ?? '—'} with TCs · ${r.questions} open Qs`,
+              `${r.reqIds} requirements defined in the analyses; ${r.covered ?? '—'} are referenced by at least one test case (the traceability matrix count). ${r.analyzed}/${r.docs || r.analyzed} docs analyzed · ${r.questions} of ${r.questionsTotal ?? '—'} questions still open.`,
+            ),
+            metric(
+              'tc',
+              'Test Cases',
+              t.active,
+              `${t.active} Active · ${t.synced} Synced${t.proposals ? ` · ${t.proposals} to sync` : t.deprecated ? ` · ${t.deprecated} Deprecated` : ''}`,
+              `${t.total} test cases written across ${t.files} file(s); ${t.active} are Active (${t.deprecated} Deprecated, kept as a gap — IDs are never reused). "Synced" = confirmed against the live app on or after its last edit.${t.proposals ? ` ${t.proposals} file(s) have pending drift (*.proposed.md) awaiting /sync-test-cases review.` : ''}`,
+            ),
+            metric(
+              'auto',
+              'Automation Coverage',
+              a.coverage != null ? `${a.coverage}%` : '—',
+              `${a.covered} / ${a.automatable} ready TCs`,
+              `Automation Coverage = automated ÷ "ready" (automatable) test cases. ${a.covered} of ${a.automatable} have an automated test (${a.specs} feature specs so far). Excluded from "ready": Manual only TCs (can't be automated), TCs with an open clarification question (blocked until answered), and Deprecated TCs — so the % is never dragged down by test cases that were never meant to be automated.`,
+            ),
+            metric(
+              'pass',
+              'Pass Rate',
+              e?.passRate != null ? `<span style="color:${rateColor}">${e.passRate}%</span>` : '—',
+              e
+                ? `${e.counts.passed || 0} passed · ${e.counts.failed || 0} failed · ${e.counts.flaky || 0} flaky (of ${e.executed} run)${e.notExecuted ? ` · ${e.notExecuted} not run` : ''}`
+                : 'No run yet',
+              e
+                ? `${e.runId}${e.suite && e.suite !== '/.*/' ? ` (${e.suite} only — not the full suite)` : ''}, ${esc(ago(e.startedAt))}. Pass Rate = (passed + flaky) ÷ executed = (${e.counts.passed || 0} + ${e.counts.flaky || 0}) ÷ ${e.executed} = ${e.passRate}%. This is NOT out of the ${t.active} active test cases — it only counts the ${e.executed} Playwright tests that actually ran this time (including auth setup/smoke)${e.notExecuted ? `; ${e.notExecuted} more did not run (skipped/timed out) and are excluded from both sides of the ratio` : ''}.`
+                : '',
+            ),
+            `<div class="metric"><div class="m-label">Verified Bugs</div><div class="m-val">${b.verified}</div>
+              <div class="m-sub-row"><div class="m-sub">${b.verified} verified · ${b.drafts} draft${b.drafts === 1 ? '' : 's'}</div>
+                <button class="info-ico" type="button" data-pop="bugs" data-tip="${esc(bugsTip)}" aria-expanded="false" aria-label="Bug status and severity breakdown">${svg('info')}</button></div>
+              ${severityRow(b.severities.verified)}</div>`,
+          ].join('') + '<div class="m-pop" id="metricPop" hidden></div>';
       }
 
       // ------------------------------------------------------------------ activity feed
@@ -1757,6 +1939,7 @@
       async function openDrawer(id) {
         selected = id;
         renderPipeline();
+        renderStatus();
         renderDrawer();
         $('drawer').classList.add('open');
         $('drawer').setAttribute('aria-hidden', 'false');
@@ -1779,6 +1962,7 @@
         $('drawer').setAttribute('aria-hidden', 'true');
         $('scrim').classList.remove('open');
         renderPipeline();
+        renderStatus();
         document.querySelector(`.step[data-id="${id}"]`)?.focus();
       }
       function pathTags(list) {
@@ -1789,6 +1973,36 @@
               : `<span class="ftag">${svg(p.includes('/') ? 'folder' : 'globe')}${esc(p)}</span>`,
           )
           .join('')}</div>`;
+      }
+      // Shared by the Run Tests and Triage drawers: the latest run's counts plus, if it failed,
+      // a root-cause breakdown (server-computed in metrics().execution.breakdown — never guessed here).
+      function renderExecutionSection() {
+        const e = metrics?.execution;
+        if (!e) return '';
+        const stats = `<div class="chips">
+            <span class="tag" style="color:var(--ok)" title="Tests that passed outright">${svg('check')}${e.counts.passed || 0} passed</span>
+            <span class="tag" style="color:var(--fail)" title="Tests that failed even after retries">${svg('x')}${e.counts.failed || 0} failed</span>
+            <span class="tag" style="color:var(--wait)" title="Failed at least once, then passed on retry">${svg('alert')}${e.counts.flaky || 0} flaky</span>
+            <span class="tag" title="Skipped, timed out, or did not run (e.g. blocked by an earlier phase)">${svg('skip')}${e.notExecuted || 0} not run</span>
+          </div>`;
+        const bd = e.breakdown;
+        const breakdown = bd
+          ? `<div class="chips" style="margin-top:10px">${Object.entries(BUCKET_INFO)
+              .map(([key, [label, tone, ico, hint]]) => {
+                const n = bd.buckets[key] || 0;
+                return `<span class="tag" style="color:var(--${tone})" title="${esc(hint)}">${svg(ico)}${label} · ${n}</span>`;
+              })
+              .join('')}</div>
+            <div class="files" style="margin-top:8px">${bd.items
+              .map(
+                (it) =>
+                  `<div class="file">${sevBadge(it.severity)}<span class="mono" style="flex:1;overflow:hidden;text-overflow:ellipsis">${esc(it.tcId || it.file)}</span><span class="when">${esc(it.note)}</span></div>`,
+              )
+              .join('')}</div>`
+          : e.counts.failed
+            ? '<p class="muted" style="font-size:12.5px;margin:10px 0 0">No root-cause breakdown yet — run <code>/triage-failures</code>.</p>'
+            : '';
+        return `<section class="dr-sec"><h4>Latest run (${esc(e.runId)})</h4>${stats}${breakdown}</section>`;
       }
       function renderDrawer() {
         const m = meta.stages.find((x) => x.id === selected);
@@ -1805,6 +2019,7 @@
           `<span class="${s.status}" style="display:contents"><span class="node">${svg(m.svg)}</span></span>
           <div style="flex:1;min-width:0"><div class="eyebrow">Stage ${m.num} of ${meta.stages.length}</div>
           <h3 id="drTitle">${esc(m.label)}</h3>
+          <p class="dr-tagline">${esc(firstSentence(m.description))}</p>
           <div class="chips"><span class="pill ${s.status}"><span class="d"></span>${STATUS_TEXT[s.status] || s.status}</span>${sec != null ? `<span class="tag">${svg('clock')}<span id="drDur">${fmtDur(sec)}</span></span>` : ''}${s.stale ? '<span class="tag">Previous cycle</span>' : ''}</div></div>
           <button class="icon-btn" id="drClose" type="button" aria-label="Close">${svg('x')}</button>`;
         const evs = (state.events || [])
@@ -1833,10 +2048,12 @@
           <section class="dr-sec"><h4>Outputs</h4>${pathTags(m.outputs || [])}</section>
           <section class="dr-sec"><h4>Current status</h4><dl class="kv">
             <dt>Status</dt><dd>${STATUS_TEXT[s.status] || s.status}</dd>
+            ${s.status === 'waiting' && GATE_NEXT[m.id] ? `<dt>Next step</dt><dd>${esc(GATE_NEXT[m.id].replace(/^Action needed:\s*/, ''))}</dd>` : ''}
             <dt>Detail</dt><dd>${esc(s.detail) || '<span class="muted">—</span>'}</dd>
             <dt>Started</dt><dd>${s.startedAt ? esc(new Date(s.startedAt).toLocaleString()) : '<span class="muted">—</span>'}</dd>
             <dt>Finished</dt><dd>${s.finishedAt ? esc(new Date(s.finishedAt).toLocaleString()) : '<span class="muted">—</span>'}</dd>
             <dt>Duration</dt><dd>${sec != null ? fmtDur(sec) : '<span class="muted">—</span>'}</dd></dl></section>
+          ${m.id === 'execution' || m.id === 'triage' ? renderExecutionSection() : ''}
           <section class="dr-sec"><h4>Generated artifacts</h4><div class="files" id="drFiles"><span class="muted">Loading…</span></div></section>
           <section class="dr-sec"><h4>Recent activity</h4>${
             evs.length
@@ -1849,20 +2066,28 @@
               : '<span class="muted">No events for this stage yet.</span>'
           }</section>`;
       }
-      function renderArtifacts(files) {
+      const fileRow = (f) =>
+        `<div class="file">${sevBadge(f.severity)}<a href="${esc(vscodeHref(f.path))}" title="Open in VS Code">${svg('file')}<span style="overflow:hidden;text-overflow:ellipsis">${esc(f.path)}</span></a>
+            <span class="when">${esc(ago(f.mtime))}</span>
+            <button class="icon-btn" type="button" data-copy="${esc(f.path)}" aria-label="Copy path ${esc(f.path)}" title="Copy path">${svg('copy')}</button></div>`;
+      // groups: [{ dir, files }], one per stage.artifacts source directory (e.g. qa/bugs/drafts vs
+      // qa/bugs/verified) — only labelled when a stage has more than one, so a single-directory
+      // stage looks exactly as it did before.
+      function renderArtifacts(groups) {
         const el = $('drFiles');
         if (!el) return;
-        el.innerHTML = files.length
-          ? files
-              .map(
-                (
-                  f,
-                ) => `<div class="file"><a href="${esc(vscodeHref(f.path))}" title="Open in VS Code">${svg('file')}<span style="overflow:hidden;text-overflow:ellipsis">${esc(f.path)}</span></a>
-                  <span class="when">${esc(ago(f.mtime))}</span>
-                  <button class="icon-btn" type="button" data-copy="${esc(f.path)}" aria-label="Copy path ${esc(f.path)}" title="Copy path">${svg('copy')}</button></div>`,
-              )
-              .join('')
-          : '<span class="muted">Nothing generated yet — outputs appear here once this stage runs.</span>';
+        if (!groups.length) {
+          el.innerHTML =
+            '<span class="muted">Nothing generated yet — outputs appear here once this stage runs.</span>';
+          return;
+        }
+        el.innerHTML = groups
+          .map(
+            (g) =>
+              `<div class="art-group">${groups.length > 1 ? `<div class="art-group-head">${svg('folder')}${esc(g.dir)}/</div>` : ''}
+                <div class="files">${g.files.map(fileRow).join('')}</div></div>`,
+          )
+          .join('');
       }
 
       // ------------------------------------------------------------------ wiring
@@ -1889,6 +2114,19 @@
       }
 
       document.addEventListener('click', async (ev) => {
+        const popBtn = ev.target.closest('[data-pop]');
+        if (popBtn) {
+          const wasOpen = popBtn.getAttribute('aria-expanded') === 'true';
+          closeMetricPop();
+          if (!wasOpen) {
+            const pop = $('metricPop');
+            pop.textContent = popBtn.dataset.tip;
+            pop.hidden = false;
+            popBtn.setAttribute('aria-expanded', 'true');
+          }
+          return;
+        }
+        if (!ev.target.closest('.m-pop')) closeMetricPop();
         const step = ev.target.closest('.step[data-id], [data-inspect]');
         if (step) return openDrawer(step.dataset.id || step.dataset.inspect);
         const chip = ev.target.closest('.chip[data-f]');
@@ -1913,7 +2151,9 @@
         if (ev.target.closest('#drClose') || ev.target.id === 'scrim') return closeDrawer();
       });
       document.addEventListener('keydown', (ev) => {
-        if (ev.key === 'Escape' && selected) closeDrawer();
+        if (ev.key !== 'Escape') return;
+        if (selected) closeDrawer();
+        closeMetricPop();
       });
       $('stageFilter').addEventListener('change', (ev) => {
         filterStage = ev.target.value;

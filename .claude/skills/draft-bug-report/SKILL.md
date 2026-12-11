@@ -27,6 +27,8 @@ Input: `$ARGUMENTS` — a description from the user, an existing `BUG-DRAFT-<NNN
 6. Fill the **reporter-facing** section:
    - **Bug Title:** one plain sentence — what fails, when/where, for which role. No blame, no
      "doesn't work", no IDs.
+   - **Severity:** `S1 - Critical` / `S2 - High` / `S3 - Medium` / `S4 - Low` — criteria in the
+     template's header comment. Set it once here; Tracking only explains *why* (never repeats the level).
    - **Steps To Reproduce:** step 1 = the Application URL; step 2 = login as the role. Then name
      modules, screens and controls exactly as the UI labels them — never URL paths, API calls or
      selectors. Add a setup step for any data/state the bug needs that may not exist. End with
@@ -45,9 +47,9 @@ Input: `$ARGUMENTS` — a description from the user, an existing `BUG-DRAFT-<NNN
    - Trace (if any) → `<BUG-DRAFT-ID>-trace.zip` — internal only, listed in Tracking.
 8. Fill **Tracking** (below the `Internal tracking` marker): requirement source (REQ-IDs + document
    section), linked test case / run (TC-ID, spec:line, RUN-ID, trace), environment and build,
-   severity (S1–S4) with rationale, a Confidence Score per the scale in `docs/WORKFLOW_GUIDE.md`, the
-   Steps UI walk-through line (usually `Steps not UI-walked: drafted from <source>` at this stage),
-   and `Verification status: Draft`.
+   severity rationale (why the **Severity** set in step 6 fits), a Confidence Score per the scale in
+   `docs/WORKFLOW_GUIDE.md`, the Steps UI walk-through line (usually
+   `Steps not UI-walked: drafted from <source>` at this stage), and `Verification status: Draft`.
 9. Remove the template's guidance comments (keep the `Internal tracking` marker line) and save as
    `qa/bugs/drafts/BUG-DRAFT-<NNN>.md`.
 10. `node scripts/progress.mjs done bug-report "Draft <ID> ready for verification"`.

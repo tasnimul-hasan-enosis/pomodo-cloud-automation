@@ -5,6 +5,7 @@
 //
 //   skills[].gate  → the skill has a human-in-the-loop approval gate (runs inline)
 //   badges         → shown on the dashboard stage card: 'fork' | 'mcp' | 'gate'
+//   caption        → 2-3 word micro-caption shown under the stage label in the pipeline bar
 //   inputs/outputs → folders shown in the dashboard stage inspector
 //   artifacts      → [dir, filename regex] pairs the dashboard lists as generated files
 export const STAGES = [
@@ -13,6 +14,7 @@ export const STAGES = [
     num: 1,
     label: 'Analyze Requirements',
     short: 'Requirements',
+    caption: 'Extract REQ-IDs',
     icon: '📄',
     svg: 'doc',
     skills: [{ name: 'analyze-requirements' }],
@@ -28,6 +30,7 @@ export const STAGES = [
     num: 2,
     label: 'Create Test Cases',
     short: 'Test Cases',
+    caption: 'Generate & export',
     icon: '🧪',
     svg: 'list',
     skills: [{ name: 'create-test-cases', gate: true }],
@@ -46,6 +49,7 @@ export const STAGES = [
     num: 3,
     label: 'Explore Live App (MCP)',
     short: 'Explore App',
+    caption: 'Audit live app',
     icon: '🧭',
     svg: 'compass',
     skills: [{ name: 'explore-live-app' }],
@@ -66,6 +70,7 @@ export const STAGES = [
     num: 4,
     label: 'Sync Test Cases',
     short: 'Sync',
+    caption: 'Apply approved drift',
     icon: '🔄',
     svg: 'sync',
     skills: [{ name: 'sync-test-cases', gate: true }],
@@ -81,6 +86,7 @@ export const STAGES = [
     num: 5,
     label: 'Write POM Automation',
     short: 'Automation',
+    caption: 'Write POM tests',
     icon: '🤖',
     svg: 'code',
     skills: [{ name: 'write-automation' }],
@@ -100,6 +106,7 @@ export const STAGES = [
     num: 6,
     label: 'Run Tests',
     short: 'Run Tests',
+    caption: 'Run test suite',
     icon: '▶️',
     svg: 'play',
     skills: [{ name: 'run-tests' }],
@@ -115,6 +122,7 @@ export const STAGES = [
     num: 7,
     label: 'Triage Failures',
     short: 'Triage',
+    caption: 'Classify failures',
     icon: '🩺',
     svg: 'pulse',
     skills: [{ name: 'triage-failures' }],
@@ -133,6 +141,7 @@ export const STAGES = [
     num: 8,
     label: 'Bug Reports',
     short: 'Bug Reports',
+    caption: 'Draft & verify',
     icon: '🐞',
     svg: 'bug',
     skills: [{ name: 'draft-bug-report' }, { name: 'finalize-bug-report', gate: true }],

@@ -59,9 +59,11 @@ Format rules: header comment of `templates/bug-report.template.md`.
    5. **Evidence check** in `qa/bugs/attachments/<ID>/`: `<ID>-1.png` (+ more) and `<ID>.mp4` exist;
       convert a `.webm` if needed (`node scripts/convert-videos.mjs <file.webm> --out <dir>`, then
       rename to `<ID>.mp4`). The Attachment(s) section lists only files that exist.
-   6. **Quality check:** title is one sentence (what/when/who); step 1 is the URL and later steps use UI
-      names only (no URL paths/API calls); observed/expected use simple sentences with exact labels and
-      no REQ/TC/run IDs; Tracking is complete; no credentials, tokens or personal data anywhere.
+   6. **Quality check:** title is one sentence (what/when/who); **Severity** is one of
+      `S1 - Critical`/`S2 - High`/`S3 - Medium`/`S4 - Low` and matches the Tracking severity rationale;
+      step 1 is the URL and later steps use UI names only (no URL paths/API calls); observed/expected
+      use simple sentences with exact labels and no REQ/TC/run IDs; Tracking is complete; no
+      credentials, tokens or personal data anywhere.
    Steps 2.7–2.9 (done by you, inline). If the record says `Reproduced: no`, skip the gate: keep it as
    a draft and recommend `/triage-failures`.
    7. `node scripts/progress.mjs wait bug-report "Awaiting QA approval for <ID>"`

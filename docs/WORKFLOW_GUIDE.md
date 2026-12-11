@@ -153,10 +153,11 @@ Claude re-runs each failure, inspects the live page via MCP, and classifies it:
 
 ### ⑧ Bug reports — `/draft-bug-report` → `/finalize-bug-report` ⏸
 - **Draft** (`qa/bugs/drafts/BUG-DRAFT-007.md`): follows `templates/bug-report.template.md`.
-  - A **reporter-facing** part: Test Environment, Bug Title, Steps To Reproduce, Observed/Expected
-    Behavior, Attachment(s).
-  - An **internal Tracking** part: requirement source, linked test case/run, severity, confidence,
-    walk-through and verification status.
+  - A **reporter-facing** part: Test Environment, Bug Title, **Severity**, Steps To Reproduce,
+    Observed/Expected Behavior, Attachment(s).
+  - An **internal Tracking** part: requirement source, linked test case/run, severity rationale
+    (why, not the level — that's set once in Severity above), confidence, walk-through and
+    verification status.
   - Evidence goes in `qa/bugs/attachments/BUG-DRAFT-007/` as `BUG-DRAFT-007-1.png`, `BUG-DRAFT-007.mp4`
     and `BUG-DRAFT-007-trace.zip`.
   - Drafts are *unverified* — they never go to JIRA.
@@ -181,6 +182,20 @@ real, correctly described product defect. Pick the highest band whose conditions
 | < 50% | Unconfirmed | Not reproduced, or based on a single observation. **Keep as draft**; don't verify |
 
 Write it as `NN%. <one-line basis>`, e.g. `85%. Re-run 3/3; expected behaviour inferred from checklist A1, no written rule`.
+
+#### Bug severity scale
+Every bug report carries a **Severity** in its reporter-facing section (set once; the Tracking
+"Severity rationale" line explains *why*, never repeats the level). Pick the highest level whose
+condition is met.
+
+| Level | Meaning | Condition |
+|---|---|---|
+| S1 - Critical | Crash / data loss / security | Crash, data loss, a security exposure, or a core flow blocked with **no workaround** |
+| S2 - High | Major function broken | A major function is broken and there is **no reasonable workaround** |
+| S3 - Medium | Impaired, workaround exists | The function is impaired but the user can still complete the task another way |
+| S4 - Low | Cosmetic | Cosmetic or copy issue with no functional impact |
+
+Write it as `S{n} - <Level>`, e.g. `S2 - High`.
 
 ---
 

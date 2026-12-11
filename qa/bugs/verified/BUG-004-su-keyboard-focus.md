@@ -7,6 +7,8 @@
 
 **Bug Title:** Super User cannot reach or toggle module items on a company's Modules tab with the keyboard, and the items do not expose a checked state
 
+**Severity:** S3 - Medium
+
 **Steps To Reproduce:**
 
 1. Navigate to https://qa.pomodocloud.com
@@ -48,7 +50,7 @@ Tracking:
 - Requirement source: REQ-SU-018 (P1) — qa/requirements/super-user-portal.md §5.1 (Modules tab lists module sections) via scenario SC-SU-046 (qa/analysis/super-user-portal.analysis.md, implicit coverage checklist F1 Keyboard / F2 accessible names and states; related suspected defect D4). No written accessibility rule; expected behaviour from the checklist and WCAG 2.1 (2.1.1 Keyboard, 4.1.2 Name, Role, Value).
 - Linked test case / run: 04-SU-MOD-06 · `tests/features/super-user/modules-tab.spec.ts:52` (annotation `bug: BUG-004`; test "04-SU-MOD-06: Module items are keyboard operable and expose their checked state"; asserts focus, Space toggle and checkbox/switch role; stays failing while the defect exists) · failed in RUN-20261210T130204 and in every earlier recorded run · triage verify-run 2026-12-10: failed 3/3 with all three checks failing each time; finalize verification re-run 2026-12-10: failed 3/3 again ("module item receives keyboard focus", "Space toggles the focused module item", "module item exposes a checkbox/switch role"). Playwright MCP 2026-12-10: 137 module items are `<a>` without href/tabindex/role/aria state; 60 Tab presses from the **Modules** tab never focused a module item or **Save Modules**; Space on "Orders" left it selected. Nothing was saved. No trace attached (QA instruction: traces contain cookies/sign-in traffic).
 - Environment and build: qa · https://qa.pomodocloud.com · 1.0.7.1 · Google Chrome 158.0.8127.108 · Windows 11 (build 10.0.26100), 1440x900.
-- Severity and rationale: S3 Minor (accessibility) — keyboard-only and screen-reader users cannot use the Modules tab at all, but it is an internal Super User admin screen and mouse users are not affected (workaround: use a mouse).
+- Severity rationale (accessibility): keyboard-only and screen-reader users cannot use the Modules tab at all, but it is an internal Super User admin screen and mouse users are not affected (workaround: use a mouse).
 - Confidence Score: 85%. Re-run 3/3 twice and steps UI-walked verbatim on 2026-12-10; expected behaviour inferred from checklist F1/F2 and WCAG 2.1, not a written requirement.
 - Steps UI walk-through: walked verbatim by super_user on 2026-12-10 (Distribu-HQ, read-only; nothing saved). Steps changed: the former step "Try to move focus to Orders and press Space" could not be done by keyboard (no item is focusable), so it was folded into step 6 and a "leave without saving" step was added. Step 5-6: 40 Tab presses cycled Details … Messages → browser/navbar → tabs again; no module item or Save Modules was focused. Step 7: "Orders" has no role and no checked/selected state in the accessibility tree.
 - Verification status: Verified by S M Tasnimul Hasan on 2026-12-10

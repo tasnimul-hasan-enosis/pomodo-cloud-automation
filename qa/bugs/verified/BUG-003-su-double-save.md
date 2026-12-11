@@ -7,6 +7,8 @@
 
 **Bug Title:** Super User double-click on Save Modules in a company's Modules tab saves the module selection twice
 
+**Severity:** S3 - Medium
+
 **Steps To Reproduce:**
 
 1. Navigate to https://qa.pomodocloud.com
@@ -46,7 +48,7 @@ Tracking:
 - Requirement source: REQ-SU-020 (P1) — qa/requirements/super-user-portal.md §5.3 (Save Modules saves the module selection) via scenario SC-SU-045 (qa/analysis/super-user-portal.analysis.md, implicit coverage checklist A8 "Double-submit"). No written rule on double-click; expected behaviour from the checklist and common web conventions.
 - Linked test case / run: 04-SU-MOD-05 · `tests/features/super-user/modules-tab.spec.ts:141` (project serial-state, tag @cascade, annotation `bug: BUG-003`; test "04-SU-MOD-05: Double-click on Save Modules saves once"; asserts one POST /Admin/SaveRetailerModules and stays failing while the defect exists) · failed in RUN-20261210T130204 and in every earlier recorded run · triage verify-run 2026-12-10 (`--project serial-state`): failed 3/3; finalize verification re-run 2026-12-10: failed 3/3 again ("Expected: 1, Received: 2"; selection unchanged, no server error). Playwright MCP 2026-12-10: 2 POST requests to /Admin/SaveRetailerModules/191, both 200; selection identical before/after (69 items). No trace attached (QA instruction: traces contain cookies/sign-in traffic).
 - Environment and build: qa · https://qa.pomodocloud.com · 1.0.7.1 · Google Chrome 158.0.8127.108 · Windows 11 (build 10.0.26100), 1440x900.
-- Severity and rationale: S3 Minor — duplicate submission of the same data; in all checks the stored selection stayed correct and no error appeared. A workaround exists (click once). Risk: duplicate server work, and if the two saves ever differ in content or order the last one wins.
+- Severity rationale: duplicate submission of the same data; in all checks the stored selection stayed correct and no error appeared. A workaround exists (click once). Risk: duplicate server work, and if the two saves ever differ in content or order the last one wins.
 - Confidence Score: 85%. Re-run 3/3 twice and steps UI-walked verbatim on 2026-12-10; expected behaviour inferred from checklist A8 (double-submit), no written rule on double-click.
 - Steps UI walk-through: walked verbatim by super_user on 2026-12-10 (Cake & Wedding Cottage, no module selection changed). Step 7: Network list showed two POST SaveRetailerModules/191 requests, both 200, then the Company Listing with no message. Step 8: selection unchanged (69 selected items before and after, identical list); no error shown.
 - Verification status: Verified by S M Tasnimul Hasan on 2026-12-10
