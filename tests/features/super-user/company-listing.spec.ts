@@ -229,8 +229,8 @@ test.describe('Group 02 - Company Listing', { tag: ['@regression', '@su'] }, () 
     { annotation: { type: 'tc', description: '02-SU-LST-09' } },
     async ({ companyListingPage: listing, page, serverErrors }) => {
       await listing.search({ companyCode: 'zzzz-no-such', active: 'Both' });
-      await expect(listing.grid.emptyState).toBeVisible();
-      await expect(listing.grid.rows).toHaveCount(0);
+      // REQ-GRID-002: no data rows, the registered message, no range label.
+      await listing.grid.expectEmptyMessage(CompanyListingPage.EMPTY_STATE);
       await expect(page).toHaveTitle(CompanyListingPage.TITLE);
       expect(serverErrors).toEqual([]);
     },
@@ -334,6 +334,31 @@ test.describe('Group 02 - Company Listing', { tag: ['@regression', '@su'] }, () 
       await expect(listing.activeOption('Active')).toHaveCount(1);
       await listing.grid.expectRange(1, 10);
       expect(await listing.grid.total()).toBeGreaterThan(3);
+    },
+  );
+
+  test(
+    '02-SU-LST-21: Company Listing columns sort and toggle',
+    { annotation: { type: 'tc', description: '02-SU-LST-21' } },
+    async ({ companyListingPage: listing }) => {
+      // 9 columns × 2 clicks, each waiting for a ~6 s grid refresh. REQ-GRID-001 (qa/standards/grid-standards.md).
+      test.setTimeout(300_000);
+      await expect(listing.grid.rows.first()).toBeVisible();
+      // Not asserted: the three POS PIN pad / TriPOS columns hold no values in QA (grid-register.md GRID-SU-01).
+      await listing.grid.expectColumnsSortable(
+        [
+          { name: 'Name' },
+          { name: 'Account Number' },
+          { name: 'Type' },
+          { name: 'Company Code' },
+          { name: 'Available Registers', kind: 'number' },
+          { name: 'POS Version(s) Used' },
+          { name: 'Last Sync Date', kind: 'date' },
+          { name: '# of Users Allotted', kind: 'number' },
+          { name: 'Purchased Space (GB)', kind: 'number' },
+        ],
+        { timeout: 30_000 },
+      );
     },
   );
 });

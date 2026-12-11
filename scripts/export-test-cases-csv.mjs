@@ -5,6 +5,7 @@
  *
  *   node scripts/export-test-cases-csv.mjs                → qa/test-cases/_export/test-cases.csv
  *   node scripts/export-test-cases-csv.mjs --flat-steps   → one row per step (Xray/Zephyr style)
+ *   node scripts/export-test-cases-csv.mjs --strict-grids → also exit 1 on grid-register gaps (see below)
  *
  * Also writes qa/test-cases/_export/traceability-matrix.csv (REQ → test case IDs).
  *
@@ -15,6 +16,10 @@
  *   - Metadata:   | Field | Value |  (Role, Environment, Precondition, Requirements, Tags)
  *   - Steps:      | # | Steps | Expected result |
  *
+ * Grid register check (qa/standards/grid-register.md): every grid whose status is `covered` must list test
+ * cases that exist and carry REQ-GRID-001 (sort) / REQ-GRID-002 (empty message) in their Requirements row;
+ * `gap` rows and orphan REQ-GRID test cases are reported as warnings (errors with --strict-grids).
+ *
  * Exits with code 1 if two test cases share an ID (that would corrupt traceability).
  * Other problems (missing Requirements, ID not matching its group, no steps) are warnings.
  */
@@ -24,6 +29,8 @@ import path from 'node:path';
 const TC_DIR = path.resolve('qa/test-cases');
 const OUT_DIR = path.join(TC_DIR, '_export');
 const flatSteps = process.argv.includes('--flat-steps');
+const strictGrids = process.argv.includes('--strict-grids');
+const REGISTER_FILE = path.resolve('qa/standards/grid-register.md');
 
 const META_FIELDS = ['Role', 'Environment', 'Precondition', 'Requirements', 'Priority', 'Tags'];
 
@@ -259,11 +266,96 @@ for (const [req, ids] of [...matrix.entries()].sort())
 const mFile = path.join(OUT_DIR, 'traceability-matrix.csv');
 fs.writeFileSync(mFile, '﻿' + mRows.join('\r\n'));
 
+// ---- grid register check (REQ-GRID-001 sorting, REQ-GRID-002 empty message) ----
+const GRID_CHECKS = [
+  { label: 'sort', req: 'REQ-GRID-001', status: 'Sort status', tc: 'Sort TC' },
+  { label: 'empty', req: 'REQ-GRID-002', status: 'Empty status', tc: 'Empty TC' },
+];
+const GRID_STATUSES = new Set(['covered', 'gap', 'blocked', 'n/a', 'pending-slice']);
+const gridProblems = [];
+let gridSummary = null;
+
+function readGridRegister() {
+  if (!fs.existsSync(REGISTER_FILE)) return null;
+  const lines = fs.readFileSync(REGISTER_FILE, 'utf8').split(/\r?\n/);
+  const start = lines.findIndex((l) => l.trim().startsWith('|') && /Grid ID/i.test(l));
+  if (start < 0) return [];
+  const header = splitRow(lines[start]).map((h) => h.toLowerCase());
+  const rows = [];
+  for (const line of lines.slice(start + 1)) {
+    if (!line.trim().startsWith('|')) break;
+    if (isDivider(line)) continue;
+    const cells = splitRow(line).map((c) => c.replace(/`/g, '').trim());
+    rows.push(Object.fromEntries(header.map((h, i) => [h, cells[i] ?? ''])));
+  }
+  return rows;
+}
+
+const register = readGridRegister();
+if (register) {
+  const byId = new Map(cases.map((tc) => [tc.id, tc]));
+  const referenced = new Set();
+  gridSummary = Object.fromEntries(GRID_CHECKS.map((c) => [c.label, {}]));
+  for (const row of register) {
+    const id = row['grid id'];
+    if (!id) continue;
+    for (const check of GRID_CHECKS) {
+      const status = (row[check.status.toLowerCase()] ?? '').toLowerCase();
+      const ids = row[check.tc.toLowerCase()]?.match(/\d{2,}-[A-Z0-9]+-[A-Z0-9]+-\d{2,}/g) ?? [];
+      ids.forEach((tcId) => referenced.add(tcId));
+      gridSummary[check.label][status || '?'] = (gridSummary[check.label][status || '?'] ?? 0) + 1;
+      if (!GRID_STATUSES.has(status)) {
+        gridProblems.push(
+          `${id}: ${check.status} "${status}" is not one of ${[...GRID_STATUSES].join(', ')}`,
+        );
+      } else if (status === 'gap') {
+        gridProblems.push(`${id}: ${check.req} (${check.label}) has no test case yet (status gap)`);
+      } else if (status === 'covered') {
+        const qualifying = ids.filter((tcId) =>
+          byId.get(tcId)?.meta['Requirements']?.includes(check.req),
+        );
+        for (const tcId of ids.filter((x) => !byId.has(x)))
+          gridProblems.push(`${id}: ${check.tc} lists ${tcId}, which does not exist`);
+        if (!qualifying.length)
+          gridProblems.push(
+            `${id}: status covered but no listed test case carries ${check.req} in its Requirements row`,
+          );
+      }
+    }
+  }
+  for (const tc of cases) {
+    const reqs = tc.meta['Requirements'] ?? '';
+    for (const check of GRID_CHECKS)
+      if (reqs.includes(check.req) && !referenced.has(tc.id))
+        gridProblems.push(
+          `${tc.id} carries ${check.req} but is not listed in the grid register (${check.tc} column)`,
+        );
+  }
+} else {
+  gridProblems.push('qa/standards/grid-register.md not found (grid standards cannot be checked)');
+}
+
 console.log(
   `✔ ${cases.length} test cases from ${files.length} file(s) → ${path.relative(process.cwd(), tcFile)}`,
 );
 console.log(`✔ ${matrix.size} requirements → ${path.relative(process.cwd(), mFile)}`);
+if (gridSummary)
+  console.log(
+    `✔ Grid register: ${Object.entries(gridSummary)
+      .map(
+        ([k, v]) =>
+          `${k} ${Object.entries(v)
+            .map(([st, n]) => `${n} ${st}`)
+            .join(', ')}`,
+      )
+      .join(' | ')}`,
+  );
 for (const w of warnings) console.warn(`⚠ ${w}`);
+for (const g of gridProblems) console.warn(`${strictGrids ? '✖' : '⚠'} [grid] ${g}`);
+if (strictGrids && gridProblems.length) {
+  console.error(`✖ ${gridProblems.length} grid-register problem(s) (--strict-grids)`);
+  process.exitCode = 1;
+}
 if (duplicates.length) {
   console.error(`✖ Duplicate test case IDs (IDs must be unique):\n  ${duplicates.join('\n  ')}`);
   process.exit(1);

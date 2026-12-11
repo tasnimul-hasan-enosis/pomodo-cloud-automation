@@ -40,9 +40,6 @@ export const HOME_TILE_ROUTES = [
 
 export const NEW_ORDER_TILE = 'New Order';
 
-/** Navbar entries compared between desktop and the collapsed menu (Support is out of QA scope). */
-export const NAVBAR_ENTRIES = ['Home', ...NAVBAR_ROUTES.map((r) => r.entry)] as const;
-
 /** User-menu toggle text "<First Last> <Company>" per role (app-shell.locators.md → "User menu by role"). */
 export const USER_MENU_LABELS = {
   tech_user: 'Tech Support Cake & Wedding Cottage',
@@ -74,10 +71,6 @@ export const unknownEmail = (): string =>
 /** "Keep me logged in" cookie lifetime (Q-HOME-004) and the tolerance of the expiry check. */
 export const KEEP_LOGGED_IN_HOURS = 48;
 export const COOKIE_EXPIRY_TOLERANCE_MINUTES = 10;
-
-/** Narrow viewports of 02-HOME-NAV-19 (desktop chromium project + setViewportSize, Q-HOME-015). */
-export const TABLET_VIEWPORT = { width: 768, height: 1024 } as const;
-export const PHONE_VIEWPORT = { width: 375, height: 812 } as const;
 
 /** Unknown route for 02-HOME-NAV-16. */
 export const UNKNOWN_ROUTE = '/DoesNotExist';

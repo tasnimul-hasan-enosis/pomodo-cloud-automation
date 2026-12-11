@@ -86,8 +86,8 @@ test.describe('Group 02 - Company Control', { tag: ['@regression', '@cfg'] }, ()
       async ({ accountDetailsPage }) => {
         await accountDetailsPage.goto();
         await accountDetailsPage.search({ companyCode: NON_EXISTING_COMPANY_CODE });
-        await expect(accountDetailsPage.grid.emptyState).toHaveText(AccountDetailsPage.EMPTY_STATE);
-        await expect(accountDetailsPage.grid.rows).toHaveCount(0);
+        // REQ-GRID-002: no data rows, the registered message, no range label.
+        await accountDetailsPage.grid.expectEmptyMessage(AccountDetailsPage.EMPTY_STATE);
         await expect(accountDetailsPage.serverErrorPage).toHaveCount(0);
       },
     );
@@ -115,6 +115,25 @@ test.describe('Group 02 - Company Control', { tag: ['@regression', '@cfg'] }, ()
 
   test.describe('Master Retailer (Distribu-HQ selected)', () => {
     test.use(useRole('master_retailer'));
+
+    test(
+      '02-CFG-COM-09: Account Details grid columns sort and toggle',
+      { annotation: { type: 'tc', description: '02-CFG-COM-09' } },
+      async ({ accountDetailsPage }) => {
+        test.setTimeout(240_000);
+        await accountDetailsPage.goto();
+        await expect(accountDetailsPage.grid.rows.first()).toBeVisible();
+        // State and # of Registers hold identical values: only their sort icon is asserted (GRID-CFG-01).
+        await accountDetailsPage.grid.expectColumnsSortable([
+          { name: 'Code' },
+          { name: 'Name' },
+          { name: 'Address' },
+          { name: 'City' },
+          { name: 'State' },
+          { name: '# of Registers', kind: 'number' },
+        ]);
+      },
+    );
 
     test(
       "02-CFG-COM-07: Account Details lists only the Master Retailer's company",

@@ -26,6 +26,15 @@ QA team's assistant through single-purpose skills in `.claude/skills/`. Start wi
 - **Traceability:** REQ-IDs (`REQ-AREA-NNN`) → test case IDs (`NN-AREA-SUB-NN`, e.g. `01-ADM-MOD-01`, in
   `qa/test-cases/<doc>.test-cases.md`) → spec `annotation: { type: 'tc' }`. Test titles start with the exact TC ID: `'04-SU-MOD-06: <TC title>'`
   (tags stay in the `tag` option; ESLint enforces the prefix in `tests/features` and `tests/setup`). IDs are never renumbered or reused.
+- **App-wide standards (`qa/standards/`):** reusable UI behaviours that every page inherits without restating them in
+  its analysis: `REQ-GRID-001` (column-header sorting: every click flips the column to the **opposite** order) and
+  `REQ-GRID-002` (an empty grid shows an informational message), with the inventory `qa/standards/grid-register.md`.
+  Every data grid gets a register row (added at exploration), **one sort test case per grid** whose `Requirements` row
+  lists `REQ-GRID-001` next to the page's own REQ-ID, and an empty-result test case that carries `REQ-GRID-002`.
+  Specs call `DataGridComponent.expectColumnsSortable / expectSortToggles / expectNotSortable / expectEmptyMessage` and
+  never hand-roll sort loops. `npm run tc:export` reports register gaps (`-- --strict-grids` fails on them). Mandatory
+  for every new page from Slice 6 (`Inventory`); Slices 1–5 are retrofitted first. Standards are edited with the team,
+  not by a skill run; new standards follow `qa/standards/README.md`.
 - **Retiring test cases:** during the **initial framework setup phase** (current), an obsolete or unneeded test
   case is **deleted cleanly**: remove its `###` section, its automated test and its analysis scenario row, then
   `npm run tc:export`. Leave the ID as a gap (never renumber, never reuse). Once the team declares the suite
@@ -51,5 +60,5 @@ QA team's assistant through single-purpose skills in `.claude/skills/`. Start wi
 
 ## Useful commands
 `npm run preflight` · `npm run auth` · `npm run auth:force` · `npm run test:smoke` · `npm test` · `npm run test:feature -- @tag` (all via `scripts/run-suite.mjs`: parallel phase, then `serial-state`) ·
-`npm run report` · `npm run videos:convert` · `npm run docs:convert` · `npm run tc:export` ·
+`npm run report` · `npm run videos:convert` · `npm run docs:convert` · `npm run tc:export` (also checks `qa/standards/grid-register.md`; `-- --strict-grids` fails on gaps) ·
 `npm run dashboard` (long-running server on 127.0.0.1:4567 — the user starts it in a second terminal; never run it from a skill) · `npm run test:verify -- <spec:line>` · `node scripts/print-config.mjs` · `node scripts/env-info.mjs` (browser/OS/viewport for bug reports)

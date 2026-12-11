@@ -32,6 +32,9 @@ Target: `$ARGUMENTS` (if empty → every document in `qa/requirements/` without 
       failure responses), **edge/boundary** (limits, empty, max length, concurrency, timezones).
    4. **Checklist cross-check:** for every checklist item relevant to this feature, record whether the
       requirement covers it; if not, add a scenario (marked "implicit") and/or a question.
+   4a. **App-wide standards:** column sorting and empty-grid messages are inherited from `qa/standards/grid-standards.md`
+      (`REQ-GRID-001/002`). Do not create REQ-IDs for them. In section 4 write "Inherited: REQ-GRID-001/002" for each grid the
+      document mentions or implies, and raise a `Q-NNN` when the document contradicts a standard.
    5. **Ambiguities:** list every vague term ("fast", "user-friendly", "etc."), missing rule
       (error messages, limits, permissions per role), contradiction, or undefined state as `Q-NNN`
       with the risk and any working assumption.

@@ -8,8 +8,7 @@ import { UserMenuComponent } from './user-menu.component';
  *
  * The root is the navigation landmark that holds the "Home" link: Super User pages also contain
  * letter-bar navigations (All, 0-9, A–Z), so a bare `getByRole('navigation')` is ambiguous there.
- * The Home link is matched with `includeHidden` so the root also resolves while the navbar is
- * collapsed behind **Toggle navigation** (768 px / 375 px, Q-HOME-015).
+ * The Home link is matched with `includeHidden` so the root also resolves while it is not visible.
  *
  * Navbar entries are configured per company by the Super User (QA decision 2026-12-10): callers check
  * "for each entry shown" (`isShown`), never a fixed list.
@@ -19,8 +18,6 @@ export class NavbarComponent extends BaseComponent {
   static readonly ACTIVE_CLASS = /\bselected-header-menu\b/;
 
   readonly userMenu: UserMenuComponent;
-  /** Hamburger shown at narrow viewports instead of the entries. */
-  readonly toggleNavigationButton: Locator;
 
   constructor(page: Page, root?: Locator) {
     super(
@@ -31,7 +28,6 @@ export class NavbarComponent extends BaseComponent {
         }),
     );
     this.userMenu = new UserMenuComponent(page, this.root);
-    this.toggleNavigationButton = this.root.getByRole('button', { name: 'Toggle navigation' });
   }
 
   link(name: string | RegExp, exact = true): Locator {
@@ -44,7 +40,6 @@ export class NavbarComponent extends BaseComponent {
 
   /**
    * True when the top-level entry is shown for the signed-in company (waits for the navbar first).
-   * At narrow viewports expand the menu (`expandCollapsed`) before asking.
    */
   async isShown(name: string): Promise<boolean> {
     await expect(this.root).toBeVisible({ timeout: 30_000 });
@@ -94,12 +89,6 @@ export class NavbarComponent extends BaseComponent {
   async dropdownHasItem(dropdown: string, item: string): Promise<boolean> {
     await this.openDropdown(dropdown);
     return (await this.dropdownItem(item).count()) > 0;
-  }
-
-  /** At a narrow viewport: clicks **Toggle navigation** and waits until the entries are listed. */
-  async expandCollapsed(): Promise<void> {
-    await this.toggleNavigationButton.click();
-    await expect(this.link('Home')).toBeVisible();
   }
 
   /** Select / list controls inside the navbar (a company switcher would be one); none exist today. */

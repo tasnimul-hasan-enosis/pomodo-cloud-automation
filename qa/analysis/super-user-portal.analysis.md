@@ -68,7 +68,7 @@ Scenarios that change state are marked **[stateful]** and need a restore step (s
 | SC-SU-007 | REQ-SU-006 | Search by Name, Id and Account Number for a known company (one filter at a time). | Each search returns the known company; non-matching companies are absent. |
 | SC-SU-008 | REQ-SU-008 | Open **Select Group Names**, select one group, Search. | Only companies in that group are listed (group chosen from live data; exact group names TBD in exploration). |
 | SC-SU-009 | REQ-SU-009 | Click letter **D** on the letter bar. | Listing shows only companies whose first character is D (see Q-SU-005 for name vs code). |
-| SC-SU-010 | REQ-SU-010 | Click a sortable column header twice (e.g. Name). | Rows sort ascending, then descending, by that column. |
+| SC-SU-010 | REQ-SU-010, REQ-GRID-001 | Click each sortable column header twice (Name, Account Number, Type, Company Code, Available Registers, POS Version(s) Used, Last Sync Date, # of Users Allotted, Purchased Space (GB)). | Each click flips the column to the opposite order (asc ↔ desc); rows follow it; the result count is unchanged. Covered by 02-SU-LST-21. |
 | SC-SU-011 | REQ-SU-011 | Search code `dis`, Both; read Type column. | Values are HQ, Sub, Sub; every row's Type is one of Single / HQ / Sub. |
 | SC-SU-012 | REQ-SU-014, REQ-SU-017 | Click **Distribu-HQ** in the listing. | Opens `/Admin/Details/<id>`; heading shows "Distribu-HQ". |
 | SC-SU-013 | REQ-SU-014 | Click **Add** (do not save). | Opens `/Admin/Details/0` with an empty General Information form. |
@@ -108,7 +108,6 @@ Scenarios that change state are marked **[stateful]** and need a restore step (s
 | SC-SU-039 | REQ-SU-006 | (implicit A5) Name = `  Distribu-HQ  ` (spaces) and whitespace only. | Leading/trailing spaces trimmed or tolerated; whitespace-only behaves like empty; behaviour recorded. |
 | SC-SU-040 | REQ-SU-006, REQ-SU-007, REQ-SU-009 | Combine letter D + Active? = Both + Company Code `dis`. | Result is the intersection of all filters. If the letter bar filters by Name (Q-SU-005): Distribu-HQ and Distribu-Houston are listed and Evolve is not; if it filters by code the set differs. Confirm on live data. |
 | SC-SU-041 | REQ-SU-009 | Click **0-9** on the letter bar. | Only companies starting with a digit, or an empty state. |
-| SC-SU-042 | REQ-SU-010, REQ-SU-004 | Sort by a column, then go to page 2. | Sort order persists across pages (or documented otherwise). |
 | SC-SU-043 | REQ-SU-006 | Search, open a company, press browser Back. | Listing returns with filters and page restored or reset (behaviour recorded). |
 | SC-SU-044 | REQ-SU-016 | (implicit A10) Edit Name on Cake & Wedding Cottage (QA-safe), switch tab / click Home without saving. | Unsaved-changes handling is recorded (warning or silent discard); no data saved. |
 | SC-SU-045 | REQ-SU-020 | (implicit A8) **[stateful]** Double-click **Save Modules** on Cake & Wedding Cottage (QA-safe). | One save; no duplicate error; state restored afterwards. |
@@ -134,7 +133,7 @@ Scenarios that change state are marked **[stateful]** and need a restore step (s
 | B2 Loading state | Yes (slow listing) | Partially (REQ-SU-025) | SC-SU-025 |
 | B3 Error state | Yes | No | SC-SU-032, Q-SU-012 |
 | B4 Long text | Low | No | Not scheduled |
-| B5 Large data sets | Yes (370 active companies) | Yes (REQ-SU-004) | SC-SU-003, SC-SU-035, SC-SU-042 |
+| B5 Large data sets | Yes (370 active companies) | Yes (REQ-SU-004) | SC-SU-003, SC-SU-035 |
 | B6 Success feedback | Yes (Save Modules) | No | SC-SU-018, Q-SU-003 |
 | B7 Disabled vs hidden controls | Yes (paging at ends) | No | SC-SU-036 |
 | C1 Role sees only permitted menus | Yes | Yes (REQ-SU-003) | SC-SU-026..028 |
@@ -158,7 +157,7 @@ Scenarios that change state are marked **[stateful]** and need a restore step (s
 | G2 Search | Yes | Yes (REQ-SU-006) | SC-SU-005..007, SC-SU-030, SC-SU-038 |
 | G3 Sort and filter | Yes | Yes (REQ-SU-007..010) | SC-SU-010, SC-SU-040, SC-SU-022 |
 | G4 Persistence | Yes (Save Modules) | Yes (REQ-SU-020) | SC-SU-018 |
-| G5 Date format | Yes (Last Sync Date) | No | Q-SU-015 |
+| G5 Date format | Yes (Last Sync Date) | Partially (Q-SU-015 closed: `MM/dd/yyyy hh:mm:ss am/pm`) | SC-SU-010 |
 | H1 Upload | Yes (Company Image) | No (console shows a 404 on company image) | Q-SU-016 |
 | H2 Export | No export in brief | n/a | — |
 | I1 Load time | Yes | Partially (REQ-SU-025) | SC-SU-025, Q-SU-010 |
@@ -186,7 +185,7 @@ Scenarios that change state are marked **[stateful]** and need a restore step (s
 | Q-SU-012 | REQ-SU-014 | Expected response for a non-existent company id in `/Admin/Details/<id>` (not-found page, empty form, error)? | Stack-trace disclosure risk (compare suspected D2 on another page). | Record only. | Dev | Open |
 | Q-SU-013 | REQ-SU-001 | Inactivity timeout for Super User (the warning says 1 minute before logout, total idle time unknown)? | Timeout scenarios cannot be timed. | Not scheduled. | PO | Open |
 | Q-SU-014 | NFR | Is the Super User portal expected to work on tablets/mobile and Firefox/WebKit? | Responsive/cross-browser scope. | Desktop Chromium only. | PO | Open |
-| Q-SU-015 | REQ-SU-010 | Date/number formats (Last Sync Date, Purchased Space (GB)), and sort type per column (text vs numeric vs date)? | Sort assertions on typed columns. | Sort checked on Name only. | PO | Open |
+| Q-SU-015 | REQ-SU-010 | Date/number formats (Last Sync Date, Purchased Space (GB)), and sort type per column (text vs numeric vs date)? | Sort assertions on typed columns. | **Closed 2026-12-11 (QA decision):** column types are text (Name, Account Number, Type, Company Code, POS Version(s) Used), number (Available Registers, # of Users Allotted, Purchased Space (GB)) and date (Last Sync Date, `MM/dd/yyyy hh:mm:ss am/pm`); the sort follows REQ-GRID-001. Whether the order persists on the next page is not asserted (02-SU-LST-17 deleted). | PO | Closed |
 | Q-SU-016 | REQ-SU-016 | Company Image upload: allowed types and size, and the observed 404 on the image on the detail page — expected for a company without image? | Console-error assertions and upload tests. | Console 404 is treated as known noise. | Dev | Open |
 | Q-SU-017 | REQ-SU-026 | SETUP-02 had no visible effect: Evolve already had Core Modules → Customers, Inventory, Orders, the Reports and Company Control items selected, yet `sub_retailer_1` sees only Home and Support and `/Inventory/Index` returns HTTP 500. What gives `sub_retailer_1` the Evolve modules? | Every TC depending on SETUP-02 is blocked. | Investigated 2026-12-09 read-only (`qa/exploration/q-su-017-sub-retailer-1-permissions.md`): `sub_retailer_1` is the Evolve **Tech Support** login with **no user record** at Evolve (tech accounts get modules without one, like HQ/CWC), so user-level permissions cannot explain it. Evolve's **HQ Retailer** is unset ("Select a Master"); Evolve `GetEmployees/284` errors and `/Inventory/Index` 500s ("Value cannot be null. Parameter name: source"). Suspected missing HQ link or server-side tech-login mapping — needs QA/Dev decision. | QA / PO | **Resolved 2026-12-10 (QA):** expected behaviour — a sub-retailer gets its modules once its Master Retailer (Distribu-HQ) enables it. After the enablement `sub_retailer_1` sees Home, Reports, Customers, Inventory, Orders, Configuration, Support; `/Inventory/Index` and `GetEmployees/284` work (`qa/exploration/q-su-017-developer-brief.md`). |
 

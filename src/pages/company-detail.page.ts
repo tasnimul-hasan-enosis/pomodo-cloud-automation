@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page, type Response, type Route } from '@playwright/test';
+import { DataGridComponent } from '../components/data-grid.component';
 import { ModulesTabComponent } from '../components/modules-tab.component';
 import { SubRetailersComponent } from '../components/sub-retailers.component';
 import { BasePage } from './base.page';
@@ -49,6 +50,8 @@ export class CompanyDetailPage extends BasePage {
   readonly detailsSaveButton: Locator;
   // Modules tab
   readonly modules: ModulesTabComponent;
+  /** Users tab grid (Last Name, First Name, User Name, User Number, Roles). */
+  readonly usersGrid: DataGridComponent;
 
   constructor(page: Page, companyId?: number | string) {
     super(page);
@@ -82,6 +85,14 @@ export class CompanyDetailPage extends BasePage {
     // (su-hq-sub-retailers.locators.md). Exact text excludes "Save & Continue".
     this.detailsSaveButton = this.activePanel.getByText('Save', { exact: true });
     this.modules = new ModulesTabComponent(page);
+    // Only the shown tab's table is exposed to role queries.
+    this.usersGrid = new DataGridComponent(
+      page,
+      page
+        .getByRole('table')
+        .filter({ has: page.getByRole('columnheader', { name: 'User Number' }) }),
+      'There are no users matching your search.',
+    );
   }
 
   override async expectLoaded(): Promise<void> {

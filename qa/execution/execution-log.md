@@ -484,3 +484,40 @@ New / reworked specs (QA decisions A–D):
 |---|---|---|
 | parallel | passed | 43 / 0 / 0 / 0 / 0 |
 | serial | passed | 1 / 0 / 0 / 0 / 0 |
+
+## RUN-20261211T065754 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-11T06:57:56.480Z |
+| Duration | 217.8s |
+| Suite / grep | `@home` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 49 / 1 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 47 / 1 / 0 / 0 / 0 |
+| serial | passed | 2 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/home-navigation/session-cookies.spec.ts:57` — chromium › features\home-navigation\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out (chromium) [02-HOME-NAV-21]
+
+### Triage — BUG-DRAFT-005 draft verification (2026-12-11)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/multi-retailer/master-retailer-scope.spec.ts:74` | 04-RTL-MST-08 | PRODUCT_DEFECT | verify-run 3/3 failed ("icon asc but rows are unsorted" on first Item Code click); MCP walk-through as master_retailer shows Item Code and Description out of order after first click, descending correct | Updated `qa/bugs/drafts/BUG-DRAFT-005.md` in place (added Select a Company step, build 1.0.7.1, confidence 90%, screenshot BUG-DRAFT-005-2.png) | ⏳ awaiting QA approval (finalize-bug-report) |
+
+**Self-heal changes:** none
+**Follow-ups:** QA approval gate for BUG-DRAFT-005.
+
+### Triage — BUG-DRAFT-006 draft verification (2026-12-11)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/super-user/options-global-settings.spec.ts:108` | 05-SU-OPT-06 | PRODUCT_DEFECT | verify-run RUN-20261211T112254 3/3 failed (cell "There are no groups matching your search." not found); MCP walk-through as super_user: after Search (GetGroupData 200) the Groups grid keeps "Click Search to find the matching groups." for Active and Both | Updated `qa/bugs/drafts/BUG-DRAFT-006.md` in place (label **Active?**, build 1.0.7.1, confidence 85%, walk-through line, screenshots BUG-DRAFT-006-2.png / -3.png) | ⏳ awaiting QA approval (finalize-bug-report) |
+
+**Self-heal changes:** none
+**Follow-ups:** QA approval gate for BUG-DRAFT-006; REQ-GRID-002-b "may share a message" wording could be tightened with the team.

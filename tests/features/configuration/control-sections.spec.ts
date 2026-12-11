@@ -72,6 +72,23 @@ test.describe('Group 06 - Customer Control', { tag: ['@regression', '@cfg'] }, (
     );
 
     test(
+      '06-CFG-CCT-05: Customer Loyalty rewards grid columns sort and toggle',
+      { annotation: { type: 'tc', description: '06-CFG-CCT-05' } },
+      async ({ customerLoyaltyPage }) => {
+        test.setTimeout(180_000);
+        await customerLoyaltyPage.goto();
+        await customerLoyaltyPage.expectLoaded();
+        // Status holds identical values: only its sort icon is asserted (GRID-CFG-02). Needs 2+ reward levels.
+        await expect(customerLoyaltyPage.rewardsGrid.rows.nth(1)).toBeVisible();
+        await customerLoyaltyPage.rewardsGrid.expectColumnsSortable([
+          { name: 'Reward Name' },
+          { name: 'Points', kind: 'number' },
+          { name: 'Status' },
+        ]);
+      },
+    );
+
+    test(
       '06-CFG-CCT-03: Customer Loyalty page structure',
       { annotation: { type: 'tc', description: '06-CFG-CCT-03' } },
       async ({ configurationPage, customerLoyaltyPage }) => {
@@ -110,6 +127,35 @@ test.describe('Group 06 - Customer Control', { tag: ['@regression', '@cfg'] }, (
 
         // Step 2: Customer Loyalty is not listed.
         await expect(sidebar.link(LINKS.customerLoyalty)).toHaveCount(0);
+      },
+    );
+
+    test(
+      '06-CFG-CCT-06: Payment Terms grid columns sort and toggle',
+      { annotation: { type: 'tc', description: '06-CFG-CCT-06' } },
+      async ({ accountReceivablePage }) => {
+        test.setTimeout(180_000);
+        await accountReceivablePage.goto();
+        await accountReceivablePage.expectLoaded();
+        await expect(accountReceivablePage.grid.rows.first()).toBeVisible();
+        // Active holds identical values: only its sort icon is asserted (GRID-CFG-03).
+        await accountReceivablePage.grid.expectColumnsSortable([
+          { name: 'Name' },
+          { name: 'Days Due After Invoice Date', kind: 'number' },
+          { name: 'Active' },
+        ]);
+      },
+    );
+
+    test(
+      '06-CFG-CCT-07: Payment Terms search with no match shows an informational message',
+      { annotation: { type: 'tc', description: '06-CFG-CCT-07' } },
+      async ({ accountReceivablePage }) => {
+        await accountReceivablePage.goto();
+        await accountReceivablePage.expectLoaded();
+        await accountReceivablePage.searchPaymentTerms('zzzz-no-such');
+        await expect(accountReceivablePage.grid.rows).toHaveCount(0);
+        await accountReceivablePage.grid.expectEmptyMessage(AccountReceivablePage.EMPTY_STATE);
       },
     );
 

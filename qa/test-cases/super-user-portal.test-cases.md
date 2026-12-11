@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/super-user-portal.analysis.md` · Last synced with live app: 2026-12-10 · Owner: QA
+Source analysis: `qa/analysis/super-user-portal.analysis.md` · Last synced with live app: 2026-12-11 (grid retrofit, REQ-GRID-001/002; applied by QA review 2026-12-11) · Owner: QA
 
 ## Group 01 - Login and portal navigation
 
@@ -203,18 +203,20 @@ Source: `qa/requirements/super-user-portal.md`, §3.1-§3.7. Group precondition:
 
 ### 02-SU-LST-09 - Search with no match shows an empty result
 
+> Revised 2026-12-11 per review: REQ-GRID-002 added (empty-grid message). The expected result now asserts the live wording "There are no retailers matching your search.", no data rows and no "Showing X - Y of N" label (GRID-SU-01).
+
 | Field | Value |
 | --- | --- |
 | Role | Super User (`super_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Admin/Index` |
 | Precondition | None. |
-| Requirements | REQ-SU-006 |
+| Requirements | REQ-SU-006, REQ-GRID-002 |
 | Priority | P2 |
 | Tags | @regression @su |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Enter `zzzz-no-such` in **Company Code**, set **Active?** to Both and click **Search**. | No rows are listed (empty state message or empty grid with a zero-count label); no error is shown. |
+| 1 | Enter `zzzz-no-such` in **Company Code**, set **Active?** to Both and click **Search**. | No data rows are listed; one message row shows "There are no retailers matching your search."; no "Showing X - Y of N" label is shown; no error is shown. |
 
 ### 02-SU-LST-10 - Filter values with special characters are handled safely
 
@@ -320,41 +322,6 @@ Source: `qa/requirements/super-user-portal.md`, §3.1-§3.7. Group precondition:
 | --- | --- | --- |
 | 1 | Read the grid header. | Columns **Name**, **Account Number**, **Type**, **Company Code**, **Available Registers**, **POS Version(s) Used**, **Last Sync Date**, **POS TriPOS Version(s)**, **POS PIN Pad and Firmware Version(s)**, **POS Standalone PIN Pad**, **# of Users Allotted**, **Purchased Space (GB)** are present. |
 
-### 02-SU-LST-16 - Sort the grid by Name
-
-> Clarification needed: Q-SU-015 — sort type (text/numeric/date) of the other columns is unknown; only Name is asserted.
-
-| Field | Value |
-| --- | --- |
-| Role | Super User (`super_user`, credentials from .env) |
-| Environment | `BASE_URL` + `/Admin/Index` |
-| Precondition | Default filters. |
-| Requirements | REQ-SU-010 |
-| Priority | P2 |
-| Tags | @regression @su |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | Click the **Name** column header. | Rows are sorted ascending by Name. |
-| 2 | Click the **Name** column header again. | Rows are sorted descending by Name. |
-
-### 02-SU-LST-17 - Sort order persists on the next page
-
-> Clarification needed: Q-SU-015 — whether sort persists across pages is not defined.
-
-| Field | Value |
-| --- | --- |
-| Role | Super User (`super_user`, credentials from .env) |
-| Environment | `BASE_URL` + `/Admin/Index` |
-| Precondition | Default filters. |
-| Requirements | REQ-SU-010, REQ-SU-004 |
-| Priority | P3 |
-| Tags | @regression @su |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | Sort by **Name**, then go to page 2. | Page 2 keeps the same sort order and the label reads "Showing 11 - 20 of N". |
-
 ### 02-SU-LST-18 - Reset clears the filters
 
 > Revised 2026-12-09 per review: Q-SU-006 answered by live exploration — Reset clears the inputs, restores **Active?** = Active and reloads the full listing.
@@ -406,6 +373,24 @@ Source: `qa/requirements/super-user-portal.md`, §3.1-§3.7. Group precondition:
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Open **Home** and wait for the listing. | The grid renders and no error page or message is shown; the load time is recorded. |
+
+### 02-SU-LST-21 - Company Listing columns sort and toggle
+
+> Revised 2026-12-11 per review: new TC — grid standard REQ-GRID-001 (qa/standards/grid-standards.md), one sort TC per grid. Replaces 02-SU-LST-16 and 02-SU-LST-17 (deleted, setup phase): Q-SU-015 is closed — column types are text, number and date; whether the order persists on the next page is not asserted. Register row GRID-SU-01 (qa/standards/grid-register.md).
+
+| Field | Value |
+| --- | --- |
+| Role | Super User (`super_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Admin/Index` |
+| Precondition | Default filters (Active? = Active). The three POS PIN pad / TriPOS columns hold no values in QA and are not asserted. |
+| Requirements | REQ-SU-010, REQ-GRID-001 |
+| Priority | P2 |
+| Tags | @regression @su |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | For each of **Name** (text), **Account Number** (text), **Type** (text), **Company Code** (text), **Available Registers** (number), **POS Version(s) Used** (text), **Last Sync Date** (date), **# of Users Allotted** (number), **Purchased Space (GB)** (number): read the current order of the column, click its header and wait for the grid to refresh. | The column shows the opposite of its previous order (from an unsorted column either direction is accepted); its sort icon shows that direction; the rows are in that order wherever the visible page holds at least two distinct values; the "Showing X - Y of N" total is unchanged. |
+| 2 | Click the same header again. | The column flips to the opposite order again (asc → desc → asc, or desc → asc → desc). |
 
 ## Group 03 - Company details
 
@@ -543,6 +528,25 @@ Source: `qa/requirements/super-user-portal.md`, §3.8, §4.1-§4.3. Group precon
 | --- | --- | --- |
 | 1 | Edit **Name** without saving, then click **Home**. | The warning behaviour is recorded; no data is saved. |
 | 2 | Reopen the company. | The original **Name** is shown. |
+
+### 03-SU-DET-09 - Company Users grid columns sort and toggle
+
+> Revised 2026-12-11 per review: new TC — grid standard REQ-GRID-001 (qa/standards/grid-standards.md), one sort TC per grid. Register row GRID-SU-02 (qa/standards/grid-register.md).
+
+| Field | Value |
+| --- | --- |
+| Role | Super User (`super_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Admin/Details/<id>` (Cake & Wedding Cottage; id recorded in Stage 3), **Users** tab |
+| Precondition | Cake & Wedding Cottage has several users (7 on 2026-12-11). Read-only. |
+| Requirements | REQ-SU-015, REQ-GRID-001 |
+| Priority | P2 |
+| Tags | @regression @su |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open the **Users** tab. For each of **Last Name** (text), **First Name** (text), **User Name** (text), **User Number** (number): read the current order, click the header and wait for the grid to refresh. | The column shows the opposite of its previous order (from an unsorted column either direction is accepted); its sort icon shows that direction; the rows are in that order wherever the visible page holds at least two distinct values; the "Showing X - Y of N" total is unchanged. |
+| 2 | Click the same header again for each column. | The column flips to the opposite order again (asc → desc → asc, or desc → asc → desc). |
+| 3 | Check the **Roles** header. | It is shown without a sort link and clicking it changes nothing (REQ-GRID-001-e). |
 
 ## Group 04 - Modules tab
 
@@ -750,6 +754,42 @@ Source: `qa/requirements/super-user-portal.md`, §6.1, §6.2. Group precondition
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Open **Global Settings**. | The page shows the **Enable Gift Card Check Balance Portal** action. |
+
+### 05-SU-OPT-05 - Retailer Groups grid columns sort and toggle
+
+> Revised 2026-12-11 per review: new TC — grid standard REQ-GRID-001 (qa/standards/grid-standards.md), one sort TC per grid. Register row GRID-SU-05 (qa/standards/grid-register.md). Setup approved 2026-12-11: temporary `QA-AUTO-` groups, cleaned up in a `finally` (the UI has no delete, so they are deactivated).
+
+| Field | Value |
+| --- | --- |
+| Role | Super User (`super_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Admin/Options`, **Retailer Groups** tab |
+| Precondition | Setup creates three groups `QA-AUTO-<runId>-GRP-B`, `-A`, `-C` (in that order). Restore: deactivate all three. |
+| Requirements | REQ-SU-023, REQ-GRID-001 |
+| Priority | P2 |
+| Tags | @regression @su |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Click **Search** with **Active? Enabled?** = Active. For each of **Group Name** (text), **Active** (text), **Retailer Count** (number): read the current order, click the header and wait for the grid to refresh. | The column shows the opposite of its previous order (from an unsorted column either direction is accepted); its sort icon shows that direction; the rows are in that order wherever the visible page holds at least two distinct values; the "Showing X - Y of N" total is unchanged. **Active** and **Retailer Count** hold identical values for the new groups, so only their sort icon is asserted. |
+| 2 | Click the same header again for each column. | The column flips to the opposite order again (asc → desc → asc, or desc → asc → desc). |
+| 3 | Check the **Edit** header. | It is shown without a sort link (REQ-GRID-001-e). |
+
+### 05-SU-OPT-06 - Retailer Groups search with no match shows an informational message
+
+> Revised 2026-12-11 per review: new TC — grid standard REQ-GRID-002 (qa/standards/grid-standards.md), one sort TC per grid. Register row GRID-SU-05 (qa/standards/grid-register.md). Known deviation OBS-009: the live app keeps "Click Search to find the matching groups." after a zero-result search, so this TC fails until the product is fixed (known-defects practice, assertion stays).
+
+| Field | Value |
+| --- | --- |
+| Role | Super User (`super_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Admin/Options`, **Retailer Groups** tab |
+| Precondition | No active group exists (the `QA-AUTO-` groups of other TCs are inactive). |
+| Requirements | REQ-SU-023, REQ-GRID-002 |
+| Priority | P2 |
+| Tags | @regression @su |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Enter `zzzz-no-such` in **Group Name**, keep **Active? Enabled?** = Active and click **Search**. | No data rows are shown; one message row shows "There are no groups matching your search."; no "Showing X - Y of N" label is shown; no error is shown. |
 
 ## Group 06 - Portal access control
 

@@ -25,6 +25,14 @@ Target: `$ARGUMENTS` (default: every `qa/analysis/*.analysis.md` with no matchin
       Titles are short and action-oriented ("Enable the module").
    3. **Requirements:** fill it for every TC — every REQ-ID in the analysis must be covered by ≥1 TC.
       List any uncovered REQ-ID at the end of your summary.
+   3a. **Grid standards:** read `qa/standards/grid-register.md` (the analysis points at it; `REQ-GRID-001/002` are inherited, so they
+      are not in the analysis). For every grid on the pages in scope create **one sort test case per grid**, titled
+      `<Grid> columns sort and toggle`, with `REQ-GRID-001` in the Requirements row next to the page's own REQ-ID. Steps: read the
+      current order → click the header → expect the opposite order → click again (list each sortable column with its type, and
+      each non-sortable column as "header has no sort link"). Make sure an empty-result test case carries `REQ-GRID-002`
+      (a new one, or add the REQ-ID to the existing no-match TC through the proposed-file gate in step 5, never in place).
+      Fill `Sort TC` / `Empty TC` in the register and set the status to `covered`; a grid without enough data is `blocked` with a note.
+      `/sync-test-cases` applies register edits that depend on a proposal.
    4. **Role:** display name plus the role key from `node scripts/print-config.mjs`, e.g.
       `Tech User (`admin`, credentials from `.env`)`. **Environment:** `` `BASE_URL` ``.
       **Precondition:** starting state plus a restore note when the TC changes shared data.
@@ -55,7 +63,7 @@ Target: `$ARGUMENTS` (default: every `qa/analysis/*.analysis.md` with no matchin
      `qa/test-cases/**`), then `node scripts/qa-files.mjs discard <proposal path>`.
    - **Keep existing** → `node scripts/qa-files.mjs discard <proposal path>`.
    - **Review first** → keep the proposal. `/sync-test-cases` can apply it later.
-6. Run `npm run tc:export` to refresh `qa/test-cases/_export/test-cases.csv` and the traceability matrix.
+6. Run `npm run tc:export` (it also checks the grid register: clear every `[grid]` warning for the pages in scope) to refresh `qa/test-cases/_export/test-cases.csv` and the traceability matrix.
    Fix every `⚠` warning and any duplicate-ID error it prints before finishing.
 7. `node scripts/progress.mjs done test-cases "<n> test cases in <m> files"`
    On an unrecoverable error: `node scripts/progress.mjs fail test-cases "<reason>"`.

@@ -65,6 +65,12 @@ the heading, and list the skipped IDs with the reason in your summary.
      TC ID. ESLint (`playwright/valid-title`) rejects feature/setup test titles without the ID prefix. Put the tests of one `## Group` in one `test.describe`.
    - **Role:** use the role key in backticks from the TC's Role row — e.g. "Tech User (`admin`, …)" →
      `useRole('admin')`. Use `asRole()` when one test needs two roles (e.g. admin creates, user verifies).
+   - **Grid standards:** a TC with `REQ-GRID-001` calls `<page>.grid.expectColumnsSortable([{ name, kind }])` (and
+     `expectNotSortable(...)` for non-sortable headers); a TC with `REQ-GRID-002` calls `<page>.grid.expectEmptyMessage(<registered text>)`.
+     Columns, types and texts come from `qa/standards/grid-register.md`. Never write your own sort loops or comparisons in a
+     spec or page object. If the helper lacks a capability, extend `DataGridComponent` (and keep `npm run typecheck` and `npm run lint` green)
+     instead. The page object must expose its grid as a `DataGridComponent`. Do not drop a column the helper reports as flat or
+     not toggling: that is a finding for `/triage-failures` or a register note, not a test change.
    - **Preconditions:** set up the Group precondition and the TC's Precondition in `beforeEach` or at
      the start of the test; apply any restore note in `afterEach`.
    - Data: test data is written inline in the Steps text. For data the test creates, keep that value

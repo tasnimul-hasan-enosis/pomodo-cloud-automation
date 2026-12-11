@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { DataGridComponent } from '../components/data-grid.component';
 import { BasePage } from './base.page';
 
 /**
@@ -9,6 +10,7 @@ import { BasePage } from './base.page';
 export class CustomerLoyaltyPage extends BasePage {
   static readonly TITLE = 'Customer Loyalty';
   static readonly TABS = ['Configuration', 'Products'] as const;
+  static readonly EMPTY_STATE = 'There are no reward levels in the system yet.';
   readonly path = '/Configuration/CustomerLoyaltyConfiguration';
 
   readonly heading: Locator;
@@ -21,6 +23,8 @@ export class CustomerLoyaltyPage extends BasePage {
   readonly pointsEarnedLabel: Locator;
   readonly rewardNameFilter: Locator;
   readonly rewardPointsFilter: Locator;
+  /** Reward levels grid (columns Reward Name, Points, Status, two unnamed action columns). */
+  readonly rewardsGrid: DataGridComponent;
 
   constructor(page: Page) {
     super(page);
@@ -30,6 +34,13 @@ export class CustomerLoyaltyPage extends BasePage {
     this.pointsEarnedLabel = page.getByText('Points Earned', { exact: true }).first();
     this.rewardNameFilter = page.getByRole('textbox', { name: 'Reward Name' });
     this.rewardPointsFilter = page.getByRole('spinbutton', { name: 'Reward Points' });
+    this.rewardsGrid = new DataGridComponent(
+      page,
+      page
+        .getByRole('table')
+        .filter({ has: page.getByRole('columnheader', { name: 'Reward Name' }) }),
+      CustomerLoyaltyPage.EMPTY_STATE,
+    );
   }
 
   tab(name: string): Locator {

@@ -1,4 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
+import { DataGridComponent } from '../components/data-grid.component';
 import { ModalComponent } from '../components/modal.component';
 import { BasePage } from './base.page';
 
@@ -10,6 +11,7 @@ import { BasePage } from './base.page';
 export class AccountReceivablePage extends BasePage {
   static readonly TITLE = 'Account Receivable Options';
   static readonly TABS = ['Payment Terms', 'Statements', 'Other options'] as const;
+  static readonly EMPTY_STATE = 'There are no Payment Terms matching your search.';
   static readonly DAYS_DUE_THIS_DATE = 'Days Due After This Date';
   static readonly DAYS_DUE_INVOICE_DATE = 'Days Due After Invoice Date';
   readonly path = '/Configuration/AccountReceivable';
@@ -17,6 +19,10 @@ export class AccountReceivablePage extends BasePage {
   readonly heading: Locator;
   readonly addPaymentTermsLink: Locator;
   readonly paymentTermsGrid: Locator;
+  /** Payment Terms grid as a data grid (REQ-GRID-001/002 helpers). */
+  readonly grid: DataGridComponent;
+  readonly nameFilter: Locator;
+  readonly searchButton: Locator;
   readonly addPaymentTermsDialog: ModalComponent;
   readonly footerOnCustomerStatementButton: Locator;
   readonly showBalanceForwardButton: Locator;
@@ -28,6 +34,16 @@ export class AccountReceivablePage extends BasePage {
     this.paymentTermsGrid = page.getByRole('table').filter({
       has: page.getByRole('columnheader', { name: AccountReceivablePage.DAYS_DUE_INVOICE_DATE }),
     });
+    this.grid = new DataGridComponent(
+      page,
+      this.paymentTermsGrid,
+      AccountReceivablePage.EMPTY_STATE,
+    );
+    // Visible only: the Add Payment Terms dialog (closed) holds a second "Name" textbox.
+    this.nameFilter = page
+      .getByRole('textbox', { name: 'Name', exact: true })
+      .filter({ visible: true });
+    this.searchButton = page.getByRole('button', { name: /^\W*Search$/ });
     this.addPaymentTermsDialog = ModalComponent.withHeading(page, 'Add Payment Terms');
     this.footerOnCustomerStatementButton = page.getByRole('button', {
       name: 'Footer on Customer Statement',
@@ -57,6 +73,13 @@ export class AccountReceivablePage extends BasePage {
   async openTab(name: string): Promise<void> {
     await this.waitForIdle();
     await this.tab(name).click();
+  }
+
+  /** Payment Terms filter by Name, then Search (grid refresh is asserted by the caller). */
+  async searchPaymentTerms(name: string): Promise<void> {
+    await this.waitForIdle();
+    await this.nameFilter.fill(name);
+    await this.searchButton.click();
   }
 
   async openAddPaymentTerms(): Promise<void> {

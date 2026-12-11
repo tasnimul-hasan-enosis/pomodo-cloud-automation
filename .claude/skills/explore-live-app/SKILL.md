@@ -41,6 +41,15 @@ You are running as an isolated task with the Playwright MCP browser. Focus: `$AR
    3. Probe relevant checklist items cheaply: submit empty forms, resize with `browser_resize`
       (375×812 mobile, 768×1024 tablet), keyboard-tab through the main form, check
       `browser_console_messages` for errors, and visit an unknown route for the 404 page.
+   3a. **Grid sweep** (standards `REQ-GRID-001/002` in `qa/standards/grid-standards.md`): for every data grid on the page
+      add a `## Grid` section to the locator map and add or update its row in `qa/standards/grid-register.md`:
+      anchor header, sortable columns with type (text/number/date), non-sortable columns (header without a link), default
+      sort, and the empty-state texts (before search / no match / nothing exists yet). Verify the toggle with real clicks:
+      read the column order, click the header, expect the **opposite** order, click again; wait for the grid refresh
+      (changed rows or the grid's request), never a fixed delay. Judge a column only when the visible page holds ≥2 distinct
+      values; otherwise mark it unverifiable and note which data would unblock it. Run a zero-result search to record the
+      message. A header that does not flip, a blank empty grid or a stale grid is drift: list it under "Suspected defects".
+      Never delete register rows; set `pending-slice` rows to `gap` when their slice starts.
    4. Take a `browser_take_screenshot` for any finding; save it under `qa/exploration/screenshots/`.
    5. **Save this page now** (before moving to the next one): write its locator map (step 6 format)
       and append its rows to today's drift report (step 7). If you are interrupted, the finished pages are kept.

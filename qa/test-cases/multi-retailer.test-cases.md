@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/multi-retailer.analysis.md` · Last synced with live app: 2026-12-10 (Stage 3 exploration, applied by QA review 2026-12-10) · Owner: QA
+Source analysis: `qa/analysis/multi-retailer.analysis.md` · Last synced with live app: 2026-12-11 (grid retrofit, REQ-GRID-001/002; applied by QA review 2026-12-11) · Owner: QA
 
 ## Group 01 - Sub-retailer activation
 
@@ -688,6 +688,42 @@ Source: `qa/requirements/multi-retailer.md`, §4.1-§4.3, §4.5. Group precondit
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Open the **Select Retailer to Copy From** list. | The listed retailers are recorded. |
+
+### 04-RTL-MST-08 - Location Quantities columns sort and toggle
+
+> Revised 2026-12-11 per review: new TC — grid standard REQ-GRID-001 (qa/standards/grid-standards.md), one sort TC per grid. Register row GRID-RTL-02 (qa/standards/grid-register.md). Each search or sort request takes about 20–25 s in QA: wait for the grid refresh with a timeout of 60 s or more. Suspected defect (to be reproduced in the automation run): the ascending order on Item Code and Description returned rows out of order on 2026-12-11.
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/Inventory/LocationQuantities` |
+| Precondition | Distribu-HQ selected; state recorded by `01-RTL-ENA-12`. Read-only. |
+| Requirements | REQ-RTL-010, REQ-GRID-001 |
+| Priority | P2 |
+| Tags | @regression @rtl |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Location Quantities** and click **Search**. For each of **Item Code**, **Description**, **Department**, **Category**, **Sub Category**, **Product Type**, **Pkg Type** (all text): read the current order, click the header and wait for the grid to refresh. | The column shows the opposite of its previous order (from an unsorted column either direction is accepted); its sort icon shows that direction; the rows are in that order wherever the visible page holds at least two distinct values; the "Showing X - Y of N" total is unchanged. |
+| 2 | Click the same header again for each column. | The column flips to the opposite order again (asc → desc → asc, or desc → asc → desc). |
+| 3 | Check the headers of the six quantity columns ("Distribu-Houston / Evolve / Distribu-HQ Qty on Hand" and "Qty Committed"). | They are shown without a sort link (REQ-GRID-001-e). |
+
+### 04-RTL-MST-09 - Location Quantities shows an informational message before the first search
+
+> Revised 2026-12-11 per review: new TC — grid standard REQ-GRID-002 (qa/standards/grid-standards.md), one sort TC per grid. Register row GRID-RTL-02 (qa/standards/grid-register.md).
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/Inventory/LocationQuantities` |
+| Precondition | Distribu-HQ selected. Read-only. |
+| Requirements | REQ-RTL-010, REQ-GRID-002 |
+| Priority | P3 |
+| Tags | @regression @rtl |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Location Quantities** and do not search. | No data rows are shown; one message row shows "Click search to find the matching products."; no "Showing X - Y of N" label is shown. |
 
 ## Group 05 - Sub-retailer isolation and Evolve baseline
 

@@ -96,29 +96,9 @@ export abstract class BasePage {
     return -1;
   }
 
-  /** True when the document is wider than the viewport (horizontal scroll bar). */
-  async hasHorizontalScroll(): Promise<boolean> {
-    return this.page.evaluate(
-      () => document.documentElement.scrollWidth > document.documentElement.clientWidth,
-    );
-  }
-
   /** Types text into the focused element (keyboard-only flows). */
   async typeText(text: string): Promise<void> {
     await this.page.keyboard.type(text);
-  }
-
-  /** Current viewport size (null when the context has no fixed viewport). */
-  viewport(): { width: number; height: number } | null {
-    return this.page.viewportSize();
-  }
-
-  /**
-   * Resizes the viewport, e.g. to 768 × 1024 / 375 × 812 inside the desktop project (Q-HOME-015).
-   * `null` (a context without a fixed viewport) leaves it unchanged.
-   */
-  async resize(size: { width: number; height: number } | null): Promise<void> {
-    if (size) await this.page.setViewportSize(size);
   }
 
   /** Installs Playwright's fake clock; call before the page is opened (session timers, Q-HOME-003). */

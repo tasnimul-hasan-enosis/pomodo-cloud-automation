@@ -1,32 +1,63 @@
 {
-  "runId": "RUN-20261211T062030",
+  "runId": "RUN-20261211T065754",
   "kind": "run",
-  "suite": "@cfg|@config",
-  "status": "passed",
-  "startedAt": "2026-12-11T06:20:31.550Z",
-  "finishedAt": "2026-12-11T06:22:33.820Z",
-  "durationSec": 120.8,
+  "suite": "@home",
+  "status": "failed",
+  "startedAt": "2026-12-11T06:57:56.480Z",
+  "finishedAt": "2026-12-11T07:01:35.690Z",
+  "durationSec": 217.8,
   "counts": {
-    "passed": 44,
-    "failed": 0,
+    "passed": 49,
+    "failed": 1,
     "flaky": 0,
     "skipped": 0,
     "timedOut": 0,
     "didNotRun": 0
   },
-  "failures": [],
+  "failures": [
+    {
+      "title": "chromium › features\\home-navigation\\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out",
+      "file": "tests/features/home-navigation/session-cookies.spec.ts",
+      "line": 57,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@home",
+        "@security"
+      ],
+      "testCaseIds": [
+        "02-HOME-NAV-21"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/Account\\/Login\\?(.*&)?ReturnUrl=%2FCustomers%2FIndex(&|$)/\nReceived string:  \"https://qa.pomodocloud.com/Account/SelectRetailer\"\nTimeout: 30000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 30000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-home-navigation-s-4e778-not-accepted-after-sign-out-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-home-navigation-s-4e778-not-accepted-after-sign-out-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        }
+      ]
+    }
+  ],
   "flaky": [],
   "skippedTests": [],
   "didNotRun": [],
   "phases": [
     {
       "phase": "parallel",
-      "status": "passed",
-      "startedAt": "2026-12-11T06:20:31.550Z",
-      "durationSec": 73.6,
+      "status": "failed",
+      "startedAt": "2026-12-11T06:57:56.480Z",
+      "durationSec": 144.3,
       "counts": {
-        "passed": 43,
-        "failed": 0,
+        "passed": 47,
+        "failed": 1,
         "flaky": 0,
         "skipped": 0,
         "timedOut": 0,
@@ -36,10 +67,10 @@
     {
       "phase": "serial",
       "status": "passed",
-      "startedAt": "2026-12-11T06:21:46.654Z",
-      "durationSec": 47.2,
+      "startedAt": "2026-12-11T07:00:22.214Z",
+      "durationSec": 73.5,
       "counts": {
-        "passed": 1,
+        "passed": 2,
         "failed": 0,
         "flaky": 0,
         "skipped": 0,

@@ -69,4 +69,61 @@ test.describe('Group 05 - Options and Global Settings', { tag: ['@regression', '
       },
     );
   });
+
+  // Serial (@cascade): both TCs depend on the set of active retailer groups, which the parallel
+  // 05-SU-OPT-02 changes while it runs.
+  test(
+    '05-SU-OPT-05: Retailer Groups grid columns sort and toggle',
+    { tag: ['@cascade'], annotation: { type: 'tc', description: '05-SU-OPT-05' } },
+    async ({ adminOptionsPage: options }) => {
+      test.setTimeout(240_000);
+      const runId = Date.now();
+      // Created out of order on purpose (B, A, C); QA-AUTO- prefix approved 2026-12-11.
+      const names = ['B', 'A', 'C'].map((suffix) => `QA-AUTO-${runId}-GRP-${suffix}`);
+      const created: string[] = [];
+      try {
+        for (const name of names) {
+          await options.createGroup(name);
+          created.push(name);
+        }
+        await options.searchGroups('', 'Active');
+        await expect(options.grid.rows).toHaveCount(names.length);
+        // Active and Retailer Count hold identical values: only their sort icon can be asserted.
+        await options.grid.expectColumnsSortable([
+          { name: 'Group Name' },
+          { name: 'Active' },
+          { name: 'Retailer Count', kind: 'number' },
+        ]);
+        await options.grid.expectNotSortable('Edit');
+      } finally {
+        // Restore: the UI offers no delete for retailer groups, so each group is deactivated.
+        for (const name of created) {
+          await options.goto();
+          await options.deactivateGroup(name);
+        }
+      }
+    },
+  );
+
+  test(
+    '05-SU-OPT-06: Retailer Groups search with no match shows an informational message',
+    {
+      tag: ['@cascade'],
+      annotation: [
+        { type: 'tc', description: '05-SU-OPT-06' },
+        {
+          type: 'bug',
+          description:
+            'BUG-006 — fails while the defect exists (no-match search keeps "Click Search to find the matching groups.")',
+        },
+      ],
+    },
+    async ({ adminOptionsPage: options }) => {
+      // Known deviation OBS-009: with no active group the grid keeps "Click Search to find the matching
+      // groups." — this assertion stays and fails until the product is fixed (known-defects.md).
+      await options.searchGroups('zzzz-no-such', 'Active');
+      await expect(options.grid.rows).toHaveCount(0);
+      await options.grid.expectEmptyMessage('There are no groups matching your search.');
+    },
+  );
 });

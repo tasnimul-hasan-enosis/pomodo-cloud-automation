@@ -64,7 +64,7 @@
 ## G. Data Integrity & Lists
 - [ ] **G1** Create → appears in list; update → reflected everywhere; delete → confirmation + removed
 - [ ] **G2** Search — exact, partial, case-insensitive, no results, special chars
-- [ ] **G3** Sort & filter — each column/filter, combined filters, reset
+- [ ] **G3** Sort & filter — each column/filter, combined filters, reset (column sorting and empty-grid messages are app-wide standards: `REQ-GRID-001/002` in `qa/standards/`, register `grid-register.md`; inherit them, do not re-derive)
 - [ ] **G4** Data persists after refresh / re-login
 - [ ] **G5** Timezone, date & number/currency formatting per locale
 

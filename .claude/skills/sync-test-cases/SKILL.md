@@ -44,8 +44,11 @@ Target: `$ARGUMENTS` (default: every `qa/test-cases/*.proposed.md`).
       as new `Q-NNN` entries.
    6. Rejected drifts where the app contradicts a clear requirement → list them as **suspected
       defects** for `/draft-bug-report`.
-4. `npm run tc:export`
-5. `node scripts/progress.mjs done sync "<a> applied, <r> rejected, <p> pending PO"`
+4. **Grid register:** for every applied grid test case update its row in `qa/standards/grid-register.md` (real TC IDs replace the
+   planned ones, status `covered`/`blocked`). Sortable columns, types or empty-state texts that exploration found different from the
+   register are changes: show them in the change summary as `[grid]` lines and update the row only after the same approval.
+5. `npm run tc:export` and resolve the `[grid]` warnings of the touched grids; report any gap that remains.
+6. `node scripts/progress.mjs done sync "<a> applied, <r> rejected, <p> pending PO"`
    On an unrecoverable error: `node scripts/progress.mjs fail sync "<reason>"`.
 
 **Resuming:** proposals stay until they are applied or discarded, so a re-run after an interruption

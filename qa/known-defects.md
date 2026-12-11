@@ -14,6 +14,8 @@ Status values:
 |---|---|---|---|---|---|
 | D4 / D9 | Super User → company → Modules tab | Module items are not keyboard-operable and expose no role or checked state | Confirmed | `04-SU-MOD-06` | 2026-12-09 |
 | D11 | Super User → company → Modules tab | Double-clicking **Save Modules** sends two save requests (no double-submit guard) | Confirmed (2026-12-10) | `04-SU-MOD-05` | 2026-12-09 |
+| D12 | Inventory → Location Quantities | First click on **Item Code** / **Description** shows the ascending icon but the rows are not in order (`BUG-005`) | Confirmed (2026-12-11) | `04-RTL-MST-08` | 2026-12-11 |
+| D13 | Super User → Options → Retailer Groups | A search with no match keeps "Click Search to find the matching groups." (`BUG-006`, OBS-009) | Confirmed (2026-12-11) | `05-SU-OPT-06` | 2026-12-09 |
 
 ---
 

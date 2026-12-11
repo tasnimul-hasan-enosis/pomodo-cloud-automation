@@ -60,6 +60,7 @@ stage first** with a one-line reason. Every skill is safe to re-run and keeps co
 - **`reset`** → run `node scripts/progress.mjs reset` (new workflow run on the dashboard).
 
 ## 5. Rules
+- App-wide standards live in `qa/standards/` (`REQ-GRID-001/002` for grids, plus `grid-register.md`). Every stage that touches a page with a grid must honour them: see `CLAUDE.md`, rule "App-wide standards".
 - Stage 3 needs the app deployed and reachable at `BASE_URL`. If the user says it is not ready yet
   (or pre-flight says it is unreachable), run
   `node scripts/progress.mjs skip exploration "App not deployed yet"` and do stage 1–2 work only.

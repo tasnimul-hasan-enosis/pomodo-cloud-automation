@@ -98,7 +98,6 @@ the Virtual Terminal is out of scope.
 | SC-HOME-066 | REQ-HOME-016 | Observe the Home date/time heading for a few seconds (G5). | The time value updates (heading shows a running clock) and the format matches the observed pattern; timezone source per Q-HOME-014. |
 | SC-HOME-067 | REQ-HOME-014 | Long user/company name in the user menu (B4). | Text wraps or truncates without breaking the navbar layout (needs a record with a long name; confirm test data). |
 | SC-HOME-068 | REQ-HOME-001, REQ-HOME-009 | Complete sign-in and operate the navbar by keyboard only; check labels (F1, F2). | All fields have programmatic labels; focus order is logical; the user menu and navbar items are operable with the keyboard. |
-| SC-HOME-069 | REQ-HOME-009 | Check the navbar at 768 px and 375 px (E1, E3). | Navbar remains usable (collapse/menu). Only if the mobile project is in scope (Q-HOME-015). |
 | SC-HOME-070 | REQ-HOME-012 | Sign in through a deep link of a protected page when unauthenticated (C5). | After sign-in the user lands per the return-URL behaviour (Q-HOME-010). |
 | SC-HOME-071 | REQ-HOME-002 | Slow login (Super User portal took about 6.5 s; first click exceeded 5 s in discovery). | Sign-in completes; the UI shows no duplicate submission; automation uses an extended navigation timeout. |
 | SC-HOME-072 | REQ-HOME-004 | Enter an invalid e-mail format and submit. | "The Email field is not a valid e-mail address." is shown; the form is not posted. |
@@ -139,7 +138,7 @@ the Virtual Terminal is out of scope.
 | D3 404 page | Yes | No | SC-HOME-049; Q-HOME-011 |
 | D4 Active nav item | Yes | No | SC-HOME-065; Q-HOME-013 |
 | D5 External links safe | Yes (Contact support; Support is out of scope) | Partially (REQ-HOME-006) | SC-HOME-008 (check new tab and `rel`) |
-| E1–E4 Responsive | Unknown (tablet use not confirmed) | No | SC-HOME-069; Q-HOME-015 |
+| E1–E4 Responsive | No (desktop web application; out of scope, Q-HOME-015) | — | Not scheduled |
 | E5 Cross-browser | Yes (critical flows) | No | Execution-level concern; sign-in and navbar on Chromium/Firefox/WebKit if projects are enabled |
 | F1 Keyboard | Yes | No | SC-HOME-068 |
 | F2 Labels | Yes | Partially (REQ-HOME-001) | SC-HOME-068; D3/D5 already note label/role defects elsewhere |
@@ -172,7 +171,7 @@ the Virtual Terminal is out of scope.
 | Q-HOME-012 | REQ-HOME-004 | Is the e-mail trimmed and case-insensitive at sign-in? | A5/G2 outcome unknown. | None. | PO | Answered 2026-12-10 (live): case-insensitive; spaces stripped by the browser |
 | Q-HOME-013 | REQ-HOME-012 | Does the navbar mark the active item (class/ARIA current)? | D4 cannot be asserted accessibly. | None. | PO | Answered 2026-12-10 (live): CSS class selected-header-menu, no aria-current (OBS-018) |
 | Q-HOME-014 | REQ-HOME-016 | Which timezone and locale drive the Home date/time heading (browser, company time zone from Company Details)? | G5; wrong-time bugs would be invisible. | Assert format only. | PO | Answered 2026-12-10 (live): company local time, format "dddd, MMMM Do, LTS" |
-| Q-HOME-015 | REQ-HOME-009 | Is Pomodo used on tablets/mobile (is the `mobile` project in scope)? | Decides E-series coverage. | Desktop only. | PO | Decided 2026-12-10 (QA): in scope at 768 px and 375 px in the desktop chromium project |
+| Q-HOME-015 | REQ-HOME-009 | Is Pomodo used on tablets/mobile (is the `mobile` project in scope)? | Decides E-series coverage. | Desktop only. | PO | Closed 2026-12-11: out of scope — Pomodo is a desktop web application; mobile/tablet responsiveness and a `mobile` project are not tested (02-HOME-NAV-19 and SC-HOME-069 removed) |
 | Q-HOME-016 | all | Are there page-load time targets (I1)? | "Acceptable time" is not testable otherwise. | None. | PO | Decided 2026-12-10 (QA): no timing assertions (measured sign-in 0.3–0.45 s) |
 | Q-HOME-017 | REQ-HOME-021 | When does the "Connection Issue" modal (Wait / Log Out) appear and what does each button do? | It is in the layout but is not described in the brief; network-drop tests (I3) need it. | Not scheduled. | PO | Answered 2026-12-10 (live): "Request Taking Too Long" (Wait / Log Out) and "Connection Problem" (Close); REQ-HOME-024 |
 | Q-HOME-018 | REQ-HOME-001 | Is the exact wording consistent ("Log in" vs "Sign out" vs "Log Out") and are legal links (privacy, terms, cookie consent) expected on the sign-in page? | J1/J3. | None. | PO | Decided 2026-12-10 (QA): no wording/legal-link assertions |

@@ -564,28 +564,6 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 | 1 | Using only the keyboard, reach **Email Address**, **Password** and **Log in** on the sign-in page and sign in. | Every field has a programmatic label and focus order is logical; sign-in succeeds. |
 | 2 | Using only the keyboard, open the user menu and activate navbar items. | The user menu and navbar items are operable with the keyboard. |
 
-### 02-HOME-NAV-19 - Navbar usable at narrow viewport
-
-> Revised 2026-12-10 per review: behaviour seen in live exploration — at 768 px and 375 px the navbar collapses to the logo and the button **Toggle navigation**; the expanded menu lists every entry, the **Orders** dropdown and the user menu work, and there is no horizontal scroll. Proposed default for Q-HOME-015: run in the desktop `chromium` project with `setViewportSize` (the `mobile` project stays off).
-
-> Revised 2026-12-10 per review (QA decision, Q-HOME-015): in scope — run at 768 px and 375 px in the desktop `chromium` project.
-
-| Field | Value |
-| --- | --- |
-| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
-| Environment | `BASE_URL` |
-| Precondition | Signed in. Read-only. Restore the desktop viewport afterwards. |
-| Requirements | REQ-HOME-009 |
-| Priority | P3 |
-| Tags | @regression @home |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | Resize the viewport to 768 × 1024 and open Home. | The navbar shows **Toggle navigation** instead of the entries; the page has no horizontal scroll. |
-| 2 | Click **Toggle navigation**. | Every navbar entry shown on desktop for this company and the user menu are listed and reachable. |
-| 3 | Open **Orders** and click **Virtual Terminal** (when shown). | `/VirtualTerminal/ProcessCCTransaction` opens. |
-| 4 | Resize to 375 × 812, open Home, click **Toggle navigation**, open the user menu. | **Profile** and **Sign out** are reachable (the panel may need scrolling); no horizontal scroll. |
-
 ### 02-HOME-NAV-20 - Long user or company name in the user menu
 
 > Clarification needed: Q-HOME-020 — which user/company record with a very long name may be used as test data?

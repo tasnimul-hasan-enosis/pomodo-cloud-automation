@@ -12,3 +12,5 @@ export { ToastComponent } from './toast.component';
 export { SidebarMenuComponent } from './sidebar-menu.component';
 export { SubRetailersComponent } from './sub-retailers.component';
 export { UserDialogComponent } from './user-dialog.component';
+export type { SortableColumn, SortToggleOptions, SortToggleResult } from './data-grid.component';
+export type { ObservedOrder, SortKind, SortOrder } from './grid-sort';

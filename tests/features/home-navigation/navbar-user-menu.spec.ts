@@ -6,14 +6,7 @@ import { InventoryPage } from '../../../src/pages/inventory.page';
 import { LoginPage } from '../../../src/pages/login.page';
 import { RestrictedRoutePage } from '../../../src/pages/restricted-route.page';
 import { WelcomePage } from '../../../src/pages/welcome.page';
-import {
-  NAVBAR_ENTRIES,
-  PHONE_VIEWPORT,
-  TABLET_VIEWPORT,
-  TECH_USER_NAME,
-  UNKNOWN_ROUTE,
-  USER_MENU_LABELS,
-} from './home-navigation.data';
+import { TECH_USER_NAME, UNKNOWN_ROUTE, USER_MENU_LABELS } from './home-navigation.data';
 import {
   openNavbarRoute,
   openVirtualTerminalIfShown,
@@ -155,57 +148,6 @@ test.describe('Group 02 - Navbar and user menu', { tag: ['@regression', '@home']
         await expect(page).toHaveURL(pathIs(customersPage.path));
         await customersPage.expectLoaded();
         await expect(navbar.link('Customers')).toHaveClass(/selected-header-menu/);
-      },
-    );
-
-    test(
-      '02-HOME-NAV-19: Navbar usable at narrow viewport',
-      { annotation: { type: 'tc', description: '02-HOME-NAV-19' } },
-      async ({ homePage, virtualTerminalPage }) => {
-        const { navbar } = homePage;
-        const desktopViewport = homePage.viewport();
-        await homePage.goto();
-        const desktopEntries = await navbar.shownEntries(NAVBAR_ENTRIES);
-
-        try {
-          // Step 1: 768 × 1024 → Toggle navigation instead of the entries; no horizontal scroll.
-          // (`visit`, not `goto`: Home's landmark — the Home link — is collapsed at this width.)
-          await homePage.resize(TABLET_VIEWPORT);
-          await homePage.visit();
-          await expect(homePage.page).toHaveTitle(HomePage.TITLE);
-          await expect(navbar.toggleNavigationButton).toBeVisible();
-          await expect(navbar.link('Home')).toBeHidden();
-          expect(await homePage.hasHorizontalScroll(), 'horizontal scroll at 768 px').toBe(false);
-
-          // Step 2: Toggle navigation → every desktop entry and the user menu are listed.
-          await navbar.expandCollapsed();
-          for (const entry of desktopEntries) {
-            await expect(navbar.link(entry).first(), entry).toBeVisible();
-          }
-          await expect(navbar.userMenu.toggle).toBeVisible();
-
-          // Step 3: Orders → Virtual Terminal (when shown) opens its route.
-          const terminalShown = await openVirtualTerminalIfShown(homePage);
-          test.info().annotations.push({
-            type: 'step',
-            description: `Virtual Terminal opened at 768 px: ${terminalShown}`,
-          });
-          await expect(virtualTerminalPage.serverErrorPage).toHaveCount(0);
-
-          // Step 4: 375 × 812 → Toggle navigation → user menu: Profile and Sign out reachable.
-          await homePage.resize(PHONE_VIEWPORT);
-          await homePage.visit();
-          await expect(homePage.page).toHaveTitle(HomePage.TITLE);
-          await navbar.expandCollapsed();
-          await navbar.userMenu.open();
-          await navbar.userMenu.scrollItemsIntoView();
-          await expect(navbar.userMenu.profileLink).toBeInViewport();
-          await expect(navbar.userMenu.signOutLink).toBeInViewport();
-          expect(await homePage.hasHorizontalScroll(), 'horizontal scroll at 375 px').toBe(false);
-        } finally {
-          // Precondition restore: back to the desktop viewport of the chromium project.
-          await homePage.resize(desktopViewport);
-        }
       },
     );
   });

@@ -2,7 +2,7 @@ import { test, expect, useRole } from '../../../src/fixtures/test';
 import { CompanyDetailPage } from '../../../src/pages/company-detail.page';
 import { COMPANIES, DIS_CODE } from './super-user.data';
 
-const { distribuHq } = COMPANIES;
+const { distribuHq, cakeAndWeddingCottage: cwc } = COMPANIES;
 
 /**
  * qa/test-cases/super-user-portal.test-cases.md — Group 03 - Company details.
@@ -105,4 +105,24 @@ test.describe('Group 03 - Company details', { tag: ['@regression', '@su'] }, () 
       },
     );
   });
+
+  test(
+    '03-SU-DET-09: Company Users grid columns sort and toggle',
+    { annotation: { type: 'tc', description: '03-SU-DET-09' } },
+    async ({ page }) => {
+      test.setTimeout(180_000);
+      // Cake & Wedding Cottage has several users (7 on 2026-12-11); read-only. GRID-SU-02.
+      const detail = new CompanyDetailPage(page, cwc.id);
+      await detail.goto();
+      await detail.openTab('Users');
+      await expect(detail.usersGrid.rows.first()).toBeVisible();
+      await detail.usersGrid.expectColumnsSortable([
+        { name: 'Last Name' },
+        { name: 'First Name' },
+        { name: 'User Name' },
+        { name: 'User Number', kind: 'number' },
+      ]);
+      await detail.usersGrid.expectNotSortable('Roles');
+    },
+  );
 });

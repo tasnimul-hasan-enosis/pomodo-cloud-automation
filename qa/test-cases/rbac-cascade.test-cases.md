@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/rbac-cascade.analysis.md` · Last synced with live app: 2026-12-10 (Stage 3 exploration, applied by QA review 2026-12-10) · Owner: QA
+Source analysis: `qa/analysis/rbac-cascade.analysis.md` · Last synced with live app: 2026-12-11 (grid retrofit, REQ-GRID-001/002; applied by QA review 2026-12-11) · Owner: QA
 
 ## Group 01 - Visibility matrix by role and company
 
@@ -326,18 +326,20 @@ Source: `qa/requirements/rbac-cascade.md`, §4.1-§4.4. Group precondition: Cake
 
 ### 04-RBAC-USR-03 - User search with no match shows an empty grid
 
+> Revised 2026-12-11 per review: REQ-GRID-002 added (empty-grid message); the expected result asserts the live wording (GRID-RBAC-01).
+
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Configuration/Employees` |
 | Precondition | Signed in as Tech User. |
-| Requirements | REQ-RBAC-012 |
+| Requirements | REQ-RBAC-012, REQ-GRID-002 |
 | Priority | P2 |
 | Tags | @regression @rbac |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Enter `zzzz-no-such` in **First Name** and click **Search**. | The grid is empty with an empty state; no error is shown. |
+| 1 | Enter `zzzz-no-such` in **First Name** and click **Search**. | No data rows are shown; one message row shows "There are no users matching your search."; no "Showing X - Y of N" label is shown; no error is shown. |
 
 ### 04-RBAC-USR-04 - User search handles special characters safely
 
@@ -519,6 +521,25 @@ Source: `qa/requirements/rbac-cascade.md`, §4.1-§4.4. Group precondition: Cake
 | 2 | Open **Cloud User Roles/Permissions**. | **User Roles**: only **Manager** selected; **Menu Roles**: none selected; **Specific Roles**: none selected; **Special Permissions**: only **Allow User to Edit Other User's Line-Item on Transfer** selected. |
 | 3 | Open the **POS User Options** tab and read **POS Logon Details**. | **Enable POS Login** is off. |
 | 4 | Click **Cancel**. | The dialog closes; nothing is saved. |
+
+### 04-RBAC-USR-14 - Users grid columns sort and toggle
+
+> Revised 2026-12-11 per review: new TC — grid standard REQ-GRID-001 (qa/standards/grid-standards.md), one sort TC per grid. Register row GRID-RBAC-01 (qa/standards/grid-register.md).
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/Employees` |
+| Precondition | Signed in as Tech User; the company has several users (7 on 2026-12-11). Read-only. |
+| Requirements | REQ-RBAC-012, REQ-GRID-001 |
+| Priority | P2 |
+| Tags | @regression @rbac |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | For each of **Last Name**, **First Name**, **User Name** (text), **User Number** (number), **Active**, **Web Login Enabled**, **POS Login Enabled** (text): read the current order, click the header and wait for the grid to refresh. | The column shows the opposite of its previous order (from an unsorted column either direction is accepted); its sort icon shows that direction; the rows are in that order wherever the visible page holds at least two distinct values; the "Showing X - Y of N" total is unchanged. **Active** holds identical values, so only its sort icon is asserted. |
+| 2 | Click the same header again for each column. | The column flips to the opposite order again (asc → desc → asc, or desc → asc → desc). |
+| 3 | Check the **Last Activity Time(Web)** header. | It is shown without a sort link (REQ-GRID-001-e). |
 
 ## Group 05 - Permission cascade
 

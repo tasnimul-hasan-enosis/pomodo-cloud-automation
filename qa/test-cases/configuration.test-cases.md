@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/configuration.analysis.md` · Last synced with live app: 2026-12-11 (explore-live-app, see `qa/exploration/drift-report-2026-12-11.md`) · Owner: QA
+Source analysis: `qa/analysis/configuration.analysis.md` · Last synced with live app: 2026-12-11 (grid retrofit, REQ-GRID-001/002; applied by QA review 2026-12-11) · Owner: QA
 
 ## Group 01 - Configuration page and accordions
 
@@ -252,19 +252,21 @@ Source: `qa/requirements/configuration.md`, §1.1 and §3.1–§3.2. Group preco
 ### 02-CFG-COM-05 - Account Details search for a non-existing company
 
 > Revised 2026-12-11 per review: empty-state wording verified live ("There are no locations matching your search."); Q-CFG-008 wording part answered.
+>
+> Revised 2026-12-11 per review: REQ-GRID-002 added (empty-grid message); the expected result also asserts no data rows and no "Showing X - Y of N" label (GRID-CFG-01).
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Configuration/Locations` |
 | Precondition | Signed in. Read-only. |
-| Requirements | REQ-CFG-017 |
+| Requirements | REQ-CFG-017, REQ-GRID-002 |
 | Priority | P3 |
 | Tags | @regression @cfg |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Enter `QA-NOPE-99999` in **Company Code** and click **Search**. | The grid shows "There are no locations matching your search." and no error page is shown. |
+| 1 | Enter `QA-NOPE-99999` in **Company Code** and click **Search**. | No data rows are shown; one message row shows "There are no locations matching your search."; no "Showing X - Y of N" label is shown; no error page is shown. |
 
 ### 02-CFG-COM-06 - Account Details filter with special characters
 
@@ -320,6 +322,24 @@ Source: `qa/requirements/configuration.md`, §1.1 and §3.1–§3.2. Group preco
 | --- | --- | --- |
 | 1 | Open **Company Details** from **Company Control**. | The heading **Distribu-HQ** (the company name) is shown. |
 | 2 | Click the tabs **Contact Info**, **Data Usage**, **Time Zone**, **Barcode Printing** in turn. | Each tab shows its content: **Contact Info** shows **Billing Contact Information**, **Shipping Contact Information (used on receipts)** and **Company Email** with **Save Company Email**; **Data Usage** shows **Database Information**; **Time Zone** shows the time-zone selector; **Barcode Printing** shows **Barcode Printing Options**. |
+
+### 02-CFG-COM-09 - Account Details grid columns sort and toggle
+
+> Revised 2026-12-11 per review: new TC — grid standard REQ-GRID-001 (qa/standards/grid-standards.md), one sort TC per grid. Register row GRID-CFG-01 (qa/standards/grid-register.md). Run as Master Retailer: Distribu-HQ lists three companies, the Tech User at Cake & Wedding Cottage only one.
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/Locations` |
+| Precondition | Distribu-HQ selected on **Select a Company**; three companies are listed. Read-only. |
+| Requirements | REQ-CFG-017, REQ-GRID-001 |
+| Priority | P2 |
+| Tags | @regression @cfg |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | For each of **Code**, **Name**, **Address**, **City**, **State** (text), **# of Registers** (number): read the current order, click the header and wait for the grid to refresh. | The column shows the opposite of its previous order (from an unsorted column either direction is accepted); its sort icon shows that direction; the rows are in that order wherever the visible page holds at least two distinct values; the "Showing X - Y of N" total is unchanged. **State** and **# of Registers** hold identical values, so only their sort icon is asserted. |
+| 2 | Click the same header again for each column. | The column flips to the opposite order again (asc → desc → asc, or desc → asc → desc). |
 
 ## Group 03 - User Control
 
@@ -480,6 +500,59 @@ Source: `qa/requirements/configuration.md`, §1.5, §3.7 and §3.8. Group precon
 | 2 | Click **Add Payment Terms**. | The **Add Payment Terms** dialog shows **Days Due After This Date** and **Days Due After Invoice Date**. |
 | 3 | Click **Cancel** in the dialog. | The dialog closes; nothing is saved. |
 | 4 | Click the **Statements** tab, then the **Other options** tab. | **Footer on Customer Statement** is shown on Statements; **Show Balance Forward** is shown on Other options. |
+
+### 06-CFG-CCT-05 - Customer Loyalty rewards grid columns sort and toggle
+
+> Revised 2026-12-11 per review: new TC — grid standard REQ-GRID-001 (qa/standards/grid-standards.md), one sort TC per grid. Register row GRID-CFG-02 (qa/standards/grid-register.md). The empty reward grid ("There are no reward levels in the system yet.") needs a company without reward levels: not covered yet (register status blocked).
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/CustomerLoyaltyConfiguration` |
+| Precondition | Signed in. The company has at least two reward levels ($5 Reward and $10 Reward on 2026-12-11). Read-only; never save. |
+| Requirements | REQ-CFG-023, REQ-GRID-001 |
+| Priority | P2 |
+| Tags | @regression @cfg |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | For each of **Reward Name** (text), **Points** (number), **Status** (text): read the current order, click the header and wait for the grid to refresh. | The column shows the opposite of its previous order (from an unsorted column either direction is accepted); its sort icon shows that direction; the rows are in that order wherever the visible page holds at least two distinct values; the "Showing X - Y of N" total is unchanged. **Status** holds identical values, so only its sort icon is asserted. **Reward Name** sorts as text ("$10 Reward" before "$5 Reward"). |
+| 2 | Click the same header again for each column. | The column flips to the opposite order again (asc → desc → asc, or desc → asc → desc). |
+
+### 06-CFG-CCT-06 - Payment Terms grid columns sort and toggle
+
+> Revised 2026-12-11 per review: new TC — grid standard REQ-GRID-001 (qa/standards/grid-standards.md), one sort TC per grid. Register row GRID-CFG-03 (qa/standards/grid-register.md).
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/AccountReceivable`, **Payment Terms** tab |
+| Precondition | Signed in; Distribu-HQ selected. Payment Terms lists several rows (15 on 2026-12-11). Read-only; never save. |
+| Requirements | REQ-CFG-024, REQ-GRID-001 |
+| Priority | P2 |
+| Tags | @regression @cfg |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | For each of **Name** (text), **Days Due After Invoice Date** (number), **Active** (text): read the current order, click the header and wait for the grid to refresh. | The column shows the opposite of its previous order (from an unsorted column either direction is accepted); its sort icon shows that direction; the rows are in that order wherever the visible page holds at least two distinct values; the "Showing X - Y of N" total is unchanged. **Active** holds identical values, so only its sort icon is asserted. |
+| 2 | Click the same header again for each column. | The column flips to the opposite order again (asc → desc → asc, or desc → asc → desc). |
+
+### 06-CFG-CCT-07 - Payment Terms search with no match shows an informational message
+
+> Revised 2026-12-11 per review: new TC — grid standard REQ-GRID-002 (qa/standards/grid-standards.md), one sort TC per grid. Register row GRID-CFG-03 (qa/standards/grid-register.md). Wording verified live 2026-12-11.
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/AccountReceivable`, **Payment Terms** tab |
+| Precondition | Signed in; Distribu-HQ selected. Read-only; never save. |
+| Requirements | REQ-CFG-024, REQ-GRID-002 |
+| Priority | P3 |
+| Tags | @regression @cfg |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Enter `zzzz-no-such` in **Name** and click **Search**. | No data rows are shown; one message row shows "There are no Payment Terms matching your search."; no "Showing X - Y of N" label is shown. |
 
 ## Group 07 - Product & Inventory Control
 

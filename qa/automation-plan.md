@@ -81,7 +81,7 @@ The Super User portal uses the same `BASE_URL` + `LOGIN_PATH` (confirmed by QA),
 | `setup` | `auth.setup.ts`, `qa-setup.setup.ts` | — | — | Logs in all 6 roles; applies SETUP-01/02 idempotently as super_user (§2.4) |
 | `chromium` | all except `@cascade`, `@retailer-switch`, `@mobile-only` | yes | `tech_user` (`DEFAULT_ROLE`) | Read-only + self-contained tests |
 | `serial-state` (new) | `@cascade` or `@retailer-switch` | **no** (`workers: 1`, `fullyParallel: false`) | per spec via `useRole()` | Tests that change shared server state (module enablement, sub-module visibility, retailer context). Depends on `qa-setup` only (QA 2026-12-10); `scripts/run-suite.mjs` runs it as phase 2 after the parallel phase, even if that failed, so toggles never overlap the parallel run and a read-only failure never blocks it. One consolidated run record |
-| `mobile` | `@mobile` | yes | `tech_user` | Responsive checks (only if Pomodo is used on tablets — confirm) |
+| `mobile` | `@mobile` | yes | `tech_user` | **Out of scope** (QA 2026-12-11, §5 Q7): Pomodo is a desktop web application; no `@mobile` tests are written |
 
 ### 1.5 Extensibility — module registry
 
@@ -193,7 +193,7 @@ single-session limits, the expired TLS certificate, and Bumpbar real-time update
 
 `@regression` on every test, `@smoke` on 1–3 per group, plus the area tag: `@su`, `@rbac`, `@retailer`, `@home`,
 `@config`, `@inventory`, `@customers`, `@orders`, `@reports`, `@bumpbar`. Execution tags: `@cascade`,
-`@retailer-switch` (→ `serial-state` project), `@mobile`.
+`@retailer-switch` (→ `serial-state` project).
 
 ### 3.3 Test case file structure (next step)
 
@@ -420,28 +420,44 @@ Page landmarks captured (headings / filters / main buttons), used for the requir
 ## 5. Open questions (answers feed the requirement briefs)
 
 1. ~~Super User portal URL~~ — **Answered 2026-12-09:** same `BASE_URL` and `LOGIN_PATH`.
-2. Are permission changes applied immediately, or only after the affected user logs in again? — *deferred to the
-   serial `@cascade` tests (QA decision 2026-12-09: discovery stays read-only)*
+2. ~~Permission-change timing~~ — **Resolved 2026-12-11 (QA):** fresh sessions see Super User module changes
+   (`05-RBAC-CAS-01`, serial `@cascade`, restore verified). The in-session timing case `05-RBAC-CAS-04` is not
+   automated (still marked "Clarification needed", Q-RBAC-001 open in the RBAC analysis); `05-RBAC-CAS-06` covers
+   a permission change in a second tab.
 3. ~~Concurrent sessions~~ — **Verified 2026-12-09:** allowed (§4.5).
-4. ~~Master retailer scope~~ — **Verified 2026-12-09:** own data only; no switcher or aggregated view; company chosen at
-   login (§4.5). *Still open:* is master expected to see sub-retailer data (e.g. Location Quantities per location)?
+4. ~~Master retailer scope~~ — **Verified 2026-12-09:** own data only in the UI; no switcher; company chosen at
+   login (§4.5). **Answered 2026-12-11 (QA):** the Master Retailer (**Distribu-HQ**) **can** see stock held by its
+   sub-retailers (**Evolve** and **Distribu-Houston**) in inventory stock views such as *Location Quantities*.
+   Feeds Slice 6 (`Inventory`) exploration and requirements: confirm the per-location columns for Evolve and
+   Distribu-Houston and any aggregated stock view.
 5. ~~Sandbox retailer~~ — **Answered 2026-12-09:** Cake & Wedding Cottage, Distribu-HQ and Evolve are safe for
    `QA-AUTO-` test data creation and cleanup (single and master retailers), §2.3.
-6. Is the expired / wrong-host QA certificate known and planned to be renewed?
-7. Is Pomodo used on tablets/mobile, so that the `mobile` project is in scope?
+6. ~~Expired QA TLS certificate~~ — **Deferred 2026-12-11 (QA):** not pursued for now. Keep `ignoreHTTPSErrors` in
+   Playwright (§1.2); the certificate is not logged as a defect.
+7. ~~Mobile / tablet scope~~ — **Answered 2026-12-11 (QA):** Pomodo is a desktop web application. Mobile/tablet
+   responsiveness and a `mobile` Playwright project are **out of scope**. `02-HOME-NAV-19` (narrow-viewport
+   navbar) was removed from the HOME suite (Q-HOME-015 closed).
 8. ~~"All modules accessible" override~~ — **Answered 2026-12-09:** the Modules tab toggles control visibility
    (*Super User → search retailer → Modules tab → enable → Save*). Prerequisites SETUP-01/02 (§2.4).
 9. ~~Distribu-Houston inactive~~ — **Answered 2026-12-09:** sub-retailers are inactive by default until the Master
-   Retailer enables them → P0 `01-RTL-ENA-01`. Evolve gets operational modules via SETUP-02 (answered 2026-12-09). Evolve's
-   account number ends "sub2" but it is `sub_retailer_1`; confirm the intended mapping.
+   Retailer enables them → P0 `01-RTL-ENA-01`. Evolve gets operational modules via SETUP-02 (answered 2026-12-09).
+   **Answered 2026-12-11 (QA):** keep `.env` as is — `sub_retailer_1` = Evolve, `sub_retailer_2` = Distribu-Houston
+   (Evolve's account number ending "sub2" is intended).
 10. ~~Per-user visibility~~ — **Verified 2026-12-09:** the user record under *Configuration → Users* (User Roles, Menu
-    Roles, Specific Roles, Special Permissions). Which role combination does `non_tech_user` have? (not opened)
+    Roles, Specific Roles, Special Permissions). **Resolved 2026-12-11:** the `non_tech_user` baseline is recorded and checked by
+    `04-RBAC-USR-13` (User Roles: Manager only; Menu Roles and Specific Roles: none; Special Permissions: only
+    *Allow User to Edit Other User's Line-Item on Transfer*; POS login off), which the cascade tests also use as
+    their restore check.
 11. ~~Brief items not found live~~ — **Answered 2026-12-09:** features are per company; scope them to the companies
     where they are enabled (§4.8). Items not enabled for any `.env` company are out of scope for now.
-12. Where in Distribu-HQ does the Master Retailer enable a sub-retailer (menu path and control label)? —
-    **To be located in Stage 3 exploration (QA 2026-12-09)**, Q-RTL-001.
-13. Restore rule for `01-RTL-ENA-01`: set Distribu-Houston back to inactive after the test using the Distribu-HQ
-    disable control — **control to be located in Stage 3 exploration (QA 2026-12-09)**, Q-RTL-002.
+12. ~~Where does the Master Retailer enable a sub-retailer?~~ — **Resolved 2026-12-11 (Q-RTL-001/Q-RTL-016,
+    `01-RTL-ENA-01`):** activation is the sub-retailer's own **Status** → **Active** + **Enabled** toggles on the Super
+    User *Details* tab (`/Admin/Details/283` for Distribu-Houston); the Distribu-HQ **Sub Retailers** selection only
+    links/unlinks it in the Master's **Select a Company**. Automated in the serial `@cascade` phase.
+13. ~~Restore rule for `01-RTL-ENA-01`~~ — **Resolved 2026-12-11 (Q-RTL-002/Q-RTL-016):** the baseline is
+    Distribu-Houston **active** and **enabled**; each test restores it in `try/finally` (switch **Active** on before
+    **Enabled**, **Save**, verify after reload) and `sub_retailer_2` must be able to sign in. Same rule for
+    `01-HOME-SIN-12` (inactive company cannot sign in).
 
 ---
 
@@ -492,3 +508,7 @@ Approving this plan allows the next stages to:
     `sub_retailer_1` got the operational modules and D1 no longer reproduces. SETUP-02 (`07-SU-SET-02/03`) is unblocked.
 14. **Retailer groups:** tests may create and delete a `QA-AUTO-` retailer group, with cleanup (unblocks `02-SU-LST-11`,
     `05-SU-OPT-02`).
+15. **Scope and open-question answers (QA 2026-12-11):** Master Retailer can see sub-retailer stock in inventory stock
+    views (feeds Slice 6); expired QA TLS certificate deferred (keep `ignoreHTTPSErrors`, no defect); mobile/tablet and
+    the `mobile` project out of scope (`02-HOME-NAV-19` deleted); `.env` sub-retailer mapping kept; §5 Q2, Q10, Q12
+    and Q13 marked resolved from the Slice 3–4 automation.

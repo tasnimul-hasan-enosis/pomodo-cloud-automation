@@ -1,10 +1,43 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { BaseComponent } from './base.component';
+import {
+  observeOrder,
+  oppositeOrder,
+  type ObservedOrder,
+  type SortKind,
+  type SortOrder,
+} from './grid-sort';
 
 export interface GridRange {
   from: number;
   to: number;
   total: number;
+}
+
+/** A column to check under REQ-GRID-001; `kind` defaults to `text`. */
+export interface SortableColumn {
+  name: string;
+  kind?: SortKind;
+}
+
+export interface SortToggleOptions {
+  /** How long each click may take to flip the order (default 15 s). */
+  timeout?: number;
+  /**
+   * Dispatches the click event instead of a pointer click. Only for headers that Playwright reports as
+   * "not stable" although a user can click them (seen on Company Listing); justify it at the call site.
+   */
+  dispatch?: boolean;
+}
+
+export interface SortToggleResult {
+  column: string;
+  /** Order before the first click; `flat`/`unsorted` when the grid was not sorted by this column. */
+  start: ObservedOrder;
+  first: SortOrder;
+  second: SortOrder;
+  /** Whether the visible rows confirmed each direction (false = only the sort icon could be checked). */
+  dataVerified: { first: boolean; second: boolean };
 }
 
 /** Strips icon-font glyphs (Unicode private-use area) and collapses whitespace. */
@@ -115,5 +148,194 @@ export class DataGridComponent extends BaseComponent {
     await expect(this.rangeLabel).toHaveText(
       new RegExp(`Showing\\s+${from}\\s+-\\s+${to}\\s+of\\s+${total ?? '\\d+'}`),
     );
+  }
+
+  // ---- REQ-GRID-001 (column sorting) — qa/standards/grid-standards.md -------------------------
+
+  /** Header cell of a column, found by its cleaned caption (exact, so "Name" never matches "Company Name"). */
+  private async headerCell(column: string): Promise<Locator> {
+    const index = (await this.headerNames()).indexOf(column);
+    if (index < 0) throw new Error(`Column "${column}" not found in the grid header.`);
+    return this.root.getByRole('columnheader').nth(index);
+  }
+
+  /** Order of the rows currently shown, judged on the cell texts of one column. */
+  async currentOrder(column: string, kind: SortKind = 'text'): Promise<ObservedOrder> {
+    return observeOrder(await this.columnValues(column), kind);
+  }
+
+  /**
+   * Direction shown by the sort icon of a header (`fa-sort-<type>-asc|desc`, visible only on the column the grid is
+   * sorted by). `none` = icon hidden (grid sorted by another column); `absent` = this grid has no icon.
+   * The icon is the only direction signal that also works when the visible page holds a single distinct value.
+   */
+  async sortIndicator(column: string): Promise<SortOrder | 'none' | 'absent'> {
+    const cell = await this.headerCell(column);
+    // CSS justified: the sort icon is an <i> without role, name or text; its class carries the direction.
+    // eslint-disable-next-line playwright/no-raw-locators
+    const icons = cell.locator('i[class*="fa-sort-"]');
+    if ((await icons.count()) === 0) return 'absent';
+    const visible = icons.filter({ visible: true });
+    if ((await visible.count()) === 0) return 'none';
+    const classes = (await visible.first().getAttribute('class')) ?? '';
+    if (/-desc\b/.test(classes)) return 'desc';
+    if (/-asc\b/.test(classes)) return 'asc';
+    return 'none';
+  }
+
+  /**
+   * Sort state of a column: the icon direction when the grid has one, otherwise the row order. `data` is the order of
+   * the rows on this page (`flat` = fewer than 2 distinct values, so the rows cannot confirm the direction).
+   */
+  private async sortState(
+    column: string,
+    kind: SortKind,
+  ): Promise<{ direction: ObservedOrder; data: ObservedOrder }> {
+    const [indicator, data] = await Promise.all([
+      this.sortIndicator(column),
+      this.currentOrder(column, kind),
+    ]);
+    if (indicator === 'absent') return { direction: data, data };
+    return { direction: indicator === 'none' ? 'unsorted' : indicator, data };
+  }
+
+  /** Clicks the sort link of a column header; the header must contain exactly one link. */
+  async clickHeader(
+    column: string,
+    options: Pick<SortToggleOptions, 'dispatch' | 'timeout'> = {},
+  ): Promise<void> {
+    const link = (await this.headerCell(column)).getByRole('link');
+    await expect(link, `Header "${column}" must be a sort link (REQ-GRID-001-e)`).toHaveCount(1);
+    if (options.dispatch) await link.dispatchEvent('click');
+    else await link.click({ timeout: options.timeout });
+  }
+
+  /**
+   * One click plus the wait for its outcome: polls until the column's direction is `expected` (or, when `expected`
+   * is undefined, any of asc/desc) AND — if the page shows at least 2 distinct values — the rows are really in that
+   * order. Returns whether the rows confirmed the direction (`false` = only the icon could be checked).
+   */
+  private async clickAndExpect(
+    column: string,
+    kind: SortKind,
+    expected: SortOrder | undefined,
+    description: string,
+    options: SortToggleOptions,
+  ): Promise<{ direction: SortOrder; dataVerified: boolean }> {
+    await this.clickHeader(column, options);
+    await expect
+      .poll(
+        async () => {
+          const { direction, data } = await this.sortState(column, kind);
+          if (direction !== 'asc' && direction !== 'desc') return `no direction (${direction})`;
+          if (expected && direction !== expected) return `unchanged (${direction})`;
+          if (data !== 'flat' && data !== direction)
+            return `icon ${direction} but rows are ${data}`;
+          return direction;
+        },
+        {
+          timeout: options.timeout ?? 15_000,
+          message: `REQ-GRID-001: ${description} on "${column}" (${kind}) should ${expected ? `give ${expected}` : 'sort the column'}`,
+        },
+      )
+      .toMatch(/^(asc|desc)$/);
+    const { direction, data } = await this.sortState(column, kind);
+    return { direction: direction as SortOrder, dataVerified: data === direction };
+  }
+
+  /**
+   * REQ-GRID-001-a/b: clicking a header flips the column to the **opposite** of its current order.
+   * Reads the current state, clicks, waits until the column shows the opposite direction (no fixed delays), then
+   * clicks again and waits for the opposite of that. Works from `asc`, `desc` or a grid sorted by another column:
+   * then the first click may go either way and the second click must reverse it.
+   * The direction comes from the header's sort icon; rows are cross-checked whenever the page has ≥2 distinct values.
+   * `dataVerified` in the result says whether the rows confirmed each step. A column that never shows ≥2 distinct
+   * values on page 1 is only icon-verified: the register should say so.
+   * Also checks that sorting does not change the result count (the "Showing X - Y of N" total).
+   */
+  async expectSortToggles(
+    column: string,
+    kind: SortKind = 'text',
+    options: SortToggleOptions = {},
+  ): Promise<SortToggleResult> {
+    await expect(this.rows.first(), `Grid has no rows to sort by "${column}"`).toBeVisible({
+      timeout: options.timeout ?? 15_000,
+    });
+    const { direction: start } = await this.sortState(column, kind);
+    const total = await this.total();
+    const startSorted = start === 'asc' || start === 'desc';
+
+    const first = await this.clickAndExpect(
+      column,
+      kind,
+      startSorted ? oppositeOrder(start) : undefined,
+      startSorted ? `first click (was ${start})` : 'first click',
+      options,
+    );
+    expect(await this.total(), 'Sorting must not change the result count').toBe(total);
+
+    const second = await this.clickAndExpect(
+      column,
+      kind,
+      oppositeOrder(first.direction),
+      `second click (was ${first.direction})`,
+      options,
+    );
+    expect(await this.total(), 'Sorting must not change the result count').toBe(total);
+
+    return {
+      column,
+      start,
+      first: first.direction,
+      second: second.direction,
+      dataVerified: { first: first.dataVerified, second: second.dataVerified },
+    };
+  }
+
+  /** REQ-GRID-001 for a list of columns; stops at the first column that does not toggle. */
+  async expectColumnsSortable(
+    columns: SortableColumn[],
+    options: SortToggleOptions = {},
+  ): Promise<SortToggleResult[]> {
+    const results: SortToggleResult[] = [];
+    for (const column of columns) {
+      results.push(await this.expectSortToggles(column.name, column.kind ?? 'text', options));
+    }
+    return results;
+  }
+
+  /** REQ-GRID-001-e: the header exists and has no sort link. */
+  async expectNotSortable(...columns: string[]): Promise<void> {
+    for (const column of columns) {
+      const cell = await this.headerCell(column);
+      await expect(cell, `Header "${column}" should be visible`).toBeVisible();
+      await expect(
+        cell.getByRole('link'),
+        `Header "${column}" must not be a sort link (REQ-GRID-001-e)`,
+      ).toHaveCount(0);
+    }
+  }
+
+  // ---- REQ-GRID-002 (empty-grid message) -------------------------------------------------------
+
+  /**
+   * REQ-GRID-002-a/c: no data rows, one message cell with the registered text, no stale range label.
+   * Pass `{ rangeLabel: false }` on pages where another grid also renders a "Showing X - Y of N" label.
+   */
+  async expectEmptyMessage(
+    message: string | RegExp = this.emptyStateText,
+    options: { rangeLabel?: boolean } = {},
+  ): Promise<void> {
+    await expect(this.rows, 'An empty grid must show no data rows (REQ-GRID-002-a)').toHaveCount(0);
+    await expect(
+      this.root.getByRole('cell', { name: message }),
+      'An empty grid must show its informational message (REQ-GRID-002-a)',
+    ).toBeVisible();
+    if (options.rangeLabel ?? true) {
+      await expect(
+        this.rangeLabel,
+        'An empty grid must not show a "Showing X - Y of N" label (REQ-GRID-002-c)',
+      ).toHaveCount(0);
+    }
   }
 }

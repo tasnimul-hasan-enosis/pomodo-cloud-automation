@@ -71,6 +71,55 @@ test.describe('Group 04 - Master Retailer data scope', { tag: ['@regression', '@
     },
   );
 
+  test(
+    '04-RTL-MST-08: Location Quantities columns sort and toggle',
+    {
+      annotation: [
+        { type: 'tc', description: '04-RTL-MST-08' },
+        {
+          type: 'bug',
+          description:
+            'BUG-005 — fails while the defect exists (first click on Item Code/Description shows ascending but rows are unsorted)',
+        },
+      ],
+    },
+    async ({ locationQuantitiesPage: page }) => {
+      // Every search/sort request takes ~20–25 s in QA: 7 columns × 2 clicks. GRID-RTL-02.
+      test.setTimeout(1_200_000);
+      await page.goto();
+      await page.search();
+      await expect(page.grid.rows.first()).toBeVisible();
+      await page.grid.expectColumnsSortable(
+        [
+          { name: 'Item Code' },
+          { name: 'Description' },
+          { name: 'Department' },
+          { name: 'Category' },
+          { name: 'Sub Category' },
+          { name: 'Product Type' },
+          { name: 'Pkg Type' },
+        ],
+        { timeout: LocationQuantitiesPage.REFRESH_TIMEOUT },
+      );
+      await page.grid.expectNotSortable(
+        ...[distribuHouston, evolve, distribuHq].flatMap((company) => [
+          `${company.name} Qty on Hand`,
+          `${company.name} Qty Committed`,
+        ]),
+      );
+    },
+  );
+
+  test(
+    '04-RTL-MST-09: Location Quantities shows an informational message before the first search',
+    { annotation: { type: 'tc', description: '04-RTL-MST-09' } },
+    async ({ locationQuantitiesPage: page }) => {
+      await page.goto();
+      await expect(page.grid.rows).toHaveCount(0);
+      await page.grid.expectEmptyMessage('Click search to find the matching products.');
+    },
+  );
+
   test.describe('Distribu-Houston enabled (serial-state)', () => {
     test.afterEach(async ({ asRole }) => {
       await restoreHoustonBaseline(await asRole('super_user'));

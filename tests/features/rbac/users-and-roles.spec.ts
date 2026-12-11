@@ -102,9 +102,30 @@ test.describe('Group 04 - Users and role definitions', { tag: ['@regression', '@
     { annotation: { type: 'tc', description: '04-RBAC-USR-03' } },
     async ({ usersPage, serverErrors }) => {
       await usersPage.search({ firstName: 'zzzz-no-such' });
-      await expect(usersPage.grid.emptyState).toBeVisible();
-      await expect(usersPage.grid.rows).toHaveCount(0);
+      // REQ-GRID-002: no data rows, the registered message, no range label.
+      await usersPage.grid.expectEmptyMessage(UsersPage.EMPTY_STATE);
       expect(serverErrors).toEqual([]);
+    },
+  );
+
+  test(
+    '04-RBAC-USR-14: Users grid columns sort and toggle',
+    { annotation: { type: 'tc', description: '04-RBAC-USR-14' } },
+    async ({ usersPage }) => {
+      test.setTimeout(240_000);
+      await usersPage.goto();
+      await expect(usersPage.grid.rows.first()).toBeVisible();
+      // Active holds identical values: only its sort icon can be asserted (grid-register.md GRID-RBAC-01).
+      await usersPage.grid.expectColumnsSortable([
+        { name: 'Last Name' },
+        { name: 'First Name' },
+        { name: 'User Name' },
+        { name: 'User Number', kind: 'number' },
+        { name: 'Active' },
+        { name: 'Web Login Enabled' },
+        { name: 'POS Login Enabled' },
+      ]);
+      await usersPage.grid.expectNotSortable('Last Activity Time(Web)');
     },
   );
 
