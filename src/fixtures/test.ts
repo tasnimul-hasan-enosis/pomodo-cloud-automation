@@ -23,6 +23,11 @@ import { ProfilePage } from '../pages/profile.page';
 import { DashboardPage } from '../pages/dashboard.page';
 import { VirtualTerminalPage } from '../pages/virtual-terminal.page';
 import { OrdersPage } from '../pages/orders.page';
+import { TechUserOptionsPage } from '../pages/tech-user-options.page';
+import { ProductImportPage } from '../pages/product-import.page';
+import { CustomerLoyaltyPage } from '../pages/customer-loyalty.page';
+import { AccountReceivablePage } from '../pages/account-receivable.page';
+import { BumpbarConfigurationPage } from '../pages/bumpbar-configuration.page';
 import { blockMiniProfiler, trackDialogs, trackServerErrors } from './network';
 
 /**
@@ -67,6 +72,11 @@ type PageFixtures = {
   dashboardPage: DashboardPage;
   virtualTerminalPage: VirtualTerminalPage;
   ordersPage: OrdersPage;
+  techUserOptionsPage: TechUserOptionsPage;
+  productImportPage: ProductImportPage;
+  customerLoyaltyPage: CustomerLoyaltyPage;
+  accountReceivablePage: AccountReceivablePage;
+  bumpbarConfigurationPage: BumpbarConfigurationPage;
 };
 
 type RoleFixtures = {
@@ -167,6 +177,21 @@ export const test = base.extend<PageFixtures & RoleFixtures & DiagnosticFixtures
   },
   ordersPage: async ({ page }, use) => {
     await use(new OrdersPage(page));
+  },
+  techUserOptionsPage: async ({ page }, use) => {
+    await use(new TechUserOptionsPage(page));
+  },
+  productImportPage: async ({ page }, use) => {
+    await use(new ProductImportPage(page));
+  },
+  customerLoyaltyPage: async ({ page }, use) => {
+    await use(new CustomerLoyaltyPage(page));
+  },
+  accountReceivablePage: async ({ page }, use) => {
+    await use(new AccountReceivablePage(page));
+  },
+  bumpbarConfigurationPage: async ({ page }, use) => {
+    await use(new BumpbarConfigurationPage(page));
   },
 
   serverErrors: async ({ page }, use) => {

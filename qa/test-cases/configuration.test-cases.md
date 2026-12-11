@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/configuration.analysis.md` · Last synced with live app: 2026-12-09 (discovery) · Owner: QA
+Source analysis: `qa/analysis/configuration.analysis.md` · Last synced with live app: 2026-12-11 (explore-live-app, see `qa/exploration/drift-report-2026-12-11.md`) · Owner: QA
 
 ## Group 01 - Configuration page and accordions
 
@@ -24,11 +24,13 @@ Source: `qa/requirements/configuration.md`, §1. Group precondition: User is sig
 
 ### 01-CFG-PAG-02 - Open Configuration as Master Retailer
 
+> Revised 2026-12-11 per review: the login now lands on **Select a Company**; Distribu-HQ must be selected first (precondition only).
+
 | Field | Value |
 | --- | --- |
 | Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
 | Environment | `BASE_URL` + `/Configuration/Index` |
-| Precondition | Signed in. Read-only. |
+| Precondition | Signed in; Distribu-HQ (`dishq`) selected on **Select a Company**. Read-only. |
 | Requirements | REQ-CFG-001, REQ-CFG-016 |
 | Priority | P1 |
 | Tags | @regression @cfg |
@@ -90,23 +92,25 @@ Source: `qa/requirements/configuration.md`, §1. Group precondition: User is sig
 ### 01-CFG-PAG-06 - Direct URL as Sub Retailer 1 (Evolve)
 
 > Revised 2026-12-09 per review: Q-CFG-009 answered — SETUP-02 enables Configuration for Evolve, so the page is expected to open (was: Configuration absent, behaviour undefined).
+>
+> Revised 2026-12-11 per review: section set verified live — nine sections including **Tech Control** (the Evolve login is a tech user); the Evolve login lands on Home directly (no company selection). Link counts are company-dependent (Q-CFG-014) and are not asserted.
 
 | Field | Value |
 | --- | --- |
 | Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
 | Environment | `BASE_URL` + `/Configuration/Index` |
-| Precondition | SETUP-02 applied (`07-SU-SET-02`). Signed in and company selected. Read-only. |
+| Precondition | SETUP-02 applied (`07-SU-SET-02`). Signed in (lands on Home). Read-only. |
 | Requirements | REQ-CFG-001 |
 | Priority | P2 |
 | Tags | @regression @cfg |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Verify **Configuration** is in the navbar, then open `/Configuration/Index` directly. | The page opens with the title **Pomodo Configuration** and collapsible sections [section set TBD — verify in exploration]; no HTTP 500 or stack trace. |
+| 1 | Verify **Configuration** is in the navbar, then open `/Configuration/Index` directly. | The page opens with the title **Pomodo Configuration** and the collapsible sections **Company Control**, **User Control**, **Report & Receipt Control**, **Order/Sales Control**, **Customer Control**, **Product & Inventory Control**, **Shipping & Delivery Control**, **Pomodo POS Control**, **Tech Control**; no HTTP 500 or stack trace. |
 
 ### 01-CFG-PAG-07 - Refresh and Back/Forward after expanding a section
 
-> Clarification needed: Q-CFG-004 — is the expanded state kept after refresh/navigation?
+> Revised 2026-12-11 per review: live behaviour observed — after F5 all sections are collapsed again (expanded state is not kept). Clarification Q-CFG-004 removed for this TC; PO may still decide whether the state should be kept.
 
 | Field | Value |
 | --- | --- |
@@ -119,12 +123,12 @@ Source: `qa/requirements/configuration.md`, §1. Group precondition: User is sig
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Expand **Company Control**, then press F5. | The page re-renders without error; expanded state per Q-CFG-004. |
+| 1 | Expand **Company Control**, then press F5. | The page re-renders without error; all sections are collapsed. |
 | 2 | Open **Users**, then press Back and Forward. | Pages render without error and the session stays valid. |
 
 ### 01-CFG-PAG-08 - Accordions operable by keyboard
 
-> Clarification needed: Q-CFG-010 — do accordion headers expose accessible roles/states?
+> Revised 2026-12-11 per review: live — headers expose `role=button` with `aria-expanded`; **Enter** toggles a section, **Space** does not (recorded as OBS-022, not asserted). Clarification Q-CFG-010 answered for the headers.
 
 | Field | Value |
 | --- | --- |
@@ -137,7 +141,8 @@ Source: `qa/requirements/configuration.md`, §1. Group precondition: User is sig
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Tab to a section header and press Enter/Space. | The section expands/collapses and focus is visible. |
+| 1 | Tab to the **Company Control** header and press Enter. | Focus is visible on the header; the section expands (`aria-expanded` = true) and its links are shown. |
+| 2 | Press Enter again. | The section collapses (`aria-expanded` = false). |
 
 ### 01-CFG-PAG-09 - Every configuration link opens without an error page
 
@@ -228,6 +233,8 @@ Source: `qa/requirements/configuration.md`, §1.1 and §3.1–§3.2. Group preco
 
 ### 02-CFG-COM-04 - Update Company dialog opens and cancels
 
+> Revised 2026-12-11 per review: close label verified live — the dialog has **Close** and **Save**; it opens by clicking the grid row.
+
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
@@ -239,12 +246,12 @@ Source: `qa/requirements/configuration.md`, §1.1 and §3.1–§3.2. Group preco
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open the **Update Company** dialog from the grid row. | The **Update Company** dialog opens. |
-| 2 | Close it without saving (cancel/close; exact label [label TBD — verify in exploration]). | The dialog closes and the grid data is unchanged. |
+| 1 | Click the Cake & Wedding Cottage row in the grid. | The **Update Company** dialog opens. |
+| 2 | Click **Close** without saving. | The dialog closes and the grid data is unchanged. |
 
 ### 02-CFG-COM-05 - Account Details search for a non-existing company
 
-> Clarification needed: Q-CFG-008 — empty-state wording; only "empty grid, no error" is asserted.
+> Revised 2026-12-11 per review: empty-state wording verified live ("There are no locations matching your search."); Q-CFG-008 wording part answered.
 
 | Field | Value |
 | --- | --- |
@@ -257,10 +264,12 @@ Source: `qa/requirements/configuration.md`, §1.1 and §3.1–§3.2. Group preco
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Enter `QA-NOPE-99999` in **Company Code** and click **Search**. | The grid is empty and no error page is shown. |
+| 1 | Enter `QA-NOPE-99999` in **Company Code** and click **Search**. | The grid shows "There are no locations matching your search." and no error page is shown. |
 
 ### 02-CFG-COM-06 - Account Details filter with special characters
 
+> Revised 2026-12-11 per review: live — the server rejects the value and shows the toast "Input is not valid"; the grid is **not** refreshed (keeps the previous rows, OBS-024 / suspected defect CFG-D2), so the grid is no longer asserted.
+
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
@@ -272,39 +281,45 @@ Source: `qa/requirements/configuration.md`, §1.1 and §3.1–§3.2. Group preco
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Enter `<script>alert(1)</script>` in **Company Name** and click **Search**. | No script executes; the grid shows no match and the page stays usable. |
+| 1 | Enter `<script>alert(1)</script>` in **Company Name** and click **Search**. | No script executes (no dialog); the error toast "Input is not valid" is shown. |
+| 2 | Click **Reset**. | Both filters are cleared and the grid lists the user's own company (the page stays usable). |
 
 ### 02-CFG-COM-07 - Account Details lists only the Master Retailer's company
+
+> Revised 2026-12-11 per review: live (unchanged since 2026-12-10) — the Distribu-HQ grid lists the HQ **and its enabled sub-retailers** (`dismn` Distribu-Houston, `dishq` Distribu-HQ, `diswh` Evolve). Same drift as 04-RTL-MST-01/02; title kept (IDs and titles are not renamed during a proposal), expected result changed. Confirm with PO together with the RTL decision.
 
 | Field | Value |
 | --- | --- |
 | Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
 | Environment | `BASE_URL` + `/Configuration/Locations` |
-| Precondition | Signed in. Read-only. |
+| Precondition | Signed in; Distribu-HQ selected on **Select a Company**; Distribu-Houston and Evolve enabled as Distribu-HQ sub-retailers (SU baseline). Read-only. |
 | Requirements | REQ-CFG-017 |
 | Priority | P2 |
 | Tags | @regression @cfg |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open **Your Pomodo Account Details**. | The filters, buttons and columns of 02-CFG-COM-02 are visible and the grid lists only Distribu-HQ. |
+| 1 | Open **Your Pomodo Account Details**. | The filters, buttons and columns of 02-CFG-COM-02 are visible and the grid lists Distribu-HQ and its enabled sub-retailers (Distribu-Houston, Evolve) — no other company. |
 
 ### 02-CFG-COM-08 - Company Details tabs
+
+> Revised 2026-12-11 per review: live — Company Details (Distribu-HQ and CWC) shows only the tabs Contact Info, Data Usage, Time Zone, Barcode Printing. **Company Name**, **Company Logo** and the **API Info** area (Web Info) are not rendered, although the Tech User Config Options API tab refers to "Company Details > Web Info > API Info". Step 3 removed and step 2 reduced to what is shown; restore them if the PO answers Q-CFG-016 "module-gated / should be shown" (suspected defect CFG-D1).
+>
+> Clarification needed: Q-CFG-016 — are Company Name, Company Logo and API Info removed or gated by a module?
 
 | Field | Value |
 | --- | --- |
 | Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
 | Environment | `BASE_URL` + `/Configuration/Index` |
-| Precondition | Signed in. Read-only. |
+| Precondition | Signed in; Distribu-HQ selected on **Select a Company**. Read-only. |
 | Requirements | REQ-CFG-018 |
 | Priority | P2 |
 | Tags | @regression @cfg |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open **Company Details** from **Company Control**. | A heading with the company name is shown. |
-| 2 | Click the tabs **Contact Info**, **Data Usage**, **Time Zone**, **Barcode Printing** in turn. | Each tab shows its content; **Contact Info** shows **Company Email** with **Save Company Email**, **Company Name** and **Company Logo**. |
-| 3 | Open the **API Info** area. | **API Status**, **Enabled Endpoints** and **View the Partner API documentation** are shown. |
+| 1 | Open **Company Details** from **Company Control**. | The heading **Distribu-HQ** (the company name) is shown. |
+| 2 | Click the tabs **Contact Info**, **Data Usage**, **Time Zone**, **Barcode Printing** in turn. | Each tab shows its content: **Contact Info** shows **Billing Contact Information**, **Shipping Contact Information (used on receipts)** and **Company Email** with **Save Company Email**; **Data Usage** shows **Database Information**; **Time Zone** shows the time-zone selector; **Barcode Printing** shows **Barcode Printing Options**. |
 
 ## Group 03 - User Control
 
@@ -448,19 +463,23 @@ Source: `qa/requirements/configuration.md`, §1.5, §3.7 and §3.8. Group precon
 
 ### 06-CFG-CCT-04 - Account Receivable Options page structure
 
+> Revised 2026-12-11 per review: wording verified live — **Days Due After This Date** / **Days Due After Invoice Date** are fields of the **Add Payment Terms** dialog (closed with **Cancel**); the Payment Terms grid column is "Days Due After Invoice Date". Steps split per tab.
+
 | Field | Value |
 | --- | --- |
 | Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
-| Environment | `BASE_URL` + `/Configuration/Index` |
-| Precondition | Signed in. Read-only; never save. |
+| Environment | `BASE_URL` + `/Configuration/AccountReceivable` |
+| Precondition | Signed in; Distribu-HQ selected on **Select a Company**. Read-only; never save. |
 | Requirements | REQ-CFG-024 |
 | Priority | P2 |
 | Tags | @regression @cfg |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open **Account Receivable Options**. | The tabs **Payment Terms**, **Statements**, **Other options** are shown. |
-| 2 | Inspect the tabs. | **Add Payment Terms**, **Days Due After This Date**, **Invoice Date**, **Footer on Customer Statement** and **Show Balance Forward** are visible. |
+| 1 | Open **Account Receivable Options**. | The tabs **Payment Terms**, **Statements**, **Other options** are shown; **Payment Terms** shows **Add Payment Terms** and a grid with the column **Days Due After Invoice Date**. |
+| 2 | Click **Add Payment Terms**. | The **Add Payment Terms** dialog shows **Days Due After This Date** and **Days Due After Invoice Date**. |
+| 3 | Click **Cancel** in the dialog. | The dialog closes; nothing is saved. |
+| 4 | Click the **Statements** tab, then the **Other options** tab. | **Footer on Customer Statement** is shown on Statements; **Show Balance Forward** is shown on Other options. |
 
 ## Group 07 - Product & Inventory Control
 
@@ -498,10 +517,14 @@ Source: `qa/requirements/configuration.md`, §1.6 and §3.6. Group precondition:
 
 ### 07-CFG-PIC-03 - R2R Copy Products page as Tech User
 
+> Revised 2026-12-11 per review: live — the product filters and the options **Copy Price**, **Copy Cost**, **Copy Product**, **Use Package Type Mappings** are rendered only after a source retailer is selected, and **Select Retailer to Copy From** offers no retailer at CWC (only "Select Retailer"). Step 2 now checks the retailer selector only; the options check waits for a source retailer (Q-CFG-018).
+>
+> Clarification needed: Q-CFG-018 — which company/source retailer can be used to show the copy options?
+
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
-| Environment | `BASE_URL` + `/Configuration/Index` |
+| Environment | `BASE_URL` + `/Configuration/R2RCopyProducts` |
 | Precondition | Signed in. Read-only: do not copy. |
 | Requirements | REQ-CFG-022 |
 | Priority | P2 |
@@ -509,16 +532,19 @@ Source: `qa/requirements/configuration.md`, §1.6 and §3.6. Group precondition:
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open **R2R Copy Products**. | The tabs **Copy Products**, **History**, **Package Type Mapping** are shown. |
-| 2 | Inspect the **Copy Products** tab. | **Select Retailer to Copy From**, the product filters and the options **Copy Price**, **Copy Cost**, **Copy Product**, **Use Package Type Mappings** are visible. |
+| 1 | Open **R2R Copy Products**. | The heading **R2R Copy Products** and the tabs **Copy Products**, **History**, **Package Type Mapping** are shown. |
+| 2 | Inspect the **Copy Products** tab. | **Select Retailer to Copy From** is shown with the placeholder option "Select Retailer". |
+| 3 | (When Q-CFG-018 provides a source retailer) select it. | The product filters and the options **Copy Price**, **Copy Cost**, **Copy Product**, **Use Package Type Mappings** are visible. Do not copy. |
 
 ### 07-CFG-PIC-04 - R2R Copy Products page as Master Retailer
+
+> Revised 2026-12-11 per review: live — the page is reachable for `master_retailer` (answers the visibility part of Q-CFG-015); the retailer list is empty at Distribu-HQ too, so "the controls of 07-CFG-PIC-03" means its steps 1–2 until Q-CFG-018 is answered.
 
 | Field | Value |
 | --- | --- |
 | Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
-| Environment | `BASE_URL` + `/Configuration/Index` |
-| Precondition | Signed in. Read-only: do not copy. |
+| Environment | `BASE_URL` + `/Configuration/R2RCopyProducts` |
+| Precondition | Signed in; Distribu-HQ selected on **Select a Company**. Read-only: do not copy. |
 | Requirements | REQ-CFG-022 |
 | Priority | P2 |
 | Tags | @regression @cfg |
@@ -633,6 +659,10 @@ Source: `qa/requirements/configuration.md`, §1.9, §3.4 and §3.5. Group precon
 
 ### 10-CFG-TEC-03 - Tech User Config Options page structure
 
+> Revised 2026-12-11 per review: live — the page is now organised in five tabs (**Inventory**, **Payment Types & Credit Cards**, **File Uploads**, **PO Import**, **API**). The **Gift Card** section (Generate / Import Gift Card Numbers) and the **Requisition Printing Group** / printers section are no longer shown; the **API** tab has no Save & Continue / Cancel. Steps rewritten per tab; the removed sections need PO confirmation (Q-CFG-017).
+>
+> Clarification needed: Q-CFG-017 — are the Gift Card and Requisition Printing Group sections intentionally removed?
+
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
@@ -644,8 +674,12 @@ Source: `qa/requirements/configuration.md`, §1.9, §3.4 and §3.5. Group precon
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open **Tech User Config Options**. | The sections **Gift Card** (**Generate Pomodo Gift Card Numbers**, **Import Gift Card Numbers**), **Enable Tender Surcharge**, **Enable Tender Surcharges with triPOS**, the file-upload options (**Enable Inventory File Uploads**, **Enable Customer File Uploads**, **Enable User File Uploads**, **Enable Purchase Order File Uploads**, **Storage Tier**), **Enable Generic Upload**, **Enable Fintech Upload**, **Add Partner**, **Requisition Printing Group** and printers are visible. |
-| 2 | Inspect each section's actions. | Each section has **Save & Continue** and **Cancel**. |
+| 1 | Open **Tech User Config Options**. | The heading **Tech User Config Options** and the tabs **Inventory**, **Payment Types & Credit Cards**, **File Uploads**, **PO Import**, **API** are shown. |
+| 2 | Click **Payment Types & Credit Cards**. | **Enable Tender Surcharge** and **Enable Tender Surcharges with triPOS** are shown, with **Save & Continue** and **Cancel**. |
+| 3 | Click **File Uploads**. | **Enable Inventory File Uploads**, **Enable Customer File Uploads**, **Enable User File Uploads**, **Enable Purchase Order File Uploads** and **Storage Tier** are shown, with **Save & Continue** and **Cancel**. |
+| 4 | Click **PO Import**. | **Enable Generic Upload** and **Enable Fintech Upload** are shown, with **Save & Continue** and **Cancel**. |
+| 5 | Click **API**. | **Add Partner** and **View the Partner API documentation** are shown. |
+| 6 | Click **Inventory**. | **Enable Weighted Products** is shown, with **Save & Continue** and **Cancel**. |
 
 ### 10-CFG-TEC-04 - Product Import page structure
 
@@ -749,12 +783,12 @@ Source: `qa/requirements/configuration.md`, §2.1. Group precondition: Signed in
 
 ### 11-CFG-VIS-05 - R2R Copy Products route is denied
 
-> Clarification needed: Q-CFG-005 — the direct route of R2R Copy Products (and the other Tech Control pages) is not captured.
+> Revised 2026-12-11 per review: route verified live (`/Configuration/R2RCopyProducts`) and the denial confirmed for `non_tech_user`; Q-CFG-005 answered.
 
 | Field | Value |
 | --- | --- |
 | Role | Non-Tech User — Cake & Wedding Cottage (`non_tech_user`, credentials from .env) |
-| Environment | `BASE_URL` + `[route TBD — verify in exploration]` |
+| Environment | `BASE_URL` + `/Configuration/R2RCopyProducts` |
 | Precondition | Signed in. Read-only. |
 | Requirements | REQ-CFG-014 |
 | Priority | P2 |
@@ -762,7 +796,7 @@ Source: `qa/requirements/configuration.md`, §2.1. Group precondition: Signed in
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open the R2R Copy Products route directly. | Expected: the message "This option is not valid for current user." and no controls (to confirm once the route is known). |
+| 1 | Open `/Configuration/R2RCopyProducts` directly. | The message "This option is not valid for current user." is shown; **Select Retailer to Copy From** and the R2R tabs are not present. |
 
 ### 11-CFG-VIS-06 - Non-Tech User can still use Configuration navigation
 
@@ -796,6 +830,23 @@ Source: `qa/requirements/configuration.md`, §2.1. Group precondition: Signed in
 | --- | --- | --- |
 | 1 | Keep a Non-Tech session open while an administrator changes the user's roles (see RBAC cases), then reload **Configuration**. | Whether the change applies immediately is per Q-CFG-006; deferred to RBAC. |
 
+### 11-CFG-VIS-08 - Other Tech Control import routes are denied
+
+> Revised 2026-12-11 per review: new test case — the routes of the remaining Tech Control pages were captured live (Q-CFG-005) and all deny `non_tech_user` the same way.
+
+| Field | Value |
+| --- | --- |
+| Role | Non-Tech User — Cake & Wedding Cottage (`non_tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/ProductPricingImport`, `/Configuration/ProductMarkupImport`, `/Configuration/VendorImport`, `/Configuration/CustomerImport` |
+| Precondition | Signed in. Read-only. |
+| Requirements | REQ-CFG-014 |
+| Priority | P2 |
+| Tags | @regression @cfg |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open each of the four routes directly in turn. | Each shows the message "This option is not valid for current user." with no input, select or import control; the session stays valid. |
+
 ## Group 12 - Saving, validation and restore
 
 Source: `qa/requirements/configuration.md`, §4 and §5.2. Group precondition: Signed in as a tech user of a QA-safe company — Cake & Wedding Cottage or Distribu-HQ (Q-CFG-001 answered 2026-12-09). Each TC must restore the original value in the same test (finally/afterEach). Tender and credit-card settings are never changed.
@@ -823,7 +874,7 @@ Source: `qa/requirements/configuration.md`, §4 and §5.2. Group precondition: S
 
 ### 12-CFG-SAV-02 - Cancel discards changes in Tech User Config Options
 
-> Clarification needed: Q-CFG-007 — what **Cancel** does (discard, navigation) and whether there is an unsaved-changes warning.
+> Revised 2026-12-11 per review: Cancel behaviour observed live — **Cancel** navigates to `/Configuration/Index` without a save request and without a prompt; on reopening the original value is shown. Harmless value proposed: **Enable Generic Upload** (PO Import tab). Q-CFG-007 Cancel part answered.
 
 | Field | Value |
 | --- | --- |
@@ -836,8 +887,8 @@ Source: `qa/requirements/configuration.md`, §4 and §5.2. Group precondition: S
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Change a harmless value in **Tech User Config Options** and click **Cancel**. | Changes are discarded per Q-CFG-007; nothing is saved. |
-| 2 | Reopen the page. | The original value is shown. |
+| 1 | Open the **PO Import** tab, note the state of **Enable Generic Upload**, click it once and click **Cancel**. | `/Configuration/Index` opens; no save request is sent. |
+| 2 | Reopen **Tech User Config Options** → **PO Import**. | **Enable Generic Upload** shows its original state. |
 
 ### 12-CFG-SAV-03 - Empty Company Email is validated
 
@@ -892,7 +943,7 @@ Source: `qa/requirements/configuration.md`, §4 and §5.2. Group precondition: S
 
 ### 12-CFG-SAV-06 - Unsaved changes when navigating away
 
-> Clarification needed: Q-CFG-007 — unsaved-changes behaviour is unspecified.
+> Revised 2026-12-11 per review: observed live — no unsaved-changes prompt; leaving through the side list discards the change (OBS-026). The expected result records this; if the PO wants a warning (Q-CFG-007), revise again.
 
 | Field | Value |
 | --- | --- |
@@ -905,7 +956,8 @@ Source: `qa/requirements/configuration.md`, §4 and §5.2. Group precondition: S
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Modify a field without saving and navigate to another section via the side list. | Behaviour per Q-CFG-007 (not asserted); no data is saved. |
+| 1 | On the **PO Import** tab click **Enable Generic Upload** without saving, then open **User Control** → **Users** from the side list. | `/Configuration/Employees` opens without a prompt. |
+| 2 | Reopen **Tech User Config Options** → **PO Import**. | **Enable Generic Upload** shows its original state; no data was saved. |
 
 ### 12-CFG-SAV-07 - Concurrent edits of the same configuration
 

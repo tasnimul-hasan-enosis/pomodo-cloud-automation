@@ -454,3 +454,129 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 **Suggestion:** Use `<a href>` or `<button>` with a visible or `aria-label` name, and remove the empty headings. This is the same pattern as OBS-005.
 
 ---
+
+### OBS-022: Configuration accordion headers ignore the Space key and all point to the same panel
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-11 |
+| Page / URL | /Configuration/Index (side list on every Configuration page) |
+| Category | Accessibility |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-CFG-002, Q-CFG-010 / 01-CFG-PAG-08 |
+| Status | New |
+| Evidence | `qa/exploration/configuration.locators.md` ("Configuration index", "Reusable components seen") |
+
+**What we observed:** The section headers are `<a role="button" data-toggle="collapse">` elements with `aria-expanded`. Enter expands and collapses a section, but Space does nothing. All nine headers have `aria-controls="collapseOne"`, although the panels have the ids `company-control`, `user-control`, … `tech-control`. The current link on a sub-page is not marked with `aria-current`.
+
+**Why it matters:** Keyboard users expect Space to work on anything announced as a button. Screen readers cannot follow `aria-controls` to the right panel, and users cannot tell which page in the list is the current one.
+
+**Suggestion:** Use a real `<button>`, or handle Space on the anchor. Set `aria-controls` to each panel's own id, and add `aria-current="page"` to the active link.
+
+---
+
+### OBS-023: Several Configuration pages have a generic or mismatched page title
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-11 |
+| Page / URL | /Configuration/CustomOrderFields, /Configuration/CustomCustomerFields, /Configuration/CustomProductFields, /Configuration/TechUserOptions, denied pages |
+| Category | Consistency |
+| Impact | Low |
+| Role | tech_user, non_tech_user |
+| Related REQ / TC | REQ-CFG-001 / 01-CFG-PAG-10 |
+| Status | New |
+| Evidence | `qa/exploration/configuration.locators.md` ("Link smoke" title table) |
+
+**What we observed:** Order Custom Data, Customer Custom Data and Products Custom Data all have the browser title "Configuration". Their headings are "Custom Fields for Order/Customer/Product". Tech User Config Options has the title "Tech User Options". Heading levels also vary: most pages use h3, but Bumpbar, Cloud POS, Customer Portal, Recurring Billing, Physical Inventory, Shipping and Custom Data Users use h2. Cloud POS is spelled "Cloud Pos" in its heading.
+
+**Why it matters:** Tabs and history entries cannot be told apart, screen-reader users get an inconsistent heading outline, and tests cannot rely on one title/heading rule.
+
+**Suggestion:** Set each page title to its link name, use one heading level for the page heading, and align the spelling ("Cloud POS").
+
+---
+
+### OBS-024: Rejected Account Details search keeps showing the previous results
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-11 |
+| Page / URL | /Configuration/Locations |
+| Category | UX |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-CFG-017 / 02-CFG-COM-06 |
+| Status | New |
+| Evidence | `qa/exploration/screenshots/2026-12-11-cfg-locations-script-filter-toast-stale-grid.png` |
+
+**What we observed:** When Company Name contains `<` / `>` (for example `<script>alert(1)</script>` or `Cake <b>`), `POST /Configuration/LocationsData` answers `Success:false, "Input is not valid"`. A red toast appears, but the grid and the "Showing 1 - 1 of 1" text still show the previous search result. Repeated searches stack several identical toasts. No script runs.
+
+**Why it matters:** After the toast closes, the user sees results that do not match the filter, which looks like a successful search. The message does not say which characters are not allowed.
+
+**Suggestion:** Clear the grid or show the empty state when a search is rejected, and name the rule in the message (for example "Company Name cannot contain < or >"). Reuse one toast instead of stacking them.
+
+---
+
+### OBS-025: Customer Loyalty "Points Earned" inputs and action links have no accessible names or roles
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-11 |
+| Page / URL | /Configuration/CustomerLoyaltyConfiguration, /Configuration/Details, /Configuration/ProductImport, /Configuration/AccountReceivable |
+| Category | Accessibility |
+| Impact | Low |
+| Role | tech_user, master_retailer |
+| Related REQ / TC | REQ-CFG-023, REQ-CFG-018 / 06-CFG-CCT-03, 12-CFG-SAV-01 |
+| Status | New |
+| Evidence | `qa/exploration/configuration.locators.md` ("Customer Loyalty", "master_retailer") |
+
+**What we observed:** The "Points Earned" and "Points Earned (Once per day)" labels are not linked to their spinbuttons, so the inputs have no accessible name. "Add", "Save" and "Cancel" on Customer Loyalty, "Save Company Email", "Save" and "Copy to Shipping" on Company Details, and "Cancel" on Product Import are plain elements with a pointer cursor and no button role. In the Add Payment Terms dialog one spinbutton is named "Days Due After This Date Days Due After Invoice Date" and another has no name. The Update Company dialog has no accessible name.
+
+**Why it matters:** Screen-reader and keyboard users cannot identify or operate these controls. Automation must use text or structural locators instead of `getByLabel` / `getByRole('button')`. This is the same pattern as OBS-005 and OBS-021.
+
+**Suggestion:** Use `<label for>` on the inputs, use `<button>` elements for actions, and add `aria-labelledby` (pointing to the modal title) on the dialogs.
+
+---
+
+### OBS-026: No unsaved-changes warning on Configuration forms
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-11 |
+| Page / URL | /Configuration/TechUserOptions |
+| Category | UX |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-CFG-027, Q-CFG-007 / 12-CFG-SAV-02, 12-CFG-SAV-06 |
+| Status | New |
+| Evidence | `qa/exploration/configuration.locators.md` ("States captured") |
+
+**What we observed:** After switching a toggle (Enable Generic Upload), leaving the page through the side list, or clicking **Cancel** (which goes to `/Configuration/Index`), discards the change without a prompt. Nothing was saved (verified after reopening).
+
+**Why it matters:** A tech user who changes several options and then clicks a side link loses the changes without notice.
+
+**Suggestion:** Ask the PO whether a "You have unsaved changes" prompt is wanted (Q-CFG-007). If it is, add a `beforeunload` / side-list guard when the form is dirty.
+
+---
+
+### OBS-027: On a phone the Configuration side list pushes the page content below the fold
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-11 |
+| Page / URL | /Configuration/Locations (all Configuration pages) |
+| Category | Visual/Layout |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-CFG-003, Q-CFG-011 / SC-CFG-067 |
+| Status | New |
+| Evidence | `qa/exploration/screenshots/2026-12-11-cfg-locations-375-sidebar-pushes-content.png` |
+
+**What we observed:** At 375×812 the side list (about 600 px, with the current section expanded) stacks above the content, and the page heading starts at about y = 785. The page itself does not scroll horizontally; the grid scrolls inside its container.
+
+**Why it matters:** On a phone the user first sees only the menu and has to scroll to reach the page they opened.
+
+**Suggestion:** If mobile is in scope (Q-CFG-011), collapse the side list into a toggle or dropdown below 768 px.
+
+---

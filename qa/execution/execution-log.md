@@ -439,3 +439,48 @@ New / reworked specs (QA decisions A–D):
 **Failures** (pending triage):
 
 - [ ] `tests/features/home-navigation/session-cookies.spec.ts:57` — chromium › features\home-navigation\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out (chromium) [02-HOME-NAV-21]
+
+## RUN-20261211T061153 — PASSED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-11T06:11:54.662Z |
+| Duration | 221.4s |
+| Suite / grep | `@smoke` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 45 / 0 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | passed | 42 / 0 / 0 / 0 / 0 |
+| serial | passed | 3 / 0 / 0 / 0 / 0 |
+
+## RUN-20261211T061909 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-11T06:19:10.581Z |
+| Duration | 0s |
+| Suite / grep | `@configuration` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 0 / 0 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 0 / 0 / 0 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+## RUN-20261211T062030 — PASSED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-11T06:20:31.550Z |
+| Duration | 120.8s |
+| Suite / grep | `@cfg|@config` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 44 / 0 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | passed | 43 / 0 / 0 / 0 / 0 |
+| serial | passed | 1 / 0 / 0 / 0 / 0 |

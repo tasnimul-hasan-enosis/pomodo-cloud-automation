@@ -1,0 +1,129 @@
+/**
+ * Reference data for qa/test-cases/configuration.test-cases.md (live values recorded 2026-12-11 in
+ * qa/exploration/configuration.locators.md → "Section → link → route map").
+ * Link lists are in side-list order (the link assertions compare the visible links in order).
+ */
+import { glyphName } from '../../../src/components/sidebar-menu.component';
+import { escapeRegExp } from '../../../src/pages/base.page';
+import { ConfigurationPage } from '../../../src/pages/configuration.page';
+
+export { COMPANIES } from '../super-user/super-user.data';
+export { CONFIGURATION_SECTIONS_NON_TECH, CONFIGURATION_SECTIONS_TECH } from '../rbac/rbac.data';
+
+export const SECTIONS = {
+  company: 'Company Control',
+  user: 'User Control',
+  reportReceipt: 'Report & Receipt Control',
+  orderSales: 'Order/Sales Control',
+  customer: 'Customer Control',
+  product: 'Product & Inventory Control',
+  shipping: 'Shipping & Delivery Control',
+  pos: 'Pomodo POS Control',
+  tech: ConfigurationPage.TECH_CONTROL_SECTION,
+} as const;
+
+export const LINKS = {
+  accountDetails: 'Your Pomodo Account Details',
+  users: 'Users',
+  customerLoyalty: 'Customer Loyalty',
+  accountReceivable: 'Account Receivable Options',
+  physicalInventory: 'Physical Inventory',
+  r2r: 'R2R Copy Products',
+  bumpbar: 'Bumpbar Configuration',
+  techUserOptions: 'Tech User Config Options',
+  productImport: 'Product Import',
+} as const;
+
+export const COMPANY_CONTROL_LINKS = [
+  LINKS.accountDetails,
+  'Company Details',
+  'Tax Groups',
+  'Payment Types & Credit Cards',
+  'Accounting',
+] as const;
+
+export const USER_CONTROL_LINKS = [LINKS.users, 'Custom Data Employees'] as const;
+
+export const REPORT_RECEIPT_CONTROL_LINKS = ['Receipt Control', 'Report Control'] as const;
+
+export const ORDER_SALES_CONTROL_LINKS = [
+  'Order Custom Data',
+  'Order Entry',
+  'Auto Process',
+  'Cloud POS',
+] as const;
+
+/** Customer Control at Cake & Wedding Cottage (no Account Receivable Options). */
+export const CUSTOMER_CONTROL_LINKS_CWC = [
+  'Customer Custom Data',
+  'Additional Contact Custom Roles',
+  'Customer Portal',
+  'Recurring Billing',
+  'Additional Customer Config Options',
+  'Customer Wizards',
+  LINKS.customerLoyalty,
+] as const;
+
+/** Product & Inventory Control of the CWC Tech User (14 links, R2R last). */
+export const PRODUCT_CONTROL_LINKS_CWC = [
+  'Products Custom Data',
+  'Price Levels',
+  'Additional Product Config Options',
+  'Markups',
+  'Purchase Order Stages',
+  'Custom Transfer References',
+  'Package Types',
+  'Product Low Stock Email Notification',
+  LINKS.physicalInventory,
+  'Product Quick Add Config',
+  'Unit of Measure',
+  'Product Wizards',
+  'Discount Pricing',
+  LINKS.r2r,
+] as const;
+
+/** Product & Inventory Control of the CWC Non-Tech User: the Tech User's list without R2R (13). */
+export const PRODUCT_CONTROL_LINKS_NON_TECH = PRODUCT_CONTROL_LINKS_CWC.filter(
+  (link) => link !== LINKS.r2r,
+);
+
+export const SHIPPING_CONTROL_LINKS = [
+  'Shipping Configuration',
+  LINKS.bumpbar,
+  'Shipping Carriers & Methods',
+] as const;
+
+export const TECH_CONTROL_LINKS = ConfigurationPage.TECH_CONTROL_LINKS;
+
+/** Target route of a side-list link (href ends with it). */
+export const ROUTES = {
+  accountDetails: '/Configuration/Locations',
+  users: '/Configuration/Employees',
+} as const;
+
+/** Tech-only routes other than Tech User Config Options / Product Import / R2R (11-CFG-VIS-08). */
+export const OTHER_TECH_IMPORT_ROUTES = [
+  '/Configuration/ProductPricingImport',
+  '/Configuration/ProductMarkupImport',
+  '/Configuration/VendorImport',
+  '/Configuration/CustomerImport',
+] as const;
+
+/** Account Details search values (02-CFG-COM-05 / -06). */
+export const NON_EXISTING_COMPANY_CODE = 'QA-NOPE-99999';
+export const SCRIPT_FILTER_VALUE = '<script>alert(1)</script>';
+
+/** Customer Loyalty options checked by 06-CFG-CCT-03. */
+export const LOYALTY_OPTIONS = [
+  'Active at POS',
+  'Active in Cloud',
+  'Round-Down',
+  'Round-Up',
+  'Allow Multiple Redemptions in One Transaction',
+] as const;
+
+/** Expected link texts (with icon glyphs) for `toHaveText` on the visible side-list links. */
+export const linkTexts = (links: readonly string[]): RegExp[] => links.map(glyphName);
+
+/** `href` ending with the route, e.g. `/Configuration/Locations`. */
+export const hrefOf = (route: string): RegExp => new RegExp(`${escapeRegExp(route)}$`);

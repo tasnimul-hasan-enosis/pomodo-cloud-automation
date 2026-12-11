@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { DataGridComponent } from '../components/data-grid.component';
 import { ModalComponent } from '../components/modal.component';
+import { SidebarMenuComponent } from '../components/sidebar-menu.component';
 import { BasePage } from './base.page';
 
 export interface AccountFilters {
@@ -18,6 +19,8 @@ export class AccountDetailsPage extends BasePage {
   static readonly TITLE = 'Your Pomodo Account Details';
   static readonly COLUMNS = ['Code', 'Name', 'Address', 'City', 'State', '# of Registers'] as const;
   static readonly EMPTY_STATE = 'There are no locations matching your search.';
+  /** Error toast when the server rejects a filter value (e.g. HTML-like text, OBS-024). */
+  static readonly INVALID_INPUT = 'Input is not valid';
   /** Fields of the Update Company dialog (hq-sub-retailer-controls.locators.md). */
   static readonly UPDATE_COMPANY_TEXTBOXES = [
     'Billing Address Attention',
@@ -38,6 +41,10 @@ export class AccountDetailsPage extends BasePage {
   readonly companyCodeFilter: Locator;
   readonly companyNameFilter: Locator;
   readonly searchButton: Locator;
+  readonly resetButton: Locator;
+  readonly invalidInputToast: Locator;
+  /** Configuration side list repeated on the sub-page (configuration.locators.md). */
+  readonly sidebar: SidebarMenuComponent;
   readonly grid: DataGridComponent;
   readonly updateCompanyDialog: ModalComponent;
 
@@ -47,6 +54,12 @@ export class AccountDetailsPage extends BasePage {
     this.companyCodeFilter = page.getByRole('textbox', { name: 'Company Code' });
     this.companyNameFilter = page.getByRole('textbox', { name: 'Company Name' });
     this.searchButton = page.getByRole('button', { name: 'Search' });
+    this.resetButton = page.getByRole('button', { name: 'Reset' });
+    this.invalidInputToast = page
+      .getByRole('alert')
+      .getByText(AccountDetailsPage.INVALID_INPUT)
+      .first();
+    this.sidebar = new SidebarMenuComponent(page);
     this.grid = new DataGridComponent(
       page,
       page
@@ -71,6 +84,16 @@ export class AccountDetailsPage extends BasePage {
       (r) => r.request().method() === 'POST' && r.url().includes('/Configuration/LocationsData'),
     );
     await this.searchButton.click();
+    await (await response).finished();
+    await this.waitForIdle();
+  }
+
+  /** Clicks Reset, which clears both filters and reloads the grid. */
+  async reset(): Promise<void> {
+    const response = this.page.waitForResponse(
+      (r) => r.request().method() === 'POST' && r.url().includes('/Configuration/LocationsData'),
+    );
+    await this.resetButton.click();
     await (await response).finished();
     await this.waitForIdle();
   }

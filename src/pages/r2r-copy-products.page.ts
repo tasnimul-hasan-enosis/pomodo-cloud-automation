@@ -25,6 +25,11 @@ export class R2RCopyProductsPage extends BasePage {
     this.retailerSelect = page.getByRole('combobox', { name: /^Select Retailer to Copy From/ });
   }
 
+  /** Placeholder option "Select Retailer" (the only option at CWC and Distribu-HQ, Q-CFG-018). */
+  get retailerPlaceholder(): Locator {
+    return this.retailerSelect.getByRole('option', { name: 'Select Retailer', exact: true });
+  }
+
   tab(name: string): Locator {
     return this.page.getByRole('tab', { name, exact: true });
   }

@@ -22,3 +22,8 @@ export { ProfilePage } from './profile.page';
 export { DashboardPage } from './dashboard.page';
 export { VirtualTerminalPage } from './virtual-terminal.page';
 export { OrdersPage } from './orders.page';
+export { TechUserOptionsPage } from './tech-user-options.page';
+export { ProductImportPage } from './product-import.page';
+export { CustomerLoyaltyPage } from './customer-loyalty.page';
+export { AccountReceivablePage } from './account-receivable.page';
+export { BumpbarConfigurationPage } from './bumpbar-configuration.page';

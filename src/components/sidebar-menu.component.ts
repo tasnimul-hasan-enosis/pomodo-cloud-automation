@@ -42,10 +42,21 @@ export class SidebarMenuComponent extends BaseComponent {
     return (await this.sectionButtons.allInnerTexts()).map(cleanText);
   }
 
+  /**
+   * Waits until no panel is opening or closing. Bootstrap ignores a toggle (click / Enter) while a
+   * panel animates, so the next toggle must wait for this (configuration.locators.md → "Accordion animation").
+   */
+  async waitForTransition(): Promise<void> {
+    // CSS justified: the animation state is only exposed by Bootstrap's `collapsing` class (no role/ARIA).
+    // eslint-disable-next-line playwright/no-raw-locators
+    await expect(this.root.locator('.collapsing')).toHaveCount(0);
+  }
+
   async expand(name: string): Promise<void> {
     const button = this.section(name);
     if ((await button.getAttribute('aria-expanded')) !== 'true') await button.click();
     await expect(button).toHaveAttribute('aria-expanded', 'true');
+    await this.waitForTransition();
   }
 
   /** Expands every section (several can be open at the same time). */
