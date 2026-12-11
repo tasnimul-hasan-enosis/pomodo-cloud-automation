@@ -1734,7 +1734,7 @@
               ? (new Date(state.updatedAt) - new Date(state.runStartedAt)) / 1000
               : null;
           bar.className = 'statusbar done';
-          bar.innerHTML = `<span class="sb-dot"></span><span class="sb-text"><span class="sb-lead">Completed</span>${sep}All ${total} stages done${sep}<span class="dim">verified bugs are in <code>qa/bugs/verified/</code> · new cycle: <code>/qa-workflow reset</code></span></span>${runSec != null ? `<span class="sb-timer">${clock(runSec)}</span>` : ''}`;
+          bar.innerHTML = `<span class="sb-dot"></span><span class="sb-text"><span class="sb-lead">Completed</span>${sep}All ${total} stages finished${sep}<span class="dim">Verified bug reports available in <code>qa/bugs/verified/</code></span></span>${runSec != null ? `<span class="sb-timer">${clock(runSec)}</span>` : ''}`;
           return;
         }
         bar.className = 'statusbar';
@@ -1797,7 +1797,7 @@
               : e.passRate >= 80
                 ? 'var(--wait)'
                 : 'var(--fail)';
-        const bugsTip = `${b.verified} bug reports have been re-verified (test re-run + verbatim UI walk-through) and approved into qa/bugs/verified/. ${b.drafts} more are still unverified drafts in qa/bugs/drafts/, awaiting /finalize-bug-report. ${b.observations} separate non-bug UX observations were logged. Severity: S1 Critical, S2 High, S3 Medium, S4 Low (docs/WORKFLOW_GUIDE.md → "Bug severity scale").`;
+        const bugsTip = `${b.verified} bug reports have been re-verified (test re-run + verbatim UI walk-through) and approved into qa/bugs/verified/. ${b.drafts} more are still unverified drafts in qa/bugs/drafts/, awaiting /finalize-bug-report. ${b.observations} separate non-bug UX observations were logged. Severity: S1 Critical, S2 High, S3 Medium, S4 Low (docs/WORKFLOW_GUIDE.md → "Bug severity scale"). The S1/S2/S3/S4 badges below count verified bugs only (qa/bugs/verified/) — draft bugs are excluded from the severity breakdown until approved.`;
         $('metrics').innerHTML =
           [
             metric(
@@ -1829,7 +1829,7 @@
                 ? `${e.counts.passed || 0} passed · ${e.counts.failed || 0} failed · ${e.counts.flaky || 0} flaky (of ${e.executed} run)${e.notExecuted ? ` · ${e.notExecuted} not run` : ''}`
                 : 'No run yet',
               e
-                ? `${e.runId}${e.suite && e.suite !== '/.*/' ? ` (${e.suite} only — not the full suite)` : ''}, ${esc(ago(e.startedAt))}. Pass Rate = (passed + flaky) ÷ executed = (${e.counts.passed || 0} + ${e.counts.flaky || 0}) ÷ ${e.executed} = ${e.passRate}%. This is NOT out of the ${t.active} active test cases — it only counts the ${e.executed} Playwright tests that actually ran this time (including auth setup/smoke)${e.notExecuted ? `; ${e.notExecuted} more did not run (skipped/timed out) and are excluded from both sides of the ratio` : ''}.`
+                ? `${e.runId}${e.suite && e.suite !== '/.*/' ? ` (${e.suite} only — not the full suite)` : ''}, ${esc(ago(e.startedAt))}. Pass Rate = passed ÷ executed × 100 = ${e.counts.passed || 0} ÷ ${e.executed} × 100 = ${e.passRate}%. Flaky tests (${e.counts.flaky || 0}) failed at least once before succeeding on retry — they're shown separately in the sub-line and do NOT count toward Pass Rate. This is NOT out of the ${t.active} active test cases — it only counts the ${e.executed} Playwright tests that actually ran this time (including auth setup/smoke)${e.notExecuted ? `; ${e.notExecuted} more did not run (skipped/timed out) and are excluded from both sides of the ratio` : ''}.`
                 : '',
             ),
             `<div class="metric"><div class="m-label">Verified Bugs</div><div class="m-val">${b.verified}</div>
@@ -2052,7 +2052,8 @@
             <dt>Detail</dt><dd>${esc(s.detail) || '<span class="muted">—</span>'}</dd>
             <dt>Started</dt><dd>${s.startedAt ? esc(new Date(s.startedAt).toLocaleString()) : '<span class="muted">—</span>'}</dd>
             <dt>Finished</dt><dd>${s.finishedAt ? esc(new Date(s.finishedAt).toLocaleString()) : '<span class="muted">—</span>'}</dd>
-            <dt>Duration</dt><dd>${sec != null ? fmtDur(sec) : '<span class="muted">—</span>'}</dd></dl></section>
+            <dt>Duration</dt><dd>${sec != null ? fmtDur(sec) : '<span class="muted">—</span>'}</dd></dl>
+            ${m.num === meta.stages.length && s.status === 'done' ? `<div class="note">${svg('loop')}Start a new cycle: <code>/qa-workflow reset</code></div>` : ''}</section>
           ${m.id === 'execution' || m.id === 'triage' ? renderExecutionSection() : ''}
           <section class="dr-sec"><h4>Generated artifacts</h4><div class="files" id="drFiles"><span class="muted">Loading…</span></div></section>
           <section class="dr-sec"><h4>Recent activity</h4>${

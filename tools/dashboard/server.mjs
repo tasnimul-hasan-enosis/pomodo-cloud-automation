@@ -205,9 +205,10 @@ function metrics() {
       counts: c,
       executed,
       notExecuted: (c.skipped || 0) + (c.timedOut || 0) + (c.didNotRun || 0),
-      passRate: executed
-        ? Math.round((((c.passed || 0) + (c.flaky || 0)) / executed) * 1000) / 10
-        : null,
+      // Strict pass rate: passed ÷ executed only. Flaky is shown separately in the UI, never
+      // folded into "passed" — a test that failed at least once before succeeding still counts
+      // against the rate.
+      passRate: executed ? Math.round(((c.passed || 0) / executed) * 1000) / 10 : null,
     };
     rawFailures = r.failures || [];
   } catch {
