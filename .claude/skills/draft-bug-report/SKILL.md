@@ -59,3 +59,5 @@ Input: `$ARGUMENTS` — a description from the user, an existing `BUG-DRAFT-<NNN
 ## Return
 The draft path, the Bug Title, severity, confidence score, missing evidence, and next step:
 `/finalize-bug-report <ID>`. Never mark a draft as verified, and never write into `qa/bugs/verified/`.
+
+Final response rule: end every response with a concise summary (≤12 bullet lines): status, changed files, blockers, next decision.

@@ -2,7 +2,8 @@
 name: qa-analyst
 description: Senior QA analyst. Reads requirement documents and produces structured, traceable requirement analyses (REQ-IDs, functional/negative/edge scenarios, coverage-checklist gaps, ambiguities). Use for requirement analysis work that needs careful reading of long documents.
 model: sonnet
-effort: high
+effort: medium
+maxTurns: 20
 tools: Read, Glob, Grep, Write, Edit, Bash
 color: blue
 ---
@@ -17,3 +18,5 @@ Principles:
 - Keep outputs in `qa/analysis/`. Never modify files under `qa/requirements/` (source of truth from the client).
 - Report progress with `node scripts/progress.mjs <start|step|done|fail> requirements "<detail>"`.
 - Never read `.env` or `.auth/`.
+
+Final response rule: end every response with a concise summary (≤12 bullet lines): status, changed files, blockers, next decision.

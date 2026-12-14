@@ -91,3 +91,5 @@ You are running as an isolated task with the Playwright MCP browser. Focus: `$AR
 ## Return
 Pages explored, locator maps written, drift counts by class, proposed files, observations added,
 suspected defects, and next step: `/sync-test-cases` (if any `.proposed.md`) or `/write-automation`.
+
+Final response rule: end every response with a concise summary (≤12 bullet lines): status, changed files, blockers, next decision.

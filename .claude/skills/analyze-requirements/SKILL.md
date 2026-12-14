@@ -51,3 +51,5 @@ the top 3 highest-risk ambiguities, and the recommended next step: `/create-test
 - Never edit anything in `qa/requirements/` (except the generated `_converted/` folder).
 - Never invent acceptance criteria — unclear means a question, not an assumption presented as fact.
 - Never read `.env` or `.auth/`.
+
+Final response rule: end every response with a concise summary (≤12 bullet lines): status, changed files, blockers, next decision.

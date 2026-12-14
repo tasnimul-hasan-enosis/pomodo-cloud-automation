@@ -19,3 +19,5 @@ allowed-tools: Read, Bash(npm run tc:export*), Bash(node scripts/*)
    `qa/test-cases/*.test-cases.md` file — see `templates/test-case.template.md`). If it prints `⚠` warnings
    or a duplicate-ID error, report them to the user.
 4. Flag any requirement in the analyses (`qa/analysis/`) that does not appear in the traceability matrix.
+
+Final response rule: end every response with a concise summary (≤12 bullet lines): status, changed files, blockers, next decision.

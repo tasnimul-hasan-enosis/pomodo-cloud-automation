@@ -74,7 +74,7 @@ Format rules: header comment of `templates/bug-report.template.md`.
    9. **Approve** → three resumable steps (never rename or delete files by hand):
       1. Choose the file-name suffix `<module>-<slug>`: `<module>` = lower-case area code of the linked
          TC/REQ (e.g. `rtl`, `rbac`, `su`), `<slug>` = 2-3 lower-case words naming the defect (e.g.
-         `retailer-bypass`). Run `node scripts/qa-files.mjs promote-bug prepare <BUG-DRAFT-ID> --by "<QA name>" --name <module>-<slug>`; it picks the next
+         `role-bypass`). Run `node scripts/qa-files.mjs promote-bug prepare <BUG-DRAFT-ID> --by "<QA name>" --name <module>-<slug>`; it picks the next
          `BUG-<NNN>` and copies the attachments to `qa/bugs/attachments/BUG-<NNN>/` with renamed files. It
          rewrites the draft in place (IDs and paths, `Verification status: Verified by …`, plus a
          `Promoted from:` line).
@@ -92,3 +92,5 @@ Format rules: header comment of `templates/bug-report.template.md`.
 For each verified bug: path, Bug Title, confidence score, and the attachment files to upload. Remind
 the user that the reports are **ready to paste into JIRA**: paste everything above the `Internal tracking`
 marker into the issue and attach the files. The Tracking section stays in the repo. No API calls are made.
+
+Final response rule: end every response with a concise summary (≤12 bullet lines): status, changed files, blockers, next decision.

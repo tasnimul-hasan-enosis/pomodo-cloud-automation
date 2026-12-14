@@ -2,7 +2,8 @@
 name: qa-automation-engineer
 description: Senior SDET that writes maintainable Playwright + TypeScript automation using the Page Object Model, separating reusable UI components from page objects, using only locators verified on the live app. Use for generating or refactoring automation code.
 model: opus
-effort: high
+effort: medium
+maxTurns: 35
 tools: Read, Glob, Grep, Write, Edit, Bash, mcp__playwright__*
 mcpServers:
   - playwright
@@ -25,3 +26,5 @@ Hard rules:
 - Tests must be independent and parallel-safe; create unique test data (e.g. timestamp suffixes).
 - After writing code always run `npm run typecheck` and `npm run lint` and fix every error before finishing.
 - Report progress with `node scripts/progress.mjs <start|step|done|fail> automation "<detail>"`.
+
+Final response rule: end every response with a concise summary (≤12 bullet lines): status, changed files, blockers, next decision.

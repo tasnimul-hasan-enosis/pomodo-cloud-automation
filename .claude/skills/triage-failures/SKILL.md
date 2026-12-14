@@ -68,3 +68,5 @@ You are running as an isolated task. Input: `qa/execution/last-run.json` (+ `$AR
 ## Return
 Per-test verdict table, files changed by self-healing, draft bugs created, and next step:
 `/finalize-bug-report` for drafts, `/sync-test-cases` for drift, `/run-tests` to confirm heals.
+
+Final response rule: end every response with a concise summary (≤12 bullet lines): status, changed files, blockers, next decision.

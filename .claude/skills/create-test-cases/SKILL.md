@@ -3,7 +3,7 @@ name: create-test-cases
 description: Stage 2 — generates structured, traceable test cases from a requirement analysis using the editable test-case template (grouped format, one Markdown file per requirement document in qa/test-cases/), then exports CSV. Use after analyze-requirements, or when new scenarios need test cases. Asks before overwriting existing test cases.
 argument-hint: "[qa/analysis/<file>.analysis.md]  (default: analyses without test cases)"
 model: sonnet
-effort: high
+effort: medium
 allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion, Bash(node scripts/*), Bash(npm run tc:export*)
 ---
 
@@ -71,3 +71,5 @@ Target: `$ARGUMENTS` (default: every `qa/analysis/*.analysis.md` with no matchin
 ## Return
 Counts per file and group, uncovered REQ-IDs (should be none), TCs marked Clarification needed or Manual only,
 and next step: `/explore-live-app` once the app is deployed (otherwise review the TCs with the team).
+
+Final response rule: end every response with a concise summary (≤12 bullet lines): status, changed files, blockers, next decision.

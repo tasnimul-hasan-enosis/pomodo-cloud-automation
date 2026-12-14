@@ -3,7 +3,7 @@ name: qa-workflow
 description: Entry point and orchestrator for the end-to-end QA lifecycle (requirements → test cases → live exploration → sync → POM automation → execution → triage → bug reports). Use when the user wants to start, resume, or check the status of the QA workflow, or is unsure which QA skill to run next.
 argument-hint: "[status | next | resume | reset | <stage-name>]"
 model: sonnet
-effort: medium
+effort: low
 allowed-tools: Read, Glob, Grep, Bash(node scripts/*), Skill
 ---
 
@@ -68,3 +68,5 @@ stage first** with a one-line reason. Every skill is safe to re-run and keeps co
 - If a requirement document is a `.docx`, `analyze-requirements` converts it first. Do not
   convert it yourself.
 - Keep your own output short: a table + a recommendation.
+
+Final response rule: end every response with a concise summary (≤12 bullet lines): status, changed files, blockers, next decision.

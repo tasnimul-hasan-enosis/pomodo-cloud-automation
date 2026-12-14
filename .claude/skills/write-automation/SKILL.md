@@ -87,3 +87,5 @@ the heading, and list the skipped IDs with the reason in your summary.
 
 ## Return
 Files created/changed, TC-IDs automated, test results, any app failures observed, next step: `/run-tests`.
+
+Final response rule: end every response with a concise summary (≤12 bullet lines): status, changed files, blockers, next decision.

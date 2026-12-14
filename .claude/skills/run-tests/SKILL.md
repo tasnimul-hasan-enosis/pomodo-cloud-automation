@@ -28,8 +28,10 @@ Argument: `$ARGUMENTS` (default: `smoke`).
    | spec path | `node scripts/run-suite.mjs <path>` |
    Append any extra flags given (`--headed`, `--workers=1`). All of these go through
    `scripts/run-suite.mjs`: phase 1 runs the parallel projects, phase 2 runs the state-changing
-   `serial-state` project (`@cascade`, `@retailer-switch`) even if phase 1 failed, and the reporter
+   `serial-state` project (tests tagged for serial execution) even if phase 1 failed, and the reporter
    writes one consolidated `last-run.json`. Passing `--project=…` makes a single, unphased run.
+   Default Playwright CLI runs to the compact console reporter: add `--reporter=line,./src/reporters/execution-log.reporter.ts`
+   (the `--reporter` flag replaces the config's reporters, so keep the execution-log reporter in the list).
 3. Run it (timeout up to 10 minutes; for long suites run in the background and wait for completion).
    The `setup` project logs each role in once and reuses `.auth/<role>.json` while that session still
    works. Do not add login steps. If the `setup` project itself fails, or every test lands on the login
@@ -47,3 +49,5 @@ first error line, and the next step: `/triage-failures` if anything failed or wa
 otherwise "All green ✅ — HTML report: `npm run report`".
 
 Do not analyse failures in depth or edit code — that is the triage skill's job.
+
+Final response rule: end every response with a concise summary (≤12 bullet lines): status, changed files, blockers, next decision.

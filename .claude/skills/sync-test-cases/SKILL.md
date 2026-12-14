@@ -3,7 +3,7 @@ name: sync-test-cases
 description: Stage 4 — human-in-the-loop sync of test cases with the live app. Reviews *.proposed.md files produced by explore-live-app (requirement drift), shows the QA engineer a clear diff, and only applies changes to qa/test-cases/ after explicit approval. Use after explore-live-app or whenever .proposed.md files exist.
 argument-hint: "[qa/test-cases/<file>.proposed.md]  (default: all proposals)"
 model: sonnet
-effort: high
+effort: medium
 allowed-tools: Read, Glob, Grep, Write, Edit, AskUserQuestion, Bash(node scripts/*), Bash(git diff*), Bash(npm run tc:export*)
 ---
 
@@ -56,3 +56,5 @@ continues with the remaining proposals.
 
 ## Return
 Decisions per file and next step: `/write-automation`.
+
+Final response rule: end every response with a concise summary (≤12 bullet lines): status, changed files, blockers, next decision.
