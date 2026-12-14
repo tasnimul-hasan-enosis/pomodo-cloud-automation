@@ -6,7 +6,7 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 
 | Summary | Count |
 |---|---|
-| New | 33 |
+| New | 41 |
 | Shared with team | 0 |
 | Accepted / Rejected | 0 / 0 |
 
@@ -706,3 +706,169 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 **Suggestion:** Load the vendor list on open as before, or show the "click search" hint instead of "no vendors in the system yet".
 
 ---
+
+### OBS-034: Customer Since filter accepts dates only from the calendar popup
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-14 |
+| Page / URL | /Customers/CustomerList |
+| Category | Accessibility |
+| Impact | Medium |
+| Role | tech_user |
+| Related REQ / TC | REQ-CUS-003 / 02-CUS-FLT-14, 02-CUS-FLT-15 |
+| Status | New |
+| Evidence | `qa/exploration/screenshots/2026-12-14-cus-customer-since-picker.png` |
+
+**What we observed:** A date typed into **Customer Since** is thrown away. After typing `03/08/2025` and pressing Tab the field is empty. Typing key by key while the calendar is open leaves today's date (`12/14/2026`) in the field. Only a click on a day in the calendar popup sets the filter. The filter then means "created on or after" the date.
+
+**Why it matters:** Keyboard-only users and users who know the date cannot enter it. Reaching an old date (2023–2025) takes many « clicks. A wrong date can go unnoticed when today's date replaces the typed one.
+
+**Suggestion:** Parse typed dates in the field's format (MM/DD/YYYY), show a validation hint for invalid input, and label the filter "Customer since (on or after)".
+
+---
+
+### OBS-035: Customer List "Address" filter is a telephone input
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-14 |
+| Page / URL | /Customers/CustomerList |
+| Category | UX |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-CUS-003 / 02-CUS-FLT-01 |
+| Status | New |
+| Evidence | `qa/exploration/customers.locators.md` (Customer List table: `#address-filter` has `type=tel`) |
+
+**What we observed:** The **Address** filter is an `<input type="tel">`, just like Phone Number.
+
+**Why it matters:** On phones and tablets the numeric keypad opens, so street names are hard to type. Assistive technology also announces it as a telephone field.
+
+**Suggestion:** Use `type="text"` for Address.
+
+---
+
+### OBS-036: Add/Edit Customer "Save", "Save & Continue" and "Cancel" are not buttons
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-14 |
+| Page / URL | /Customers/Edit/0?customerType=1 |
+| Category | Accessibility |
+| Impact | Medium |
+| Role | tech_user |
+| Related REQ / TC | REQ-CUS-010 / 04-CUS-ADD-01 |
+| Status | New |
+| Evidence | `qa/exploration/customers.locators.md` (Add / Edit Customer: generic "Save & Continue", "Save", "Cancel") |
+
+**What we observed:** The three form actions are clickable text elements with no button role. The Customer Since field (disabled, today's date) has no programmatic label. Billing and Shipping use identical field names (Address Line 1, City, …) that can only be told apart through their group.
+
+**Why it matters:** Screen readers do not announce the actions as buttons, and they may be unreachable with the keyboard. Automation has to use text locators. The same pattern was seen on Configuration (Cancel).
+
+**Suggestion:** Render the actions as `<button>` elements, associate the Customer Since label, and keep the group names (fieldsets) for Billing/Shipping.
+
+---
+
+### OBS-037: Phone Number search does not ignore separators
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-14 |
+| Page / URL | /Customers/CustomerList |
+| Category | UX |
+| Impact | Medium |
+| Role | tech_user |
+| Related REQ / TC | REQ-CUS-005 / 02-CUS-FLT-05, 02-CUS-FLT-13 |
+| Status | New |
+| Evidence | `qa/exploration/customers.locators.md` (Phone Number row) |
+
+**What we observed:** Phone numbers are stored as typed (`410-513-4302`, `4107464479`). The search matches the stored text literally: `410-513-4302` finds the customer, `4105134302` does not. A fragment (`746447`) matches.
+
+**Why it matters:** At the counter, staff type the number the way the customer says it. A customer saved with dashes is "not found" without them, which leads to duplicate customer records.
+
+**Suggestion:** Compare digits only (strip spaces, dashes, brackets, dots) on both sides, or normalise phone numbers when they are saved.
+
+---
+
+### OBS-038: Enter in a Customer List filter does not run the search
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-14 |
+| Page / URL | /Customers/CustomerList |
+| Category | Consistency |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-CUS-004 / 02-CUS-FLT-16 |
+| Status | New |
+| Evidence | `qa/exploration/customers.locators.md` (Search row) |
+
+**What we observed:** Pressing Enter in **Company or Last Name** does nothing; only the **Search** button (or a letter) runs the search. On Inventory › Products, Enter in Item Code runs the search.
+
+**Why it matters:** Keyboard users expect Enter to submit a filter form. The behaviour differs between similar list pages.
+
+**Suggestion:** Run the search on Enter in every filter field, as Products does.
+
+---
+
+### OBS-039: A name filter of only spaces returns fewer customers than no filter
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-14 |
+| Page / URL | /Customers/CustomerList |
+| Category | UX |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-CUS-005 / 02-CUS-FLT-12 (Q-CUS-006) |
+| Status | New |
+| Evidence | `qa/exploration/customers.locators.md`; drift report 2026-12-14 (02-CUS-FLT-12) |
+
+**What we observed:** Three spaces in **Company or Last Name** return "Showing 1 - 10 of 682". An empty filter returns 691. A padded value (`  Noplos  `) is trimmed and still matches.
+
+**Why it matters:** A stray space silently hides customers, and users cannot see why the total differs.
+
+**Suggestion:** Trim the input and treat whitespace-only as "no filter".
+
+---
+
+### OBS-040: Cake & Wedding Cottage module settings changed outside the suite (Virtual Terminal off, Bumpbar on)
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-14 |
+| Page / URL | /Admin/Details/191 (Modules tab); Tech User navbar |
+| Category | Environment |
+| Impact | Medium |
+| Role | super_user, tech_user |
+| Related REQ / TC | 07-SU-SET-01 |
+| Status | New |
+| Evidence | `qa/exploration/screenshots/2026-12-14-cwc-tech-navbar-orders-plain-link.png`; `qa/exploration/screenshots/2026-12-14-cwc-modules-virtual-terminal-reenabled.png` |
+
+**What we observed:** On 2026-12-14 Cloud Credit Cards → Virtual Terminal was off for Cake & Wedding Cottage, so **Orders** in the Tech User navbar was a plain link and 07-SU-SET-01 failed 3/3. Shipping & Delivery Control → **Bumpbar** is on and a top-level **Bumpbar** navbar link has appeared. The Modules tab shows no "changed by / changed on" information. With the user's approval Virtual Terminal was switched back on (07-SU-SET-01 passes 3/3); Bumpbar was left as found.
+
+**Why it matters:** Module settings of the shared QA company can change without notice and break setup-dependent runs; the cause is not traceable from the portal.
+
+**Suggestion:** Show who changed a company's modules and when; agree with the team who may change the CWC module set.
+
+---
+
+### OBS-041: First Name and Last Name carry the required marker, but either a company or one name is enough
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-14 |
+| Page / URL | /Customers/Edit/0?customerType=1 (Add Customer, Details tab, Account Details) |
+| Category | UX / copy |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-CUS-010, REQ-CUS-015, Q-CUS-024 (accepted default) / 04-CUS-ADD-03, 04-CUS-ADD-08 |
+| Status | New |
+| Evidence | `qa/exploration/drift-report-2026-12-14.md` (CUS-D5: Account Number + First Name only saved as record 134700, Last Name empty); 04-CUS-ADD-08 asserts the live rule |
+
+**What we observed:** **First Name\*** and **Last Name\*** show the required asterisk, but the server only requires *a company name or a first/last name*. A customer with only Account Number + First Name is saved; with Company, First and Last Name all empty the toast says "You must enter at least company name or customer first/last name.". Recorded as an observation (requirement conflict Q-CUS-024, accepted default = server rule), not as a bug, on the triage caller's instruction (triage RUN-20261214T103401).
+
+**Why it matters:** Users fill in names they do not have, or think a company-only customer cannot be saved.
+
+**Suggestion:** Remove the asterisks from First Name and Last Name and add a hint "Company Name or First/Last Name is required", or ask the PO to confirm that the markers are authoritative (then it becomes a bug).

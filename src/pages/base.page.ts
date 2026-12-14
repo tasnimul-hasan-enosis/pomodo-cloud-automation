@@ -127,6 +127,14 @@ export abstract class BasePage {
   async title(): Promise<string> {
     return this.page.title();
   }
+
+  /** Document width vs viewport width: the page overflows horizontally when scrollWidth > clientWidth. */
+  async horizontalOverflow(): Promise<{ scrollWidth: number; clientWidth: number }> {
+    return this.page.evaluate(() => ({
+      scrollWidth: document.documentElement.scrollWidth,
+      clientWidth: document.documentElement.clientWidth,
+    }));
+  }
 }
 
 export function escapeRegExp(value: string): string {

@@ -28,6 +28,12 @@ export interface SortToggleOptions {
    * "not stable" although a user can click them (seen on Company Listing); justify it at the call site.
    */
   dispatch?: boolean;
+  /**
+   * Path of the request each header click sends (e.g. `/Customers/CustomersData`). When set, every click waits for
+   * that response before the order is read: grids whose sort icon flips before the rows arrive (Customer List,
+   * customers.locators.md → "Grid sweep") would otherwise be judged on stale rows.
+   */
+  gridRequest?: string;
 }
 
 export interface SortToggleResult {
@@ -243,14 +249,22 @@ export class DataGridComponent extends BaseComponent {
   /** Clicks the sort link of a column header; the header must contain exactly one link. */
   async clickHeader(
     column: string,
-    options: Pick<SortToggleOptions, 'dispatch' | 'timeout'> = {},
+    options: Pick<SortToggleOptions, 'dispatch' | 'timeout' | 'gridRequest'> = {},
   ): Promise<void> {
     const link = (await this.headerCell(column)).getByRole('link');
     await expect(link, `Header "${column}" must be a sort link (REQ-GRID-001-e)`).toHaveCount(1);
     // A running grid request (on-load fetch or the previous sort) covers the header with its loading overlay.
-    await this.waitUntilIdle(Math.max(options.timeout ?? 0, 30_000));
+    const budget = Math.max(options.timeout ?? 0, 30_000);
+    await this.waitUntilIdle(budget);
+    const { gridRequest } = options;
+    const response = gridRequest
+      ? this.page.waitForResponse((r) => new URL(r.url()).pathname === gridRequest, {
+          timeout: budget,
+        })
+      : undefined;
     if (options.dispatch) await link.dispatchEvent('click');
     else await link.click({ timeout: options.timeout });
+    if (response) await (await response).finished();
   }
 
   /**

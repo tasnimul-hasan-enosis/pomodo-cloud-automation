@@ -39,6 +39,13 @@ import { ManufacturersPage } from '../pages/manufacturers.page';
 import { DepartmentsPage } from '../pages/departments.page';
 import { InventorySnapshotPage } from '../pages/inventory-snapshot.page';
 import { PhysicalInventoryPage } from '../pages/physical-inventory.page';
+import { CustomerListPage } from '../pages/customer-list.page';
+import { ProspectListPage } from '../pages/prospect-list.page';
+import { CustomerEditPage } from '../pages/customer-edit.page';
+import { CustomerPaymentsPage } from '../pages/customer-payments.page';
+import { AccountsReceivableSummaryPage } from '../pages/accounts-receivable-summary.page';
+import { AdditionalContactCustomRolesPage } from '../pages/additional-contact-custom-roles.page';
+import { CustomCustomerFieldsPage } from '../pages/custom-customer-fields.page';
 import { blockMiniProfiler, trackDialogs, trackServerErrors } from './network';
 
 /**
@@ -99,6 +106,13 @@ type PageFixtures = {
   departmentsPage: DepartmentsPage;
   inventorySnapshotPage: InventorySnapshotPage;
   physicalInventoryPage: PhysicalInventoryPage;
+  customerListPage: CustomerListPage;
+  prospectListPage: ProspectListPage;
+  customerEditPage: CustomerEditPage;
+  customerPaymentsPage: CustomerPaymentsPage;
+  accountsReceivableSummaryPage: AccountsReceivableSummaryPage;
+  additionalContactCustomRolesPage: AdditionalContactCustomRolesPage;
+  customCustomerFieldsPage: CustomCustomerFieldsPage;
 };
 
 type RoleFixtures = {
@@ -247,6 +261,27 @@ export const test = base.extend<PageFixtures & RoleFixtures & DiagnosticFixtures
   },
   physicalInventoryPage: async ({ page }, use) => {
     await use(new PhysicalInventoryPage(page));
+  },
+  customerListPage: async ({ page }, use) => {
+    await use(new CustomerListPage(page));
+  },
+  prospectListPage: async ({ page }, use) => {
+    await use(new ProspectListPage(page));
+  },
+  customerEditPage: async ({ page }, use) => {
+    await use(new CustomerEditPage(page));
+  },
+  customerPaymentsPage: async ({ page }, use) => {
+    await use(new CustomerPaymentsPage(page));
+  },
+  accountsReceivableSummaryPage: async ({ page }, use) => {
+    await use(new AccountsReceivableSummaryPage(page));
+  },
+  additionalContactCustomRolesPage: async ({ page }, use) => {
+    await use(new AdditionalContactCustomRolesPage(page));
+  },
+  customCustomerFieldsPage: async ({ page }, use) => {
+    await use(new CustomCustomerFieldsPage(page));
   },
 
   serverErrors: async ({ page }, use) => {

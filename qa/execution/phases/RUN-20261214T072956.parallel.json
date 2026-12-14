@@ -1,0 +1,361 @@
+{
+  "runId": "RUN-20261214T072956",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "@cus",
+  "status": "failed",
+  "startedAt": "2026-12-14T07:29:58.387Z",
+  "finishedAt": "2026-12-14T07:34:06.607Z",
+  "durationSec": 248.2,
+  "counts": {
+    "passed": 40,
+    "failed": 8,
+    "flaky": 1,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\customers\\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-01: Add opens the new-customer form",
+      "file": "tests/features/customers/add-customer.spec.ts",
+      "line": 12,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cus",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "04-CUS-ADD-01"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: locator.click: Error: strict mode violation: getByText('Cancel', { exact: true }) resolved to 7 elements:\n    1) <a class=\"btn btn-default\" data-bind=\"click: goBackToList\">Cancel</a> aka locator('#details').getByText('Cancel', { exact: true })\n    2) <a data-dismiss=\"modal\" class=\"btn btn-default\">Cancel</a> aka locator('#additional-contact-modal').getByText('Cancel')\n    3) <a class=\"btn btn-default\" data-bind=\"click: HideNotesModal\">↵                    Cancel↵                </a> aka locator('#dialog-add-note').getByText('Cancel')\n    4) <button data-toggle=\"modal\" class=\"btn btn-default\" data-target=\"#dialog-print-address-label\">Cancel</button> aka locator('#dialog-print-address-label').getByText('Cancel')\n    5) <a data-dismiss=\"modal\" class=\"btn btn-default\">↵                                Cancel↵         …</a> aka locator('#dialog-add-contact-detail').getByText('Cancel')\n    6) <a data-dismiss=\"modal\" class=\"btn btn-default\">↵                        Cancel↵                 …</a> aka locator('#dialog-modify-loyalty-points').getByText('Cancel', { exact: true })\n    7) <a data-dismiss=\"modal\" class=\"btn btn-default\">↵                    Cancel↵                </a> aka locator('#email-report-dialog a').filter({ hasText: 'Cancel' })",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-customers-add-cus-df9ef-opens-the-new-customer-form-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-customers-add-cus-df9ef-opens-the-new-customer-form-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-customers-add-cus-df9ef-opens-the-new-customer-form-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-customers-add-cus-df9ef-opens-the-new-customer-form-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-07: Combine two filters",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 176,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cus"
+      ],
+      "testCaseIds": [
+        "02-CUS-FLT-07"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: not larger than the Price Level total\n\nexpect(received).toBeLessThanOrEqual(expected)\n\nExpected: <= 14\nReceived:    19",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-customers-filters-87a1f--FLT-07-Combine-two-filters-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-customers-filters-87a1f--FLT-07-Combine-two-filters-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-customers-filters-87a1f--FLT-07-Combine-two-filters-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-customers-filters-87a1f--FLT-07-Combine-two-filters-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-10: Search with no match",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 237,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cus"
+      ],
+      "testCaseIds": [
+        "02-CUS-FLT-10"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: An empty grid must show its informational message (REQ-GRID-002-a)\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: /^Company/ }) }).getByRole('cell', { name: 'There are no customers matching your search.' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-customers-filters-87abd-FLT-10-Search-with-no-match-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-customers-filters-87abd-FLT-10-Search-with-no-match-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-customers-filters-87abd-FLT-10-Search-with-no-match-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-customers-filters-87abd-FLT-10-Search-with-no-match-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-14: Customer Since boundary and invalid dates",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 331,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cus"
+      ],
+      "testCaseIds": [
+        "02-CUS-FLT-14"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toHaveValue(expected) failed\n\nLocator:  getByRole('group', { name: 'Enter filter data then click \"Search\"' }).getByRole('textbox', { name: 'Customer Since' })\nExpected: \"\"\nReceived: \"03/10/2025\"\nTimeout:  10000ms\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-customers-filters-25081--boundary-and-invalid-dates-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-customers-filters-25081--boundary-and-invalid-dates-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-customers-filters-25081--boundary-and-invalid-dates-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-customers-filters-25081--boundary-and-invalid-dates-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\customers\\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-10: Export Grid with an empty result",
+      "file": "tests/features/customers/grid-options-export.spec.ts",
+      "line": 82,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cus"
+      ],
+      "testCaseIds": [
+        "03-CUS-GRD-10"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: header row only\n\nexpect(received).toHaveLength(expected)\n\nExpected length: 1\nReceived length: 0\nReceived array:  []",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-customers-grid-op-8581a-t-Grid-with-an-empty-result-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-customers-grid-op-8581a-t-Grid-with-an-empty-result-chromium-retry1/video-1.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-customers-grid-op-8581a-t-Grid-with-an-empty-result-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-customers-grid-op-8581a-t-Grid-with-an-empty-result-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-customers-grid-op-8581a-t-Grid-with-an-empty-result-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\customers\\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-01: Prospect List opens",
+      "file": "tests/features/customers/prospects.spec.ts",
+      "line": 13,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cus"
+      ],
+      "testCaseIds": [
+        "05-CUS-PRS-01"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(received).toEqual(expected) // deep equality\n\n- Expected  - 0\n+ Received  + 3\n\n  Array [\n+   \"Created At Location\",\n    \"Company\",",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-customers-prospec-80619--PRS-01-Prospect-List-opens-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-customers-prospec-80619--PRS-01-Prospect-List-opens-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-customers-prospec-80619--PRS-01-Prospect-List-opens-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-customers-prospec-80619--PRS-01-Prospect-List-opens-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\customers\\payments-ar-summary.spec.ts › Group 07 - Customer Payments grid › 07-CUS-PAY-01: Customer Payments empty state",
+      "file": "tests/features/customers/payments-ar-summary.spec.ts",
+      "line": 15,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cus"
+      ],
+      "testCaseIds": [
+        "07-CUS-PAY-01"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: An empty grid must show no data rows (REQ-GRID-002-a)\n\nexpect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: 'Payment #' }) }).getByRole('row').filter({ has: getByRole('cell') }).filter({ hasNot: getByRole('cell', { name: 'There are no payments in the system yet.' }) })\nExpected: 0\nReceived: 10\nTimeout:  10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-customers-payment-df222-stomer-Payments-empty-state-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-customers-payment-df222-stomer-Payments-empty-state-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-customers-payment-df222-stomer-Payments-empty-state-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-customers-payment-df222-stomer-Payments-empty-state-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\customers\\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-03: Prospects search with no match",
+      "file": "tests/features/customers/prospects.spec.ts",
+      "line": 54,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cus"
+      ],
+      "testCaseIds": [
+        "05-CUS-PRS-03"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: An empty grid must show its informational message (REQ-GRID-002-a)\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: /^Company/ }) }).getByRole('cell', { name: 'There are no customers matching your search.' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-customers-prospec-e5eb1-spects-search-with-no-match-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-customers-prospec-e5eb1-spects-search-with-no-match-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-customers-prospec-e5eb1-spects-search-with-no-match-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-customers-prospec-e5eb1-spects-search-with-no-match-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [
+    {
+      "title": "chromium › features\\customers\\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-09: Export Grid downloads a file",
+      "file": "tests/features/customers/grid-options-export.spec.ts",
+      "line": 60,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cus",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "03-CUS-GRD-09"
+      ],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    }
+  ],
+  "skippedTests": [],
+  "didNotRun": []
+}

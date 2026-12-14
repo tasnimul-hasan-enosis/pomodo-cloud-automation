@@ -1,22 +1,23 @@
-import type { Locator, Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import { BaseComponent } from './base.component';
 
 /**
- * A–Z letter bar (navigation with buttons All, 0-9, A…Z) used by the Super User Company Listing and the
- * Inventory "Select Categories" modal. Locators: super-user-company-listing.locators.md.
+ * A–Z letter bar (navigation with buttons All, 0-9, A…Z) used by the Super User Company Listing, the
+ * Inventory "Select Categories" modal and the Customer List / Prospects grids. Locators:
+ * super-user-company-listing.locators.md, customers.locators.md ("Letter bar").
  *
- * The Company Listing renders the bar twice (above and below the grid); `.first()` picks the one
- * above the grid — both are identical, so this is not a fragile positional choice.
+ * These pages render the bar twice (above and below the grid). Both are identical, so `top` (`.first()`) and
+ * `bottom` (`.last()`) are not fragile positional choices: they name the two copies.
  */
 export class LetterBarComponent extends BaseComponent {
-  constructor(page: Page, scope: Page | Locator = page) {
-    super(
-      page,
-      scope
-        .getByRole('navigation')
-        .filter({ has: page.getByRole('button', { name: '0-9' }) })
-        .first(),
-    );
+  /** Class of the selected letter (no aria-pressed / aria-current; customers.locators.md → "Automation-stage verification"). */
+  static readonly SELECTED_CLASS = /\bactive\b/;
+
+  constructor(page: Page, scope: Page | Locator = page, position: 'top' | 'bottom' = 'top') {
+    const bars = scope
+      .getByRole('navigation')
+      .filter({ has: page.getByRole('button', { name: '0-9' }) });
+    super(page, position === 'top' ? bars.first() : bars.last());
   }
 
   button(label: string): Locator {
@@ -25,5 +26,12 @@ export class LetterBarComponent extends BaseComponent {
 
   async select(label: string): Promise<void> {
     await this.button(label).click();
+  }
+
+  /** The letter is highlighted as the current filter (class `active`). */
+  async expectSelected(label: string): Promise<void> {
+    await expect(this.button(label), `letter "${label}" is highlighted`).toHaveClass(
+      LetterBarComponent.SELECTED_CLASS,
+    );
   }
 }

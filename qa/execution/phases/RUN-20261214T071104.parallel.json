@@ -1,0 +1,577 @@
+{
+  "runId": "RUN-20261214T071104",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "@cus",
+  "status": "failed",
+  "startedAt": "2026-12-14T07:11:06.934Z",
+  "finishedAt": "2026-12-14T07:13:40.325Z",
+  "durationSec": 153.4,
+  "counts": {
+    "passed": 5,
+    "failed": 1,
+    "flaky": 3,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 46
+  },
+  "failures": [
+    {
+      "title": "qa-setup › setup\\qa-setup.setup.ts › Group 07 - QA setup prerequisites › 07-SU-SET-01: SETUP-01: Orders is enabled for Cake & Wedding Cottage",
+      "file": "tests/setup/qa-setup.setup.ts",
+      "line": 30,
+      "project": "qa-setup",
+      "tags": [
+        "@regression",
+        "@su",
+        "@setup",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "07-SU-SET-01"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByRole('navigation').filter({ has: getByRole('link', { name: 'Home', exact: true, includeHidden: true }) }).getByRole('link', { name: 'Orders', exact: true }).first()\nExpected: \"true\"\nReceived: \"\"\nTimeout:  10000ms\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/setup-qa-setup.setup.ts-Gr-0f59a-ed-for-Cake-Wedding-Cottage-qa-setup-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "test-results/setup-qa-setup.setup.ts-Gr-0f59a-ed-for-Cake-Wedding-Cottage-qa-setup-retry1/test-failed-2.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/setup-qa-setup.setup.ts-Gr-0f59a-ed-for-Cake-Wedding-Cottage-qa-setup-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/setup-qa-setup.setup.ts-Gr-0f59a-ed-for-Cake-Wedding-Cottage-qa-setup-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/setup-qa-setup.setup.ts-Gr-0f59a-ed-for-Cake-Wedding-Cottage-qa-setup-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [
+    {
+      "title": "setup › auth\\auth.setup.ts › authenticate as tech_user",
+      "file": "tests/auth/auth.setup.ts",
+      "line": 76,
+      "project": "setup",
+      "tags": [],
+      "testCaseIds": [],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    },
+    {
+      "title": "setup › auth\\auth.setup.ts › authenticate as non_tech_user",
+      "file": "tests/auth/auth.setup.ts",
+      "line": 76,
+      "project": "setup",
+      "tags": [],
+      "testCaseIds": [],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    },
+    {
+      "title": "qa-setup › setup\\qa-setup.setup.ts › Group 07 - QA setup prerequisites › 07-SU-SET-02: SETUP-02: Operational modules are enabled for Evolve",
+      "file": "tests/setup/qa-setup.setup.ts",
+      "line": 71,
+      "project": "qa-setup",
+      "tags": [
+        "@regression",
+        "@su",
+        "@setup",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "07-SU-SET-02"
+      ],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    }
+  ],
+  "skippedTests": [],
+  "didNotRun": [
+    {
+      "title": "chromium › features\\customers\\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-01: Add opens the new-customer form",
+      "file": "tests/features/customers/add-customer.spec.ts",
+      "line": 12,
+      "project": "chromium",
+      "testCaseIds": [
+        "04-CUS-ADD-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\configuration-grids.spec.ts › Group 06 - Customer configuration grids › 06-CUS-CFG-01: Additional Contact Custom Roles empty state",
+      "file": "tests/features/customers/configuration-grids.spec.ts",
+      "line": 15,
+      "project": "chromium",
+      "testCaseIds": [
+        "06-CUS-CFG-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\configuration-grids.spec.ts › Group 06 - Customer configuration grids › 06-CUS-CFG-02: Custom Fields for Customer empty state",
+      "file": "tests/features/customers/configuration-grids.spec.ts",
+      "line": 27,
+      "project": "chromium",
+      "testCaseIds": [
+        "06-CUS-CFG-02"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-01: Filter panel at CWC",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 32,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-03: Search by Account #",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 63,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-03"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-04: Search by name fragment",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 95,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-04"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-05: Search by Phone Number and Email",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 121,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-05"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-06: Filter by Status and Price Level",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 146,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-06"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-07: Combine two filters",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 176,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-07"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-09: Reset clears the filters",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 205,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-09"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-10: Search with no match",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 237,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-10"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-11: Special characters in the name filter",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 254,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-11"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-12: Partial, case and whitespace handling of the name search",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 279,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-12"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-13: Phone Number and invalid Email input",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 302,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-13"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-14: Customer Since boundary and invalid dates",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 331,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-14"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-15: Filters are keyboard-operable and labelled",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 360,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-15"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-16: Double-click Search and refresh after a search",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 392,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-16"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-17: Letter bar filters by first letter",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 415,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-17"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-18: Name Search Options switch the matched name fields",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 444,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-18"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Master Retailer (Distribu-HQ) › 02-CUS-FLT-02: Filter panel at Distribu-HQ",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 484,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-02"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Master Retailer (Distribu-HQ) › 02-CUS-FLT-08: Filter by Created At Location at Distribu-HQ",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 515,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-08"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Master Retailer (Distribu-HQ) › 02-CUS-FLT-20: Filter by State at Distribu-HQ",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 539,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-20"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Sub Retailer 1 (Evolve) › 02-CUS-FLT-19: Filter panel at Evolve",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 577,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-CUS-FLT-19"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-01: Grid Options panel offers the column toggles",
+      "file": "tests/features/customers/grid-options-export.spec.ts",
+      "line": 30,
+      "project": "chromium",
+      "testCaseIds": [
+        "03-CUS-GRD-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-04: Show Loyalty Points is offered at CWC",
+      "file": "tests/features/customers/grid-options-export.spec.ts",
+      "line": 47,
+      "project": "chromium",
+      "testCaseIds": [
+        "03-CUS-GRD-04"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-09: Export Grid downloads a file",
+      "file": "tests/features/customers/grid-options-export.spec.ts",
+      "line": 60,
+      "project": "chromium",
+      "testCaseIds": [
+        "03-CUS-GRD-09"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-10: Export Grid with an empty result",
+      "file": "tests/features/customers/grid-options-export.spec.ts",
+      "line": 82,
+      "project": "chromium",
+      "testCaseIds": [
+        "03-CUS-GRD-10"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-11: Double-click Export Grid",
+      "file": "tests/features/customers/grid-options-export.spec.ts",
+      "line": 101,
+      "project": "chromium",
+      "testCaseIds": [
+        "03-CUS-GRD-11"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\grid-options-export.spec.ts › Group 03 - Grid options and export › Master Retailer (Distribu-HQ) › 03-CUS-GRD-05: Show Location is offered at Distribu-HQ",
+      "file": "tests/features/customers/grid-options-export.spec.ts",
+      "line": 121,
+      "project": "chromium",
+      "testCaseIds": [
+        "03-CUS-GRD-05"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-01: Customers landing page as Tech User",
+      "file": "tests/features/customers/landing-list.spec.ts",
+      "line": 25,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-CUS-LST-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-04: Customer List opens",
+      "file": "tests/features/customers/landing-list.spec.ts",
+      "line": 40,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-CUS-LST-04"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-05: Customer List action buttons",
+      "file": "tests/features/customers/landing-list.spec.ts",
+      "line": 52,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-CUS-LST-05"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-06: Age Verification is not offered at CWC",
+      "file": "tests/features/customers/landing-list.spec.ts",
+      "line": 75,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-CUS-LST-06"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-11: Customer List columns sort and toggle",
+      "file": "tests/features/customers/landing-list.spec.ts",
+      "line": 93,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-CUS-LST-11"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-14: Account # opens the customer record in a new tab",
+      "file": "tests/features/customers/landing-list.spec.ts",
+      "line": 121,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-CUS-LST-14"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\landing-list.spec.ts › Group 01 - Customers landing and list page › Non-Tech User (Cake & Wedding Cottage) › 01-CUS-LST-02: Customers landing page as Non-Tech User",
+      "file": "tests/features/customers/landing-list.spec.ts",
+      "line": 151,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-CUS-LST-02"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\landing-list.spec.ts › Group 01 - Customers landing and list page › Master Retailer (Distribu-HQ) › 01-CUS-LST-03: Customers landing page as Master Retailer",
+      "file": "tests/features/customers/landing-list.spec.ts",
+      "line": 168,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-CUS-LST-03"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\landing-list.spec.ts › Group 01 - Customers landing and list page › Master Retailer (Distribu-HQ) › 01-CUS-LST-07: Out-of-scope sub-modules are not listed at Distribu-HQ",
+      "file": "tests/features/customers/landing-list.spec.ts",
+      "line": 181,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-CUS-LST-07"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\landing-list.spec.ts › Group 01 - Customers landing and list page › Sub Retailer 1 (Evolve) › 01-CUS-LST-09: Direct URL to Customers as Sub Retailer 1",
+      "file": "tests/features/customers/landing-list.spec.ts",
+      "line": 198,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-CUS-LST-09"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\landing-list.spec.ts › Group 01 - Customers landing and list page › Sub Retailer 1 (Evolve) › 01-CUS-LST-13: Customers is available for Sub Retailer 1 after SETUP-02",
+      "file": "tests/features/customers/landing-list.spec.ts",
+      "line": 211,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-CUS-LST-13"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\landing-list.spec.ts › Group 01 - Customers landing and list page › Unauthenticated visitor › 01-CUS-LST-10: Unauthenticated direct URL redirects to sign-in",
+      "file": "tests/features/customers/landing-list.spec.ts",
+      "line": 240,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-CUS-LST-10"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\payments-ar-summary.spec.ts › Group 07 - Customer Payments grid › 07-CUS-PAY-01: Customer Payments empty state",
+      "file": "tests/features/customers/payments-ar-summary.spec.ts",
+      "line": 15,
+      "project": "chromium",
+      "testCaseIds": [
+        "07-CUS-PAY-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\payments-ar-summary.spec.ts › Group 08 - Accounts Receivable Summary grid › 08-CUS-ARS-01: Accounts Receivable Summary columns sort",
+      "file": "tests/features/customers/payments-ar-summary.spec.ts",
+      "line": 40,
+      "project": "chromium",
+      "testCaseIds": [
+        "08-CUS-ARS-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-01: Prospect List opens",
+      "file": "tests/features/customers/prospects.spec.ts",
+      "line": 13,
+      "project": "chromium",
+      "testCaseIds": [
+        "05-CUS-PRS-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-02: Prospects columns sort and toggle",
+      "file": "tests/features/customers/prospects.spec.ts",
+      "line": 38,
+      "project": "chromium",
+      "testCaseIds": [
+        "05-CUS-PRS-02"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\customers\\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-03: Prospects search with no match",
+      "file": "tests/features/customers/prospects.spec.ts",
+      "line": 54,
+      "project": "chromium",
+      "testCaseIds": [
+        "05-CUS-PRS-03"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    }
+  ]
+}

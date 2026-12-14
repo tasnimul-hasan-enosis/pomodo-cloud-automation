@@ -761,3 +761,420 @@ New / reworked specs (QA decisions A–D):
 - `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as master_retailer
 - `tests/features/inventory/price-check.spec.ts:14` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-02: Full Product Search filters and Reset in Price Check
 - `tests/features/inventory/products.spec.ts:24` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-01: Products page shows all filters and buttons
+
+## RUN-20261214T071104 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-14T07:11:06.934Z |
+| Duration | 153.4s |
+| Suite / grep | `@cus` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 5 / 1 / 3 / 0 / 46 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 5 / 1 / 3 / 0 / 46 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/setup/qa-setup.setup.ts:30` — qa-setup › setup\qa-setup.setup.ts › Group 07 - QA setup prerequisites › 07-SU-SET-01: SETUP-01: Orders is enabled for Cake & Wedding Cottage (qa-setup) [07-SU-SET-01]
+
+**Flaky** (passed on retry):
+
+- `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as tech_user
+- `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as non_tech_user
+- `tests/setup/qa-setup.setup.ts:71` — qa-setup › setup\qa-setup.setup.ts › Group 07 - QA setup prerequisites › 07-SU-SET-02: SETUP-02: Operational modules are enabled for Evolve
+
+**Did not run** (blocked):
+
+- `tests/features/customers/add-customer.spec.ts:12` — chromium › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-01: Add opens the new-customer form (chromium)
+- `tests/features/customers/configuration-grids.spec.ts:15` — chromium › features\customers\configuration-grids.spec.ts › Group 06 - Customer configuration grids › 06-CUS-CFG-01: Additional Contact Custom Roles empty state (chromium)
+- `tests/features/customers/configuration-grids.spec.ts:27` — chromium › features\customers\configuration-grids.spec.ts › Group 06 - Customer configuration grids › 06-CUS-CFG-02: Custom Fields for Customer empty state (chromium)
+- `tests/features/customers/filters.spec.ts:32` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-01: Filter panel at CWC (chromium)
+- `tests/features/customers/filters.spec.ts:63` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-03: Search by Account # (chromium)
+- `tests/features/customers/filters.spec.ts:95` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-04: Search by name fragment (chromium)
+- `tests/features/customers/filters.spec.ts:121` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-05: Search by Phone Number and Email (chromium)
+- `tests/features/customers/filters.spec.ts:146` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-06: Filter by Status and Price Level (chromium)
+- `tests/features/customers/filters.spec.ts:176` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-07: Combine two filters (chromium)
+- `tests/features/customers/filters.spec.ts:205` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-09: Reset clears the filters (chromium)
+- `tests/features/customers/filters.spec.ts:237` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-10: Search with no match (chromium)
+- `tests/features/customers/filters.spec.ts:254` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-11: Special characters in the name filter (chromium)
+- `tests/features/customers/filters.spec.ts:279` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-12: Partial, case and whitespace handling of the name search (chromium)
+- `tests/features/customers/filters.spec.ts:302` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-13: Phone Number and invalid Email input (chromium)
+- `tests/features/customers/filters.spec.ts:331` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-14: Customer Since boundary and invalid dates (chromium)
+- `tests/features/customers/filters.spec.ts:360` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-15: Filters are keyboard-operable and labelled (chromium)
+- `tests/features/customers/filters.spec.ts:392` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-16: Double-click Search and refresh after a search (chromium)
+- `tests/features/customers/filters.spec.ts:415` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-17: Letter bar filters by first letter (chromium)
+- `tests/features/customers/filters.spec.ts:444` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-18: Name Search Options switch the matched name fields (chromium)
+- `tests/features/customers/filters.spec.ts:484` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Master Retailer (Distribu-HQ) › 02-CUS-FLT-02: Filter panel at Distribu-HQ (chromium)
+- `tests/features/customers/filters.spec.ts:515` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Master Retailer (Distribu-HQ) › 02-CUS-FLT-08: Filter by Created At Location at Distribu-HQ (chromium)
+- `tests/features/customers/filters.spec.ts:539` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Master Retailer (Distribu-HQ) › 02-CUS-FLT-20: Filter by State at Distribu-HQ (chromium)
+- `tests/features/customers/filters.spec.ts:577` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Sub Retailer 1 (Evolve) › 02-CUS-FLT-19: Filter panel at Evolve (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:30` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-01: Grid Options panel offers the column toggles (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:47` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-04: Show Loyalty Points is offered at CWC (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:60` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-09: Export Grid downloads a file (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:82` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-10: Export Grid with an empty result (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:101` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-11: Double-click Export Grid (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:121` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Master Retailer (Distribu-HQ) › 03-CUS-GRD-05: Show Location is offered at Distribu-HQ (chromium)
+- `tests/features/customers/landing-list.spec.ts:25` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-01: Customers landing page as Tech User (chromium)
+- `tests/features/customers/landing-list.spec.ts:40` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-04: Customer List opens (chromium)
+- `tests/features/customers/landing-list.spec.ts:52` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-05: Customer List action buttons (chromium)
+- `tests/features/customers/landing-list.spec.ts:75` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-06: Age Verification is not offered at CWC (chromium)
+- `tests/features/customers/landing-list.spec.ts:93` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-11: Customer List columns sort and toggle (chromium)
+- `tests/features/customers/landing-list.spec.ts:121` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-14: Account # opens the customer record in a new tab (chromium)
+- `tests/features/customers/landing-list.spec.ts:151` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Non-Tech User (Cake & Wedding Cottage) › 01-CUS-LST-02: Customers landing page as Non-Tech User (chromium)
+- `tests/features/customers/landing-list.spec.ts:168` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Master Retailer (Distribu-HQ) › 01-CUS-LST-03: Customers landing page as Master Retailer (chromium)
+- `tests/features/customers/landing-list.spec.ts:181` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Master Retailer (Distribu-HQ) › 01-CUS-LST-07: Out-of-scope sub-modules are not listed at Distribu-HQ (chromium)
+- `tests/features/customers/landing-list.spec.ts:198` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Sub Retailer 1 (Evolve) › 01-CUS-LST-09: Direct URL to Customers as Sub Retailer 1 (chromium)
+- `tests/features/customers/landing-list.spec.ts:211` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Sub Retailer 1 (Evolve) › 01-CUS-LST-13: Customers is available for Sub Retailer 1 after SETUP-02 (chromium)
+- `tests/features/customers/landing-list.spec.ts:240` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Unauthenticated visitor › 01-CUS-LST-10: Unauthenticated direct URL redirects to sign-in (chromium)
+- `tests/features/customers/payments-ar-summary.spec.ts:15` — chromium › features\customers\payments-ar-summary.spec.ts › Group 07 - Customer Payments grid › 07-CUS-PAY-01: Customer Payments empty state (chromium)
+- `tests/features/customers/payments-ar-summary.spec.ts:40` — chromium › features\customers\payments-ar-summary.spec.ts › Group 08 - Accounts Receivable Summary grid › 08-CUS-ARS-01: Accounts Receivable Summary columns sort (chromium)
+- `tests/features/customers/prospects.spec.ts:13` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-01: Prospect List opens (chromium)
+- `tests/features/customers/prospects.spec.ts:38` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-02: Prospects columns sort and toggle (chromium)
+- `tests/features/customers/prospects.spec.ts:54` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-03: Prospects search with no match (chromium)
+
+## RUN-20261214T071356 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-14T07:13:58.089Z |
+| Duration | 83.9s |
+| Suite / grep | `@cus` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 2 / 1 / 0 / 0 / 46 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 2 / 1 / 0 / 0 / 46 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/setup/qa-setup.setup.ts:30` — qa-setup › setup\qa-setup.setup.ts › Group 07 - QA setup prerequisites › 07-SU-SET-01: SETUP-01: Orders is enabled for Cake & Wedding Cottage (qa-setup) [07-SU-SET-01]
+
+**Did not run** (blocked):
+
+- `tests/features/customers/add-customer.spec.ts:12` — chromium › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-01: Add opens the new-customer form (chromium)
+- `tests/features/customers/configuration-grids.spec.ts:15` — chromium › features\customers\configuration-grids.spec.ts › Group 06 - Customer configuration grids › 06-CUS-CFG-01: Additional Contact Custom Roles empty state (chromium)
+- `tests/features/customers/configuration-grids.spec.ts:27` — chromium › features\customers\configuration-grids.spec.ts › Group 06 - Customer configuration grids › 06-CUS-CFG-02: Custom Fields for Customer empty state (chromium)
+- `tests/features/customers/filters.spec.ts:32` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-01: Filter panel at CWC (chromium)
+- `tests/features/customers/filters.spec.ts:63` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-03: Search by Account # (chromium)
+- `tests/features/customers/filters.spec.ts:95` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-04: Search by name fragment (chromium)
+- `tests/features/customers/filters.spec.ts:121` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-05: Search by Phone Number and Email (chromium)
+- `tests/features/customers/filters.spec.ts:146` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-06: Filter by Status and Price Level (chromium)
+- `tests/features/customers/filters.spec.ts:176` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-07: Combine two filters (chromium)
+- `tests/features/customers/filters.spec.ts:205` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-09: Reset clears the filters (chromium)
+- `tests/features/customers/filters.spec.ts:237` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-10: Search with no match (chromium)
+- `tests/features/customers/filters.spec.ts:254` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-11: Special characters in the name filter (chromium)
+- `tests/features/customers/filters.spec.ts:279` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-12: Partial, case and whitespace handling of the name search (chromium)
+- `tests/features/customers/filters.spec.ts:302` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-13: Phone Number and invalid Email input (chromium)
+- `tests/features/customers/filters.spec.ts:331` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-14: Customer Since boundary and invalid dates (chromium)
+- `tests/features/customers/filters.spec.ts:360` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-15: Filters are keyboard-operable and labelled (chromium)
+- `tests/features/customers/filters.spec.ts:392` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-16: Double-click Search and refresh after a search (chromium)
+- `tests/features/customers/filters.spec.ts:415` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-17: Letter bar filters by first letter (chromium)
+- `tests/features/customers/filters.spec.ts:444` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-18: Name Search Options switch the matched name fields (chromium)
+- `tests/features/customers/filters.spec.ts:484` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Master Retailer (Distribu-HQ) › 02-CUS-FLT-02: Filter panel at Distribu-HQ (chromium)
+- `tests/features/customers/filters.spec.ts:515` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Master Retailer (Distribu-HQ) › 02-CUS-FLT-08: Filter by Created At Location at Distribu-HQ (chromium)
+- `tests/features/customers/filters.spec.ts:539` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Master Retailer (Distribu-HQ) › 02-CUS-FLT-20: Filter by State at Distribu-HQ (chromium)
+- `tests/features/customers/filters.spec.ts:577` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Sub Retailer 1 (Evolve) › 02-CUS-FLT-19: Filter panel at Evolve (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:30` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-01: Grid Options panel offers the column toggles (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:47` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-04: Show Loyalty Points is offered at CWC (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:60` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-09: Export Grid downloads a file (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:82` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-10: Export Grid with an empty result (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:101` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-11: Double-click Export Grid (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:121` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Master Retailer (Distribu-HQ) › 03-CUS-GRD-05: Show Location is offered at Distribu-HQ (chromium)
+- `tests/features/customers/landing-list.spec.ts:25` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-01: Customers landing page as Tech User (chromium)
+- `tests/features/customers/landing-list.spec.ts:40` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-04: Customer List opens (chromium)
+- `tests/features/customers/landing-list.spec.ts:52` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-05: Customer List action buttons (chromium)
+- `tests/features/customers/landing-list.spec.ts:75` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-06: Age Verification is not offered at CWC (chromium)
+- `tests/features/customers/landing-list.spec.ts:93` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-11: Customer List columns sort and toggle (chromium)
+- `tests/features/customers/landing-list.spec.ts:121` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-14: Account # opens the customer record in a new tab (chromium)
+- `tests/features/customers/landing-list.spec.ts:151` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Non-Tech User (Cake & Wedding Cottage) › 01-CUS-LST-02: Customers landing page as Non-Tech User (chromium)
+- `tests/features/customers/landing-list.spec.ts:168` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Master Retailer (Distribu-HQ) › 01-CUS-LST-03: Customers landing page as Master Retailer (chromium)
+- `tests/features/customers/landing-list.spec.ts:181` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Master Retailer (Distribu-HQ) › 01-CUS-LST-07: Out-of-scope sub-modules are not listed at Distribu-HQ (chromium)
+- `tests/features/customers/landing-list.spec.ts:198` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Sub Retailer 1 (Evolve) › 01-CUS-LST-09: Direct URL to Customers as Sub Retailer 1 (chromium)
+- `tests/features/customers/landing-list.spec.ts:211` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Sub Retailer 1 (Evolve) › 01-CUS-LST-13: Customers is available for Sub Retailer 1 after SETUP-02 (chromium)
+- `tests/features/customers/landing-list.spec.ts:240` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Unauthenticated visitor › 01-CUS-LST-10: Unauthenticated direct URL redirects to sign-in (chromium)
+- `tests/features/customers/payments-ar-summary.spec.ts:15` — chromium › features\customers\payments-ar-summary.spec.ts › Group 07 - Customer Payments grid › 07-CUS-PAY-01: Customer Payments empty state (chromium)
+- `tests/features/customers/payments-ar-summary.spec.ts:40` — chromium › features\customers\payments-ar-summary.spec.ts › Group 08 - Accounts Receivable Summary grid › 08-CUS-ARS-01: Accounts Receivable Summary columns sort (chromium)
+- `tests/features/customers/prospects.spec.ts:13` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-01: Prospect List opens (chromium)
+- `tests/features/customers/prospects.spec.ts:38` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-02: Prospects columns sort and toggle (chromium)
+- `tests/features/customers/prospects.spec.ts:54` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-03: Prospects search with no match (chromium)
+
+### Triage — RUN-20261214T071356 (2026-12-14)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/setup/qa-setup.setup.ts:30` | 07-SU-SET-01 | TEST_DATA | Fails 3/3 in `verify-run` (no retries): `openDropdown('Orders')`, step 4, resolves to `<a href="/Orders/Index">Orders</a>` (plain link, not the `#` dropdown toggle) and `aria-expanded` never appears. MCP 07:17 UTC, Super User → Cake & Wedding Cottage (191) → Modules: Core Modules → Orders **ON** (SETUP-01 intact), but **Cloud Credit Cards → Virtual Terminal is off**. The 2026-12-09 baseline in `super-user-company-detail.locators.md` had it ON. MCP `tech_user` navbar: Home, Reports, Customers, Inventory, **Orders → /Orders/Index (plain link)**, **Bumpbar** (new), Configuration, Support. No Virtual Terminal anywhere. Screenshot `qa/exploration/screenshots/2026-12-14-cwc-tech-navbar-orders-plain-link.png`. No spec or page object toggles Cloud Credit Cards (grep), so the CWC module configuration was changed outside the suite after the last green run (2026-12-11). The app behaves consistently with that configuration. | No code change: this is neither a locator nor a wait issue, and the step-4 assertion (Orders dropdown with Orders + Virtual Terminal) stays as written. The shared QA company configuration was **not** changed: re-enabling Cloud Credit Cards → Virtual Terminal is a persistent change outside the approved SETUP-01 scope (REQ-SU-026 covers only Core Modules → Orders) and needs a QA/team decision. | ⛔ blocked: 0/3. All 46 `@cus` tests stay blocked through the `qa-setup` dependency |
+
+**Self-heal changes:** none.
+**Follow-ups:**
+- QA/team decision needed. Either (a) restore **Cloud Credit Cards → Virtual Terminal** for Cake & Wedding Cottage (the documented 2026-12-09 baseline) and confirm who enabled **Bumpbar**, or (b) treat the change as intentional. If (b), 07-SU-SET-01 step 4 is REQUIREMENT_DRIFT for `/sync-test-cases`, and a precondition "Cloud Credit Cards → Virtual Terminal selected" (or adding it to SETUP-01, REQ-SU-026) is a test-case change.
+- After the data is restored: `node scripts/verify-run.mjs tests/setup/qa-setup.setup.ts:30`, then `npm run test:feature -- @cus`, then triage that run.
+- The same failure in RUN-20261214T071104 has the same cause (covered by this entry).
+
+### Draft verification — BUG-DRAFT-010 (2026-12-14)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| not automated | — (CUS-D1, REQ-CUS-002 / REQ-CUS-013) | PRODUCT_DEFECT | Steps walked verbatim as tech_user via Playwright MCP 07:19 UTC ("Showing 1 - 10 of 691"). The grid's request was read from the network log and re-sent for grid pages 1-5 with a counts-only check: CreatedByUser/UpdatedByUser PasswordHash 10/10 rows per page (69 chars), SecurityStamp 10/10 (36 chars), PointOfSalePassword 1/50 rows (4 chars). No value or raw body viewed or saved. | Draft updated in place: walk-through line, confidence 88%, steps 5-6 reworded for clarity. Not moved to `qa/bugs/verified/` (approval belongs to `/finalize-bug-report`). | ⏳ awaiting QA approval |
+
+## RUN-20261214T072956 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-14T07:29:58.387Z |
+| Duration | 248.2s |
+| Suite / grep | `@cus` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 40 / 8 / 1 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 40 / 8 / 1 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/customers/add-customer.spec.ts:12` — chromium › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-01: Add opens the new-customer form (chromium) [04-CUS-ADD-01]
+- [x] `tests/features/customers/filters.spec.ts:176` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-07: Combine two filters (chromium) [02-CUS-FLT-07]
+- [x] `tests/features/customers/filters.spec.ts:237` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-10: Search with no match (chromium) [02-CUS-FLT-10]
+- [x] `tests/features/customers/filters.spec.ts:331` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-14: Customer Since boundary and invalid dates (chromium) [02-CUS-FLT-14]
+- [x] `tests/features/customers/grid-options-export.spec.ts:82` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-10: Export Grid with an empty result (chromium) [03-CUS-GRD-10]
+- [x] `tests/features/customers/prospects.spec.ts:13` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-01: Prospect List opens (chromium) [05-CUS-PRS-01]
+- [x] `tests/features/customers/payments-ar-summary.spec.ts:15` — chromium › features\customers\payments-ar-summary.spec.ts › Group 07 - Customer Payments grid › 07-CUS-PAY-01: Customer Payments empty state (chromium) [07-CUS-PAY-01]
+- [x] `tests/features/customers/prospects.spec.ts:54` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-03: Prospects search with no match (chromium) [05-CUS-PRS-03]
+
+**Flaky** (passed on retry):
+
+- `tests/features/customers/grid-options-export.spec.ts:60` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-09: Export Grid downloads a file
+
+### Triage — RUN-20261214T072956 (2026-12-14)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/customers/add-customer.spec.ts:12` | 04-CUS-ADD-01 | SELECTOR_BROKEN | Strict-mode violation: `getByText('Cancel', { exact: true })` → 7 elements (the form's Cancel in `#details` plus six hidden modals: additional contact, add note, print address label, add contact detail, modify loyalty points, email report). verify-run 0/3. MCP 07:41 UTC (tech_user, Add/Edit Customer): 1 tabpanel; `getByRole('tabpanel').getByText('Cancel', { exact: true })` → 1 visible `<a … click: goBackToList>Cancel</a>`. Behaviour unchanged (Cancel → Customer List) | `src/pages/customer-edit.page.ts`: `cancelAction` scoped to `getByRole('tabpanel')`; `customers.locators.md` row updated. The first full-folder confirmation run then hit a second cause, FLAKY_TIMING: the global `.panel-collapse.ajax-loader` overlay intercepted the Cancel click for 10 s under parallel load. MCP 07:55 UTC: the overlay shows while the form loads, then gets class `hidden`. `CustomerEditPage.expectLoaded()` now calls the existing `BasePage.waitForIdle()` | ✅ 3/3 (with 01-CUS-LST-14 3/3, which uses the same page) and ✅ in the second full-folder run |
+| `tests/features/customers/filters.spec.ts:176` | 02-CUS-FLT-07 | REQUIREMENT_DRIFT | `combined (19) <= priceLevelOnly (14)` fails 3/3. The "Price Level alone" total is taken with **Status** at its default **Active**, which is a filter too. MCP 07:40 UTC: Active + Base Price 14, Inactive + Base Price 5, Both + Base Price 19 (14 + 5 = 19, consistent); Both + All 696. The app filters correctly; the TC's "either single-filter total" baseline does not hold once inactive Base Price customers exist | No code change (changing the compared baseline is an assertion change). Proposal written: `qa/test-cases/customers.test-cases.proposed.md` (02-CUS-FLT-07: ≤ Status = Both total and = Active + Inactive Base Price totals) | ⏳ `/sync-test-cases` |
+| `tests/features/customers/filters.spec.ts:237` | 02-CUS-FLT-10 | PRODUCT_DEFECT | Step 2 fails 3/3: cell "There are no customers matching your search." not found. MCP 07:36 UTC (tech_user): first search after page open for `QA-NOMATCH-99999` → `CustomersData` `Success:true`, 0 items, grid keeps "Click search or select a letter to find the matching customers." (2/2 fresh loads, 5 s wait); after a search with rows the same query shows the no-match text. Exploration recorded the no-match text. Same pattern as BUG-007 (Inventory) | Drafted `BUG-DRAFT-011` (references BUG-007); screenshots `-1.png`, `-2.png` | ⏳ awaiting verification |
+| `tests/features/customers/filters.spec.ts:331` | 02-CUS-FLT-14 | REQUIREMENT_DRIFT | Step 2 fails 3/3: Customer Since `toHaveValue('')` received the date picked in step 1 ("03/10/2025"). MCP 07:39 UTC: empty field + `99/99/9999` + Tab → empty; picked 12/10/2026 then `99/99/9999` + Tab → 12/10/2026 (typed text discarded, the last valid date restored); clearing → empty. Consistent datepicker behaviour; the TC runs step 2 straight after step 1 | No code change. Proposal: step 2 expects D to stay; new step 3 starts from **Reset** (`customers.test-cases.proposed.md`) | ⏳ `/sync-test-cases` |
+| `tests/features/customers/grid-options-export.spec.ts:82` | 03-CUS-GRD-10 | FLAKY_TIMING | CSV had 0 records (not even a header) in the run and 1/3 in verify-run. Trace: `ExportCustomerData` sent at 07:37:11.7 with every `Show…=` empty, while `GetCustomFieldsForCustomerGrid` / `GetCustomFieldsForCustomerSearch` finished only at ≈07:37:15. The page applies the saved Grid Options only after those plus `GetCustomerListGridShowHideOptions` all finish (`$.when`); `goto()` waited for the options request only. MCP: export after the page had settled → header-only CSV `Customers-12_14_2026.csv` (correct) | `src/pages/customer-list.page.ts`: `expectLoaded()` → new `waitForGridOptionsApplied()` (polls until a Grid Options toggle is `toggle-active`; MCP sampling: 0/10 until applied, then 8/10). Locator map row "Grid Options applied" added | ✅ 3/3 |
+| `tests/features/customers/prospects.spec.ts:13` | 05-CUS-PRS-01 | FLAKY_TIMING | Headers were Created At Location, Company, First/Last Name, Phone Number, Email, Price Level = **every** column before the saved options are applied (verify-run 0/3). Trace: `GetCustomerListGridShowHideOptions`, `GetCustomFieldsForCustomerGrid`, `GetCustomFieldsForCustomerSearch` still pending when the headers were read. MCP 07:42 UTC (sub_retailer_1, after the page settled): Company, First Name, Last Name, Email (saved options unchanged). The page is opened from the sidebar, so `goto()`'s wait never ran | Same fix: `expectLoaded()` waits for the options to be applied | ✅ 3/3 |
+| `tests/features/customers/payments-ar-summary.spec.ts:15` | 07-CUS-PAY-01 | TEST_DATA | Step 2 fails 3/3: 10 data rows after **Search** (expected none). MCP 07:42 UTC (sub_retailer_1, Evolve): on open "There are no payments in the system yet."; **Search** → `GetAllCustomerPayments` TotalCount 231 (Evolve 212, Distribu-Houston 19; dated 2022–2023), "Showing 1 - 10 of 231". The precondition "no customer payment exists" is false (historic data, not created by the suite). The on-open text is the CUS-D4 pattern | No code change (payments cannot be removed in a read-only slice, and the expected result has to change). TC revision proposed in `customers.test-cases.proposed.md` (needs QA decision); on-open text added to `BUG-DRAFT-013` | ⛔ blocked: `/sync-test-cases` |
+| `tests/features/customers/prospects.spec.ts:54` | 05-CUS-PRS-03 | PRODUCT_DEFECT | Step 2 fails 3/3, same as 02-CUS-FLT-10. MCP 07:42 UTC (sub_retailer_1, Evolve Prospects): first no-match search → 0 items, grid keeps "Click search or select a letter to find the matching customers." | Added to `BUG-DRAFT-011` (screenshot `-2.png`) | ⏳ awaiting verification |
+| `tests/features/customers/grid-options-export.spec.ts:60` (flaky) | 03-CUS-GRD-09 | FLAKY_TIMING | Visible columns had an extra "Price Level" (verify-run 1/3). The failing trace's options response says `ShowCustomerPriceLevel:false`, so the saved options were not changed. It is the same not-yet-applied state as 05-CUS-PRS-01. MCP: a toggle without Save (with or without a Search afterwards) is not persisted (reload → false) | Same fix as 03-CUS-GRD-10 | ✅ 3/3 |
+| not automated (exploration CUS-D2) | 02-CUS-FLT-02 / -20 (passed) | PRODUCT_DEFECT | MCP 07:44 UTC (master_retailer, Distribu-HQ): 2 × `select#price-level-filter`; both labels point at it; a11y names: "Price Level State" and none for State; clicking the "State" label focuses Price Level. 02-CUS-FLT-20 passed (it finds State by its options) | Drafted `BUG-DRAFT-012` on the caller's request | ⏳ awaiting verification |
+| not automated (exploration CUS-D4) | 08-CUS-ARS-01 (passed) | PRODUCT_DEFECT | MCP 07:43 UTC (sub_retailer_1, Evolve): Accounts Receivable Summary on open "There are no customers in the system yet." → Search "Showing 1 - 10 of 39"; Customer Payments on open "There are no payments in the system yet." → 231 payments | Drafted `BUG-DRAFT-013` (references BUG-007; not appended because BUG-007 is verified and files in `qa/bugs/verified/` are not edited by triage) | ⏳ awaiting verification |
+
+**Self-heal changes:**
+- `src/pages/customer-edit.page.ts`: `cancelAction` = `getByRole('tabpanel').getByText('Cancel', { exact: true })` (was page-wide `getByText`); `expectLoaded()` also waits for `waitForIdle()` (global AJAX loader hidden).
+- `src/pages/customer-list.page.ts`: `CustomerSearchPage.expectLoaded()` now also calls the new `waitForGridOptionsApplied()` (an `expect.poll` on the new `gridOptionsButtonsHidden` locator until one toggle is `toggle-active`). This covers Customer List and Prospects, whether opened by `goto()`, `reload()` or the sidebar.
+- `qa/exploration/customers.locators.md`: the Save / Cancel row has been healed, and a new "Grid Options applied" row has been added.
+- No assertion weakened, deleted or skipped.
+
+**Follow-ups:**
+- `/finalize-bug-report` for BUG-DRAFT-011 (no-match first search), BUG-DRAFT-012 (CUS-D2 State label) and BUG-DRAFT-013 (CUS-D4 on-open "in the system yet" text). 011 and 013 reference BUG-007; the reviewer may prefer to append them to BUG-007.
+- `/sync-test-cases` for `qa/test-cases/customers.test-cases.proposed.md`: 02-CUS-FLT-07, 02-CUS-FLT-14 and 07-CUS-PAY-01 (the last one needs a QA decision; it may also open a GRID-CUS-03 sort TC now that payments exist).
+- Observation, not drafted: if **Export Grid** is clicked within a few seconds of opening Customer List under load, the CSV has no header, because the page sends empty column flags before its set-up requests finish. Decide whether to log it as an OBS.
+- `last-run.json` was not overwritten. The full `@cus` confirmation used `node scripts/verify-run.mjs tests/features/customers --repeat 1` (no retries) instead of `npm run test:feature`, so the run record stays intact. First run ~07:49 UTC: 43 passed / 6 failed (the 5 below plus 04-CUS-ADD-01, the loader overlay, then healed). Second run ~07:58 UTC: **44 passed / 5 failed**. The 5 failures are 02-CUS-FLT-10 and 05-CUS-PRS-03 (PRODUCT_DEFECT, BUG-DRAFT-011), 02-CUS-FLT-07 and 02-CUS-FLT-14 (REQUIREMENT_DRIFT) and 07-CUS-PAY-01 (TEST_DATA), each with the error diagnosed above. The last three need a TC decision, not code. Run `/run-tests @cus` to record a real run after the sync.
+
+## RUN-20261214T095658 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-14T09:57:01.528Z |
+| Duration | 307.4s |
+| Suite / grep | `@cus` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 0 / 12 / 0 / 0 / 61 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 0 / 6 / 0 / 0 / 48 |
+| serial | failed | 0 / 6 / 0 / 0 / 13 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as tech_user (setup)
+- [ ] `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as super_user (setup)
+- [ ] `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as master_retailer (setup)
+- [ ] `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as non_tech_user (setup)
+- [ ] `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as sub_retailer_2 (setup)
+- [ ] `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as sub_retailer_1 (setup)
+- [ ] `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as tech_user (setup)
+- [ ] `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as non_tech_user (setup)
+- [ ] `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as master_retailer (setup)
+- [ ] `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as super_user (setup)
+- [ ] `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as sub_retailer_2 (setup)
+- [ ] `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as sub_retailer_1 (setup)
+
+**Did not run** (blocked):
+
+- `tests/features/customers/add-customer.spec.ts:42` — chromium › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-01: Add opens the new-customer form (chromium)
+- `tests/features/customers/add-customer.spec.ts:113` — chromium › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-03: Submit the Add form with required fields empty (chromium)
+- `tests/features/customers/add-customer.spec.ts:377` — chromium › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-09: Field length limits of the Add form (chromium)
+- `tests/features/customers/configuration-grids.spec.ts:15` — chromium › features\customers\configuration-grids.spec.ts › Group 06 - Customer configuration grids › 06-CUS-CFG-01: Additional Contact Custom Roles empty state (chromium)
+- `tests/features/customers/configuration-grids.spec.ts:27` — chromium › features\customers\configuration-grids.spec.ts › Group 06 - Customer configuration grids › 06-CUS-CFG-02: Custom Fields for Customer empty state (chromium)
+- `tests/features/customers/filters.spec.ts:49` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-01: Filter panel at CWC (chromium)
+- `tests/features/customers/filters.spec.ts:80` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-03: Search by Account # (chromium)
+- `tests/features/customers/filters.spec.ts:112` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-04: Search by name fragment (chromium)
+- `tests/features/customers/filters.spec.ts:184` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-06: Filter by Status and Price Level (chromium)
+- `tests/features/customers/filters.spec.ts:214` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-07: Combine two filters (chromium)
+- `tests/features/customers/filters.spec.ts:246` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-09: Reset clears the filters (chromium)
+- `tests/features/customers/filters.spec.ts:278` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-10: Search with no match (chromium)
+- `tests/features/customers/filters.spec.ts:304` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-11: Special characters in the name filter (chromium)
+- `tests/features/customers/filters.spec.ts:329` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-12: Partial, case and whitespace handling of the name search (chromium)
+- `tests/features/customers/filters.spec.ts:352` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-13: Phone Number and invalid Email input (chromium)
+- `tests/features/customers/filters.spec.ts:381` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-14: Customer Since boundary and invalid dates (chromium)
+- `tests/features/customers/filters.spec.ts:417` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-15: Filters are keyboard-operable and labelled (chromium)
+- `tests/features/customers/filters.spec.ts:449` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-16: Double-click Search and refresh after a search (chromium)
+- `tests/features/customers/filters.spec.ts:472` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-17: Letter bar filters by first letter (chromium)
+- `tests/features/customers/filters.spec.ts:501` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-18: Name Search Options switch the matched name fields (chromium)
+- `tests/features/customers/filters.spec.ts:639` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Master Retailer (Distribu-HQ) › 02-CUS-FLT-02: Filter panel at Distribu-HQ (chromium)
+- `tests/features/customers/filters.spec.ts:674` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Master Retailer (Distribu-HQ) › 02-CUS-FLT-08: Filter by Created At Location at Distribu-HQ (chromium)
+- `tests/features/customers/filters.spec.ts:698` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Master Retailer (Distribu-HQ) › 02-CUS-FLT-20: Filter by State at Distribu-HQ (chromium)
+- `tests/features/customers/filters.spec.ts:736` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Sub Retailer 1 (Evolve) › 02-CUS-FLT-19: Filter panel at Evolve (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:31` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-01: Grid Options panel offers the column toggles (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:48` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-04: Show Loyalty Points is offered at CWC (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:61` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-09: Export Grid downloads a file (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:83` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-10: Export Grid with an empty result (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:102` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-11: Double-click Export Grid (chromium)
+- `tests/features/customers/grid-options-export.spec.ts:122` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Master Retailer (Distribu-HQ) › 03-CUS-GRD-05: Show Location is offered at Distribu-HQ (chromium)
+- `tests/features/customers/landing-list.spec.ts:35` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-01: Customers landing page as Tech User (chromium)
+- `tests/features/customers/landing-list.spec.ts:50` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-04: Customer List opens (chromium)
+- `tests/features/customers/landing-list.spec.ts:62` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-05: Customer List action buttons (chromium)
+- `tests/features/customers/landing-list.spec.ts:85` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-06: Age Verification is not offered at CWC (chromium)
+- `tests/features/customers/landing-list.spec.ts:103` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-11: Customer List columns sort and toggle (chromium)
+- `tests/features/customers/landing-list.spec.ts:131` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › 01-CUS-LST-14: Account # opens the customer record in a new tab (chromium)
+- `tests/features/customers/landing-list.spec.ts:277` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Non-Tech User (Cake & Wedding Cottage) › 01-CUS-LST-02: Customers landing page as Non-Tech User (chromium)
+- `tests/features/customers/landing-list.spec.ts:294` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Master Retailer (Distribu-HQ) › 01-CUS-LST-03: Customers landing page as Master Retailer (chromium)
+- `tests/features/customers/landing-list.spec.ts:307` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Master Retailer (Distribu-HQ) › 01-CUS-LST-07: Out-of-scope sub-modules are not listed at Distribu-HQ (chromium)
+- `tests/features/customers/landing-list.spec.ts:324` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Sub Retailer 1 (Evolve) › 01-CUS-LST-09: Direct URL to Customers as Sub Retailer 1 (chromium)
+- `tests/features/customers/landing-list.spec.ts:337` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Sub Retailer 1 (Evolve) › 01-CUS-LST-13: Customers is available for Sub Retailer 1 after SETUP-02 (chromium)
+- `tests/features/customers/landing-list.spec.ts:366` — chromium › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Unauthenticated visitor › 01-CUS-LST-10: Unauthenticated direct URL redirects to sign-in (chromium)
+- `tests/features/customers/payments-ar-summary.spec.ts:21` — chromium › features\customers\payments-ar-summary.spec.ts › Group 07 - Customer Payments grid › 07-CUS-PAY-01: Customer Payments empty state (chromium)
+- `tests/features/customers/payments-ar-summary.spec.ts:58` — chromium › features\customers\payments-ar-summary.spec.ts › Group 07 - Customer Payments grid › 07-CUS-PAY-02: Customer Payments columns sort (chromium)
+- `tests/features/customers/payments-ar-summary.spec.ts:88` — chromium › features\customers\payments-ar-summary.spec.ts › Group 08 - Accounts Receivable Summary grid › 08-CUS-ARS-01: Accounts Receivable Summary columns sort (chromium)
+- `tests/features/customers/prospects.spec.ts:13` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-01: Prospect List opens (chromium)
+- `tests/features/customers/prospects.spec.ts:38` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-02: Prospects columns sort and toggle (chromium)
+- `tests/features/customers/prospects.spec.ts:54` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-03: Prospects search with no match (chromium)
+- `tests/features/customers/add-customer.spec.ts:63` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-02: Create a customer and find it (serial-state)
+- `tests/features/customers/add-customer.spec.ts:146` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-04: Edit a customer and the change persists (serial-state)
+- `tests/features/customers/add-customer.spec.ts:197` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-05: Cancel discards unsaved edits (serial-state)
+- `tests/features/customers/add-customer.spec.ts:245` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-06: Deactivate a customer through the Active toggle (serial-state)
+- `tests/features/customers/add-customer.spec.ts:288` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-07: Duplicate Account Number is rejected (serial-state)
+- `tests/features/customers/add-customer.spec.ts:324` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-08: Name rule: company or first/last name is enough (serial-state)
+- `tests/features/customers/add-customer.spec.ts:424` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-10: Invalid e-mail is rejected (serial-state)
+- `tests/features/customers/add-customer.spec.ts:469` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-11: Letters in Phone are rejected (serial-state)
+- `tests/features/customers/filters.spec.ts:138` — serial-state › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-05: Search by Phone Number and Email (serial-state)
+- `tests/features/customers/filters.spec.ts:537` — serial-state › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-21: Address filter matches Address Line 1 (case-insensitive substring) (serial-state)
+- `tests/features/customers/filters.spec.ts:587` — serial-state › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-22: Email filter is a case-insensitive substring (serial-state)
+- `tests/features/customers/landing-list.spec.ts:162` — serial-state › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › Creates one QA-AUTO customer (deactivated afterwards) › 01-CUS-LST-12: Long names in the grid do not break the layout (serial-state)
+- `tests/features/customers/landing-list.spec.ts:224` — serial-state › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › Creates one QA-AUTO customer (deactivated afterwards) › 01-CUS-LST-15: Long company name does not clip the Edit page heading (serial-state)
+
+## RUN-20261214T103401 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-14T10:34:03.321Z |
+| Duration | 2172.2s |
+| Suite / grep | `@cus` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 47 / 16 / 1 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 47 / 3 / 1 / 0 / 0 |
+| serial | failed | 0 / 13 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/customers/filters.spec.ts:278` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-10: Search with no match (chromium) [02-CUS-FLT-10]
+- [x] `tests/features/customers/payments-ar-summary.spec.ts:21` — chromium › features\customers\payments-ar-summary.spec.ts › Group 07 - Customer Payments grid › 07-CUS-PAY-01: Customer Payments empty state (chromium) [07-CUS-PAY-01]
+- [x] `tests/features/customers/prospects.spec.ts:54` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-03: Prospects search with no match (chromium) [05-CUS-PRS-03]
+- [x] `tests/features/customers/add-customer.spec.ts:63` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-02: Create a customer and find it (serial-state) [04-CUS-ADD-02]
+- [x] `tests/features/customers/add-customer.spec.ts:146` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-04: Edit a customer and the change persists (serial-state) [04-CUS-ADD-04]
+- [x] `tests/features/customers/add-customer.spec.ts:197` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-05: Cancel discards unsaved edits (serial-state) [04-CUS-ADD-05]
+- [x] `tests/features/customers/add-customer.spec.ts:245` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-06: Deactivate a customer through the Active toggle (serial-state) [04-CUS-ADD-06]
+- [x] `tests/features/customers/add-customer.spec.ts:288` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-07: Duplicate Account Number is rejected (serial-state) [04-CUS-ADD-07]
+- [x] `tests/features/customers/add-customer.spec.ts:324` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-08: Name rule: company or first/last name is enough (serial-state) [04-CUS-ADD-08]
+- [x] `tests/features/customers/add-customer.spec.ts:424` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-10: Invalid e-mail is rejected (serial-state) [04-CUS-ADD-10]
+- [x] `tests/features/customers/add-customer.spec.ts:469` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-11: Letters in Phone are rejected (serial-state) [04-CUS-ADD-11]
+- [x] `tests/features/customers/filters.spec.ts:138` — serial-state › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-05: Search by Phone Number and Email (serial-state) [02-CUS-FLT-05]
+- [x] `tests/features/customers/filters.spec.ts:537` — serial-state › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-21: Address filter matches Address Line 1 (case-insensitive substring) (serial-state) [02-CUS-FLT-21]
+- [x] `tests/features/customers/filters.spec.ts:587` — serial-state › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-22: Email filter is a case-insensitive substring (serial-state) [02-CUS-FLT-22]
+- [x] `tests/features/customers/landing-list.spec.ts:162` — serial-state › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › Creates one QA-AUTO customer (deactivated afterwards) › 01-CUS-LST-12: Long names in the grid do not break the layout (serial-state) [01-CUS-LST-12]
+- [x] `tests/features/customers/landing-list.spec.ts:224` — serial-state › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › Creates one QA-AUTO customer (deactivated afterwards) › 01-CUS-LST-15: Long company name does not clip the Edit page heading (serial-state) [01-CUS-LST-15]
+
+**Flaky** (passed on retry):
+
+- `tests/setup/qa-setup.setup.ts:71` — qa-setup › setup\qa-setup.setup.ts › Group 07 - QA setup prerequisites › 07-SU-SET-02: SETUP-02: Operational modules are enabled for Evolve
+
+### Triage — RUN-20261214T103401 (2026-12-14)
+
+**Common root cause of the 13 serial-state CRUD failures** (`SaveCustomer: … Expected: true, Received: null`): `CustomerEditPage.submit()` read the `SaveCustomer` body with `response.json()` *after* the click. **Save** (→ Customer List) and **Save & Continue** on a new customer (→ `/Customers/Edit/<id>`) navigate as soon as the response arrives, so Playwright threw "Response body is not available for a response that was navigated away from" (trace `nvka@96`, all 25 failing attempts with a trace). The `.catch(() => ({}))` turned that into `success: null`. The server had saved (the trace's SaveCustomer body: `Success: true`, `Messages: []`), so the records existed and `afterEach` deactivated them. Not a product defect.
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/customers/add-customer.spec.ts:63` | 04-CUS-ADD-02 | FLAKY_TIMING (wait/mechanics: body read after navigation) | Root cause above; error at step 1 `form.save()`; same in both attempts | `src/pages/customer-edit.page.ts` `submit()`: capture the body with `page.route` + `route.fetch()` before the page gets it, then `route.fulfill({ response })` (response unchanged); unroute in `finally`. Assertion on `success` unchanged | ✅ 3/3 (verify-run, serial-state, ~11:16-11:20 UTC) |
+| `tests/features/customers/filters.spec.ts:278` | 02-CUS-FLT-10 | PRODUCT_DEFECT (known) | verify 0/3, same assertion (no-match cell missing, before-search text kept). MCP 11:14 UTC (tech_user): first search Account # "QA-AUTO" + Active → 0 rows, grid kept "Click search or select a letter…"; same query after a search with rows → "There are no customers matching your search." | Evidence added to `BUG-DRAFT-011` (duplicate, not a new draft) | ⏳ awaiting verification |
+| `tests/features/customers/prospects.spec.ts:54` | 05-CUS-PRS-03 | PRODUCT_DEFECT (known) | verify 0/3, same assertion as 02-CUS-FLT-10 | Evidence added to `BUG-DRAFT-011` | ⏳ awaiting verification |
+| `tests/features/customers/payments-ar-summary.spec.ts:21` | 07-CUS-PAY-01 | PRODUCT_DEFECT | Step 3 fails 0/3 (10 data rows). MCP 11:20 UTC (sub_retailer_1, Evolve, isolated context): Payment # is a plain text box; `GetAllCustomerPayments` with `PaymentNumber=` → 231; `=99999999` → 0 + "There are no payments matching your search."; `=QA-NOMATCH-99999` → 231, no message. The server receives the text and silently drops the filter. Decided as a defect, not TC drift: the TC's no-match expectation (REQ-GRID-002) holds for any non-matching value | Drafted `BUG-DRAFT-017` (S4) with screenshots `-1`/`-2`, MP4 and trace (checked: no credential fields). Spec annotation now references BUG-DRAFT-017; assertion unchanged | ⏳ awaiting verification |
+| `tests/features/customers/add-customer.spec.ts:146` | 04-CUS-ADD-04 | FLAKY_TIMING (same root cause: SaveCustomer body read after navigation) | Run error `SaveCustomer: Expected: true, Received: null` at the create step, as 04-CUS-ADD-02 | Covered by the `CustomerEditPage.submit()` heal (no further change; spec line unchanged at :146) | ✅ 3/3 (verify `RUN-20261214T115606`, serial-state, 11:56-12:17 UTC) |
+| `tests/features/customers/filters.spec.ts:138` | 02-CUS-FLT-05 | FLAKY_TIMING (same root cause) | Same `SaveCustomer … null` error in the fixture customer's create step | Covered by the `submit()` heal | ✅ 3/3 (verify `RUN-20261214T115606`) |
+| `tests/features/customers/filters.spec.ts:537` | 02-CUS-FLT-21 | FLAKY_TIMING (same root cause) | Same `SaveCustomer … null` error | Covered by the `submit()` heal | ✅ 3/3 (verify `RUN-20261214T115606`) |
+| `tests/features/customers/filters.spec.ts:587` | 02-CUS-FLT-22 | FLAKY_TIMING (same root cause) | Same `SaveCustomer … null` error | Covered by the `submit()` heal | ✅ 3/3 (verify `RUN-20261214T115606`) |
+| `tests/features/customers/landing-list.spec.ts:162` | 01-CUS-LST-12 | PRODUCT_DEFECT (CUS-D9; the run's create-step error was the healed SaveCustomer mechanics) | After the heal the save passes and the test fails 3/3 at step 3 "grid table width ≤ its container": 1346 > 936. Matches the MCP walk 11:17-11:19 UTC (table 1346 px in a 1045 px container at 1440x900) | Evidence added to `BUG-DRAFT-016` (existing draft, no new one). Assertion unchanged; customers deactivated by `afterEach` | ⏳ awaiting verification |
+| `tests/features/customers/landing-list.spec.ts:224` | 01-CUS-LST-15 | PRODUCT_DEFECT (CUS-D9) | Fails 3/3 at step 2 "heading text fits its box": scrollWidth 1816 > 938. Matches MCP (h2 1816 px vs 1046 px) | Evidence added to `BUG-DRAFT-016` | ⏳ awaiting verification |
+| `tests/features/customers/add-customer.spec.ts:197` (now `:201`) | 04-CUS-ADD-05 | FLAKY_TIMING (run error = healed SaveCustomer mechanics); post-heal verification blocked by ENVIRONMENT | Run: `SaveCustomer … null`. Verify `RUN-20261214T121754` 0/3 and `RUN-20261214T125053` 0/3, every attempt at the first create: `SaveCustomer: An unexpected error occurred.` (`Success: false`). Reproduced by hand via MCP without any route interception (12:28-12:45 UTC): creates and edits return the same message after ≈30-34 s; saves that finish in <30 s succeed (12:47: 29.6/30.4 s; 13:17: 14.7/17.8 s). Same window: 07-SU-SET-02 `page.goto` 30 s timeouts. Server-side timeout, not the test | No code change (ENVIRONMENT). Heal already proven by ADD-02/ADD-04/FLT-05/21/22 3/3 and LST-12/15 getting past the save 3/3 | ⚠ re-run when the QA server is healthy |
+| `tests/features/customers/add-customer.spec.ts:245` (now `:249`) | 04-CUS-ADD-06 | FLAKY_TIMING (healed); verification blocked by ENVIRONMENT | As 04-CUS-ADD-05: 0/6 attempts got past the create (SaveCustomer server error ≈30 s) | No code change | ⚠ re-run when the QA server is healthy |
+| `tests/features/customers/add-customer.spec.ts:288` (now `:292`) | 04-CUS-ADD-07 | FLAKY_TIMING (healed); verification blocked by ENVIRONMENT | As 04-CUS-ADD-05: 0/6 past the create | No code change | ⚠ re-run when the QA server is healthy |
+| `tests/features/customers/add-customer.spec.ts:324` (now `:328`) | 04-CUS-ADD-08 | FLAKY_TIMING (healed); verification blocked by ENVIRONMENT | As 04-CUS-ADD-05: 0/6 past the save in step 2 | No code change | ⚠ re-run when the QA server is healthy |
+| `tests/features/customers/add-customer.spec.ts:424` (now `:429`) | 04-CUS-ADD-10 | PRODUCT_DEFECT (CUS-D6; run error was the healed mechanics) | Verify `RUN-20261214T125053`: 1 attempt got past the create and failed at step 2 "the invalid e-mail must not be saved" (server saved "not-an-email"); the other 5 attempts across both verifies hit the ENVIRONMENT save error. Matches the earlier MCP walk (11:15-11:17 UTC, value persisted after reload) | Evidence (`BUG-DRAFT-014-3.png`, verify result) added to `BUG-DRAFT-014`. Spec annotation now names BUG-DRAFT-014 (text only); assertion unchanged | ⏳ awaiting verification |
+| `tests/features/customers/add-customer.spec.ts:469` (now `:474`) | 04-CUS-ADD-11 | PRODUCT_DEFECT (CUS-D7) | Verify `RUN-20261214T125053`: 1 attempt failed at step 2 `Phone kept "abcxyz" and the server saved it`; other attempts ENVIRONMENT. Matches the MCP walk | Evidence (`BUG-DRAFT-015-2.png`, verify result) added to `BUG-DRAFT-015`. Annotation now names BUG-DRAFT-015 | ⏳ awaiting verification |
+| `tests/setup/qa-setup.setup.ts:71` (flaky) | 07-SU-SET-02 | ENVIRONMENT (slow QA server) | Passed on retry in the run; first-attempt error not recorded (`error: ""`, artifacts replaced by later runs). Passed as a dependency in verify `RUN-20261214T115606` (8.7 s), `RUN-20261214T121754` and `RUN-20261214T125053`; failed 0/3 in `RUN-20261214T124232` (12:42-12:44 UTC) only on `page.goto /Admin/Details/284` 30 s timeouts during the server slowdown | No code change; not a test defect | ✅ passes when the server responds (3 of 3 dependency runs) |
+
+**Self-heal changes (this triage):** `src/pages/customer-edit.page.ts` `submit()` reads the SaveCustomer body through `page.route` + `route.fetch()` and passes the response on unchanged (earlier part of this triage). `tests/features/customers/add-customer.spec.ts` and `landing-list.spec.ts`: `issue` annotation text now names BUG-DRAFT-014 / -015 / -016 instead of "bug draft pending" (no step, locator or assertion change; line numbers unchanged). `npm run typecheck` and `npm run lint` pass. No assertion weakened, no skip added.
+**Verify runs:** `RUN-20261214T111547` (6/6, earlier), `RUN-20261214T115606` (15 passed / 6 failed = LST-12/15 on CUS-D9), `RUN-20261214T121754` (ADD-05..11: 0/18, ENVIRONMENT), `RUN-20261214T124232` (07-SU-SET-02: 0/3, ENVIRONMENT), `RUN-20261214T125053` (ADD-05..11: 16 ENVIRONMENT + ADD-10/11 1 each on their defects). One earlier verify start (~11:52 UTC) was stopped by triage after a wrong reporter flag; it left `QA-AUTO-308580` active (deactivated below).
+**Data hygiene (Customer List, Tech User CWC, Account # "QA-AUTO"):** 13:18 UTC, Active 0, Inactive 82, Both 82. Triage deactivated four stragglers, all with the QA-AUTO- prefix, through Active off + Save & Continue: `QA-AUTO-308580` (stopped run), `QA-AUTO-141228` (triage's manual save probe), `QA-AUTO-305559` and `QA-AUTO-248919` (verify-run cleanups that hit the server error).
+**Follow-ups:** (1) Re-run 04-CUS-ADD-05/06/07/08/10/11 with `node scripts/verify-run.mjs … --project serial-state` once SaveCustomer responds in < 30 s again, or via `/run-tests` for @cus. ADD-05..08 are expected to pass and ADD-10/11 to fail on BUG-DRAFT-014/015. (2) Report the QA-server slowdown to DevOps: SaveCustomer ≈30 s and fails with "An unexpected error occurred." from about 12:17 UTC; page loads time out. (3) Under this slowdown a create that reports the error can still persist (QA-AUTO-305559 stayed active), so check QA-AUTO hygiene after every degraded run. (4) Drafts BUG-DRAFT-011, -014, -015, -016, -017 (plus earlier -012, -013) → `/finalize-bug-report`. (5) 07-CUS-PAY-01 stays a defect (BUG-DRAFT-017), not drift. No REQUIREMENT_DRIFT in this run.
+
+### Draft verification — RUN-20261214T132952 verify (2026-12-14)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/customers/add-customer.spec.ts:429` | 04-CUS-ADD-10 | PRODUCT_DEFECT | Verify `RUN-20261214T132952` (serial-state, 3 repeats, no retries, 13:29-13:38 UTC): 0/3 passed, all fail "the invalid e-mail must not be saved"; MCP walk 13:31 UTC (tech_user) on test record QA-AUTO-731401: Email "not-an-email" saved and kept after reload | `BUG-DRAFT-014` updated in place: steps use a new QA-AUTO-<6 digits> test record (old fixed number already used), screenshot -4, MP4 replaced by the walk, confidence 85% | ⏳ awaiting QA approval (finalize-bug-report) |
+| `tests/features/customers/add-customer.spec.ts:474` | 04-CUS-ADD-11 | PRODUCT_DEFECT | Same verify run: 0/3 passed, all fail `Phone kept "abcxyz" and the server saved it`; MCP walk 13:33 UTC on test record QA-AUTO-731501: Phone "abcxyz" kept after reload | `BUG-DRAFT-015` updated: same step fix, screenshot -3, MP4 replaced, confidence 85% | ⏳ awaiting QA approval |
+| `tests/features/customers/landing-list.spec.ts:162` / `:224` | 01-CUS-LST-12 / 01-CUS-LST-15 | PRODUCT_DEFECT | Re-run taken from verify `RUN-20261214T115606` (0/3 each); MCP walk 13:36 UTC on test record QA-AUTO-731601: table 1346 px in 1045 px container; heading 1816 px vs 1046 px, account number wraps (visible) | `BUG-DRAFT-016` updated: step fix + Account # link opens a new tab; Observed/Expected corrected (account number is visible); screenshots -3/-4, MP4 replaced, confidence 85% | ⏳ awaiting QA approval |
+| `tests/features/customers/payments-ar-summary.spec.ts:21` | 07-CUS-PAY-01 | PRODUCT_DEFECT | Re-run taken from the ~11:14 UTC verify (0/3); MCP walk 13:39 UTC (sub_retailer_1) verbatim: 231 / no-match / 231 | `BUG-DRAFT-017` updated: unblurred customer payment rows replaced by blurred screenshots (-1 overwritten, -3, -4) and a blurred walk MP4; trace removed from the report (responses contain customer records) | ⏳ awaiting QA approval |
+
+**Self-heal changes:** none (no code touched).
+**Data hygiene (Customer List, Tech User CWC, Account # "QA-AUTO"):** 13:29 UTC before: Active 0, Inactive 88, Both 88. 13:41 UTC after the verify run and walks: Active 0, Inactive 97, Both 97 (6 verify-run records + QA-AUTO-731401/731501/731601, all inactive).
+**Follow-ups:** delete `qa/bugs/attachments/BUG-DRAFT-017/BUG-DRAFT-017-trace.zip` by hand before promotion (contains customer payment records; `qa-files.mjs` has no single-attachment delete, so it was left in place and unlisted).
+
+## RUN-20261214T134908 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-14T13:49:11.375Z |
+| Duration | 1288.9s |
+| Suite / grep | `@cus` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 57 / 7 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 48 / 3 / 0 / 0 / 0 |
+| serial | failed | 9 / 4 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/customers/filters.spec.ts:278` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-10: Search with no match (chromium) [02-CUS-FLT-10]
+- [ ] `tests/features/customers/payments-ar-summary.spec.ts:21` — chromium › features\customers\payments-ar-summary.spec.ts › Group 07 - Customer Payments grid › 07-CUS-PAY-01: Customer Payments empty state (chromium) [07-CUS-PAY-01]
+- [ ] `tests/features/customers/prospects.spec.ts:54` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-03: Prospects search with no match (chromium) [05-CUS-PRS-03]
+- [ ] `tests/features/customers/add-customer.spec.ts:429` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-10: Invalid e-mail is rejected (serial-state) [04-CUS-ADD-10]
+- [ ] `tests/features/customers/add-customer.spec.ts:474` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-11: Letters in Phone are rejected (serial-state) [04-CUS-ADD-11]
+- [ ] `tests/features/customers/landing-list.spec.ts:162` — serial-state › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › Creates one QA-AUTO customer (deactivated afterwards) › 01-CUS-LST-12: Long names in the grid do not break the layout (serial-state) [01-CUS-LST-12]
+- [ ] `tests/features/customers/landing-list.spec.ts:224` — serial-state › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › Creates one QA-AUTO customer (deactivated afterwards) › 01-CUS-LST-15: Long company name does not clip the Edit page heading (serial-state) [01-CUS-LST-15]
