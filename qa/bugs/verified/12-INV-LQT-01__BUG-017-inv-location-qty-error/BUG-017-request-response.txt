@@ -1,0 +1,17 @@
+Source: Playwright trace of the automated verify run RUN-20261215T114606 (3 repeats of 12-INV-LQT-01,
+2026-12-15 ~11:46-11:48 UTC), role master_retailer, Distribu-HQ. Cookies/headers removed; filters empty.
+
+POST /Inventory/LocationQuantitiesProductsGridData
+Content-Type: application/x-www-form-urlencoded; charset=UTF-8
+(grid paging form body, no filter values)
+
+HTTP 200 application/json; charset=utf-8   (360 bytes)
+Server wait (time to first byte): 30 069.7 ms (run 1), 30 112.6 ms (run 2), 30 075.0 ms (run 3)
+
+{"Message":"An unexpected error occurred while fetching the location quantities products grid data.",
+ "Messages":["An unexpected error occurred while fetching the location quantities products grid data."],
+ "StatusMessages":[{"Item1":"An unexpected error occurred while fetching the location quantities products grid data.","Item2":2}],
+ "Success":false,"Reason":0}
+
+For comparison, successful live searches on 2026-12-15 ~11:53 UTC (Playwright MCP):
+HTTP 200, Success:true, TotalCount 1054, total time 23.8 s / 28.7 s / 29.4 s.

@@ -76,9 +76,11 @@ test.describe('Group 08 - Vendors', { tag: ['@regression', '@inv'] }, () => {
     '08-INV-VND-04: Vendors search with no match shows an informational message',
     { annotation: { type: 'tc', description: '08-INV-VND-04' } },
     async ({ vendorsPage }) => {
-      // Step 1: Name zzzz-no-such + Search → no rows, no-match message, no range label.
-      await vendorsPage.gotoAndWaitForGrid();
+      // Precondition: Search with no filters (the grid no longer loads on open, see OBS-033).
+      await vendorsPage.goto();
+      await vendorsPage.search();
       await expect(vendorsPage.grid.rows.first()).toBeVisible();
+      // Step 1: Name zzzz-no-such + Search → no rows, no-match message, no range label.
       await vendorsPage.searchByName(NO_MATCH.name);
       await vendorsPage.grid.expectEmptyMessage(VendorsPage.NO_MATCH);
     },

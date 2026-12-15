@@ -1,0 +1,461 @@
+{
+  "runId": "RUN-20261215T111546",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "@inv",
+  "status": "failed",
+  "startedAt": "2026-12-15T11:15:48.597Z",
+  "finishedAt": "2026-12-15T11:17:36.467Z",
+  "durationSec": 107.9,
+  "counts": {
+    "passed": 1,
+    "failed": 1,
+    "flaky": 1,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 37
+  },
+  "failures": [
+    {
+      "title": "qa-setup › setup\\qa-setup.setup.ts › Group 07 - QA setup prerequisites › 07-SU-SET-01: SETUP-01: Orders is enabled for Cake & Wedding Cottage",
+      "file": "tests/setup/qa-setup.setup.ts",
+      "line": 30,
+      "project": "qa-setup",
+      "tags": [
+        "@regression",
+        "@su",
+        "@setup",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "07-SU-SET-01"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('table').getByRole('row').filter({ has: getByRole('cell', { name: 'Select', exact: true }) })\nExpected: 1\nReceived: 0\nTimeout:  10000ms\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/setup-qa-setup.setup.ts-Gr-0f59a-ed-for-Cake-Wedding-Cottage-qa-setup-retry1/test-failed-2.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "test-results/setup-qa-setup.setup.ts-Gr-0f59a-ed-for-Cake-Wedding-Cottage-qa-setup-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/setup-qa-setup.setup.ts-Gr-0f59a-ed-for-Cake-Wedding-Cottage-qa-setup-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/setup-qa-setup.setup.ts-Gr-0f59a-ed-for-Cake-Wedding-Cottage-qa-setup-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/setup-qa-setup.setup.ts-Gr-0f59a-ed-for-Cake-Wedding-Cottage-qa-setup-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [
+    {
+      "title": "qa-setup › setup\\qa-setup.setup.ts › Group 07 - QA setup prerequisites › 07-SU-SET-02: SETUP-02: Operational modules are enabled for Evolve",
+      "file": "tests/setup/qa-setup.setup.ts",
+      "line": 71,
+      "project": "qa-setup",
+      "tags": [
+        "@regression",
+        "@su",
+        "@setup",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "07-SU-SET-02"
+      ],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    }
+  ],
+  "skippedTests": [],
+  "didNotRun": [
+    {
+      "title": "chromium › features\\inventory\\buy-down-vendors-manufacturers.spec.ts › Group 07 - Buy Down and Price Changes › 07-INV-BDN-04: Buy Down product grid columns sort and toggle",
+      "file": "tests/features/inventory/buy-down-vendors-manufacturers.spec.ts",
+      "line": 21,
+      "project": "chromium",
+      "testCaseIds": [
+        "07-INV-BDN-04"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\buy-down-vendors-manufacturers.spec.ts › Group 07 - Buy Down and Price Changes › 07-INV-BDN-05: Buy Down search with no match shows an informational message",
+      "file": "tests/features/inventory/buy-down-vendors-manufacturers.spec.ts",
+      "line": 40,
+      "project": "chromium",
+      "testCaseIds": [
+        "07-INV-BDN-05"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\buy-down-vendors-manufacturers.spec.ts › Group 08 - Vendors › 08-INV-VND-03: Vendors grid columns sort and toggle",
+      "file": "tests/features/inventory/buy-down-vendors-manufacturers.spec.ts",
+      "line": 59,
+      "project": "chromium",
+      "testCaseIds": [
+        "08-INV-VND-03"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\buy-down-vendors-manufacturers.spec.ts › Group 08 - Vendors › 08-INV-VND-04: Vendors search with no match shows an informational message",
+      "file": "tests/features/inventory/buy-down-vendors-manufacturers.spec.ts",
+      "line": 75,
+      "project": "chromium",
+      "testCaseIds": [
+        "08-INV-VND-04"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\buy-down-vendors-manufacturers.spec.ts › Group 09 - Manufacturers › 09-INV-MFR-02: Manufacturers grid columns sort and toggle",
+      "file": "tests/features/inventory/buy-down-vendors-manufacturers.spec.ts",
+      "line": 91,
+      "project": "chromium",
+      "testCaseIds": [
+        "09-INV-MFR-02"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\buy-down-vendors-manufacturers.spec.ts › Group 09 - Manufacturers › 09-INV-MFR-03: Manufacturers search with no match shows an informational message",
+      "file": "tests/features/inventory/buy-down-vendors-manufacturers.spec.ts",
+      "line": 106,
+      "project": "chromium",
+      "testCaseIds": [
+        "09-INV-MFR-03"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\departments.spec.ts › Group 10 - Departments and Categories › 10-INV-DPT-03: Departments grid columns sort and toggle",
+      "file": "tests/features/inventory/departments.spec.ts",
+      "line": 13,
+      "project": "chromium",
+      "testCaseIds": [
+        "10-INV-DPT-03"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\departments.spec.ts › Group 10 - Departments and Categories › 10-INV-DPT-04: Departments search with no match shows an informational message",
+      "file": "tests/features/inventory/departments.spec.ts",
+      "line": 28,
+      "project": "chromium",
+      "testCaseIds": [
+        "10-INV-DPT-04"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\departments.spec.ts › Group 10 - Departments and Categories › 10-INV-DPT-05: Sub Category grid columns sort and toggle",
+      "file": "tests/features/inventory/departments.spec.ts",
+      "line": 42,
+      "project": "chromium",
+      "testCaseIds": [
+        "10-INV-DPT-05"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\departments.spec.ts › Group 10 - Departments and Categories › 10-INV-DPT-06: Sub Category search with no match shows an informational message",
+      "file": "tests/features/inventory/departments.spec.ts",
+      "line": 61,
+      "project": "chromium",
+      "testCaseIds": [
+        "10-INV-DPT-06"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Non-Tech User (Cake & Wedding Cottage) › 11-INV-SNP-01: Snapshot page content and date search",
+      "file": "tests/features/inventory/inventory-snapshot.spec.ts",
+      "line": 24,
+      "project": "chromium",
+      "testCaseIds": [
+        "11-INV-SNP-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Tech User (Cake & Wedding Cottage) › 11-INV-SNP-05: Inventory Snapshot grid columns sort and toggle",
+      "file": "tests/features/inventory/inventory-snapshot.spec.ts",
+      "line": 111,
+      "project": "chromium",
+      "testCaseIds": [
+        "11-INV-SNP-05"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Tech User (Cake & Wedding Cottage) › 11-INV-SNP-06: Inventory Snapshot search with no match shows an informational message",
+      "file": "tests/features/inventory/inventory-snapshot.spec.ts",
+      "line": 130,
+      "project": "chromium",
+      "testCaseIds": [
+        "11-INV-SNP-06"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Master Retailer (Distribu-HQ selected) › 11-INV-SNP-07: master_retailer sees Inventory Snapshot values of its sub-retailers",
+      "file": "tests/features/inventory/inventory-snapshot.spec.ts",
+      "line": 146,
+      "project": "chromium",
+      "testCaseIds": [
+        "11-INV-SNP-07"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\landing-access.spec.ts › Group 01 - Inventory landing page and access › Non-Tech User (Cake & Wedding Cottage) › 01-INV-NAV-02: non_tech_user sees the CWC sub-modules plus Inventory Snapshot",
+      "file": "tests/features/inventory/landing-access.spec.ts",
+      "line": 24,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-INV-NAV-02"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\landing-access.spec.ts › Group 01 - Inventory landing page and access › Tech User (Cake & Wedding Cottage) › 01-INV-NAV-04: tech_user opens Inventory Snapshot from the menu and by direct URL",
+      "file": "tests/features/inventory/landing-access.spec.ts",
+      "line": 51,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-INV-NAV-04"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\landing-access.spec.ts › Group 01 - Inventory landing page and access › Tech User (Cake & Wedding Cottage) › 01-INV-NAV-07: tech_user opens a sub-module not enabled for CWC by URL",
+      "file": "tests/features/inventory/landing-access.spec.ts",
+      "line": 66,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-INV-NAV-07"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\landing-access.spec.ts › Group 01 - Inventory landing page and access › Master Retailer (Distribu-HQ selected) › 01-INV-NAV-08: master_retailer opens a sub-module not enabled for HQ by URL",
+      "file": "tests/features/inventory/landing-access.spec.ts",
+      "line": 96,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-INV-NAV-08"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\landing-access.spec.ts › Group 01 - Inventory landing page and access › Sub Retailer 1 (Evolve) › 01-INV-NAV-05: sub_retailer_1 requesting Inventory gets no server error",
+      "file": "tests/features/inventory/landing-access.spec.ts",
+      "line": 125,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-INV-NAV-05"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\landing-access.spec.ts › Group 01 - Inventory landing page and access › Anonymous › 01-INV-NAV-06: Anonymous access to Inventory redirects to login",
+      "file": "tests/features/inventory/landing-access.spec.ts",
+      "line": 148,
+      "project": "chromium",
+      "testCaseIds": [
+        "01-INV-NAV-06"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\location-quantities-physical.spec.ts › Group 12 - Location Quantities › 12-INV-LQT-01: Location Quantities is empty until Search, then shows per-location quantities",
+      "file": "tests/features/inventory/location-quantities-physical.spec.ts",
+      "line": 24,
+      "project": "chromium",
+      "testCaseIds": [
+        "12-INV-LQT-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\location-quantities-physical.spec.ts › Group 13 - Physical Inventory › 13-INV-PHY-04: Physical Inventory grid without data shows an informational message",
+      "file": "tests/features/inventory/location-quantities-physical.spec.ts",
+      "line": 63,
+      "project": "chromium",
+      "testCaseIds": [
+        "13-INV-PHY-04"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-02: Full Product Search filters and Reset in Price Check",
+      "file": "tests/features/inventory/price-check.spec.ts",
+      "line": 14,
+      "project": "chromium",
+      "testCaseIds": [
+        "04-INV-PRC-02"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-07: Price Check Search Results columns sort and toggle",
+      "file": "tests/features/inventory/price-check.spec.ts",
+      "line": 69,
+      "project": "chromium",
+      "testCaseIds": [
+        "04-INV-PRC-07"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-08: Price Check search with no match shows an informational message",
+      "file": "tests/features/inventory/price-check.spec.ts",
+      "line": 91,
+      "project": "chromium",
+      "testCaseIds": [
+        "04-INV-PRC-08"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-01: Quick Add page shows the entry controls",
+      "file": "tests/features/inventory/product-quick-add.spec.ts",
+      "line": 15,
+      "project": "chromium",
+      "testCaseIds": [
+        "03-INV-QAD-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-09: Quick Add Search Results columns sort and toggle",
+      "file": "tests/features/inventory/product-quick-add.spec.ts",
+      "line": 39,
+      "project": "chromium",
+      "testCaseIds": [
+        "03-INV-QAD-09"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-10: Quick Add lookup with an unknown Item Code shows an informational message",
+      "file": "tests/features/inventory/product-quick-add.spec.ts",
+      "line": 59,
+      "project": "chromium",
+      "testCaseIds": [
+        "03-INV-QAD-10"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-01: Products page shows all filters and buttons",
+      "file": "tests/features/inventory/products.spec.ts",
+      "line": 24,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-INV-PRD-01"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-07: Products grid shows the specified columns",
+      "file": "tests/features/inventory/products.spec.ts",
+      "line": 103,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-INV-PRD-07"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-10: Select Categories and Multi-Category choose several categories",
+      "file": "tests/features/inventory/products.spec.ts",
+      "line": 137,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-INV-PRD-10"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-13: Search with an Item Code that matches nothing",
+      "file": "tests/features/inventory/products.spec.ts",
+      "line": 173,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-INV-PRD-13"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-24: Products grid columns sort and toggle",
+      "file": "tests/features/inventory/products.spec.ts",
+      "line": 188,
+      "project": "chromium",
+      "testCaseIds": [
+        "02-INV-PRD-24"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\purchase-orders-transfers.spec.ts › Group 05 - Purchase Orders › 05-INV-PO-06: Purchase Orders grid columns sort and toggle",
+      "file": "tests/features/inventory/purchase-orders-transfers.spec.ts",
+      "line": 16,
+      "project": "chromium",
+      "testCaseIds": [
+        "05-INV-PO-06"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\purchase-orders-transfers.spec.ts › Group 05 - Purchase Orders › 05-INV-PO-07: Purchase Orders search with no match shows an informational message",
+      "file": "tests/features/inventory/purchase-orders-transfers.spec.ts",
+      "line": 43,
+      "project": "chromium",
+      "testCaseIds": [
+        "05-INV-PO-07"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\purchase-orders-transfers.spec.ts › Group 06 - Inventory Transfers › Master Retailer (Distribu-HQ selected) › 06-INV-TRF-05: Transfers grid columns sort and toggle",
+      "file": "tests/features/inventory/purchase-orders-transfers.spec.ts",
+      "line": 60,
+      "project": "chromium",
+      "testCaseIds": [
+        "06-INV-TRF-05"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    },
+    {
+      "title": "chromium › features\\inventory\\purchase-orders-transfers.spec.ts › Group 06 - Inventory Transfers › Tech User (Cake & Wedding Cottage) › 06-INV-TRF-06: Transfers grid without transfers shows an informational message",
+      "file": "tests/features/inventory/purchase-orders-transfers.spec.ts",
+      "line": 79,
+      "project": "chromium",
+      "testCaseIds": [
+        "06-INV-TRF-06"
+      ],
+      "reason": "did not run (dependency failed or run interrupted)"
+    }
+  ]
+}

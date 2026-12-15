@@ -1208,3 +1208,160 @@ New / reworked specs (QA decisions A–D):
 
 - `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as non_tech_user
 - `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as tech_user
+
+## RUN-20261215T104033 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T10:40:35.615Z |
+| Duration | 385.3s |
+| Suite / grep | `@smoke` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 57 / 2 / 5 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 54 / 2 / 5 / 0 / 0 |
+| serial | passed | 3 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/configuration/control-sections.spec.ts:58` — chromium › features\configuration\control-sections.spec.ts › Group 06 - Customer Control › Tech User (Cake & Wedding Cottage) › 06-CFG-CCT-01: Customer Control links at CWC (chromium) [06-CFG-CCT-01]
+- [ ] `tests/features/inventory/location-quantities-physical.spec.ts:24` — chromium › features\inventory\location-quantities-physical.spec.ts › Group 12 - Location Quantities › 12-INV-LQT-01: Location Quantities is empty until Search, then shows per-location quantities (chromium) [12-INV-LQT-01]
+
+**Flaky** (passed on retry):
+
+- `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as tech_user
+- `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as master_retailer
+- `tests/features/home-navigation/landing-pages.spec.ts:22` — chromium › features\home-navigation\landing-pages.spec.ts › Group 04 - Module landing pages › Tech User (stored session) › 04-HOME-LND-01: Landing pages open for Tech User
+- `tests/features/home-navigation/home-tiles.spec.ts:46` — chromium › features\home-navigation\home-tiles.spec.ts › Group 03 - Home page and tiles › 03-HOME-TIL-07: Home tiles open their target pages
+- `tests/features/home-navigation/navbar-user-menu.spec.ts:27` — chromium › features\home-navigation\navbar-user-menu.spec.ts › Group 02 - Navbar and user menu › Tech User (stored session) › 02-HOME-NAV-06: Navbar links open the mapped routes
+
+## RUN-20261215T104740 — PASSED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T10:47:42.735Z |
+| Duration | 173.7s |
+| Suite / grep | `@rbac` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 25 / 0 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | passed | 22 / 0 / 0 / 0 / 0 |
+| serial | passed | 3 / 0 / 0 / 0 / 0 |
+
+## RUN-20261215T111546 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T11:15:48.597Z |
+| Duration | 107.9s |
+| Suite / grep | `@inv` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 1 / 1 / 1 / 0 / 37 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 1 / 1 / 1 / 0 / 37 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/setup/qa-setup.setup.ts:30` — qa-setup › setup\qa-setup.setup.ts › Group 07 - QA setup prerequisites › 07-SU-SET-01: SETUP-01: Orders is enabled for Cake & Wedding Cottage (qa-setup) [07-SU-SET-01]
+
+**Flaky** (passed on retry):
+
+- `tests/setup/qa-setup.setup.ts:71` — qa-setup › setup\qa-setup.setup.ts › Group 07 - QA setup prerequisites › 07-SU-SET-02: SETUP-02: Operational modules are enabled for Evolve
+
+**Did not run** (blocked):
+
+- `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:21` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 07 - Buy Down and Price Changes › 07-INV-BDN-04: Buy Down product grid columns sort and toggle (chromium)
+- `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:40` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 07 - Buy Down and Price Changes › 07-INV-BDN-05: Buy Down search with no match shows an informational message (chromium)
+- `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:59` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 08 - Vendors › 08-INV-VND-03: Vendors grid columns sort and toggle (chromium)
+- `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:75` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 08 - Vendors › 08-INV-VND-04: Vendors search with no match shows an informational message (chromium)
+- `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:91` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 09 - Manufacturers › 09-INV-MFR-02: Manufacturers grid columns sort and toggle (chromium)
+- `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:106` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 09 - Manufacturers › 09-INV-MFR-03: Manufacturers search with no match shows an informational message (chromium)
+- `tests/features/inventory/departments.spec.ts:13` — chromium › features\inventory\departments.spec.ts › Group 10 - Departments and Categories › 10-INV-DPT-03: Departments grid columns sort and toggle (chromium)
+- `tests/features/inventory/departments.spec.ts:28` — chromium › features\inventory\departments.spec.ts › Group 10 - Departments and Categories › 10-INV-DPT-04: Departments search with no match shows an informational message (chromium)
+- `tests/features/inventory/departments.spec.ts:42` — chromium › features\inventory\departments.spec.ts › Group 10 - Departments and Categories › 10-INV-DPT-05: Sub Category grid columns sort and toggle (chromium)
+- `tests/features/inventory/departments.spec.ts:61` — chromium › features\inventory\departments.spec.ts › Group 10 - Departments and Categories › 10-INV-DPT-06: Sub Category search with no match shows an informational message (chromium)
+- `tests/features/inventory/inventory-snapshot.spec.ts:24` — chromium › features\inventory\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Non-Tech User (Cake & Wedding Cottage) › 11-INV-SNP-01: Snapshot page content and date search (chromium)
+- `tests/features/inventory/inventory-snapshot.spec.ts:111` — chromium › features\inventory\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Tech User (Cake & Wedding Cottage) › 11-INV-SNP-05: Inventory Snapshot grid columns sort and toggle (chromium)
+- `tests/features/inventory/inventory-snapshot.spec.ts:130` — chromium › features\inventory\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Tech User (Cake & Wedding Cottage) › 11-INV-SNP-06: Inventory Snapshot search with no match shows an informational message (chromium)
+- `tests/features/inventory/inventory-snapshot.spec.ts:146` — chromium › features\inventory\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Master Retailer (Distribu-HQ selected) › 11-INV-SNP-07: master_retailer sees Inventory Snapshot values of its sub-retailers (chromium)
+- `tests/features/inventory/landing-access.spec.ts:24` — chromium › features\inventory\landing-access.spec.ts › Group 01 - Inventory landing page and access › Non-Tech User (Cake & Wedding Cottage) › 01-INV-NAV-02: non_tech_user sees the CWC sub-modules plus Inventory Snapshot (chromium)
+- `tests/features/inventory/landing-access.spec.ts:51` — chromium › features\inventory\landing-access.spec.ts › Group 01 - Inventory landing page and access › Tech User (Cake & Wedding Cottage) › 01-INV-NAV-04: tech_user opens Inventory Snapshot from the menu and by direct URL (chromium)
+- `tests/features/inventory/landing-access.spec.ts:66` — chromium › features\inventory\landing-access.spec.ts › Group 01 - Inventory landing page and access › Tech User (Cake & Wedding Cottage) › 01-INV-NAV-07: tech_user opens a sub-module not enabled for CWC by URL (chromium)
+- `tests/features/inventory/landing-access.spec.ts:96` — chromium › features\inventory\landing-access.spec.ts › Group 01 - Inventory landing page and access › Master Retailer (Distribu-HQ selected) › 01-INV-NAV-08: master_retailer opens a sub-module not enabled for HQ by URL (chromium)
+- `tests/features/inventory/landing-access.spec.ts:125` — chromium › features\inventory\landing-access.spec.ts › Group 01 - Inventory landing page and access › Sub Retailer 1 (Evolve) › 01-INV-NAV-05: sub_retailer_1 requesting Inventory gets no server error (chromium)
+- `tests/features/inventory/landing-access.spec.ts:148` — chromium › features\inventory\landing-access.spec.ts › Group 01 - Inventory landing page and access › Anonymous › 01-INV-NAV-06: Anonymous access to Inventory redirects to login (chromium)
+- `tests/features/inventory/location-quantities-physical.spec.ts:24` — chromium › features\inventory\location-quantities-physical.spec.ts › Group 12 - Location Quantities › 12-INV-LQT-01: Location Quantities is empty until Search, then shows per-location quantities (chromium)
+- `tests/features/inventory/location-quantities-physical.spec.ts:63` — chromium › features\inventory\location-quantities-physical.spec.ts › Group 13 - Physical Inventory › 13-INV-PHY-04: Physical Inventory grid without data shows an informational message (chromium)
+- `tests/features/inventory/price-check.spec.ts:14` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-02: Full Product Search filters and Reset in Price Check (chromium)
+- `tests/features/inventory/price-check.spec.ts:69` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-07: Price Check Search Results columns sort and toggle (chromium)
+- `tests/features/inventory/price-check.spec.ts:91` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-08: Price Check search with no match shows an informational message (chromium)
+- `tests/features/inventory/product-quick-add.spec.ts:15` — chromium › features\inventory\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-01: Quick Add page shows the entry controls (chromium)
+- `tests/features/inventory/product-quick-add.spec.ts:39` — chromium › features\inventory\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-09: Quick Add Search Results columns sort and toggle (chromium)
+- `tests/features/inventory/product-quick-add.spec.ts:59` — chromium › features\inventory\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-10: Quick Add lookup with an unknown Item Code shows an informational message (chromium)
+- `tests/features/inventory/products.spec.ts:24` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-01: Products page shows all filters and buttons (chromium)
+- `tests/features/inventory/products.spec.ts:103` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-07: Products grid shows the specified columns (chromium)
+- `tests/features/inventory/products.spec.ts:137` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-10: Select Categories and Multi-Category choose several categories (chromium)
+- `tests/features/inventory/products.spec.ts:173` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-13: Search with an Item Code that matches nothing (chromium)
+- `tests/features/inventory/products.spec.ts:188` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-24: Products grid columns sort and toggle (chromium)
+- `tests/features/inventory/purchase-orders-transfers.spec.ts:16` — chromium › features\inventory\purchase-orders-transfers.spec.ts › Group 05 - Purchase Orders › 05-INV-PO-06: Purchase Orders grid columns sort and toggle (chromium)
+- `tests/features/inventory/purchase-orders-transfers.spec.ts:43` — chromium › features\inventory\purchase-orders-transfers.spec.ts › Group 05 - Purchase Orders › 05-INV-PO-07: Purchase Orders search with no match shows an informational message (chromium)
+- `tests/features/inventory/purchase-orders-transfers.spec.ts:60` — chromium › features\inventory\purchase-orders-transfers.spec.ts › Group 06 - Inventory Transfers › Master Retailer (Distribu-HQ selected) › 06-INV-TRF-05: Transfers grid columns sort and toggle (chromium)
+- `tests/features/inventory/purchase-orders-transfers.spec.ts:79` — chromium › features\inventory\purchase-orders-transfers.spec.ts › Group 06 - Inventory Transfers › Tech User (Cake & Wedding Cottage) › 06-INV-TRF-06: Transfers grid without transfers shows an informational message (chromium)
+
+## RUN-20261215T112625 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T11:26:27.555Z |
+| Duration | 648.9s |
+| Suite / grep | `@inv` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 29 / 7 / 4 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 29 / 7 / 4 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:40` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 07 - Buy Down and Price Changes › 07-INV-BDN-05: Buy Down search with no match shows an informational message (chromium) [07-INV-BDN-05]
+- [x] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:75` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 08 - Vendors › 08-INV-VND-04: Vendors search with no match shows an informational message (chromium) [08-INV-VND-04]
+- [x] `tests/features/inventory/location-quantities-physical.spec.ts:24` — chromium › features\inventory\location-quantities-physical.spec.ts › Group 12 - Location Quantities › 12-INV-LQT-01: Location Quantities is empty until Search, then shows per-location quantities (chromium) [12-INV-LQT-01]
+- [x] `tests/features/inventory/price-check.spec.ts:91` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › 04-INV-PRC-08: Price Check search with no match shows an informational message (chromium) [04-INV-PRC-08]
+- [x] `tests/features/inventory/product-quick-add.spec.ts:59` — chromium › features\inventory\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-10: Quick Add lookup with an unknown Item Code shows an informational message (chromium) [03-INV-QAD-10]
+- [x] `tests/features/inventory/products.spec.ts:173` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-13: Search with an Item Code that matches nothing (chromium) [02-INV-PRD-13]
+- [x] `tests/features/inventory/purchase-orders-transfers.spec.ts:16` — chromium › features\inventory\purchase-orders-transfers.spec.ts › Group 05 - Purchase Orders › 05-INV-PO-06: Purchase Orders grid columns sort and toggle (chromium) [05-INV-PO-06]
+
+**Flaky** (passed on retry):
+
+- `tests/setup/qa-setup.setup.ts:71` — qa-setup › setup\qa-setup.setup.ts › Group 07 - QA setup prerequisites › 07-SU-SET-02: SETUP-02: Operational modules are enabled for Evolve
+- `tests/features/inventory/departments.spec.ts:42` — chromium › features\inventory\departments.spec.ts › Group 10 - Departments and Categories › 10-INV-DPT-05: Sub Category grid columns sort and toggle
+- `tests/features/inventory/inventory-snapshot.spec.ts:24` — chromium › features\inventory\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Non-Tech User (Cake & Wedding Cottage) › 11-INV-SNP-01: Snapshot page content and date search
+- `tests/features/inventory/inventory-snapshot.spec.ts:111` — chromium › features\inventory\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Tech User (Cake & Wedding Cottage) › 11-INV-SNP-05: Inventory Snapshot grid columns sort and toggle
+
+### Triage — RUN-20261215T112625 (2026-12-15)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/inventory/products.spec.ts:173` | 02-INV-PRD-13 | PRODUCT_DEFECT | verify RUN-20261215T114606 failed 3/3: no-match message cell missing | Linked to BUG-007 (existing, confidence upgraded) | open defect |
+| `tests/features/inventory/product-quick-add.spec.ts:59` | 03-INV-QAD-10 | PRODUCT_DEFECT | failed 3/3, same assertion | Linked to BUG-007 (existing) | open defect |
+| `tests/features/inventory/price-check.spec.ts:91` | 04-INV-PRC-08 | PRODUCT_DEFECT | first run page.goto timeout (load), verify 3/3 failed on message cell | Linked to BUG-007 (existing) | open defect |
+| `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:40` | 07-INV-BDN-05 | PRODUCT_DEFECT | failed 3/3, same assertion | Linked to BUG-007 (existing) | open defect |
+| `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:75` | 08-INV-VND-04 | PRODUCT_DEFECT | failed 3/3 on waitForResponse; error-context shows "There are no vendors in the system yet." and no on-open grid request | Linked to BUG-007 (existing); on-open load removal may be REQUIREMENT_DRIFT, see BUG-007 note | open defect |
+| `tests/features/inventory/location-quantities-physical.spec.ts:24` | 12-INV-LQT-01 | PRODUCT_DEFECT | error toast visible 3/3 in verify | BUG-DRAFT-009 (existing, confidence 40% to 85%) | awaiting verification |
+| `tests/features/inventory/purchase-orders-transfers.spec.ts:16` | 05-INV-PO-06 | PRODUCT_DEFECT | failed 3/3 "icon asc but rows are unsorted" | Linked to BUG-008 (existing, verified) | open defect |
+
+Flaky (no action, passed on retry; not re-investigated): 07-SU-SET-02, 10-INV-DPT-05, 11-INV-SNP-01, 11-INV-SNP-05 (server-load pattern also seen in BUG-DRAFT-009 notes).
+
+**Self-heal changes:** none.
+**Follow-ups:** live MCP snapshot was not taken in this triage; evidence is the verify run plus error-context snapshots and the 2026-12-11 UI walks recorded in the bugs. Consider `/sync-test-cases` for the Vendors on-open load question.
+
+**Update 2026-12-15 — 08-INV-VND-04 healed (REQUIREMENT_DRIFT, approved):** the Vendors grid loads only after **Search** (OBS-033). Test case updated and the spec now clicks **Search** before `searchByName`. Verify run (3 repeats, no retries): 3/3 passed, so the earlier PRODUCT_DEFECT/BUG-007 attribution for this test was wrong; the Vendors wording part of BUG-007 no longer reproduces.

@@ -11,13 +11,13 @@
 | Requirements traced | 215 |
 | Automated (spec found) | 280 |
 | Manual only / needs clarification / deprecated | 181 |
-| Last result: Passed | 57 |
-| Last result: Failed | 7 |
-| Last result: Flaky | 0 |
+| Last result: Passed | 130 |
+| Last result: Failed | 21 |
+| Last result: Flaky | 3 |
 | Last result: Skipped | 0 |
-| Last result: Not run | 428 |
-| Verified bugs | 16 |
-| Draft bugs | 1 |
+| Last result: Not run | 338 |
+| Verified bugs | 17 |
+| Draft bugs | 0 |
 | Test cases with a linked bug | 24 |
 
 ## By area
@@ -25,15 +25,15 @@
 | Area | Test cases | Automated | Passed | Failed | Flaky | Skipped | Not run | With linked bug |
 |---|---|---|---|---|---|---|---|---|
 | BMP | 13 | 0 | 0 | 0 | 0 | 0 | 13 | 0 |
-| CFG | 59 | 45 | 0 | 0 | 0 | 0 | 59 | 0 |
+| CFG | 59 | 45 | 6 | 1 | 0 | 0 | 52 | 0 |
 | CUS | 65 | 61 | 54 | 7 | 0 | 0 | 4 | 11 |
-| HOME | 49 | 47 | 0 | 0 | 0 | 0 | 49 | 1 |
-| INV | 98 | 37 | 0 | 0 | 0 | 0 | 98 | 7 |
+| HOME | 49 | 47 | 5 | 3 | 0 | 0 | 41 | 1 |
+| INV | 98 | 37 | 28 | 6 | 3 | 0 | 61 | 7 |
 | ORD | 43 | 0 | 0 | 0 | 0 | 0 | 43 | 0 |
-| RBAC | 42 | 22 | 0 | 0 | 0 | 0 | 42 | 0 |
+| RBAC | 42 | 22 | 21 | 1 | 0 | 0 | 20 | 0 |
 | RPT | 32 | 0 | 0 | 0 | 0 | 0 | 32 | 0 |
-| RTL | 40 | 29 | 0 | 0 | 0 | 0 | 40 | 2 |
-| SU | 51 | 39 | 3 | 0 | 0 | 0 | 48 | 3 |
+| RTL | 40 | 29 | 5 | 2 | 0 | 0 | 33 | 2 |
+| SU | 51 | 39 | 11 | 1 | 0 | 0 | 39 | 3 |
 
 ## Test cases
 
@@ -52,7 +52,7 @@
 | 02-BMP-DLV-02 | Each Delivery Bumpbar report opens without error | REQ-BMP-003 | BMP | — | Not run | — | — |
 | 03-BMP-NAV-01 | No role has a top-level Bumpbar navbar entry | REQ-BMP-004 | BMP | — | Not run | — | — |
 | 03-BMP-NAV-02 | Super User Modules tab lists the Bumpbar items | REQ-BMP-005 | BMP | — | Not run | — | — |
-| 01-CFG-PAG-01 | Open Configuration as Tech User | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:20](../../tests/features/configuration/configuration-page.spec.ts#L20) | Not run | — | — |
+| 01-CFG-PAG-01 | Open Configuration as Tech User | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:20](../../tests/features/configuration/configuration-page.spec.ts#L20) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 01-CFG-PAG-02 | Open Configuration as Master Retailer | REQ-CFG-001, REQ-CFG-016 | CFG | [features/configuration/configuration-page.spec.ts:152](../../tests/features/configuration/configuration-page.spec.ts#L152) | Not run | — | — |
 | 01-CFG-PAG-03 | Expand and collapse each section | REQ-CFG-002 | CFG | — | Not run | — | — |
 | 01-CFG-PAG-04 | Side section list on a sub-page | REQ-CFG-003 | CFG | [features/configuration/configuration-page.spec.ts:44](../../tests/features/configuration/configuration-page.spec.ts#L44) | Not run | — | — |
@@ -62,7 +62,7 @@
 | 01-CFG-PAG-08 | Accordions operable by keyboard | REQ-CFG-002 | CFG | [features/configuration/configuration-page.spec.ts:94](../../tests/features/configuration/configuration-page.spec.ts#L94) | Not run | — | — |
 | 01-CFG-PAG-09 | Every configuration link opens without an error page | REQ-CFG-004, REQ-CFG-005, REQ-CFG-006, REQ-CFG-007, REQ-CFG-008, REQ-CFG-009, REQ-CFG-010, REQ-CFG-011, REQ-CFG-012 | CFG | — | Not run | — | — |
 | 01-CFG-PAG-10 | Sub-page titles and headings | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:117](../../tests/features/configuration/configuration-page.spec.ts#L117) | Not run | — | — |
-| 02-CFG-COM-01 | Company Control links | REQ-CFG-004 | CFG | [features/configuration/company-control.spec.ts:27](../../tests/features/configuration/company-control.spec.ts#L27) | Not run | — | — |
+| 02-CFG-COM-01 | Company Control links | REQ-CFG-004 | CFG | [features/configuration/company-control.spec.ts:27](../../tests/features/configuration/company-control.spec.ts#L27) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 02-CFG-COM-02 | Your Pomodo Account Details page structure | REQ-CFG-017 | CFG | [features/configuration/company-control.spec.ts:46](../../tests/features/configuration/company-control.spec.ts#L46) | Not run | — | — |
 | 02-CFG-COM-03 | Account Details search and Reset | REQ-CFG-017 | CFG | — | Not run | — | — |
 | 02-CFG-COM-04 | Update Company dialog opens and cancels | REQ-CFG-017 | CFG | [features/configuration/company-control.spec.ts:67](../../tests/features/configuration/company-control.spec.ts#L67) | Not run | — | — |
@@ -72,18 +72,18 @@
 | 02-CFG-COM-08 | Company Details tabs | REQ-CFG-018 | CFG | — | Not run | — | — |
 | 02-CFG-COM-09 | Account Details grid columns sort and toggle | REQ-CFG-017, REQ-GRID-001 | CFG | [features/configuration/company-control.spec.ts:120](../../tests/features/configuration/company-control.spec.ts#L120) | Not run | — | — |
 | 03-CFG-USR-01 | User Control links | REQ-CFG-005 | CFG | [features/configuration/user-control.spec.ts:21](../../tests/features/configuration/user-control.spec.ts#L21) | Not run | — | — |
-| 03-CFG-USR-02 | Users link and User Configuration tile agree | REQ-CFG-019 | CFG | [features/configuration/user-control.spec.ts:33](../../tests/features/configuration/user-control.spec.ts#L33) | Not run | — | — |
+| 03-CFG-USR-02 | Users link and User Configuration tile agree | REQ-CFG-019 | CFG | [features/configuration/user-control.spec.ts:33](../../tests/features/configuration/user-control.spec.ts#L33) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 03-CFG-USR-03 | Non-Tech User opens Users | REQ-CFG-019 | CFG | [features/configuration/user-control.spec.ts:58](../../tests/features/configuration/user-control.spec.ts#L58) | Not run | — | — |
 | 04-CFG-RRC-01 | Report & Receipt Control links | REQ-CFG-006 | CFG | [features/configuration/control-sections.spec.ts:26](../../tests/features/configuration/control-sections.spec.ts#L26) | Not run | — | — |
 | 05-CFG-OSC-01 | Order/Sales Control links | REQ-CFG-007 | CFG | [features/configuration/control-sections.spec.ts:42](../../tests/features/configuration/control-sections.spec.ts#L42) | Not run | — | — |
-| 06-CFG-CCT-01 | Customer Control links at CWC | REQ-CFG-008, REQ-CFG-016 | CFG | [features/configuration/control-sections.spec.ts:59](../../tests/features/configuration/control-sections.spec.ts#L59) | Not run | — | — |
+| 06-CFG-CCT-01 | Customer Control links at CWC | REQ-CFG-008, REQ-CFG-016 | CFG | [features/configuration/control-sections.spec.ts:59](../../tests/features/configuration/control-sections.spec.ts#L59) | Failed | 2026-12-15 (RUN-20261215T110938) | — |
 | 06-CFG-CCT-02 | Customer Control links at Distribu-HQ | REQ-CFG-016 | CFG | [features/configuration/control-sections.spec.ts:118](../../tests/features/configuration/control-sections.spec.ts#L118) | Not run | — | — |
 | 06-CFG-CCT-03 | Customer Loyalty page structure | REQ-CFG-023 | CFG | [features/configuration/control-sections.spec.ts:92](../../tests/features/configuration/control-sections.spec.ts#L92) | Not run | — | — |
 | 06-CFG-CCT-04 | Account Receivable Options page structure | REQ-CFG-024 | CFG | [features/configuration/control-sections.spec.ts:163](../../tests/features/configuration/control-sections.spec.ts#L163) | Not run | — | — |
 | 06-CFG-CCT-05 | Customer Loyalty rewards grid columns sort and toggle | REQ-CFG-023, REQ-GRID-001 | CFG | [features/configuration/control-sections.spec.ts:75](../../tests/features/configuration/control-sections.spec.ts#L75) | Not run | — | — |
 | 06-CFG-CCT-06 | Payment Terms grid columns sort and toggle | REQ-CFG-024, REQ-GRID-001 | CFG | [features/configuration/control-sections.spec.ts:134](../../tests/features/configuration/control-sections.spec.ts#L134) | Not run | — | — |
 | 06-CFG-CCT-07 | Payment Terms search with no match shows an informational message | REQ-CFG-024, REQ-GRID-002 | CFG | [features/configuration/control-sections.spec.ts:151](../../tests/features/configuration/control-sections.spec.ts#L151) | Not run | — | — |
-| 07-CFG-PIC-01 | Product & Inventory Control links at CWC | REQ-CFG-009, REQ-CFG-016 | CFG | [features/configuration/control-sections.spec.ts:203](../../tests/features/configuration/control-sections.spec.ts#L203) | Not run | — | — |
+| 07-CFG-PIC-01 | Product & Inventory Control links at CWC | REQ-CFG-009, REQ-CFG-016 | CFG | [features/configuration/control-sections.spec.ts:203](../../tests/features/configuration/control-sections.spec.ts#L203) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 07-CFG-PIC-02 | Physical Inventory is absent at Distribu-HQ | REQ-CFG-016 | CFG | [features/configuration/control-sections.spec.ts:219](../../tests/features/configuration/control-sections.spec.ts#L219) | Not run | — | — |
 | 07-CFG-PIC-03 | R2R Copy Products page as Tech User | REQ-CFG-022 | CFG | — | Not run | — | — |
 | 07-CFG-PIC-04 | R2R Copy Products page as Master Retailer | REQ-CFG-022 | CFG | [features/configuration/control-sections.spec.ts:235](../../tests/features/configuration/control-sections.spec.ts#L235) | Not run | — | — |
@@ -91,14 +91,14 @@
 | 08-CFG-SDC-02 | Bumpbar Configuration heading at CWC | REQ-CFG-025 | CFG | [features/configuration/control-sections.spec.ts:268](../../tests/features/configuration/control-sections.spec.ts#L268) | Not run | — | — |
 | 08-CFG-SDC-03 | Bumpbar Configuration is not valid for HQ | REQ-CFG-015 | CFG | [features/configuration/control-sections.spec.ts:283](../../tests/features/configuration/control-sections.spec.ts#L283) | Not run | — | — |
 | 09-CFG-POS-01 | Pomodo POS Control links | REQ-CFG-011 | CFG | — | Not run | — | — |
-| 10-CFG-TEC-01 | Tech Control links at CWC | REQ-CFG-012 | CFG | [features/configuration/tech-control.spec.ts:13](../../tests/features/configuration/tech-control.spec.ts#L13) | Not run | — | — |
+| 10-CFG-TEC-01 | Tech Control links at CWC | REQ-CFG-012 | CFG | [features/configuration/tech-control.spec.ts:13](../../tests/features/configuration/tech-control.spec.ts#L13) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 10-CFG-TEC-02 | Tech Control is present at Distribu-HQ | REQ-CFG-012, REQ-CFG-016 | CFG | [features/configuration/tech-control.spec.ts:43](../../tests/features/configuration/tech-control.spec.ts#L43) | Not run | — | — |
 | 10-CFG-TEC-03 | Tech User Config Options page structure | REQ-CFG-020 | CFG | — | Not run | — | — |
 | 10-CFG-TEC-04 | Product Import page structure | REQ-CFG-021 | CFG | [features/configuration/tech-control.spec.ts:23](../../tests/features/configuration/tech-control.spec.ts#L23) | Not run | — | — |
 | 10-CFG-TEC-05 | Run a product import | REQ-CFG-021, REQ-CFG-026 | CFG | — | Not run | — | — |
 | 11-CFG-VIS-01 | Non-Tech User sees no Tech Control section | REQ-CFG-013 | CFG | — | Not run | — | — |
 | 11-CFG-VIS-02 | Non-Tech User does not see R2R Copy Products | REQ-CFG-013 | CFG | [features/configuration/tech-visibility.spec.ts:37](../../tests/features/configuration/tech-visibility.spec.ts#L37) | Not run | — | — |
-| 11-CFG-VIS-03 | Tech-only route TechUserOptions is denied | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:50](../../tests/features/configuration/tech-visibility.spec.ts#L50) | Not run | — | — |
+| 11-CFG-VIS-03 | Tech-only route TechUserOptions is denied | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:50](../../tests/features/configuration/tech-visibility.spec.ts#L50) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 11-CFG-VIS-04 | Tech-only route ProductImport is denied | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:64](../../tests/features/configuration/tech-visibility.spec.ts#L64) | Not run | — | — |
 | 11-CFG-VIS-05 | R2R Copy Products route is denied | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:78](../../tests/features/configuration/tech-visibility.spec.ts#L78) | Not run | — | — |
 | 11-CFG-VIS-06 | Non-Tech User can still use Configuration navigation | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:92](../../tests/features/configuration/tech-visibility.spec.ts#L92) | Not run | — | — |
@@ -111,10 +111,10 @@
 | 12-CFG-SAV-05 | Double-click Save & Continue saves once | REQ-CFG-020, REQ-CFG-026 | CFG | [features/configuration/saving.spec.ts:84](../../tests/features/configuration/saving.spec.ts#L84) | Not run | — | — |
 | 12-CFG-SAV-06 | Unsaved changes when navigating away | REQ-CFG-020, REQ-CFG-027 | CFG | [features/configuration/saving.spec.ts:45](../../tests/features/configuration/saving.spec.ts#L45) | Not run | — | — |
 | 12-CFG-SAV-07 | Concurrent edits of the same configuration | REQ-CFG-026 | CFG | — | Not run | — | — |
-| 01-CUS-LST-01 | Customers landing page as Tech User | REQ-CUS-001 | CUS | [features/customers/landing-list.spec.ts:36](../../tests/features/customers/landing-list.spec.ts#L36) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
+| 01-CUS-LST-01 | Customers landing page as Tech User | REQ-CUS-001 | CUS | [features/customers/landing-list.spec.ts:36](../../tests/features/customers/landing-list.spec.ts#L36) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 01-CUS-LST-02 | Customers landing page as Non-Tech User | REQ-CUS-001 | CUS | [features/customers/landing-list.spec.ts:280](../../tests/features/customers/landing-list.spec.ts#L280) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
 | 01-CUS-LST-03 | Customers landing page as Master Retailer | REQ-CUS-001 | CUS | [features/customers/landing-list.spec.ts:297](../../tests/features/customers/landing-list.spec.ts#L297) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
-| 01-CUS-LST-04 | Customer List opens | REQ-CUS-002 | CUS | [features/customers/landing-list.spec.ts:51](../../tests/features/customers/landing-list.spec.ts#L51) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
+| 01-CUS-LST-04 | Customer List opens | REQ-CUS-002 | CUS | [features/customers/landing-list.spec.ts:51](../../tests/features/customers/landing-list.spec.ts#L51) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 01-CUS-LST-05 | Customer List action buttons | REQ-CUS-004 | CUS | [features/customers/landing-list.spec.ts:63](../../tests/features/customers/landing-list.spec.ts#L63) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
 | 01-CUS-LST-06 | Age Verification is not offered at CWC | REQ-CUS-011 | CUS | [features/customers/landing-list.spec.ts:86](../../tests/features/customers/landing-list.spec.ts#L86) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
 | 01-CUS-LST-07 | Out-of-scope sub-modules are not listed at Distribu-HQ | REQ-CUS-011 | CUS | [features/customers/landing-list.spec.ts:310](../../tests/features/customers/landing-list.spec.ts#L310) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
@@ -125,15 +125,15 @@
 | 01-CUS-LST-13 | Customers is available for Sub Retailer 1 after SETUP-02 | REQ-CUS-012 | CUS | [features/customers/landing-list.spec.ts:340](../../tests/features/customers/landing-list.spec.ts#L340) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
 | 01-CUS-LST-14 | Account # opens the customer record in a new tab | REQ-CUS-013 | CUS | [features/customers/landing-list.spec.ts:132](../../tests/features/customers/landing-list.spec.ts#L132) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
 | 01-CUS-LST-15 | Long company name does not clip the Edit page heading | REQ-CUS-010, REQ-CUS-013 | CUS | [features/customers/landing-list.spec.ts:225](../../tests/features/customers/landing-list.spec.ts#L225) | Failed | 2026-12-15 (RUN-20261215T063552) | [BUG-015](../bugs/verified/01-CUS-LST-12__BUG-015-cus-long-name-overflow/BUG-015.md) |
-| 02-CUS-FLT-01 | Filter panel at CWC | REQ-CUS-003 | CUS | [features/customers/filters.spec.ts:50](../../tests/features/customers/filters.spec.ts#L50) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
+| 02-CUS-FLT-01 | Filter panel at CWC | REQ-CUS-003 | CUS | [features/customers/filters.spec.ts:50](../../tests/features/customers/filters.spec.ts#L50) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 02-CUS-FLT-02 | Filter panel at Distribu-HQ | REQ-CUS-003 | CUS | [features/customers/filters.spec.ts:640](../../tests/features/customers/filters.spec.ts#L640) | Passed | 2026-12-15 (RUN-20261215T063552) | [BUG-011](../bugs/verified/02-CUS-FLT-02__BUG-011-cus-state-label-clash/BUG-011.md) |
-| 02-CUS-FLT-03 | Search by Account # | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:81](../../tests/features/customers/filters.spec.ts#L81) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
+| 02-CUS-FLT-03 | Search by Account # | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:81](../../tests/features/customers/filters.spec.ts#L81) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 02-CUS-FLT-04 | Search by name fragment | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:113](../../tests/features/customers/filters.spec.ts#L113) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
 | 02-CUS-FLT-05 | Search by Phone Number and Email | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:139](../../tests/features/customers/filters.spec.ts#L139) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
 | 02-CUS-FLT-06 | Filter by Status and Price Level | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:185](../../tests/features/customers/filters.spec.ts#L185) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
 | 02-CUS-FLT-07 | Combine two filters | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:215](../../tests/features/customers/filters.spec.ts#L215) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
 | 02-CUS-FLT-08 | Filter by Created At Location at Distribu-HQ | REQ-CUS-003, REQ-CUS-005, REQ-CUS-009 | CUS | [features/customers/filters.spec.ts:675](../../tests/features/customers/filters.spec.ts#L675) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
-| 02-CUS-FLT-09 | Reset clears the filters | REQ-CUS-006 | CUS | [features/customers/filters.spec.ts:247](../../tests/features/customers/filters.spec.ts#L247) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
+| 02-CUS-FLT-09 | Reset clears the filters | REQ-CUS-006 | CUS | [features/customers/filters.spec.ts:247](../../tests/features/customers/filters.spec.ts#L247) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 02-CUS-FLT-10 | Search with no match | REQ-CUS-005, REQ-CUS-013, REQ-GRID-002 | CUS | [features/customers/filters.spec.ts:279](../../tests/features/customers/filters.spec.ts#L279) | Failed | 2026-12-15 (RUN-20261215T063552) | [BUG-010](../bugs/verified/02-CUS-FLT-10__BUG-010-cus-empty-search-message/BUG-010.md) |
 | 02-CUS-FLT-11 | Special characters in the name filter | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:305](../../tests/features/customers/filters.spec.ts#L305) | Passed | 2026-12-15 (RUN-20261215T063552) | [BUG-010](../bugs/verified/02-CUS-FLT-10__BUG-010-cus-empty-search-message/BUG-010.md) |
 | 02-CUS-FLT-12 | Partial, case and whitespace handling of the name search | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:330](../../tests/features/customers/filters.spec.ts#L330) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
@@ -154,10 +154,10 @@
 | 03-CUS-GRD-06 | Saved Grid Options persist after refresh and re-login | REQ-CUS-008 | CUS | — | Not run | — | — |
 | 03-CUS-GRD-07 | Save Grid Options with every column off | REQ-CUS-008 | CUS | — | Not run | — | — |
 | 03-CUS-GRD-08 | Same user saves Grid Options in two sessions | REQ-CUS-008 | CUS | — | Not run | — | — |
-| 03-CUS-GRD-09 | Export Grid downloads a file | REQ-CUS-007 | CUS | [features/customers/grid-options-export.spec.ts:62](../../tests/features/customers/grid-options-export.spec.ts#L62) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
+| 03-CUS-GRD-09 | Export Grid downloads a file | REQ-CUS-007 | CUS | [features/customers/grid-options-export.spec.ts:62](../../tests/features/customers/grid-options-export.spec.ts#L62) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 03-CUS-GRD-10 | Export Grid with an empty result | REQ-CUS-007 | CUS | [features/customers/grid-options-export.spec.ts:84](../../tests/features/customers/grid-options-export.spec.ts#L84) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
 | 03-CUS-GRD-11 | Double-click Export Grid | REQ-CUS-004, REQ-CUS-007 | CUS | [features/customers/grid-options-export.spec.ts:103](../../tests/features/customers/grid-options-export.spec.ts#L103) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
-| 04-CUS-ADD-01 | Add opens the new-customer form | REQ-CUS-010 | CUS | [features/customers/add-customer.spec.ts:43](../../tests/features/customers/add-customer.spec.ts#L43) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
+| 04-CUS-ADD-01 | Add opens the new-customer form | REQ-CUS-010 | CUS | [features/customers/add-customer.spec.ts:43](../../tests/features/customers/add-customer.spec.ts#L43) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 04-CUS-ADD-02 | Create a customer and find it | REQ-CUS-010, REQ-CUS-005, REQ-CUS-015 | CUS | [features/customers/add-customer.spec.ts:64](../../tests/features/customers/add-customer.spec.ts#L64) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
 | 04-CUS-ADD-03 | Submit the Add form with required fields empty | REQ-CUS-010, REQ-CUS-015 | CUS | [features/customers/add-customer.spec.ts:114](../../tests/features/customers/add-customer.spec.ts#L114) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
 | 04-CUS-ADD-04 | Edit a customer and the change persists | REQ-CUS-010, REQ-CUS-015 | CUS | [features/customers/add-customer.spec.ts:147](../../tests/features/customers/add-customer.spec.ts#L147) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
@@ -176,10 +176,10 @@
 | 07-CUS-PAY-01 | Customer Payments empty state | REQ-CUS-001, REQ-GRID-002 | CUS | [features/customers/payments-ar-summary.spec.ts:22](../../tests/features/customers/payments-ar-summary.spec.ts#L22) | Failed | 2026-12-15 (RUN-20261215T063552) | [BUG-016](../bugs/verified/07-CUS-PAY-01__BUG-016-cus-payment-letters-filter/BUG-016.md), [BUG-012](../bugs/verified/08-CUS-ARS-01__BUG-012-cus-empty-before-search/BUG-012.md) |
 | 07-CUS-PAY-02 | Customer Payments columns sort | REQ-CUS-001, REQ-GRID-001 | CUS | [features/customers/payments-ar-summary.spec.ts:59](../../tests/features/customers/payments-ar-summary.spec.ts#L59) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
 | 08-CUS-ARS-01 | Accounts Receivable Summary columns sort | REQ-CUS-001, REQ-GRID-001 | CUS | [features/customers/payments-ar-summary.spec.ts:89](../../tests/features/customers/payments-ar-summary.spec.ts#L89) | Passed | 2026-12-15 (RUN-20261215T063552) | [BUG-012](../bugs/verified/08-CUS-ARS-01__BUG-012-cus-empty-before-search/BUG-012.md) |
-| 01-HOME-SIN-01 | Sign-in page shows all elements | REQ-HOME-001 | HOME | [features/home-navigation/sign-in.spec.ts:31](../../tests/features/home-navigation/sign-in.spec.ts#L31) | Not run | — | — |
-| 01-HOME-SIN-02 | Sign in as Tech User lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:51](../../tests/features/home-navigation/sign-in.spec.ts#L51) | Not run | — | — |
+| 01-HOME-SIN-01 | Sign-in page shows all elements | REQ-HOME-001 | HOME | [features/home-navigation/sign-in.spec.ts:31](../../tests/features/home-navigation/sign-in.spec.ts#L31) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
+| 01-HOME-SIN-02 | Sign in as Tech User lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:51](../../tests/features/home-navigation/sign-in.spec.ts#L51) | Failed | 2026-12-15 (RUN-20261215T110938) | — |
 | 01-HOME-SIN-03 | Sign in as Non-Tech User lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:70](../../tests/features/home-navigation/sign-in.spec.ts#L70) | Not run | — | — |
-| 01-HOME-SIN-04 | Sign in as Master Retailer lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:83](../../tests/features/home-navigation/sign-in.spec.ts#L83) | Not run | — | — |
+| 01-HOME-SIN-04 | Sign in as Master Retailer lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:83](../../tests/features/home-navigation/sign-in.spec.ts#L83) | Failed | 2026-12-15 (RUN-20261215T110938) | — |
 | 01-HOME-SIN-05 | Sub Retailer signs in directly to the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:107](../../tests/features/home-navigation/sign-in.spec.ts#L107) | Not run | — | — |
 | 01-HOME-SIN-06 | Super User lands on System Administration | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:124](../../tests/features/home-navigation/sign-in.spec.ts#L124) | Not run | — | — |
 | 01-HOME-SIN-07 | Forgot password link opens the reset page | REQ-HOME-005 | HOME | [features/home-navigation/sign-in.spec.ts:137](../../tests/features/home-navigation/sign-in.spec.ts#L137) | Not run | — | — |
@@ -195,13 +195,13 @@
 | 01-HOME-SIN-17 | Double-click on Log in signs in once | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:265](../../tests/features/home-navigation/sign-in.spec.ts#L265) | Not run | — | — |
 | 01-HOME-SIN-18 | E-mail with spaces and different case | REQ-HOME-004 | HOME | [features/home-navigation/sign-in.spec.ts:284](../../tests/features/home-navigation/sign-in.spec.ts#L284) | Not run | — | — |
 | 01-HOME-SIN-19 | Invalid e-mail format shows a validation message | REQ-HOME-004 | HOME | [features/home-navigation/sign-in.spec.ts:301](../../tests/features/home-navigation/sign-in.spec.ts#L301) | Not run | — | — |
-| 02-HOME-NAV-06 | Navbar links open the mapped routes | REQ-HOME-012 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:28](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L28) | Not run | — | — |
+| 02-HOME-NAV-06 | Navbar links open the mapped routes | REQ-HOME-012 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:28](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L28) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 02-HOME-NAV-07 | Orders link opens the Orders list | REQ-HOME-012 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:178](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L178) | Not run | — | — |
-| 02-HOME-NAV-09 | User menu for Tech User | REQ-HOME-014 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:47](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L47) | Not run | — | — |
+| 02-HOME-NAV-09 | User menu for Tech User | REQ-HOME-014 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:47](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L47) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 02-HOME-NAV-10 | User menu for Non-Tech User | REQ-HOME-014 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:159](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L159) | Not run | — | — |
 | 02-HOME-NAV-11 | User menu for Master Retailer | REQ-HOME-014 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:193](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L193) | Not run | — | — |
 | 02-HOME-NAV-12 | Profile opens My Profile | REQ-HOME-023 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:62](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L62) | Not run | — | — |
-| 02-HOME-NAV-13 | Sign out ends the session | REQ-HOME-015 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:215](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L215) | Not run | — | — |
+| 02-HOME-NAV-13 | Sign out ends the session | REQ-HOME-015 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:215](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L215) | Failed | 2026-12-15 (RUN-20261215T110938) | — |
 | 02-HOME-NAV-14 | Protected pages are not reachable after sign out | REQ-HOME-015 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:239](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L239) | Not run | — | — |
 | 02-HOME-NAV-15 | Unauthenticated direct URL redirects to sign-in | REQ-HOME-012 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:273](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L273) | Not run | — | — |
 | 02-HOME-NAV-16 | Unknown route shows a non-working-page response | REQ-HOME-012 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:87](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L87) | Not run | — | — |
@@ -211,10 +211,10 @@
 | 02-HOME-NAV-21 | Sign-in cookie is not accepted after sign out | REQ-HOME-015 | HOME | [features/home-navigation/session-cookies.spec.ts:58](../../tests/features/home-navigation/session-cookies.spec.ts#L58) | Not run | — | [BUG-002](../bugs/verified/02-HOME-NAV-21__BUG-002-home-signout-cookie/BUG-002.md) |
 | 03-HOME-TIL-01 | Home shows date/time heading and user name | REQ-HOME-016 | HOME | [features/home-navigation/home-tiles.spec.ts:17](../../tests/features/home-navigation/home-tiles.spec.ts#L17) | Not run | — | — |
 | 03-HOME-TIL-02 | Home date/time heading keeps updating | REQ-HOME-016 | HOME | [features/home-navigation/home-tiles.spec.ts:34](../../tests/features/home-navigation/home-tiles.spec.ts#L34) | Not run | — | — |
-| 03-HOME-TIL-07 | Home tiles open their target pages | REQ-HOME-018 | HOME | [features/home-navigation/home-tiles.spec.ts:47](../../tests/features/home-navigation/home-tiles.spec.ts#L47) | Not run | — | — |
+| 03-HOME-TIL-07 | Home tiles open their target pages | REQ-HOME-018 | HOME | [features/home-navigation/home-tiles.spec.ts:47](../../tests/features/home-navigation/home-tiles.spec.ts#L47) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 03-HOME-TIL-08 | New Order tile is shown without being clicked | REQ-HOME-018 | HOME | [features/home-navigation/home-tiles.spec.ts:64](../../tests/features/home-navigation/home-tiles.spec.ts#L64) | Not run | — | — |
 | 03-HOME-TIL-09 | Dashboard tile opens the widget dashboard | REQ-HOME-018, REQ-HOME-016 | HOME | [features/home-navigation/home-tiles.spec.ts:77](../../tests/features/home-navigation/home-tiles.spec.ts#L77) | Not run | — | — |
-| 04-HOME-LND-01 | Landing pages open for Tech User | REQ-HOME-019 | HOME | [features/home-navigation/landing-pages.spec.ts:23](../../tests/features/home-navigation/landing-pages.spec.ts#L23) | Not run | — | — |
+| 04-HOME-LND-01 | Landing pages open for Tech User | REQ-HOME-019 | HOME | [features/home-navigation/landing-pages.spec.ts:23](../../tests/features/home-navigation/landing-pages.spec.ts#L23) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 04-HOME-LND-02 | Landing pages open for Master Retailer | REQ-HOME-019 | HOME | [features/home-navigation/landing-pages.spec.ts:77](../../tests/features/home-navigation/landing-pages.spec.ts#L77) | Not run | — | — |
 | 04-HOME-LND-03 | Sub Retailer direct URL to Inventory | REQ-HOME-011, REQ-HOME-019 | HOME | [features/home-navigation/landing-pages.spec.ts:94](../../tests/features/home-navigation/landing-pages.spec.ts#L94) | Not run | — | — |
 | 05-HOME-VTM-01 | Virtual Terminal page shows fields and buttons | REQ-HOME-020 | HOME | — | Not run | — | — |
@@ -226,30 +226,30 @@
 | 06-HOME-SES-06 | Request Taking Too Long overlay offers Wait and keeps the session | REQ-HOME-021, REQ-HOME-024 | HOME | [features/home-navigation/session.spec.ts:125](../../tests/features/home-navigation/session.spec.ts#L125) | Not run | — | — |
 | 06-HOME-SES-07 | Connection Problem overlay explains recovery and closes | REQ-HOME-021, REQ-HOME-024 | HOME | [features/home-navigation/session.spec.ts:153](../../tests/features/home-navigation/session.spec.ts#L153) | Not run | — | — |
 | 01-INV-NAV-01 | tech_user sees the CWC Inventory sub-modules | REQ-INV-001 | INV | — | Not run | — | — |
-| 01-INV-NAV-02 | non_tech_user sees the CWC sub-modules plus Inventory Snapshot | REQ-INV-002 | INV | [features/inventory/landing-access.spec.ts:25](../../tests/features/inventory/landing-access.spec.ts#L25) | Not run | — | — |
+| 01-INV-NAV-02 | non_tech_user sees the CWC sub-modules plus Inventory Snapshot | REQ-INV-002 | INV | [features/inventory/landing-access.spec.ts:25](../../tests/features/inventory/landing-access.spec.ts#L25) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 01-INV-NAV-03 | master_retailer sees the HQ Inventory sub-modules | REQ-INV-003 | INV | — | Not run | — | — |
-| 01-INV-NAV-04 | tech_user opens Inventory Snapshot from the menu and by direct URL | REQ-INV-005 | INV | [features/inventory/landing-access.spec.ts:52](../../tests/features/inventory/landing-access.spec.ts#L52) | Not run | — | — |
-| 01-INV-NAV-05 | sub_retailer_1 requesting Inventory gets no server error | REQ-INV-006 | INV | [features/inventory/landing-access.spec.ts:126](../../tests/features/inventory/landing-access.spec.ts#L126) | Not run | — | — |
-| 01-INV-NAV-06 | Anonymous access to Inventory redirects to login | REQ-INV-041 | INV | [features/inventory/landing-access.spec.ts:149](../../tests/features/inventory/landing-access.spec.ts#L149) | Not run | — | — |
-| 01-INV-NAV-07 | tech_user opens a sub-module not enabled for CWC by URL | REQ-INV-001 | INV | [features/inventory/landing-access.spec.ts:67](../../tests/features/inventory/landing-access.spec.ts#L67) | Not run | — | — |
-| 01-INV-NAV-08 | master_retailer opens a sub-module not enabled for HQ by URL | REQ-INV-003 | INV | [features/inventory/landing-access.spec.ts:97](../../tests/features/inventory/landing-access.spec.ts#L97) | Not run | — | — |
+| 01-INV-NAV-04 | tech_user opens Inventory Snapshot from the menu and by direct URL | REQ-INV-005 | INV | [features/inventory/landing-access.spec.ts:52](../../tests/features/inventory/landing-access.spec.ts#L52) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 01-INV-NAV-05 | sub_retailer_1 requesting Inventory gets no server error | REQ-INV-006 | INV | [features/inventory/landing-access.spec.ts:126](../../tests/features/inventory/landing-access.spec.ts#L126) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 01-INV-NAV-06 | Anonymous access to Inventory redirects to login | REQ-INV-041 | INV | [features/inventory/landing-access.spec.ts:149](../../tests/features/inventory/landing-access.spec.ts#L149) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 01-INV-NAV-07 | tech_user opens a sub-module not enabled for CWC by URL | REQ-INV-001 | INV | [features/inventory/landing-access.spec.ts:67](../../tests/features/inventory/landing-access.spec.ts#L67) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 01-INV-NAV-08 | master_retailer opens a sub-module not enabled for HQ by URL | REQ-INV-003 | INV | [features/inventory/landing-access.spec.ts:97](../../tests/features/inventory/landing-access.spec.ts#L97) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 01-INV-NAV-09 | master_retailer sees only Distribu-HQ inventory data | REQ-INV-040 | INV | — | Not run | — | — |
 | 01-INV-NAV-10 | tech_user sees only Cake & Wedding Cottage inventory data | REQ-INV-040 | INV | — | Not run | — | — |
 | 01-INV-NAV-11 | master_retailer cannot read another company record by editing an ID in the URL | REQ-INV-040 | INV | — | Not run | — | — |
 | 01-INV-NAV-12 | master_retailer opens Buy Down/Price Changes from the HQ menu | REQ-INV-003, REQ-INV-031 | INV | — | Not run | — | — |
-| 02-INV-PRD-01 | Products page shows all filters and buttons | REQ-INV-007 | INV | [features/inventory/products.spec.ts:25](../../tests/features/inventory/products.spec.ts#L25) | Not run | — | — |
+| 02-INV-PRD-01 | Products page shows all filters and buttons | REQ-INV-007 | INV | [features/inventory/products.spec.ts:25](../../tests/features/inventory/products.spec.ts#L25) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 02-INV-PRD-02 | Products grid is empty until Search is clicked | REQ-INV-008 | INV | — | Not run | — | — |
 | 02-INV-PRD-03 | Search by Item Code returns only the matching product | REQ-INV-009 | INV | — | Not run | — | — |
 | 02-INV-PRD-04 | Search with combined Description and Department filters | REQ-INV-009 | INV | — | Not run | — | — |
 | 02-INV-PRD-05 | Active? filter restricts results | REQ-INV-010 | INV | — | Not run | — | — |
 | 02-INV-PRD-06 | Clear Filter resets all filter inputs | REQ-INV-011 | INV | — | Not run | — | — |
-| 02-INV-PRD-07 | Products grid shows the specified columns | REQ-INV-012 | INV | [features/inventory/products.spec.ts:104](../../tests/features/inventory/products.spec.ts#L104) | Not run | — | — |
+| 02-INV-PRD-07 | Products grid shows the specified columns | REQ-INV-012 | INV | [features/inventory/products.spec.ts:104](../../tests/features/inventory/products.spec.ts#L104) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 02-INV-PRD-08 | Hide a column through Product Search Grid Options | REQ-INV-013 | INV | — | Not run | — | — |
 | 02-INV-PRD-09 | Export Grid starts a download | REQ-INV-014 | INV | — | Not run | — | — |
-| 02-INV-PRD-10 | Select Categories and Multi-Category choose several categories | REQ-INV-015 | INV | [features/inventory/products.spec.ts:138](../../tests/features/inventory/products.spec.ts#L138) | Not run | — | — |
+| 02-INV-PRD-10 | Select Categories and Multi-Category choose several categories | REQ-INV-015 | INV | [features/inventory/products.spec.ts:138](../../tests/features/inventory/products.spec.ts#L138) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 02-INV-PRD-11 | Filter controls expose their visible label as accessible name | REQ-INV-016 | INV | — | Not run | — | — |
 | 02-INV-PRD-12 | Add opens the new product form | REQ-INV-017 | INV | — | Not run | — | — |
-| 02-INV-PRD-13 | Search with an Item Code that matches nothing | REQ-INV-009, REQ-GRID-002 | INV | [features/inventory/products.spec.ts:174](../../tests/features/inventory/products.spec.ts#L174) | Not run | — | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
+| 02-INV-PRD-13 | Search with an Item Code that matches nothing | REQ-INV-009, REQ-GRID-002 | INV | [features/inventory/products.spec.ts:174](../../tests/features/inventory/products.spec.ts#L174) | Failed | 2026-12-15 (RUN-20261215T114341) | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
 | 02-INV-PRD-14 | Add product with required fields empty is rejected | REQ-INV-017 | INV | — | Not run | — | — |
 | 02-INV-PRD-15 | Add product with an existing Item Code is rejected | REQ-INV-017, REQ-INV-020 | INV | — | Not run | — | — |
 | 02-INV-PRD-16 | Special characters in filters are escaped | REQ-INV-009 | INV | — | Not run | — | — |
@@ -260,8 +260,8 @@
 | 02-INV-PRD-21 | Grid pagination on a large result set | REQ-INV-009, REQ-INV-012 | INV | — | Not run | — | — |
 | 02-INV-PRD-22 | Refresh and Back after a Search | REQ-INV-009 | INV | — | Not run | — | — |
 | 02-INV-PRD-23 | Very long Description in the grid | REQ-INV-012 | INV | — | Not run | — | — |
-| 02-INV-PRD-24 | Products grid columns sort and toggle | REQ-INV-012, REQ-GRID-001 | INV | [features/inventory/products.spec.ts:189](../../tests/features/inventory/products.spec.ts#L189) | Not run | — | — |
-| 03-INV-QAD-01 | Quick Add page shows the entry controls | REQ-INV-018 | INV | [features/inventory/product-quick-add.spec.ts:16](../../tests/features/inventory/product-quick-add.spec.ts#L16) | Not run | — | — |
+| 02-INV-PRD-24 | Products grid columns sort and toggle | REQ-INV-012, REQ-GRID-001 | INV | [features/inventory/products.spec.ts:189](../../tests/features/inventory/products.spec.ts#L189) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 03-INV-QAD-01 | Quick Add page shows the entry controls | REQ-INV-018 | INV | [features/inventory/product-quick-add.spec.ts:16](../../tests/features/inventory/product-quick-add.spec.ts#L16) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 03-INV-QAD-02 | Entering an Item Code runs a lookup; Pick Product Style and Next open the entry form | REQ-INV-019 | INV | — | Not run | — | — |
 | 03-INV-QAD-03 | Clear resets the Quick Add entry | REQ-INV-019 | INV | — | Not run | — | — |
 | 03-INV-QAD-04 | Quick Add saves a product that is findable on Products | REQ-INV-020 | INV | — | Not run | — | — |
@@ -269,62 +269,62 @@
 | 03-INV-QAD-06 | Add Category and Add Manufacturer dialogs open and cancel | REQ-INV-022 | INV | — | Not run | — | — |
 | 03-INV-QAD-07 | Double-click on Save Products creates one product | REQ-INV-020 | INV | — | Not run | — | — |
 | 03-INV-QAD-08 | Length limits and Unicode in the product form | REQ-INV-020 | INV | — | Not run | — | — |
-| 03-INV-QAD-09 | Quick Add Search Results columns sort and toggle | REQ-INV-018, REQ-GRID-001 | INV | [features/inventory/product-quick-add.spec.ts:40](../../tests/features/inventory/product-quick-add.spec.ts#L40) | Not run | — | — |
-| 03-INV-QAD-10 | Quick Add lookup with an unknown Item Code shows an informational message | REQ-INV-019, REQ-GRID-002 | INV | [features/inventory/product-quick-add.spec.ts:60](../../tests/features/inventory/product-quick-add.spec.ts#L60) | Not run | — | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
+| 03-INV-QAD-09 | Quick Add Search Results columns sort and toggle | REQ-INV-018, REQ-GRID-001 | INV | [features/inventory/product-quick-add.spec.ts:40](../../tests/features/inventory/product-quick-add.spec.ts#L40) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 03-INV-QAD-10 | Quick Add lookup with an unknown Item Code shows an informational message | REQ-INV-019, REQ-GRID-002 | INV | [features/inventory/product-quick-add.spec.ts:60](../../tests/features/inventory/product-quick-add.spec.ts#L60) | Failed | 2026-12-15 (RUN-20261215T114341) | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
 | 04-INV-PRC-01 | Price Check/Change is not valid for HQ | REQ-INV-004 | INV | — | Not run | — | — |
-| 04-INV-PRC-02 | Full Product Search filters and Reset in Price Check | REQ-INV-023 | INV | [features/inventory/price-check.spec.ts:15](../../tests/features/inventory/price-check.spec.ts#L15) | Not run | — | — |
+| 04-INV-PRC-02 | Full Product Search filters and Reset in Price Check | REQ-INV-023 | INV | [features/inventory/price-check.spec.ts:15](../../tests/features/inventory/price-check.spec.ts#L15) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 04-INV-PRC-03 | Cancel on price edit does not change the price | REQ-INV-024 | INV | — | Not run | — | — |
 | 04-INV-PRC-04 | Save a changed Cloud price | REQ-INV-024 | INV | — | Not run | — | — |
 | 04-INV-PRC-05 | Invalid price values are rejected | REQ-INV-024 | INV | — | Not run | — | — |
 | 04-INV-PRC-06 | Two tabs edit the same product price | REQ-INV-024 | INV | — | Not run | — | — |
-| 04-INV-PRC-07 | Price Check Search Results columns sort and toggle | REQ-INV-023, REQ-GRID-001 | INV | [features/inventory/price-check.spec.ts:70](../../tests/features/inventory/price-check.spec.ts#L70) | Not run | — | — |
-| 04-INV-PRC-08 | Price Check search with no match shows an informational message | REQ-INV-023, REQ-GRID-002 | INV | [features/inventory/price-check.spec.ts:92](../../tests/features/inventory/price-check.spec.ts#L92) | Not run | — | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
+| 04-INV-PRC-07 | Price Check Search Results columns sort and toggle | REQ-INV-023, REQ-GRID-001 | INV | [features/inventory/price-check.spec.ts:70](../../tests/features/inventory/price-check.spec.ts#L70) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 04-INV-PRC-08 | Price Check search with no match shows an informational message | REQ-INV-023, REQ-GRID-002 | INV | [features/inventory/price-check.spec.ts:92](../../tests/features/inventory/price-check.spec.ts#L92) | Failed | 2026-12-15 (RUN-20261215T114341) | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
 | 05-INV-PO-01 | Purchase Orders filters, Search and Reset | REQ-INV-025 | INV | — | Not run | — | — |
 | 05-INV-PO-02 | Copy PO creates a copy | REQ-INV-026 | INV | — | Not run | — | — |
 | 05-INV-PO-03 | Start a purchase order with Add | REQ-INV-027 | INV | — | Not run | — | — |
 | 05-INV-PO-04 | Inverted Order Date range in the PO filter | REQ-INV-025 | INV | — | Not run | — | — |
 | 05-INV-PO-05 | Special characters in the PO Reference filter | REQ-INV-025 | INV | — | Not run | — | — |
-| 05-INV-PO-06 | Purchase Orders grid columns sort and toggle | REQ-INV-025, REQ-GRID-001 | INV | [features/inventory/purchase-orders-transfers.spec.ts:17](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L17) | Not run | — | [BUG-008](../bugs/verified/05-INV-PO-06__BUG-008-inv-po-number-sort/BUG-008.md) |
-| 05-INV-PO-07 | Purchase Orders search with no match shows an informational message | REQ-INV-025, REQ-GRID-002 | INV | [features/inventory/purchase-orders-transfers.spec.ts:44](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L44) | Not run | — | — |
+| 05-INV-PO-06 | Purchase Orders grid columns sort and toggle | REQ-INV-025, REQ-GRID-001 | INV | [features/inventory/purchase-orders-transfers.spec.ts:17](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L17) | Failed | 2026-12-15 (RUN-20261215T114606) | [BUG-008](../bugs/verified/05-INV-PO-06__BUG-008-inv-po-number-sort/BUG-008.md) |
+| 05-INV-PO-07 | Purchase Orders search with no match shows an informational message | REQ-INV-025, REQ-GRID-002 | INV | [features/inventory/purchase-orders-transfers.spec.ts:44](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L44) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 06-INV-TRF-01 | Transfers filters, Search and Reset | REQ-INV-028 | INV | — | Not run | — | — |
 | 06-INV-TRF-02 | Export Grid on Transfers starts a download | REQ-INV-029 | INV | — | Not run | — | — |
 | 06-INV-TRF-03 | Copy Transfer creates a copy | REQ-INV-030 | INV | — | Not run | — | — |
 | 06-INV-TRF-04 | Date Created range with From later than To | REQ-INV-028 | INV | — | Not run | — | — |
-| 06-INV-TRF-05 | Transfers grid columns sort and toggle | REQ-INV-028, REQ-GRID-001 | INV | [features/inventory/purchase-orders-transfers.spec.ts:61](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L61) | Not run | — | — |
-| 06-INV-TRF-06 | Transfers grid without transfers shows an informational message | REQ-INV-028, REQ-GRID-002 | INV | [features/inventory/purchase-orders-transfers.spec.ts:80](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L80) | Not run | — | — |
+| 06-INV-TRF-05 | Transfers grid columns sort and toggle | REQ-INV-028, REQ-GRID-001 | INV | [features/inventory/purchase-orders-transfers.spec.ts:61](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L61) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 06-INV-TRF-06 | Transfers grid without transfers shows an informational message | REQ-INV-028, REQ-GRID-002 | INV | [features/inventory/purchase-orders-transfers.spec.ts:80](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L80) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 07-INV-BDN-01 | Buy Down filters, Search, current-only toggle and Reset | REQ-INV-031 | INV | — | Not run | — | — |
 | 07-INV-BDN-02 | Create and remove a buy down | REQ-INV-032 | INV | — | Not run | — | — |
 | 07-INV-BDN-03 | Bulk-action controls are available (not applied) | REQ-INV-033 | INV | — | Not run | — | — |
-| 07-INV-BDN-04 | Buy Down product grid columns sort and toggle | REQ-INV-031, REQ-GRID-001 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:22](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L22) | Not run | — | — |
-| 07-INV-BDN-05 | Buy Down search with no match shows an informational message | REQ-INV-031, REQ-GRID-002 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:41](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L41) | Not run | — | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
+| 07-INV-BDN-04 | Buy Down product grid columns sort and toggle | REQ-INV-031, REQ-GRID-001 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:22](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L22) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 07-INV-BDN-05 | Buy Down search with no match shows an informational message | REQ-INV-031, REQ-GRID-002 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:41](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L41) | Failed | 2026-12-15 (RUN-20261215T114341) | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
 | 08-INV-VND-01 | Vendors filters, Search, Clear Filter and Export Grid | REQ-INV-034 | INV | — | Not run | — | — |
 | 08-INV-VND-02 | Add and remove a vendor | REQ-INV-034 | INV | — | Not run | — | — |
-| 08-INV-VND-03 | Vendors grid columns sort and toggle | REQ-INV-034, REQ-GRID-001 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:60](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L60) | Not run | — | — |
-| 08-INV-VND-04 | Vendors search with no match shows an informational message | REQ-INV-034, REQ-GRID-002 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:76](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L76) | Not run | — | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
+| 08-INV-VND-03 | Vendors grid columns sort and toggle | REQ-INV-034, REQ-GRID-001 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:60](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L60) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 08-INV-VND-04 | Vendors search with no match shows an informational message | REQ-INV-034, REQ-GRID-002 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:76](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L76) | Passed | 2026-12-15 (RUN-20261215T120608) | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
 | 09-INV-MFR-01 | Manufacturers filters, Search and Reset | REQ-INV-035 | INV | — | Not run | — | — |
-| 09-INV-MFR-02 | Manufacturers grid columns sort and toggle | REQ-INV-035, REQ-GRID-001 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:92](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L92) | Not run | — | — |
-| 09-INV-MFR-03 | Manufacturers search with no match shows an informational message | REQ-INV-035, REQ-GRID-002 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:107](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L107) | Not run | — | — |
+| 09-INV-MFR-02 | Manufacturers grid columns sort and toggle | REQ-INV-035, REQ-GRID-001 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:94](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L94) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 09-INV-MFR-03 | Manufacturers search with no match shows an informational message | REQ-INV-035, REQ-GRID-002 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:109](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L109) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 10-INV-DPT-01 | Departments and Sub Category tabs, search and export | REQ-INV-036 | INV | — | Not run | — | — |
 | 10-INV-DPT-02 | Add a department and associate it with a category | REQ-INV-036 | INV | — | Not run | — | — |
-| 10-INV-DPT-03 | Departments grid columns sort and toggle | REQ-INV-036, REQ-GRID-001 | INV | [features/inventory/departments.spec.ts:14](../../tests/features/inventory/departments.spec.ts#L14) | Not run | — | — |
-| 10-INV-DPT-04 | Departments search with no match shows an informational message | REQ-INV-036, REQ-GRID-002 | INV | [features/inventory/departments.spec.ts:29](../../tests/features/inventory/departments.spec.ts#L29) | Not run | — | — |
-| 10-INV-DPT-05 | Sub Category grid columns sort and toggle | REQ-INV-036, REQ-GRID-001 | INV | [features/inventory/departments.spec.ts:43](../../tests/features/inventory/departments.spec.ts#L43) | Not run | — | — |
-| 10-INV-DPT-06 | Sub Category search with no match shows an informational message | REQ-INV-036, REQ-GRID-002 | INV | [features/inventory/departments.spec.ts:62](../../tests/features/inventory/departments.spec.ts#L62) | Not run | — | — |
-| 11-INV-SNP-01 | Snapshot page content and date search | REQ-INV-037 | INV | [features/inventory/inventory-snapshot.spec.ts:25](../../tests/features/inventory/inventory-snapshot.spec.ts#L25) | Not run | — | — |
+| 10-INV-DPT-03 | Departments grid columns sort and toggle | REQ-INV-036, REQ-GRID-001 | INV | [features/inventory/departments.spec.ts:14](../../tests/features/inventory/departments.spec.ts#L14) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 10-INV-DPT-04 | Departments search with no match shows an informational message | REQ-INV-036, REQ-GRID-002 | INV | [features/inventory/departments.spec.ts:29](../../tests/features/inventory/departments.spec.ts#L29) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 10-INV-DPT-05 | Sub Category grid columns sort and toggle | REQ-INV-036, REQ-GRID-001 | INV | [features/inventory/departments.spec.ts:43](../../tests/features/inventory/departments.spec.ts#L43) | Flaky | 2026-12-15 (RUN-20261215T112625) | — |
+| 10-INV-DPT-06 | Sub Category search with no match shows an informational message | REQ-INV-036, REQ-GRID-002 | INV | [features/inventory/departments.spec.ts:62](../../tests/features/inventory/departments.spec.ts#L62) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 11-INV-SNP-01 | Snapshot page content and date search | REQ-INV-037 | INV | [features/inventory/inventory-snapshot.spec.ts:25](../../tests/features/inventory/inventory-snapshot.spec.ts#L25) | Flaky | 2026-12-15 (RUN-20261215T112625) | — |
 | 11-INV-SNP-02 | Create Snapshot and Save PDF | REQ-INV-037 | INV | — | Not run | — | — |
 | 11-INV-SNP-03 | Email PDF sends the snapshot by e-mail | REQ-INV-037 | INV | — | Not run | — | — |
 | 11-INV-SNP-04 | Snapshot with a future or empty date range | REQ-INV-037 | INV | — | Not run | — | — |
-| 11-INV-SNP-05 | Inventory Snapshot grid columns sort and toggle | REQ-INV-037, REQ-GRID-001 | INV | [features/inventory/inventory-snapshot.spec.ts:112](../../tests/features/inventory/inventory-snapshot.spec.ts#L112) | Not run | — | — |
-| 11-INV-SNP-06 | Inventory Snapshot search with no match shows an informational message | REQ-INV-037, REQ-GRID-002 | INV | [features/inventory/inventory-snapshot.spec.ts:131](../../tests/features/inventory/inventory-snapshot.spec.ts#L131) | Not run | — | — |
-| 11-INV-SNP-07 | master_retailer sees Inventory Snapshot values of its sub-retailers | REQ-INV-037, REQ-INV-040 | INV | [features/inventory/inventory-snapshot.spec.ts:147](../../tests/features/inventory/inventory-snapshot.spec.ts#L147) | Not run | — | — |
-| 12-INV-LQT-01 | Location Quantities is empty until Search, then shows per-location quantities | REQ-INV-038, REQ-INV-040 | INV | [features/inventory/location-quantities-physical.spec.ts:25](../../tests/features/inventory/location-quantities-physical.spec.ts#L25) | Not run | — | [BUG-DRAFT-009 (draft)](../bugs/drafts/12-INV-LQT-01__BUG-DRAFT-009-inv-location-qty-error/BUG-DRAFT-009.md) |
+| 11-INV-SNP-05 | Inventory Snapshot grid columns sort and toggle | REQ-INV-037, REQ-GRID-001 | INV | [features/inventory/inventory-snapshot.spec.ts:112](../../tests/features/inventory/inventory-snapshot.spec.ts#L112) | Flaky | 2026-12-15 (RUN-20261215T112625) | — |
+| 11-INV-SNP-06 | Inventory Snapshot search with no match shows an informational message | REQ-INV-037, REQ-GRID-002 | INV | [features/inventory/inventory-snapshot.spec.ts:131](../../tests/features/inventory/inventory-snapshot.spec.ts#L131) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 11-INV-SNP-07 | master_retailer sees Inventory Snapshot values of its sub-retailers | REQ-INV-037, REQ-INV-040 | INV | [features/inventory/inventory-snapshot.spec.ts:147](../../tests/features/inventory/inventory-snapshot.spec.ts#L147) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 12-INV-LQT-01 | Location Quantities is empty until Search, then shows per-location quantities | REQ-INV-038, REQ-INV-040 | INV | [features/inventory/location-quantities-physical.spec.ts:25](../../tests/features/inventory/location-quantities-physical.spec.ts#L25) | Failed | 2026-12-15 (RUN-20261215T120736) | [BUG-017](../bugs/verified/12-INV-LQT-01__BUG-017-inv-location-qty-error/BUG-017.md) |
 | 12-INV-LQT-02 | Refresh after Search restores the default empty prompt | REQ-INV-038 | INV | — | Not run | — | — |
 | 13-INV-PHY-01 | Physical Inventory filters, Search, Reset and Export Grid | REQ-INV-039 | INV | — | Not run | — | — |
 | 13-INV-PHY-02 | Physical Inventory date range with Open later than Close | REQ-INV-039 | INV | — | Not run | — | — |
 | 13-INV-PHY-03 | Physical Inventory grid columns sort and toggle | REQ-INV-039, REQ-GRID-001 | INV | — | Not run | — | — |
-| 13-INV-PHY-04 | Physical Inventory grid without data shows an informational message | REQ-INV-039, REQ-GRID-002 | INV | [features/inventory/location-quantities-physical.spec.ts:64](../../tests/features/inventory/location-quantities-physical.spec.ts#L64) | Not run | — | — |
-| 01-RTL-ENA-01 | Super User activates Sub-Retailer, Sub-Retailer logs in | REQ-RTL-001, REQ-RTL-002 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:43](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L43) | Not run | — | — |
-| 01-RTL-ENA-02 | Inactive Sub-Retailer user cannot sign in | REQ-RTL-002, REQ-RTL-003 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:117](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L117) | Not run | — | — |
+| 13-INV-PHY-04 | Physical Inventory grid without data shows an informational message | REQ-INV-039, REQ-GRID-002 | INV | [features/inventory/location-quantities-physical.spec.ts:64](../../tests/features/inventory/location-quantities-physical.spec.ts#L64) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 01-RTL-ENA-01 | Super User activates Sub-Retailer, Sub-Retailer logs in | REQ-RTL-001, REQ-RTL-002 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:43](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L43) | Passed | 2026-12-15 (RUN-20261215T104033) | — |
+| 01-RTL-ENA-02 | Inactive Sub-Retailer user cannot sign in | REQ-RTL-002, REQ-RTL-003 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:117](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L117) | Passed | 2026-12-15 (RUN-20261215T104033) | — |
 | 01-RTL-ENA-03 | Inactive-account message does not appear for a wrong password | REQ-RTL-002 | RTL | — | Not run | — | — |
 | 01-RTL-ENA-04 | Refused inactive login leaves no session | REQ-RTL-002 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:138](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L138) | Not run | — | — |
 | 01-RTL-ENA-05 | Disabling Distribu-Houston again blocks login | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:169](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L169) | Not run | — | — |
@@ -336,12 +336,12 @@
 | 01-RTL-ENA-11 | Distribu-HQ offers no sub-retailer enable or disable control | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:399](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L399) | Not run | — | — |
 | 01-RTL-ENA-12 | Distribu-Houston state probe (pre-check for the group) | REQ-RTL-001, REQ-RTL-003, REQ-RTL-004 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:440](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L440) | Not run | — | — |
 | 01-RTL-ENA-13 | Unlinking a Sub-Retailer only removes it from the Master Retailer's Select a Company | REQ-RTL-017, REQ-RTL-008 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:346](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L346) | Not run | — | — |
-| 02-RTL-HIE-01 | Listing shows inactive Sub-Retailer only with Inactive or Both | REQ-RTL-003, REQ-RTL-004 | RTL | [features/multi-retailer/company-hierarchy.spec.ts:22](../../tests/features/multi-retailer/company-hierarchy.spec.ts#L22) | Not run | — | — |
+| 02-RTL-HIE-01 | Listing shows inactive Sub-Retailer only with Inactive or Both | REQ-RTL-003, REQ-RTL-004 | RTL | [features/multi-retailer/company-hierarchy.spec.ts:22](../../tests/features/multi-retailer/company-hierarchy.spec.ts#L22) | Passed | 2026-12-15 (RUN-20261215T104033) | — |
 | 02-RTL-HIE-02 | Hierarchy types and codes match the QA baseline | REQ-RTL-015 | RTL | — | Not run | — | — |
 | 02-RTL-HIE-03 | Enabled and Active toggles of an active and an inactive Sub-Retailer | REQ-RTL-003, REQ-RTL-001 | RTL | — | Not run | — | — |
-| 03-RTL-SEL-01 | Sub-Retailer goes straight to the dashboard after login | REQ-RTL-005 | RTL | [features/multi-retailer/company-selection.spec.ts:42](../../tests/features/multi-retailer/company-selection.spec.ts#L42) | Not run | — | — |
-| 03-RTL-SEL-02 | Sub-Retailer dashboard is scoped to its own company | REQ-RTL-006 | RTL | [features/multi-retailer/company-selection.spec.ts:140](../../tests/features/multi-retailer/company-selection.spec.ts#L140) | Not run | — | — |
-| 03-RTL-SEL-04 | Master Retailer company selection after login | REQ-RTL-008 | RTL | [features/multi-retailer/company-selection.spec.ts:56](../../tests/features/multi-retailer/company-selection.spec.ts#L56) | Not run | — | — |
+| 03-RTL-SEL-01 | Sub-Retailer goes straight to the dashboard after login | REQ-RTL-005 | RTL | [features/multi-retailer/company-selection.spec.ts:42](../../tests/features/multi-retailer/company-selection.spec.ts#L42) | Failed | 2026-12-15 (RUN-20261215T110938) | — |
+| 03-RTL-SEL-02 | Sub-Retailer dashboard is scoped to its own company | REQ-RTL-006 | RTL | [features/multi-retailer/company-selection.spec.ts:140](../../tests/features/multi-retailer/company-selection.spec.ts#L140) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
+| 03-RTL-SEL-04 | Master Retailer company selection after login | REQ-RTL-008 | RTL | [features/multi-retailer/company-selection.spec.ts:56](../../tests/features/multi-retailer/company-selection.spec.ts#L56) | Failed | 2026-12-15 (RUN-20261215T110938) | — |
 | 03-RTL-SEL-05 | Unauthenticated user cannot open Select a Company | REQ-RTL-005 | RTL | [features/multi-retailer/company-selection.spec.ts:77](../../tests/features/multi-retailer/company-selection.spec.ts#L77) | Not run | — | — |
 | 03-RTL-SEL-07 | Dashboard stays on the selected company after refresh and Back | REQ-RTL-006 | RTL | [features/multi-retailer/company-selection.spec.ts:151](../../tests/features/multi-retailer/company-selection.spec.ts#L151) | Not run | — | — |
 | 03-RTL-SEL-08 | Sub-Retailer goes straight to the dashboard on every login | REQ-RTL-005 | RTL | [features/multi-retailer/company-selection.spec.ts:210](../../tests/features/multi-retailer/company-selection.spec.ts#L210) | Not run | — | — |
@@ -350,7 +350,7 @@
 | 03-RTL-SEL-11 | Master Retailer opens an enabled Sub-Retailer with Select and switches back | REQ-RTL-001, REQ-RTL-008, REQ-RTL-011 | RTL | [features/multi-retailer/company-selection.spec.ts:87](../../tests/features/multi-retailer/company-selection.spec.ts#L87) | Not run | — | — |
 | 03-RTL-SEL-12 | Master Retailer with no linked Sub-Retailer goes straight to the dashboard | REQ-RTL-008 | RTL | [features/multi-retailer/company-selection.spec.ts:239](../../tests/features/multi-retailer/company-selection.spec.ts#L239) | Not run | — | — |
 | 03-RTL-SEL-13 | Sub-Retailer cannot reach other companies through /Account/SelectRetailer | REQ-RTL-016, REQ-RTL-012 | RTL | [features/multi-retailer/company-selection.spec.ts:173](../../tests/features/multi-retailer/company-selection.spec.ts#L173) | Not run | — | [BUG-001](../bugs/verified/03-RTL-SEL-13__BUG-001-rtl-retailer-bypass/BUG-001.md) |
-| 04-RTL-MST-01 | Your Pomodo Account Details lists Distribu-HQ and its linked Sub-Retailers | REQ-RTL-009 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:24](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L24) | Not run | — | — |
+| 04-RTL-MST-01 | Your Pomodo Account Details lists Distribu-HQ and its linked Sub-Retailers | REQ-RTL-009 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:24](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L24) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 04-RTL-MST-02 | Account Details search returns only companies in the Distribu-HQ hierarchy | REQ-RTL-009 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:39](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L39) | Not run | — | — |
 | 04-RTL-MST-03 | Location Quantities shows quantity columns per linked company | REQ-RTL-010 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:61](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L61) | Not run | — | — |
 | 04-RTL-MST-04 | Location Quantities with Distribu-Houston enabled | REQ-RTL-010 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:129](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L129) | Not run | — | — |
@@ -406,43 +406,43 @@
 | 04-ORD-BAT-08 | Paging, sorting and Select All across pages | REQ-ORD-017 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-09 | Long text in the grid | REQ-ORD-009 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-10 | Double-click Export Grid | REQ-ORD-011 | ORD | — | Not run | — | — |
-| 01-RBAC-VIS-05 | Tech and Non-Tech Users see the same CWC navbar, tiles, Reports and Customers | REQ-RBAC-006 | RBAC | [features/rbac/visibility-matrix.spec.ts:66](../../tests/features/rbac/visibility-matrix.spec.ts#L66) | Not run | — | — |
+| 01-RBAC-VIS-05 | Tech and Non-Tech Users see the same CWC navbar, tiles, Reports and Customers | REQ-RBAC-006 | RBAC | [features/rbac/visibility-matrix.spec.ts:66](../../tests/features/rbac/visibility-matrix.spec.ts#L66) | Passed | 2026-12-15 (RUN-20261215T104740) | — |
 | 01-RBAC-VIS-06 | Inventory Snapshot menu entry differs per user | REQ-RBAC-008 | RBAC | — | Not run | — | — |
-| 02-RBAC-CFG-01 | Tech User Configuration shows 9 sections including Tech Control | REQ-RBAC-007 | RBAC | [features/rbac/configuration-access.spec.ts:22](../../tests/features/rbac/configuration-access.spec.ts#L22) | Not run | — | — |
-| 02-RBAC-CFG-02 | Non-Tech User Configuration shows 8 sections without Tech Control | REQ-RBAC-007 | RBAC | [features/rbac/configuration-access.spec.ts:46](../../tests/features/rbac/configuration-access.spec.ts#L46) | Not run | — | — |
+| 02-RBAC-CFG-01 | Tech User Configuration shows 9 sections including Tech Control | REQ-RBAC-007 | RBAC | [features/rbac/configuration-access.spec.ts:22](../../tests/features/rbac/configuration-access.spec.ts#L22) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
+| 02-RBAC-CFG-02 | Non-Tech User Configuration shows 8 sections without Tech Control | REQ-RBAC-007 | RBAC | [features/rbac/configuration-access.spec.ts:46](../../tests/features/rbac/configuration-access.spec.ts#L46) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 02-RBAC-CFG-03 | Tech User opens every Tech Control page and R2R Copy Products | REQ-RBAC-007, REQ-RBAC-009 | RBAC | — | Not run | — | — |
-| 03-RBAC-DEN-01 | Non-Tech User opens Tech User Config Options by URL | REQ-RBAC-009 | RBAC | [features/rbac/direct-url-access.spec.ts:18](../../tests/features/rbac/direct-url-access.spec.ts#L18) | Not run | — | — |
-| 03-RBAC-DEN-02 | Non-Tech User opens Product Import by URL | REQ-RBAC-009 | RBAC | [features/rbac/direct-url-access.spec.ts:30](../../tests/features/rbac/direct-url-access.spec.ts#L30) | Not run | — | — |
+| 03-RBAC-DEN-01 | Non-Tech User opens Tech User Config Options by URL | REQ-RBAC-009 | RBAC | [features/rbac/direct-url-access.spec.ts:18](../../tests/features/rbac/direct-url-access.spec.ts#L18) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
+| 03-RBAC-DEN-02 | Non-Tech User opens Product Import by URL | REQ-RBAC-009 | RBAC | [features/rbac/direct-url-access.spec.ts:30](../../tests/features/rbac/direct-url-access.spec.ts#L30) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 03-RBAC-DEN-03 | Non-Tech User opens the remaining Tech Control and R2R routes by URL | REQ-RBAC-009 | RBAC | — | Not run | — | — |
-| 03-RBAC-DEN-04 | Master Retailer opens HQ-invalid routes | REQ-RBAC-011 | RBAC | [features/rbac/direct-url-access.spec.ts:46](../../tests/features/rbac/direct-url-access.spec.ts#L46) | Not run | — | — |
+| 03-RBAC-DEN-04 | Master Retailer opens HQ-invalid routes | REQ-RBAC-011 | RBAC | [features/rbac/direct-url-access.spec.ts:46](../../tests/features/rbac/direct-url-access.spec.ts#L46) | Passed | 2026-12-15 (RUN-20261215T104740) | — |
 | 03-RBAC-DEN-05 | Retailer roles opening /Admin/Index are not given the portal | REQ-RBAC-010 | RBAC | — | Not run | — | — |
-| 03-RBAC-DEN-06 | Unauthenticated user cannot open Configuration > Users | REQ-RBAC-010 | RBAC | [features/rbac/direct-url-access.spec.ts:64](../../tests/features/rbac/direct-url-access.spec.ts#L64) | Not run | — | — |
-| 03-RBAC-DEN-07 | Sign out then Back does not reveal a protected page | REQ-RBAC-010 | RBAC | [features/rbac/direct-url-access.spec.ts:77](../../tests/features/rbac/direct-url-access.spec.ts#L77) | Not run | — | — |
+| 03-RBAC-DEN-06 | Unauthenticated user cannot open Configuration > Users | REQ-RBAC-010 | RBAC | [features/rbac/direct-url-access.spec.ts:64](../../tests/features/rbac/direct-url-access.spec.ts#L64) | Passed | 2026-12-15 (RUN-20261215T104740) | — |
+| 03-RBAC-DEN-07 | Sign out then Back does not reveal a protected page | REQ-RBAC-010 | RBAC | [features/rbac/direct-url-access.spec.ts:77](../../tests/features/rbac/direct-url-access.spec.ts#L77) | Passed | 2026-12-15 (RUN-20261215T104740) | — |
 | 03-RBAC-DEN-08 | Sub-Retailer 1 opens routes missing from its navbar | REQ-RBAC-004 | RBAC | — | Not run | — | — |
-| 03-RBAC-DEN-09 | Sub-Retailer 1 opens Inventory without a server error | REQ-RBAC-004 | RBAC | [features/rbac/direct-url-access.spec.ts:106](../../tests/features/rbac/direct-url-access.spec.ts#L106) | Not run | — | — |
+| 03-RBAC-DEN-09 | Sub-Retailer 1 opens Inventory without a server error | REQ-RBAC-004 | RBAC | [features/rbac/direct-url-access.spec.ts:106](../../tests/features/rbac/direct-url-access.spec.ts#L106) | Passed | 2026-12-15 (RUN-20261215T104740) | — |
 | 03-RBAC-DEN-11 | Tech User opens Inventory Snapshot by URL | REQ-RBAC-008, REQ-RBAC-006 | RBAC | — | Not run | — | — |
 | 03-RBAC-DEN-12 | Master Retailer opens Virtual Terminal by URL | REQ-RBAC-003 | RBAC | — | Not run | — | — |
-| 04-RBAC-USR-01 | Users page shows filters, buttons and grid columns | REQ-RBAC-012, REQ-RBAC-013 | RBAC | [features/rbac/users-and-roles.spec.ts:32](../../tests/features/rbac/users-and-roles.spec.ts#L32) | Not run | — | — |
-| 04-RBAC-USR-02 | Combined user filters return the intersection and Reset clears them | REQ-RBAC-012 | RBAC | [features/rbac/users-and-roles.spec.ts:69](../../tests/features/rbac/users-and-roles.spec.ts#L69) | Not run | — | — |
-| 04-RBAC-USR-03 | User search with no match shows an empty grid | REQ-RBAC-012, REQ-GRID-002 | RBAC | [features/rbac/users-and-roles.spec.ts:101](../../tests/features/rbac/users-and-roles.spec.ts#L101) | Not run | — | — |
-| 04-RBAC-USR-04 | User search handles special characters safely | REQ-RBAC-012 | RBAC | [features/rbac/users-and-roles.spec.ts:133](../../tests/features/rbac/users-and-roles.spec.ts#L133) | Not run | — | — |
-| 04-RBAC-USR-05 | User record shows roles, permissions and logon settings | REQ-RBAC-014, REQ-RBAC-015, REQ-RBAC-016, REQ-RBAC-017, REQ-RBAC-018 | RBAC | [features/rbac/users-and-roles.spec.ts:145](../../tests/features/rbac/users-and-roles.spec.ts#L145) | Not run | — | — |
-| 04-RBAC-USR-06 | User dialog shows its four tabs | REQ-RBAC-020 | RBAC | [features/rbac/users-and-roles.spec.ts:184](../../tests/features/rbac/users-and-roles.spec.ts#L184) | Not run | — | — |
-| 04-RBAC-USR-07 | Cancel closes the user dialog without saving | REQ-RBAC-019 | RBAC | [features/rbac/users-and-roles.spec.ts:203](../../tests/features/rbac/users-and-roles.spec.ts#L203) | Not run | — | — |
+| 04-RBAC-USR-01 | Users page shows filters, buttons and grid columns | REQ-RBAC-012, REQ-RBAC-013 | RBAC | [features/rbac/users-and-roles.spec.ts:32](../../tests/features/rbac/users-and-roles.spec.ts#L32) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
+| 04-RBAC-USR-02 | Combined user filters return the intersection and Reset clears them | REQ-RBAC-012 | RBAC | [features/rbac/users-and-roles.spec.ts:69](../../tests/features/rbac/users-and-roles.spec.ts#L69) | Passed | 2026-12-15 (RUN-20261215T104740) | — |
+| 04-RBAC-USR-03 | User search with no match shows an empty grid | REQ-RBAC-012, REQ-GRID-002 | RBAC | [features/rbac/users-and-roles.spec.ts:101](../../tests/features/rbac/users-and-roles.spec.ts#L101) | Passed | 2026-12-15 (RUN-20261215T104740) | — |
+| 04-RBAC-USR-04 | User search handles special characters safely | REQ-RBAC-012 | RBAC | [features/rbac/users-and-roles.spec.ts:133](../../tests/features/rbac/users-and-roles.spec.ts#L133) | Passed | 2026-12-15 (RUN-20261215T104740) | — |
+| 04-RBAC-USR-05 | User record shows roles, permissions and logon settings | REQ-RBAC-014, REQ-RBAC-015, REQ-RBAC-016, REQ-RBAC-017, REQ-RBAC-018 | RBAC | [features/rbac/users-and-roles.spec.ts:145](../../tests/features/rbac/users-and-roles.spec.ts#L145) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
+| 04-RBAC-USR-06 | User dialog shows its four tabs | REQ-RBAC-020 | RBAC | [features/rbac/users-and-roles.spec.ts:184](../../tests/features/rbac/users-and-roles.spec.ts#L184) | Passed | 2026-12-15 (RUN-20261215T104740) | — |
+| 04-RBAC-USR-07 | Cancel closes the user dialog without saving | REQ-RBAC-019 | RBAC | [features/rbac/users-and-roles.spec.ts:203](../../tests/features/rbac/users-and-roles.spec.ts#L203) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 04-RBAC-USR-08 | Closing the user dialog with Esc or outside click | REQ-RBAC-019 | RBAC | — | Not run | — | — |
 | 04-RBAC-USR-09 | Save with empty required fields creates no user | REQ-RBAC-019 | RBAC | — | Not run | — | — |
-| 04-RBAC-USR-10 | Double-click on Save creates one change only | REQ-RBAC-019 | RBAC | [features/rbac/users-and-roles.spec.ts:248](../../tests/features/rbac/users-and-roles.spec.ts#L248) | Not run | — | — |
+| 04-RBAC-USR-10 | Double-click on Save creates one change only | REQ-RBAC-019 | RBAC | [features/rbac/users-and-roles.spec.ts:248](../../tests/features/rbac/users-and-roles.spec.ts#L248) | Passed | 2026-12-15 (RUN-20261215T104740) | — |
 | 04-RBAC-USR-11 | Non-Tech User cannot manage user permissions | REQ-RBAC-012 | RBAC | — | Not run | — | — |
 | 04-RBAC-USR-12 | Disabled web login refuses sign-in | REQ-RBAC-018 | RBAC | — | Not run | — | — |
-| 04-RBAC-USR-13 | Non-Tech User permission baseline matches the recorded state | REQ-RBAC-014, REQ-RBAC-015, REQ-RBAC-016, REQ-RBAC-017, REQ-RBAC-018 | RBAC | [features/rbac/users-and-roles.spec.ts:226](../../tests/features/rbac/users-and-roles.spec.ts#L226) | Not run | — | — |
-| 04-RBAC-USR-14 | Users grid columns sort and toggle | REQ-RBAC-012, REQ-GRID-001 | RBAC | [features/rbac/users-and-roles.spec.ts:112](../../tests/features/rbac/users-and-roles.spec.ts#L112) | Not run | — | — |
-| 05-RBAC-CAS-01 | Super User disables a module and company users lose it | REQ-RBAC-001 | RBAC | [features/rbac/permission-cascade.spec.ts:41](../../tests/features/rbac/permission-cascade.spec.ts#L41) | Not run | — | — |
+| 04-RBAC-USR-13 | Non-Tech User permission baseline matches the recorded state | REQ-RBAC-014, REQ-RBAC-015, REQ-RBAC-016, REQ-RBAC-017, REQ-RBAC-018 | RBAC | [features/rbac/users-and-roles.spec.ts:226](../../tests/features/rbac/users-and-roles.spec.ts#L226) | Passed | 2026-12-15 (RUN-20261215T104740) | — |
+| 04-RBAC-USR-14 | Users grid columns sort and toggle | REQ-RBAC-012, REQ-GRID-001 | RBAC | [features/rbac/users-and-roles.spec.ts:112](../../tests/features/rbac/users-and-roles.spec.ts#L112) | Passed | 2026-12-15 (RUN-20261215T104740) | — |
+| 05-RBAC-CAS-01 | Super User disables a module and company users lose it | REQ-RBAC-001 | RBAC | [features/rbac/permission-cascade.spec.ts:41](../../tests/features/rbac/permission-cascade.spec.ts#L41) | Passed | 2026-12-15 (RUN-20261215T104740) | — |
 | 05-RBAC-CAS-02 | Removing a Menu Role hides the menu entries and denies the URL | REQ-RBAC-021, REQ-RBAC-015 | RBAC | — | Not run | — | — |
 | 05-RBAC-CAS-03 | Removing all Menu Roles of a user | REQ-RBAC-021 | RBAC | — | Not run | — | — |
 | 05-RBAC-CAS-04 | Permission change takes effect for a signed-in user | REQ-RBAC-021 | RBAC | — | Not run | — | — |
 | 05-RBAC-CAS-05 | User, Menu and Specific Role combinations | REQ-RBAC-014, REQ-RBAC-015, REQ-RBAC-016 | RBAC | — | Not run | — | — |
-| 05-RBAC-CAS-06 | Permission change in a second tab does not corrupt the first session | REQ-RBAC-022 | RBAC | [features/rbac/permission-cascade.spec.ts:91](../../tests/features/rbac/permission-cascade.spec.ts#L91) | Not run | — | — |
-| 06-RBAC-SES-01 | Concurrent Super User sessions both stay valid | REQ-RBAC-022 | RBAC | [features/rbac/sessions.spec.ts:11](../../tests/features/rbac/sessions.spec.ts#L11) | Not run | — | — |
+| 05-RBAC-CAS-06 | Permission change in a second tab does not corrupt the first session | REQ-RBAC-022 | RBAC | [features/rbac/permission-cascade.spec.ts:91](../../tests/features/rbac/permission-cascade.spec.ts#L91) | Passed | 2026-12-15 (RUN-20261215T104740) | — |
+| 06-RBAC-SES-01 | Concurrent Super User sessions both stay valid | REQ-RBAC-022 | RBAC | [features/rbac/sessions.spec.ts:11](../../tests/features/rbac/sessions.spec.ts#L11) | Failed | 2026-12-15 (RUN-20261215T110938) | — |
 | 06-RBAC-SES-02 | Concurrent sessions for retailer roles | REQ-RBAC-022 | RBAC | — | Not run | — | — |
 | 06-RBAC-SES-03 | Inactivity Warning Resume keeps the session | REQ-RBAC-023 | RBAC | — | Not run | — | — |
 | 06-RBAC-SES-04 | Inactivity Warning Log Out ends the session | REQ-RBAC-023 | RBAC | — | Not run | — | — |
@@ -480,14 +480,14 @@
 | 03-RPT-EXE-13 | Export a report containing Unicode names | REQ-RPT-015 | RPT | — | Not run | — | — |
 | 03-RPT-EXE-14 | Double-click on Run or Export yields one result | REQ-RPT-015 | RPT | — | Not run | — | — |
 | 03-RPT-EXE-15 | Report date bucketing follows the company time zone | REQ-RPT-015 | RPT | — | Not run | — | — |
-| 01-SU-NAV-01 | Super User lands on System Administration after login | REQ-SU-001 | SU | [features/super-user/portal-navigation.spec.ts:15](../../tests/features/super-user/portal-navigation.spec.ts#L15) | Not run | — | — |
-| 01-SU-NAV-02 | Portal navbar links open their pages | REQ-SU-002 | SU | [features/super-user/portal-navigation.spec.ts:35](../../tests/features/super-user/portal-navigation.spec.ts#L35) | Not run | — | — |
+| 01-SU-NAV-01 | Super User lands on System Administration after login | REQ-SU-001 | SU | [features/super-user/portal-navigation.spec.ts:15](../../tests/features/super-user/portal-navigation.spec.ts#L15) | Failed | 2026-12-15 (RUN-20261215T110938) | — |
+| 01-SU-NAV-02 | Portal navbar links open their pages | REQ-SU-002 | SU | [features/super-user/portal-navigation.spec.ts:35](../../tests/features/super-user/portal-navigation.spec.ts#L35) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 01-SU-NAV-03 | Inactivity Warning keeps or ends the Super User session | REQ-SU-001 | SU | [features/super-user/portal-navigation.spec.ts:66](../../tests/features/super-user/portal-navigation.spec.ts#L66) | Not run | — | — |
-| 02-SU-LST-01 | Listing shows 10 rows per page and a matching range label | REQ-SU-004 | SU | [features/super-user/company-listing.spec.ts:19](../../tests/features/super-user/company-listing.spec.ts#L19) | Not run | — | — |
+| 02-SU-LST-01 | Listing shows 10 rows per page and a matching range label | REQ-SU-004 | SU | [features/super-user/company-listing.spec.ts:19](../../tests/features/super-user/company-listing.spec.ts#L19) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 02-SU-LST-02 | Last and first page paging boundaries | REQ-SU-004 | SU | [features/super-user/company-listing.spec.ts:44](../../tests/features/super-user/company-listing.spec.ts#L44) | Not run | — | — |
 | 02-SU-LST-03 | Filter area shows all filters and buttons | REQ-SU-005 | SU | [features/super-user/company-listing.spec.ts:71](../../tests/features/super-user/company-listing.spec.ts#L71) | Not run | — | — |
-| 02-SU-LST-04 | Search by company code with Active? = Both | REQ-SU-006, REQ-SU-011 | SU | [features/super-user/company-listing.spec.ts:91](../../tests/features/super-user/company-listing.spec.ts#L91) | Not run | — | — |
-| 02-SU-LST-05 | Default Active? filter hides the inactive company | REQ-SU-007 | SU | [features/super-user/company-listing.spec.ts:138](../../tests/features/super-user/company-listing.spec.ts#L138) | Not run | — | — |
+| 02-SU-LST-04 | Search by company code with Active? = Both | REQ-SU-006, REQ-SU-011 | SU | [features/super-user/company-listing.spec.ts:91](../../tests/features/super-user/company-listing.spec.ts#L91) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
+| 02-SU-LST-05 | Default Active? filter hides the inactive company | REQ-SU-007 | SU | [features/super-user/company-listing.spec.ts:138](../../tests/features/super-user/company-listing.spec.ts#L138) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 02-SU-LST-06 | Active? = Inactive lists only the inactive company | REQ-SU-007 | SU | [features/super-user/company-listing.spec.ts:162](../../tests/features/super-user/company-listing.spec.ts#L162) | Not run | — | — |
 | 02-SU-LST-07 | Search by Id, Name and Account Number | REQ-SU-006 | SU | [features/super-user/company-listing.spec.ts:180](../../tests/features/super-user/company-listing.spec.ts#L180) | Not run | — | — |
 | 02-SU-LST-08 | Name filter accepts lower-case and partial values | REQ-SU-006 | SU | [features/super-user/company-listing.spec.ts:213](../../tests/features/super-user/company-listing.spec.ts#L213) | Not run | — | — |
@@ -502,23 +502,23 @@
 | 02-SU-LST-19 | Reset Cache completes without error | REQ-SU-013 | SU | — | Not run | — | — |
 | 02-SU-LST-20 | Company Listing loads without errors | REQ-SU-025 | SU | — | Not run | — | — |
 | 02-SU-LST-21 | Company Listing columns sort and toggle | REQ-SU-010, REQ-GRID-001 | SU | [features/super-user/company-listing.spec.ts:341](../../tests/features/super-user/company-listing.spec.ts#L341) | Not run | — | — |
-| 03-SU-DET-01 | Open a company detail page from the listing | REQ-SU-014, REQ-SU-017 | SU | [features/super-user/company-details.spec.ts:15](../../tests/features/super-user/company-details.spec.ts#L15) | Not run | — | — |
+| 03-SU-DET-01 | Open a company detail page from the listing | REQ-SU-014, REQ-SU-017 | SU | [features/super-user/company-details.spec.ts:15](../../tests/features/super-user/company-details.spec.ts#L15) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 03-SU-DET-02 | Add opens an empty new-company form | REQ-SU-014 | SU | [features/super-user/company-details.spec.ts:27](../../tests/features/super-user/company-details.spec.ts#L27) | Not run | — | — |
-| 03-SU-DET-03 | Detail page shows all 13 tabs | REQ-SU-015 | SU | [features/super-user/company-details.spec.ts:52](../../tests/features/super-user/company-details.spec.ts#L52) | Not run | — | — |
+| 03-SU-DET-03 | Detail page shows all 13 tabs | REQ-SU-015 | SU | [features/super-user/company-details.spec.ts:52](../../tests/features/super-user/company-details.spec.ts#L52) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 03-SU-DET-04 | Details tab shows General Information fields | REQ-SU-016 | SU | [features/super-user/company-details.spec.ts:71](../../tests/features/super-user/company-details.spec.ts#L71) | Not run | — | — |
 | 03-SU-DET-05 | Add form blocks saving with empty required fields | REQ-SU-016 | SU | — | Not run | — | — |
 | 03-SU-DET-06 | Non-existent company id is handled without a stack trace | REQ-SU-014 | SU | — | Not run | — | — |
 | 03-SU-DET-07 | Reload of the detail page keeps the same company | REQ-SU-014 | SU | [features/super-user/company-details.spec.ts:98](../../tests/features/super-user/company-details.spec.ts#L98) | Not run | — | — |
 | 03-SU-DET-08 | Unsaved edit is not persisted when leaving the page | REQ-SU-016 | SU | — | Not run | — | — |
 | 03-SU-DET-09 | Company Users grid columns sort and toggle | REQ-SU-015, REQ-GRID-001 | SU | [features/super-user/company-details.spec.ts:110](../../tests/features/super-user/company-details.spec.ts#L110) | Not run | — | — |
-| 04-SU-MOD-01 | Modules tab lists sections and Save Modules | REQ-SU-018, REQ-SU-019 | SU | [features/super-user/modules-tab.spec.ts:29](../../tests/features/super-user/modules-tab.spec.ts#L29) | Not run | — | — |
+| 04-SU-MOD-01 | Modules tab lists sections and Save Modules | REQ-SU-018, REQ-SU-019 | SU | [features/super-user/modules-tab.spec.ts:29](../../tests/features/super-user/modules-tab.spec.ts#L29) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 04-SU-MOD-02 | QA override banner is shown on the Modules tab | REQ-SU-021 | SU | [features/super-user/modules-tab.spec.ts:45](../../tests/features/super-user/modules-tab.spec.ts#L45) | Not run | — | — |
 | 04-SU-MOD-03 | Save Modules persists the selection | REQ-SU-020 | SU | [features/super-user/modules-tab.spec.ts:105](../../tests/features/super-user/modules-tab.spec.ts#L105) | Not run | — | — |
 | 04-SU-MOD-04 | Save Modules with all items of one section de-selected | REQ-SU-020 | SU | — | Not run | — | — |
 | 04-SU-MOD-05 | Double-click on Save Modules saves once | REQ-SU-020 | SU | [features/super-user/modules-tab.spec.ts:142](../../tests/features/super-user/modules-tab.spec.ts#L142) | Not run | — | [BUG-003](../bugs/verified/04-SU-MOD-05__BUG-003-su-double-save/BUG-003.md) |
 | 04-SU-MOD-06 | Module items are keyboard operable and expose their checked state | REQ-SU-018 | SU | [features/super-user/modules-tab.spec.ts:53](../../tests/features/super-user/modules-tab.spec.ts#L53) | Not run | — | [BUG-004](../bugs/verified/04-SU-MOD-06__BUG-004-su-keyboard-focus/BUG-004.md) |
 | 04-SU-MOD-07 | Disabling a module removes it from the retailer navbar | REQ-SU-022 | SU | [features/super-user/modules-tab.spec.ts:194](../../tests/features/super-user/modules-tab.spec.ts#L194) | Not run | — | — |
-| 05-SU-OPT-01 | Retailer Groups tab shows filters and grid | REQ-SU-023 | SU | [features/super-user/options-global-settings.spec.ts:15](../../tests/features/super-user/options-global-settings.spec.ts#L15) | Not run | — | — |
+| 05-SU-OPT-01 | Retailer Groups tab shows filters and grid | REQ-SU-023 | SU | [features/super-user/options-global-settings.spec.ts:15](../../tests/features/super-user/options-global-settings.spec.ts#L15) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 05-SU-OPT-02 | Retailer Groups filter and Clear Filter | REQ-SU-023 | SU | [features/super-user/options-global-settings.spec.ts:51](../../tests/features/super-user/options-global-settings.spec.ts#L51) | Not run | — | — |
 | 05-SU-OPT-03 | Options Messages tab opens | REQ-SU-023 | SU | — | Not run | — | — |
 | 05-SU-OPT-04 | Global Settings shows the gift card portal action | REQ-SU-024 | SU | — | Not run | — | — |
@@ -528,6 +528,6 @@
 | 06-SU-ACC-02 | Non-Tech User cannot open the System Administration portal | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-03 | Tech User cannot open other portal routes | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-04 | Unauthenticated user cannot open the portal | REQ-SU-003 | SU | [features/super-user/portal-access.spec.ts:13](../../tests/features/super-user/portal-access.spec.ts#L13) | Not run | — | — |
-| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
-| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
-| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
+| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-15 (RUN-20261215T120736) | — |
+| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-15 (RUN-20261215T120736) | — |
+| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-15 (RUN-20261215T120736) | — |

@@ -1,0 +1,187 @@
+{
+  "runId": "RUN-20261215T104033",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "@smoke",
+  "status": "failed",
+  "startedAt": "2026-12-15T10:40:35.615Z",
+  "finishedAt": "2026-12-15T10:44:40.266Z",
+  "durationSec": 244.7,
+  "counts": {
+    "passed": 54,
+    "failed": 2,
+    "flaky": 5,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\configuration\\control-sections.spec.ts › Group 06 - Customer Control › Tech User (Cake & Wedding Cottage) › 06-CFG-CCT-01: Customer Control links at CWC",
+      "file": "tests/features/configuration/control-sections.spec.ts",
+      "line": 58,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cfg",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "06-CFG-CCT-01"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('tablist').filter({ has: getByRole('heading', { level: 4 }) }).getByRole('tabpanel').getByRole('link')\nTimeout: 10000ms\n- Expected  - 2\n+ Received  + 3\n\n@@ -2,8 +2,9 @@",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-configuration-con-c7c50-stomer-Control-links-at-CWC-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-configuration-con-c7c50-stomer-Control-links-at-CWC-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-configuration-con-c7c50-stomer-Control-links-at-CWC-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-configuration-con-c7c50-stomer-Control-links-at-CWC-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\inventory\\location-quantities-physical.spec.ts › Group 12 - Location Quantities › 12-INV-LQT-01: Location Quantities is empty until Search, then shows per-location quantities",
+      "file": "tests/features/inventory/location-quantities-physical.spec.ts",
+      "line": 24,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@inv",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "12-INV-LQT-01"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toBeHidden() failed\n\nLocator:  getByText('An unexpected error occurred while fetching the location quantities products grid data.')\nExpected: hidden\nReceived: visible\nTimeout:  10000ms\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-inventory-locatio-cce87-ows-per-location-quantities-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-inventory-locatio-cce87-ows-per-location-quantities-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-inventory-locatio-cce87-ows-per-location-quantities-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-inventory-locatio-cce87-ows-per-location-quantities-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [
+    {
+      "title": "setup › auth\\auth.setup.ts › authenticate as tech_user",
+      "file": "tests/auth/auth.setup.ts",
+      "line": 76,
+      "project": "setup",
+      "tags": [],
+      "testCaseIds": [],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    },
+    {
+      "title": "setup › auth\\auth.setup.ts › authenticate as master_retailer",
+      "file": "tests/auth/auth.setup.ts",
+      "line": 76,
+      "project": "setup",
+      "tags": [],
+      "testCaseIds": [],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    },
+    {
+      "title": "chromium › features\\home-navigation\\landing-pages.spec.ts › Group 04 - Module landing pages › Tech User (stored session) › 04-HOME-LND-01: Landing pages open for Tech User",
+      "file": "tests/features/home-navigation/landing-pages.spec.ts",
+      "line": 22,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@home",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "04-HOME-LND-01"
+      ],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    },
+    {
+      "title": "chromium › features\\home-navigation\\home-tiles.spec.ts › Group 03 - Home page and tiles › 03-HOME-TIL-07: Home tiles open their target pages",
+      "file": "tests/features/home-navigation/home-tiles.spec.ts",
+      "line": 46,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@home",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "03-HOME-TIL-07"
+      ],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    },
+    {
+      "title": "chromium › features\\home-navigation\\navbar-user-menu.spec.ts › Group 02 - Navbar and user menu › Tech User (stored session) › 02-HOME-NAV-06: Navbar links open the mapped routes",
+      "file": "tests/features/home-navigation/navbar-user-menu.spec.ts",
+      "line": 27,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@home",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "02-HOME-NAV-06"
+      ],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    }
+  ],
+  "skippedTests": [],
+  "didNotRun": []
+}

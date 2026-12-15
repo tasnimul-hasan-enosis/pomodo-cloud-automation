@@ -705,6 +705,8 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 
 **Suggestion:** Load the vendor list on open as before, or show the "click search" hint instead of "no vendors in the system yet".
 
+
+**Re-confirmed 2026-12-15 (triage of RUN-20261215T112625, live Playwright MCP as tech_user, Cake & Wedding Cottage):** on open the grid still sends no `VendorsData` request and keeps "There are no vendors in the system yet." for at least 12 s with no error, although 143 active vendors exist; **Search** with empty filters then returns them (`POST /Inventory/VendorsData` → 200, 143). The filter group says "Enter filter data then click Search", so on-demand loading is treated as intentional requirement drift; the misleading "no vendors in the system yet" text remains a UX issue. 08-INV-VND-04 still waits for the on-open load; proposed update: `qa/test-cases/inventory.test-cases.proposed.md` (pending `/sync-test-cases` approval).
 ---
 
 ### OBS-034: Customer Since filter accepts dates only from the calendar popup

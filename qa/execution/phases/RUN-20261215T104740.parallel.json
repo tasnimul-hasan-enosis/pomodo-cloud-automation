@@ -1,0 +1,22 @@
+{
+  "runId": "RUN-20261215T104740",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "@rbac",
+  "status": "passed",
+  "startedAt": "2026-12-15T10:47:42.735Z",
+  "finishedAt": "2026-12-15T10:49:03.181Z",
+  "durationSec": 80.4,
+  "counts": {
+    "passed": 22,
+    "failed": 0,
+    "flaky": 0,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [],
+  "flaky": [],
+  "skippedTests": [],
+  "didNotRun": []
+}

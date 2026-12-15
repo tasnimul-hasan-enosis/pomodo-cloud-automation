@@ -1439,19 +1439,20 @@ Source: `qa/requirements/inventory.md`, §8.1. Group precondition: CWC only: ope
 ### 08-INV-VND-04 - Vendors search with no match shows an informational message
 
 > Revised 2026-12-11 per review: new TC — grid standard REQ-GRID-002 (qa/standards/grid-standards.md). Register row GRID-INV-07 (qa/standards/grid-register.md). Wording verified live 2026-12-11. "There are no vendors in the system yet." flashes before the first response (OBS-032).
+> Revised 2026-12-15 per triage (RUN-20261215T112625, OBS-033): the Vendors grid no longer loads when the page opens (the filter panel says "Enter filter data then click Search"), so the precondition now clicks **Search** with empty filters and waits for the grid before the no-match search; works whether or not an on-open load returns, as in 08-INV-VND-03.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/Vendors` |
-| Precondition | Logged in; read-only, no data changed. |
+| Precondition | Logged in; read-only, no data changed. Click **Search** with empty filters and wait for the grid (143 active vendors on 2026-12-15). |
 | Requirements | REQ-INV-034, REQ-GRID-002 |
 | Priority | P3 |
 | Tags | @regression @inv |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Enter `zzzz-no-such` in **Name** and click **Search**. | No data rows are shown; one message row shows **There are no vendors matching your search.**; no "Showing X - Y of N" label is shown. |
+| 1 | After the precondition search, enter `zzzz-no-such` in **Name** and click **Search**. | No data rows are shown; one message row shows **There are no vendors matching your search.**; no "Showing X - Y of N" label is shown. |
 
 ## Group 09 - Manufacturers
 
