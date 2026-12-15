@@ -9,13 +9,13 @@
 |---|---|
 | Test cases | 492 |
 | Requirements traced | 215 |
-| Automated (spec found) | 280 |
+| Automated (spec found) | 281 |
 | Manual only / needs clarification / deprecated | 181 |
-| Last result: Passed | 151 |
+| Last result: Passed | 152 |
 | Last result: Failed | 21 |
 | Last result: Flaky | 4 |
 | Last result: Skipped | 0 |
-| Last result: Not run | 316 |
+| Last result: Not run | 315 |
 | Verified bugs | 17 |
 | Draft bugs | 0 |
 | Test cases with a linked bug | 24 |
@@ -27,7 +27,7 @@
 | BMP | 13 | 0 | 0 | 0 | 0 | 0 | 13 | 0 |
 | CFG | 59 | 45 | 6 | 1 | 0 | 0 | 52 | 0 |
 | CUS | 65 | 61 | 54 | 7 | 0 | 0 | 4 | 11 |
-| HOME | 49 | 47 | 5 | 3 | 0 | 0 | 41 | 1 |
+| HOME | 49 | 48 | 6 | 3 | 0 | 0 | 40 | 1 |
 | INV | 98 | 37 | 28 | 6 | 3 | 0 | 61 | 7 |
 | ORD | 43 | 0 | 0 | 0 | 0 | 0 | 43 | 0 |
 | RBAC | 42 | 22 | 21 | 1 | 0 | 0 | 20 | 0 |
@@ -217,7 +217,7 @@
 | 04-HOME-LND-01 | Landing pages open for Tech User | REQ-HOME-019 | HOME | [features/home-navigation/landing-pages.spec.ts:23](../../tests/features/home-navigation/landing-pages.spec.ts#L23) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 04-HOME-LND-02 | Landing pages open for Master Retailer | REQ-HOME-019 | HOME | [features/home-navigation/landing-pages.spec.ts:77](../../tests/features/home-navigation/landing-pages.spec.ts#L77) | Not run | — | — |
 | 04-HOME-LND-03 | Sub Retailer direct URL to Inventory | REQ-HOME-011, REQ-HOME-019 | HOME | [features/home-navigation/landing-pages.spec.ts:94](../../tests/features/home-navigation/landing-pages.spec.ts#L94) | Not run | — | — |
-| 05-HOME-VTM-01 | Virtual Terminal page shows fields and buttons | REQ-HOME-020 | HOME | — | Not run | — | — |
+| 05-HOME-VTM-01 | Virtual Terminal page shows fields and buttons | REQ-HOME-020 | HOME | [features/home-navigation/virtual-terminal.spec.ts:14](../../tests/features/home-navigation/virtual-terminal.spec.ts#L14) | Passed | 2026-12-15 (RUN-20261215T133927) | — |
 | 06-HOME-SES-01 | Resume on the Inactivity Warning keeps the session | REQ-HOME-021 | HOME | [features/home-navigation/session.spec.ts:29](../../tests/features/home-navigation/session.spec.ts#L29) | Not run | — | — |
 | 06-HOME-SES-02 | Log Out on the Inactivity Warning signs out | REQ-HOME-021 | HOME | [features/home-navigation/session.spec.ts:50](../../tests/features/home-navigation/session.spec.ts#L50) | Not run | — | — |
 | 06-HOME-SES-03 | Automatic logout after the countdown ends | REQ-HOME-021 | HOME | [features/home-navigation/session.spec.ts:65](../../tests/features/home-navigation/session.spec.ts#L65) | Not run | — | — |
@@ -528,6 +528,6 @@
 | 06-SU-ACC-02 | Non-Tech User cannot open the System Administration portal | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-03 | Tech User cannot open other portal routes | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-04 | Unauthenticated user cannot open the portal | REQ-SU-003 | SU | [features/super-user/portal-access.spec.ts:13](../../tests/features/super-user/portal-access.spec.ts#L13) | Not run | — | — |
-| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-15 (RUN-20261215T125506) | — |
-| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-15 (RUN-20261215T125506) | — |
-| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-15 (RUN-20261215T125506) | — |
+| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-15 (RUN-20261215T133927) | — |
+| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-15 (RUN-20261215T133927) | — |
+| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-15 (RUN-20261215T133927) | — |

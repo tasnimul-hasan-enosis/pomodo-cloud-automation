@@ -19,6 +19,8 @@ only shown after **Process** opens the hosted-checkout step. QA environment bann
 | Other Charge Rate (%) | getByRole('spinbutton', { name: 'Other Charge Rate (%)' }) | spinbutton "Other Charge Rate (%)" = "0" (suffix "%") | **was "Rate (%)" in REQ-HOME-020** |
 | Other Charge (display) | getByText('Other Charge', { exact: true }) | generic "Other Charge" + generic "$0.00" | read-only value; **"Gratuity Amount" label exists but is hidden** |
 | Total Amount (display) | getByText('Total Amount', { exact: true }) | generic "Total Amount" + generic "$0.00" | read-only value, not an input |
+| Other Charge label (display row) | getByRole('group', { name: 'Transaction Information' }).getByText('Other Charge', { exact: true }).last() | generic "Other Charge" (sibling of generic "$0.00") | verified 2026-12-15 (tech_user): **2 visible matches** — the first is the `CustomChargeName` span inside the "Other Charge Rate (%)" label, the last is the display-row label |
+| Display values ($0.00) | getByRole('group', { name: 'Transaction Information' }).getByText('$0.00', { exact: true }) | generic "$0.00" ×2 (Other Charge, Total Amount) | verified 2026-12-15: exactly 2, both visible on load |
 | Process | getByRole('button', { name: 'Process' }) | button "Process" [disabled] → enabled after Transaction Type = Sale | **never click** (opens the payment step / real gateway) |
 | Close | getByRole('button', { name: 'Close' }) | button "Close" | not clicked (`click: Close`) |
 

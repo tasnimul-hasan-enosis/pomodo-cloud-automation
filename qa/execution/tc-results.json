@@ -851,6 +851,12 @@
     "kind": "run",
     "at": "2026-12-15T06:40:19.648Z"
   },
+  "05-HOME-VTM-01": {
+    "result": "passed",
+    "runId": "RUN-20261215T133927",
+    "kind": "verify",
+    "at": "2026-12-15T13:40:18.647Z"
+  },
   "05-INV-PO-06": {
     "result": "failed",
     "runId": "RUN-20261215T114606",
@@ -955,21 +961,21 @@
   },
   "07-SU-SET-01": {
     "result": "passed",
-    "runId": "RUN-20261215T125506",
+    "runId": "RUN-20261215T133927",
     "kind": "verify",
-    "at": "2026-12-15T13:04:10.575Z"
+    "at": "2026-12-15T13:40:18.647Z"
   },
   "07-SU-SET-02": {
     "result": "passed",
-    "runId": "RUN-20261215T125506",
+    "runId": "RUN-20261215T133927",
     "kind": "verify",
-    "at": "2026-12-15T13:04:10.575Z"
+    "at": "2026-12-15T13:40:18.647Z"
   },
   "07-SU-SET-03": {
     "result": "passed",
-    "runId": "RUN-20261215T125506",
+    "runId": "RUN-20261215T133927",
     "kind": "verify",
-    "at": "2026-12-15T13:04:10.575Z"
+    "at": "2026-12-15T13:40:18.647Z"
   },
   "08-CUS-ARS-01": {
     "result": "passed",
