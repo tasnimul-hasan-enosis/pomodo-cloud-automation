@@ -23,6 +23,7 @@
     "videos:convert": "node scripts/convert-videos.mjs",
     "docs:convert": "node scripts/convert-docx.mjs",
     "tc:export": "node scripts/export-test-cases-csv.mjs",
+    "tc:todo": "node scripts/tc-todo.mjs",
     "progress": "node scripts/progress.mjs",
     "dashboard": "node tools/dashboard/server.mjs",
     "lint": "eslint .",

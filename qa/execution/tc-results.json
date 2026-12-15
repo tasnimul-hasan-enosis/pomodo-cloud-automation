@@ -499,9 +499,9 @@
   },
   "03-BMP-NAV-01": {
     "result": "passed",
-    "runId": "RUN-20261215T142718",
-    "kind": "run",
-    "at": "2026-12-15T14:28:33.121Z"
+    "runId": "RUN-20261215T145737",
+    "kind": "verify",
+    "at": "2026-12-15T14:58:32.327Z"
   },
   "03-CFG-USR-02": {
     "result": "passed",
@@ -1003,21 +1003,21 @@
   },
   "07-SU-SET-01": {
     "result": "passed",
-    "runId": "RUN-20261215T142718",
-    "kind": "run",
-    "at": "2026-12-15T14:28:33.121Z"
+    "runId": "RUN-20261215T145737",
+    "kind": "verify",
+    "at": "2026-12-15T14:58:32.327Z"
   },
   "07-SU-SET-02": {
     "result": "passed",
-    "runId": "RUN-20261215T142718",
-    "kind": "run",
-    "at": "2026-12-15T14:28:33.121Z"
+    "runId": "RUN-20261215T145737",
+    "kind": "verify",
+    "at": "2026-12-15T14:58:32.327Z"
   },
   "07-SU-SET-03": {
     "result": "passed",
-    "runId": "RUN-20261215T142718",
-    "kind": "run",
-    "at": "2026-12-15T14:28:33.121Z"
+    "runId": "RUN-20261215T145737",
+    "kind": "verify",
+    "at": "2026-12-15T14:58:32.327Z"
   },
   "08-CUS-ARS-01": {
     "result": "passed",

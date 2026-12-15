@@ -10,15 +10,24 @@ allowed-tools: Read, Glob, Grep, Write, Edit, Bash(node scripts/*), Bash(npm run
 
 # Write POM Automation
 
-You are running as an isolated task. Scope: `$ARGUMENTS` (default: every TC in
-`qa/test-cases/*.test-cases.md` that has no spec yet — search `tests/` for its ID in a `tc` annotation).
-**Skip** TCs that have a `> Manual only:`, `> Deprecated …:` or `> Clarification needed:` callout under
-the heading, and list the skipped IDs with the reason in your summary.
+You are running as an isolated task. Scope: `$ARGUMENTS`.
+
+**Find the work with `npm run tc:todo`**, not by reading whole TC files. It applies the dashboard's rules (ready = no
+Manual only / Deprecated / Clarification callout; automated = a `tc` annotation in `tests/`) and lists the gaps with
+title, role, tags and source file.
+- `$ARGUMENTS` empty → `npm run tc:todo` (next module with gaps, first **8** TCs). Automate only those 8; report the
+  remaining count so the user can run again.
+- `$ARGUMENTS` is a module code (`BMP`) → `npm run tc:todo -- --module BMP` (add `--limit N` / `--all` only if asked).
+- `$ARGUMENTS` lists TC IDs → `npm run tc:todo -- <IDs>`; a TC file/group → read just that file's relevant `###` sections.
+- Then open only the `###` sections of the picked TCs (grep the ID in the TC file with a few lines of context) — don't read the
+  whole file.
+`tc:todo` already excludes TCs with a `> Manual only:`, `> Deprecated …:` or `> Clarification needed:` callout; if the
+user names such a TC explicitly, skip it and list the ID with the reason in your summary.
 
 ## Read first
 - `docs/ARCHITECTURE.md` and `docs/LOCATOR_GUIDELINES.md`
 - Existing code: `src/components/*`, `src/pages/*`, `src/fixtures/test.ts`, `tests/smoke/*` (follow these patterns)
-- TC files in `qa/test-cases/` and locator maps in `qa/exploration/*.locators.md`
+- The picked TCs' sections in `qa/test-cases/` (not the whole files) and the relevant locator maps in `qa/exploration/*.locators.md`
 
 ## Steps
 1. `node scripts/progress.mjs start automation "Planning page objects & components"`

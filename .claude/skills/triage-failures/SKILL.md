@@ -12,10 +12,16 @@ allowed-tools: Read, Glob, Grep, Write, Edit, Bash(node scripts/*), Bash(npm run
 
 You are running as an isolated task. Input: `qa/execution/last-run.json` (+ `$ARGUMENTS` filter).
 
+**Start with `node scripts/triage-prep.mjs`** (`--all` to include already-ticked failures). It reads `last-run.json`, only the
+tail of `execution-log.md` (which failures are already ticked) and `qa/bugs/{drafts,verified}/`, then prints failures grouped by
+error signature and flags every TC that already has a `BUG-*`. Investigate **one test per signature group** first; apply the
+same verdict to the rest only after a quick re-run confirms they share the cause. Do not read the whole execution log or
+scan bug folders by hand — the prep output replaces both.
+
 ## Steps
 1. `node scripts/progress.mjs start triage "Triaging <n> failures"`
-   - No failures or flaky tests in `last-run.json` → `node scripts/progress.mjs skip triage "Nothing to triage"`, stop.
-   - **Resume:** in the latest run of `qa/execution/execution-log.md`, failures already ticked `- [x]`
+   - No failures or flaky tests in the prep output / `last-run.json` → `node scripts/progress.mjs skip triage "Nothing to triage"`, stop.
+   - **Resume:** failures the prep output reports as ticked (`- [x]` in the latest run of `qa/execution/execution-log.md`)
      were handled by an earlier (possibly interrupted) triage. Skip them and say so.
      `last-run.json` is never overwritten by triage re-runs, so the list is stable.
 2. For each remaining failure and flaky test (`progress step triage "<test title> (<n>/<total>)"`):
@@ -25,8 +31,15 @@ You are running as an isolated task. Input: `qa/execution/last-run.json` (+ `$AR
       `qa/execution/verify/last-verify.json`, never the main run record).
       If it lands on the login page / 401 for every attempt → `npm run auth:force`, then re-run once
       before classifying. An expired session is not a product defect.
-   3. **Inspect the live page** with Playwright MCP: navigate to the page, reproduce the steps,
-      `browser_snapshot`. Compare the snapshot with the locator the test used. Follow
+   3. **Inspect the live page** with Playwright MCP: navigate to the page and reproduce the steps. Choose the cheapest probe that answers the question:
+      - **Targeted probe first** when the failing locator is known (it is in the spec/page object and the error text):
+        `browser_find` for it, or a small read-only `browser_evaluate` (e.g. count/visibility/text of that one element).
+        If the probe finds exactly the expected element and the behaviour is as the TC requires, that is enough — no full snapshot.
+      - **Mandatory fallback to a full `browser_snapshot`** whenever the probe fails, returns nothing, matches more than one
+        element (ambiguous), contradicts the error text, or you suspect structural drift (renamed/moved/re-ordered controls, a
+        changed dialog or page layout, a different route). Never classify SELECTOR_BROKEN, REQUIREMENT_DRIFT or PRODUCT_DEFECT from
+        a failed or ambiguous probe alone, and never write a new locator that did not come from a full snapshot (CLAUDE.md rule).
+      Compare what you see with the locator the test used. Follow
       `docs/MCP_RESILIENCE.md` (re-login, wait for content, dialogs and overlays).
    4. **Classify** (decision guide):
       | Signal | Class |

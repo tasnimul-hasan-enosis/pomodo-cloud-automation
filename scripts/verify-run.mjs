@@ -11,7 +11,11 @@
  *
  *   node scripts/verify-run.mjs <spec[:line]> [more specs…] [--repeat 3] [--project chromium] [--headed]
  *
- * Defaults: --repeat 3, --project chromium, --retries=0. Exit code = Playwright's exit code.
+ * Defaults: --repeat 3, --project chromium, --retries=0, --reporter=dot,<execution-log reporter> (quiet output;
+ * pass your own --reporter=… to override). After the run a concise failure digest is printed: one block per failing
+ * test (file:line, TC ID, failed/total attempts, full assertion/error message from last-verify.json).
+ * Full runs (scripts/run-suite.mjs) keep the list/html/json reporters from playwright.config.ts.
+ * Exit code = Playwright's exit code.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -52,6 +56,7 @@ if (!fs.existsSync(CLI)) {
   process.exit(1);
 }
 
+const hasReporter = passthrough.some((a) => a === '--reporter' || a.startsWith('--reporter='));
 const args = [
   CLI,
   'test',
@@ -59,9 +64,39 @@ const args = [
   `--project=${project}`,
   `--repeat-each=${repeat}`,
   '--retries=0',
+  ...(hasReporter ? [] : ['--reporter=dot,./src/reporters/execution-log.reporter.ts']),
   ...passthrough,
 ];
 console.log(`[verify-run] ${targets.join(' ')} · project=${project} · repeat=${repeat}`);
+const startedAt = Date.now();
+/** One block per failing test (repeat-each attempts are merged): where, which TC, how often, and why. */
+function printDigest(r) {
+  const groups = new Map();
+  for (const t of [...(r.failures ?? []), ...(r.flaky ?? [])]) {
+    const key = `${t.file}:${t.line}`;
+    const g = groups.get(key) ?? { t, n: 0, errors: new Set() };
+    g.n++;
+    if (t.error) g.errors.add(t.error.trim());
+    groups.set(key, g);
+  }
+  if (!groups.size) return;
+  const total = (r.counts?.passed ?? 0) + (r.counts?.failed ?? 0) + (r.counts?.flaky ?? 0);
+  console.log(
+    `\n[verify-run] FAILURE DIGEST — ${groups.size} failing test(s), ${total} attempt(s) in total`,
+  );
+  for (const [key, g] of groups) {
+    const tc = g.t.testCaseIds?.join(', ');
+    console.log(
+      `\n● ${key}${tc ? ` [${tc}]` : ''} — ${g.t.flaky ? 'flaky' : 'failed'} in ${g.n} attempt(s)`,
+    );
+    const [first, ...rest] = [...g.errors];
+    console.log(first ? first.replace(/^/gm, '    ') : '    (no error message recorded)');
+    if (rest.length)
+      console.log(`    … plus ${rest.length} other distinct error message(s) in last-verify.json`);
+  }
+  console.log('');
+}
+
 const child = spawn(process.execPath, args, {
   cwd: ROOT,
   stdio: 'inherit',
@@ -69,8 +104,10 @@ const child = spawn(process.execPath, args, {
 });
 child.on('exit', (code) => {
   try {
+    if (fs.statSync(RESULT).mtimeMs < startedAt - 1000) throw new Error('stale result');
     const r = JSON.parse(fs.readFileSync(RESULT, 'utf8'));
     const c = r.counts;
+    printDigest(r);
     console.log(
       `[verify-run] ${c.passed} passed, ${c.failed} failed, ${c.flaky} flaky — details: qa/execution/verify/last-verify.json`,
     );
