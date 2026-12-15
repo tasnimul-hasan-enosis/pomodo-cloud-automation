@@ -716,6 +716,23 @@
         font-weight: 700;
         letter-spacing: 0.01em;
       }
+      .conf-badge {
+        display: inline-flex;
+        align-items: center;
+        height: 16px;
+        padding: 0 5px;
+        border-radius: 5px;
+        border: 1px solid var(--border);
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .conf-badge.conf-high {
+        color: var(--ok);
+        border-color: var(--ok);
+        background: color-mix(in srgb, var(--ok) 16%, transparent);
+      }
       .sev-n {
         font-size: 11px;
         color: var(--muted);
@@ -1751,6 +1768,13 @@
         const tone = SEV_TONE[level];
         return `<span class="sev-badge" style="color:var(--${tone});border-color:var(--${tone});background:color-mix(in srgb, var(--${tone}) 16%, transparent)" title="${level} - ${SEV_LABEL[level]}">${level}</span>`;
       };
+      // Confidence badge: >=95% = confirmed by 2+ independent sources (highlighted); lower bands =
+      // single-source drafts (muted). Hidden when the report has no parseable score.
+      const confBadge = (c) => {
+        if (!c || typeof c.score !== 'number') return '';
+        const high = c.score >= 95;
+        return `<span class="conf-badge${high ? ' conf-high' : ''}" title="${esc(`Confidence ${c.score}%${high ? ' (confirmed, 2+ sources)' : ''}: ${c.text}`)}">${c.score}%${high ? ' ✓' : ''}</span>`;
+      };
       const severityRow = (counts) => {
         const chips = ['S1', 'S2', 'S3', 'S4']
           .filter((k) => counts?.[k] > 0)
@@ -1996,7 +2020,7 @@
             <div class="files" style="margin-top:8px">${bd.items
               .map(
                 (it) =>
-                  `<div class="file">${sevBadge(it.severity)}<span class="mono" style="flex:1;overflow:hidden;text-overflow:ellipsis">${esc(it.tcId || it.file)}</span><span class="when">${esc(it.note)}</span></div>`,
+                  `<div class="file">${sevBadge(it.severity)}${confBadge(it.confidence)}<span class="mono" style="flex:1;overflow:hidden;text-overflow:ellipsis">${esc(it.tcId || it.file)}</span><span class="when">${esc(it.note)}</span></div>`,
               )
               .join('')}</div>`
           : e.counts.failed
@@ -2068,7 +2092,7 @@
           }</section>`;
       }
       const fileRow = (f) =>
-        `<div class="file">${sevBadge(f.severity)}<a href="${esc(vscodeHref(f.path))}" title="Open in VS Code">${svg('file')}<span style="overflow:hidden;text-overflow:ellipsis">${esc(f.path)}</span></a>
+        `<div class="file">${sevBadge(f.severity)}${confBadge(f.confidence)}<a href="${esc(vscodeHref(f.path))}" title="Open in VS Code">${svg('file')}<span style="overflow:hidden;text-overflow:ellipsis">${esc(f.path)}</span></a>
             <span class="when">${esc(ago(f.mtime))}</span>
             <button class="icon-btn" type="button" data-copy="${esc(f.path)}" aria-label="Copy path ${esc(f.path)}" title="Copy path">${svg('copy')}</button></div>`;
       // groups: [{ dir, files }], one per stage.artifacts source directory (e.g. qa/bugs/drafts vs

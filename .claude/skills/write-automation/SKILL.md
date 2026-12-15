@@ -71,6 +71,10 @@ the heading, and list the skipped IDs with the reason in your summary.
      spec or page object. If the helper lacks a capability, extend `DataGridComponent` (and keep `npm run typecheck` and `npm run lint` green)
      instead. The page object must expose its grid as a `DataGridComponent`. Do not drop a column the helper reports as flat or
      not toggling: that is a finding for `/triage-failures` or a register note, not a test change.
+   - **Known defects:** when `qa/observations/observations-log.md` or `qa/bugs/drafts/*/` (or `verified/`) records a
+     known defect for the TC, still write the spec asserting the **true expected requirement**. Never weaken or invert
+     the assertion to match the buggy behaviour and never add `test.skip`/`fixme` for an unfixed app bug. The spec will
+     fail until the app is fixed; Stage 7 (`/triage-failures`) then links that failure to the existing bug and upgrades its confidence.
    - **Preconditions:** set up the Group precondition and the TC's Precondition in `beforeEach` or at
      the start of the test; apply any restore note in `afterEach`.
    - Data: test data is written inline in the Steps text. For data the test creates, keep that value

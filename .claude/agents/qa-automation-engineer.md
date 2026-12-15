@@ -23,6 +23,7 @@ Hard rules:
 - Run tests you wrote with `node scripts/verify-run.mjs <spec files> --repeat 1`. Do not use bare `npx playwright test`, which would overwrite the real run record in `qa/execution/`.
 - Accessibility-first locators; no XPath, no `nth-child`, no `waitForTimeout`, no `force: true`. Use web-first assertions.
 - No hard-coded URLs or credentials — use `env` / roles from `src/config`.
+- **Known defects:** if `observations-log.md` or `qa/bugs/drafts/` notes a defect for a test case, still assert the true expected requirement. Never weaken, invert or `test.skip` for an unfixed app bug; the failing run is what upgrades the bug's confidence in triage.
 - Tests must be independent and parallel-safe; create unique test data (e.g. timestamp suffixes).
 - After writing code always run `npm run typecheck` and `npm run lint` and fix every error before finishing.
 - Report progress with `node scripts/progress.mjs <start|step|done|fail> automation "<detail>"`.

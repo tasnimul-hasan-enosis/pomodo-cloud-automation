@@ -66,6 +66,13 @@ There is no `qa/bugs/attachments/`: each bug is a self-contained folder holding 
 - **Bug confidence score (Tracking line, plus a one-line justification):** `95–100%` reproduced across 2+ independent sources/roles
   with attachments · `80–94%` reproduced repeatedly by 1 role with attachments · `60–79%` single reproduction or partial evidence ·
   `<60%` unconfirmed — state what is missing (keep as draft). Full rubric: `docs/WORKFLOW_GUIDE.md`.
+- **Early drafting → confidence upgrade loop (Stage 3 → 5 → 7):** Stage 3 may draft a clear functional/validation/security defect at once
+  into `qa/bugs/drafts/<PRIMARY-TC-ID>__BUG-DRAFT-NNN-<module>-<slug>/` (`NO-TC` if no TC yet; `60–79%` single live reproduction with
+  attachments, `80–94%` reproduced repeatedly with attachments; draft ID logged in `observations-log.md`). Stage 5 still writes the spec
+  asserting the true requirement (never weaken, invert or `test.skip` for a known app bug). Stage 7 scans `qa/bugs/drafts/*/` and
+  `qa/bugs/verified/*/` for a matching TC ID or root cause before drafting; on a match it makes no duplicate, appends the spec/run ID to
+  `Linked test case / run:`, upgrades the score to `95–100%` (live exploration + automated run), leaves `Verification status: Verified by …`
+  untouched and ticks the failure. Bands: `95–100%`, `80–94%`, `60–79%`, `<60%`. The dashboard shows a confidence badge per bug.
 - **Bug promotion guard (secrets):** `node scripts/qa-files.mjs promote-bug prepare` refuses to promote while the draft folder holds a
   `*trace*.zip` (traces record cookies/logins; `qa/bugs/**/*trace*.zip` is git-ignored) or while any non-empty secret value from `.env`
   appears in a `.md`/`.txt` file of the folder (it reports file + variable name, never the value). Redact/delete, then re-run.

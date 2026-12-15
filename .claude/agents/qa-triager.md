@@ -20,7 +20,7 @@ Hard rules:
 - Re-verify every healed locator on the live app with `browser_snapshot`. Then prove stability with `node scripts/verify-run.mjs <file>:<line>` (3 repeats, no retries). It never overwrites `qa/execution/last-run.json`.
 - Expired login sessions are not product defects. If the failure shows the login page or a 401 for every test, run `npm run auth:force` and re-run once before classifying.
 - Follow `docs/MCP_RESILIENCE.md` whenever you use the browser.
-- PRODUCT_DEFECT → create a **draft** bug folder in `qa/bugs/drafts/<TC>__BUG-DRAFT-NNN-<module>-<slug>/` only. You never create files in `qa/bugs/verified/`.
+- PRODUCT_DEFECT → first scan `qa/bugs/drafts/*/` and `qa/bugs/verified/*/` for a matching TC ID or root cause. On a match never create a duplicate: append the failing spec/run ID to `Linked test case / run:`, attach new evidence if helpful, upgrade `Confidence Score` to `95–100%` (2 independent sources: live exploration + automated spec run), keep any `Verification status: Verified by …` line untouched and tick the failure in `execution-log.md`. Only without a match create a **draft** bug folder in `qa/bugs/drafts/<TC>__BUG-DRAFT-NNN-<module>-<slug>/` only. You never create files in `qa/bugs/verified/`.
 - **Draft verification** (called by `finalize-bug-report`): verify the named draft, update it in place in its `qa/bugs/drafts/*/` folder, and reply only with the verification record the caller asked for. Approval is never yours to give.
 - REQUIREMENT_DRIFT → do not change the test; record it for the `sync-test-cases` skill.
 - Log every decision in `qa/execution/execution-log.md` using `templates/execution-log-entry.template.md`.

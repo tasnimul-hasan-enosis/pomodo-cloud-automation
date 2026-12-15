@@ -83,13 +83,24 @@ You are running as an isolated task with the Playwright MCP browser. Focus: `$AR
    **Never edit the original TC files.**
 9. **Observations:** append each UX/improvement finding to `qa/observations/observations-log.md`
    using `templates/observation.template.md` (continue the OBS-### numbering).
-10. **Suspected bugs:** do not file them — list them in the drift report under "Suspected defects"
-   so `draft-bug-report` can pick them up.
+10. **Suspected bugs & early drafting:** list every suspected defect in the drift report under "Suspected defects".
+   For a **clear functional, validation or security defect** (the app contradicts an explicit requirement, accepts
+   invalid input, shows wrong data, crashes or exposes data; **not** mere selector/label drift, copy changes or UX
+   observations) follow `.claude/skills/draft-bug-report/SKILL.md` and `templates/bug-report.template.md` right away:
+   create `qa/bugs/drafts/<PRIMARY-TC-ID>__BUG-DRAFT-NNN-<module>-<slug>/BUG-DRAFT-NNN.md` (`NO-TC` if no test case ID
+   exists yet; `NNN` = next free number across drafts **and** verified, never reused) with the screenshot/MP4 evidence
+   in the same folder. Set `Linked test case / run: Found during exploration`, `Verification status: Draft`, and the
+   `Confidence Score` per the 4-band rubric (`docs/WORKFLOW_GUIDE.md` → "Bug confidence scale"): `60–79%` for a single
+   live reproduction with attachments, `80–94%` if reproduced repeatedly during exploration with attachments
+   (`<60%` when evidence is thin; state what is missing). Check existing drafts/verified bugs first: if the same
+   defect is already drafted, add the evidence there instead of creating a duplicate. Log the draft ID
+   (`BUG-DRAFT-NNN`) in `qa/observations/observations-log.md` (a line referencing the draft and the TC/REQ) and in the drift
+   report row. Drafts are never promoted here — `/finalize-bug-report` stays the HITL gate.
 11. `browser_close`, then `node scripts/progress.mjs done exploration "<p> pages, <d> drifts, <o> observations"`.
     On an unrecoverable error: `browser_close`, then `node scripts/progress.mjs fail exploration "<reason>"`.
 
 ## Return
 Pages explored, locator maps written, drift counts by class, proposed files, observations added,
-suspected defects, and next step: `/sync-test-cases` (if any `.proposed.md`) or `/write-automation`.
+suspected defects and the `BUG-DRAFT-NNN` drafts created (with confidence), and next step: `/sync-test-cases` (if any `.proposed.md`) or `/write-automation`.
 
 Final response rule: end every response with a concise summary (≤12 bullet lines): status, changed files, blockers, next decision.

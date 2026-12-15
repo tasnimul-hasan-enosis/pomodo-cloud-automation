@@ -45,9 +45,16 @@ You are running as an isolated task. Input: `qa/execution/last-run.json` (+ `$AR
       - TEST_DATA → make the test create its own data or fix setup; re-run.
       - ENVIRONMENT → no code change; recommend re-running later.
       - REQUIREMENT_DRIFT → no code change; note for `/sync-test-cases`.
-      - PRODUCT_DEFECT → first check `qa/bugs/drafts/*/` and `qa/bugs/verified/*/` for a duplicate (same TC or
-        same screen + symptom, e.g. drafted by an interrupted earlier triage). If one exists, add the new
-        evidence to it. Otherwise take the next free `BUG-DRAFT-<NNN>` (auto-selected) and create the co-located
+      - PRODUCT_DEFECT → **deduplicate first:** scan every folder in `qa/bugs/drafts/*/` and `qa/bugs/verified/*/`
+        for a bug whose `Linked test case / run:` lists this TC ID, or whose root cause matches (same screen + symptom,
+        e.g. drafted during Stage 3 exploration or by an interrupted earlier triage). **If a match exists, do NOT create a
+        duplicate.** Instead, in that bug's report: append this spec (`tests/...spec.ts:line`) and the run ID
+        (`RUN-…` from `qa/execution/execution-log.md`) to `Linked test case / run:`; copy a new failure screenshot into
+        the bug's folder (`BUG-…-<n+1>.png`, referenced with a relative path) if it adds value; upgrade `Confidence Score`
+        to `95–100%` with a one-line justification citing the 2 independent sources (live exploration + automated spec
+        run) — never lower an existing score; leave any `Verification status: Verified by …` line untouched (only set
+        `Draft` if the field is empty). Record `BUG-… (existing, confidence upgraded)` in the execution-log triage
+        row and tick the failure (step 7). Only when **no match** exists take the next free `BUG-DRAFT-<NNN>` (auto-selected) and create the co-located
         folder `qa/bugs/drafts/<PRIMARY-TC-ID>__BUG-DRAFT-<NNN>-<module>-<slug>/` (`NO-TC` if no test case; other
         affected TC IDs go in Tracking → Linked test case / run). Copy evidence **into that folder** named with
         the bug ID: `BUG-DRAFT-<NNN>-1.png` (more screenshots `-2.png`…), `BUG-DRAFT-<NNN>.mp4` (from

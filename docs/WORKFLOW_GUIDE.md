@@ -113,6 +113,10 @@ MCP server**, logs in, and walks through the flows in your test cases. It record
 - `qa/exploration/drift-report-<date>.md` — where the built app differs from the requirements
 - `qa/test-cases/*.proposed.md` — suggested test-case updates (originals untouched)
 - `qa/observations/observations-log.md` — UX/improvement ideas that are **not bugs**
+- `qa/bugs/drafts/<PRIMARY-TC-ID>__BUG-DRAFT-NNN-<module>-<slug>/BUG-DRAFT-NNN.md` — **early bug drafts** for clear
+  functional, validation or security defects found live (not selector/label drift). `NO-TC` is used when no test case ID
+  exists yet; the draft ID is logged in `observations-log.md`. Confidence: `60–79%` for a single live reproduction with
+  attachments, `80–94%` if reproduced repeatedly during exploration with attachments. See "Early drafting and confidence upgrade" below.
 
 ### ④ Sync test cases — `/sync-test-cases` ⏸
 Claude summarises every proposed change (changed/added/deprecated test cases) and **asks you** to
@@ -149,7 +153,7 @@ Claude re-runs each failure, inspects the live page via MCP, and classifies it:
 | `SELECTOR_BROKEN` / `FLAKY_TIMING` / `TEST_DATA` | Test code is **self-healed** (locators/waits only, never assertions) and re-run 3× |
 | `ENVIRONMENT` | No change — re-run later |
 | `REQUIREMENT_DRIFT` | Goes to `/sync-test-cases` |
-| `PRODUCT_DEFECT` | A **draft** bug folder is created in `qa/bugs/drafts/<TC>__BUG-DRAFT-NNN-<module>-<slug>/` |
+| `PRODUCT_DEFECT` | `qa/bugs/drafts/*/` and `qa/bugs/verified/*/` are scanned first for a matching TC ID or root cause. A match is **upgraded** (no duplicate; see below); otherwise a **draft** bug folder is created in `qa/bugs/drafts/<TC>__BUG-DRAFT-NNN-<module>-<slug>/` |
 
 ### ⑧ Bug reports — `/draft-bug-report` → `/finalize-bug-report` ⏸
 - **Draft** (`qa/bugs/drafts/<PRIMARY-TC-ID>__BUG-DRAFT-007-<module>-<slug>/BUG-DRAFT-007.md`, e.g.
@@ -191,6 +195,13 @@ real, correctly described product defect. Pick the highest band whose conditions
 
 Write it as `NN%. <one-line justification>`, e.g. `88%. Re-run 3/3 and UI-walked by master_retailer; screenshots + MP4 attached`.
 For `<60%` the line must say what is missing, e.g. `40%. Not reproduced on re-verification; need a second reproduction and a video`.
+
+#### Early drafting and confidence upgrade (Stage 3 → 5 → 7)
+1. **Stage 3 (explore):** `qa-explorer` drafts a clear defect immediately as `qa/bugs/drafts/<PRIMARY-TC-ID>__BUG-DRAFT-NNN-<module>-<slug>/BUG-DRAFT-NNN.md`
+   (`NO-TC` if none) with `60–79%` (single live reproduction with attachments) or `80–94%` (reproduced repeatedly with attachments), and logs the draft ID in `observations-log.md`.
+2. **Stage 5 (automate):** a known defect never changes the spec. It still asserts the true expected requirement: no weakened or inverted assertion, no `test.skip`.
+3. **Stage 7 (triage):** when that spec fails, `qa-triager` finds the existing draft/verified bug (same TC ID or root cause) instead of creating a duplicate. It appends the spec and run ID to `Linked test case / run:`, adds new evidence if helpful, upgrades `Confidence Score` to `95–100%` (two independent sources: live exploration + automated spec run), leaves any `Verification status: Verified by …` line untouched and ticks the failure in `execution-log.md`.
+4. **Dashboard:** every draft/verified bug shows a confidence badge (`>=95%` highlighted as multi-source confirmed; lower bands muted). `/finalize-bug-report` remains the only way into `qa/bugs/verified/`.
 
 #### Bug severity scale
 Every bug report carries a **Severity** in its reporter-facing section (set once; the Tracking

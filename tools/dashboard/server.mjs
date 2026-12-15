@@ -9,6 +9,7 @@
  *   event: progress  → .qa-progress/progress.json (written by scripts/progress.mjs)
  *   event: metrics   → KPI numbers computed from qa/ and tests/ (recomputed when files change)
  * JSON endpoints:
+ *   /api/metrics (alias /api/summary) → KPI numbers incl. bugs.items with confidence
  *   /api/meta                 → stages + model / run mode read from skill & agent frontmatter
  *   /api/artifacts?stage=<id> → generated files for one stage, grouped by source dir (paths + mtimes
  *                               only, never contents)
@@ -262,6 +263,10 @@ function metrics() {
       verified: verifiedFiles.length,
       observations,
       severities: { verified: severityCounts(verifiedFiles), drafts: severityCounts(draftFiles) },
+      items: [
+        ...draftFiles.map((f) => bugItem(f, false)),
+        ...verifiedFiles.map((f) => bugItem(f, true)),
+      ],
     },
     computedAt: new Date().toISOString(),
   };
@@ -275,6 +280,30 @@ const SEVERITY_RE = /^\*\*Severity:\*\*\s*(S[1-4])\s*-\s*([A-Za-z]+)/m;
 function parseSeverity(text) {
   const m = text.match(SEVERITY_RE);
   return m ? { level: m[1], label: m[2] } : null;
+}
+// Tracking line "- Confidence Score: 85%. <why>" or "**Confidence Score:** 85%. <why>"
+// (templates/bug-report.template.md). Returns { score, text } or null when absent/unparseable
+// (e.g. the unfilled "[NN%]" placeholder).
+const CONFIDENCE_RE =
+  /^[ \t]*(?:[-*][ \t]+)?(?:\*\*)?Confidence Score(?::\*\*|\*\*:|:)[ \t]*(.+)$/im;
+function parseConfidence(text) {
+  const m = text.match(CONFIDENCE_RE);
+  if (!m) return null;
+  const raw = m[1].replace(/\*\*/g, '').trim();
+  const n = raw.match(/^\[?\s*(\d{1,3})\s*%/);
+  if (!n) return null;
+  const score = Number(n[1]);
+  return score >= 0 && score <= 100 ? { score, text: raw } : null;
+}
+function bugItem(f, verified) {
+  const text = readText(f);
+  return {
+    id: path.basename(f).match(/^(BUG-DRAFT-\d+|BUG-\d+)/)?.[1] || path.basename(f),
+    path: rel(f),
+    verified,
+    severity: parseSeverity(text)?.level || null,
+    confidence: parseConfidence(text),
+  };
 }
 function severityCounts(files) {
   const counts = { S1: 0, S2: 0, S3: 0, S4: 0, unset: 0 };
@@ -297,10 +326,11 @@ function bugLinksByTestCase(draftFiles, verifiedFiles) {
       if (!id) continue;
       const text = readText(f);
       const severity = parseSeverity(text)?.level || null;
+      const confidence = parseConfidence(text);
       for (const line of text.split(/\r?\n/)) {
         if (!/linked test case/i.test(line)) continue;
         for (const m of line.matchAll(TC_ID_RE)) {
-          if (!map.has(m[0])) map.set(m[0], { id, verified, severity });
+          if (!map.has(m[0])) map.set(m[0], { id, verified, severity, confidence });
         }
       }
     }
@@ -357,7 +387,14 @@ function failureBreakdown(rawFailures, draftFiles, verifiedFiles) {
       note = 'Pending /triage-failures';
     }
     buckets[bucket] += 1;
-    items.push({ tcId, file: f.file, bucket, note, severity: bug?.severity || null });
+    items.push({
+      tcId,
+      file: f.file,
+      bucket,
+      note,
+      severity: bug?.severity || null,
+      confidence: bug?.confidence || null,
+    });
   }
   return { buckets, items };
 }
@@ -382,7 +419,9 @@ function artifacts(stageId) {
       // reporter-facing Severity field — surface it so the dashboard can badge it without the
       // caller re-reading every file.
       if (/^BUG-(?:DRAFT-)?\d+/.test(path.basename(f))) {
-        entry.severity = parseSeverity(readText(f))?.level || null;
+        const text = readText(f);
+        entry.severity = parseSeverity(text)?.level || null;
+        entry.confidence = parseConfidence(text);
       }
       files.push(entry);
     }
@@ -484,7 +523,8 @@ const server = http.createServer((req, res) => {
   }
   if (url.pathname === '/api/progress') return json(res, 200, readProgress());
   if (url.pathname === '/api/meta') return json(res, 200, meta());
-  if (url.pathname === '/api/metrics') return json(res, 200, metrics());
+  if (url.pathname === '/api/metrics' || url.pathname === '/api/summary')
+    return json(res, 200, metrics());
   if (url.pathname === '/api/artifacts') {
     const files = artifacts(url.searchParams.get('stage'));
     return files ? json(res, 200, files) : json(res, 404, { error: 'unknown stage' });
