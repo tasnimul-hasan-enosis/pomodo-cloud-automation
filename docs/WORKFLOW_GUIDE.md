@@ -123,8 +123,10 @@ Claude summarises every proposed change (changed/added/deprecated test cases) an
 *Apply all / Apply some / Reject / Raise with PO*. Claude Code also shows a permission prompt
 before any file in `qa/test-cases/` changes. Nothing changes without your approval.
 
-### ⑤ Write automation — `/write-automation [test-case file or TC IDs]`
-Claude writes Playwright + TypeScript code using the **Page Object Model**:
+### ⑤ Write automation — `/write-automation [module code, test-case file or TC IDs]`
+Claude finds the work with `npm run tc:todo` (TCs that are ready but have no spec) and automates **one batch per run**: the next module
+with gaps, first **8** TCs, then reports how many remain so you can run it again. Narrow or widen it:
+`npm run tc:todo -- --module BMP` · `-- --limit 20` · `-- --all` · `-- 01-BMP-CFG-01 …`. Claude writes Playwright + TypeScript code using the **Page Object Model**:
 - `src/components/` — reusable widgets (navbar, modal, table, form, toast…)
 - `src/pages/` — one class per page, built from components
 - `tests/features/<feature>/*.spec.ts` — one test per test case, tagged (`@smoke`, `@cart`) and
@@ -144,9 +146,12 @@ npm run report                   # open the HTML report
 ```
 Each run is appended to `qa/execution/execution-log.md`; failure details go to
 `qa/execution/last-run.json`. Failure videos are converted to `.mp4` (`npm run videos:convert`).
+Re-runs with `npm run test:verify -- <spec:line>` print dots, then a **failure digest** (file:line, TC ID, failed/total attempts, error).
 
 ### ⑦ Triage failures — `/triage-failures`
-Claude re-runs each failure, inspects the live page via MCP, and classifies it:
+Claude starts with `node scripts/triage-prep.mjs`: failures grouped by error signature, which are already ticked, and which TCs already
+have a `BUG-*`. It investigates one test per group, re-runs it, inspects the live page via MCP (a targeted `browser_find`/`browser_evaluate`
+probe first; a full `browser_snapshot` whenever the probe is empty, ambiguous or suspicious), and classifies it:
 
 | Class | What happens |
 |---|---|
@@ -261,6 +266,8 @@ What's on screen:
   - its generated files, as `vscode://` links that open in VS Code, each with a copy-path button.
 - **Live QA metrics:** requirements, test cases (active / synced / waiting to sync), automation
   coverage, last pass rate and bugs, recalculated whenever files in `qa/` or `tests/` change.
+- **Stale stages:** a stage left `RUNNING` after its subagent ran out of turns is auto-settled to done when `qa/execution/` shows the run or
+  triage finished. If a stage is genuinely stuck (no update for 15 min), the "stalled?" warning shows a **Clear Stale** button that closes it.
 - **Activity:** every progress event, newest first. Filter by **All / Approvals / Errors** or by stage.
   File paths in events open in VS Code.
 
@@ -299,12 +306,14 @@ Rate limit, closed terminal, browser timeout, pressed Esc? Nothing is lost:
 | Know what to do next | `/qa-workflow` |
 | Add a new requirement doc | drop it in `qa/requirements/` → `/analyze-requirements <file>` |
 | Re-check the app after a new deployment | `/explore-live-app` → `/sync-test-cases` |
-| Automate specific test cases | `/write-automation 01-ADM-MOD-01,01-ADM-MOD-04` |
+| See which test cases still need a spec | `npm run tc:todo` (`-- --module BMP`, `--all`) |
+| Automate the next batch / a module / specific TCs | `/write-automation` · `/write-automation BMP` · `/write-automation 01-ADM-MOD-01,01-ADM-MOD-04` |
+| Preview what triage will look at | `node scripts/triage-prep.mjs` |
 | Run one feature | `npx playwright test --grep @checkout` |
 | Run as a different role in a test | `test.use(useRole('admin'))` or `await asRole('admin')` |
 | Add a role | add it to `TEST_ROLES` + `<ROLE>_USERNAME/PASSWORD` in `.env`, then `npm run auth` |
 | Refresh saved logins | `npm run auth:force` (expired sessions are refreshed automatically on the next run) |
-| Re-run one failing test 3× | `npm run test:verify -- tests/features/cart/add.spec.ts:12` |
+| Re-run one failing test 3× (dot output + failure digest) | `npm run test:verify -- tests/features/cart/add.spec.ts:12` |
 | Check my setup | `npm run preflight` |
 | Export test cases for Xray/Zephyr | `/export-test-cases --flat-steps` |
 | Convert videos for JIRA | `npm run videos:convert` |
@@ -318,10 +327,10 @@ Rate limit, closed terminal, browser timeout, pressed Esc? Nothing is lost:
 | `npm run preflight` says BASE_URL not reachable | Is the app deployed? Are you on the VPN? Open the URL in a browser |
 | `npm run auth` fails | Adapt `src/pages/login.page.ts` to your login form (see step ③/⑤) |
 | All tests land on the login page | Session expired on the server. Run `npm run auth:force` |
-| Dashboard shows ⚠ Interrupted or "Stalled?" | Run `/qa-workflow resume` (see §4) |
+| Dashboard shows ⚠ Interrupted or "Stalled?" | Run `/qa-workflow resume` (see §4). A stage stuck `RUNNING` with no session behind it: click **Clear Stale** |
 | `/mcp` shows playwright failed | Run `npm ci`; make sure Google Chrome is installed (or change `--browser chrome` to `msedge` in `.mcp.json`) |
 | MCP browser is logged in as the wrong user | Delete `.playwright-mcp/profile/` and explore again |
 | Exploration stuck on a cookie banner / pop-up | Claude dismisses it automatically (`docs/MCP_RESILIENCE.md`); if not, tell it which button to press |
-| Execution log not updated | Don't pass `--reporter=…` on the command line; it replaces the configured reporters |
+| Execution log not updated | Don't pass `--reporter=…` to `playwright test`; it replaces the configured reporters. Use `npm test` or `npm run test:verify` (adds the log reporter itself) |
 | Videos won't play in JIRA | Run `npm run videos:convert` and attach the `.mp4`, not the `.webm` |
 | `ffmpeg binary not found` | `npm install-scripts approve ffmpeg-static && npm rebuild ffmpeg-static` |

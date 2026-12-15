@@ -59,6 +59,8 @@ What you get:
 - **Live QA metrics:** requirements, test cases, automation coverage, pass rate and bugs, read
   straight from `qa/` and `tests/`.
 - **Activity feed:** every progress event, filterable by approvals, errors or stage.
+- **Self-cleaning stages:** a stage left `RUNNING` by a subagent that hit its turn limit is shown as done once `qa/execution/`
+  proves the work finished. A genuinely stalled stage (no update for 15 min) gets a **Clear Stale** button that closes it.
 
 Stop it with **`Ctrl+C`** in its terminal. More detail: [Workflow guide §4](docs/WORKFLOW_GUIDE.md#4-watching-progress).
 
@@ -66,7 +68,9 @@ Stop it with **`Ctrl+C`** in its terminal. More detail: [Workflow guide §4](doc
 
 ```
 .claude/            skills · agents · settings        templates/   editable team formats (test case, bug report …)
-src/ tests/         POM pages/components · specs      scripts/     progress · qa-files · tc:export · run-suite …
+src/ tests/         POM pages/components · specs      scripts/     progress · qa-files · tc:export · tc:todo · triage-prep · run-suite …
+                                                        scripts/lib/ shared helpers (tc-parser.mjs)
+tools/dashboard/    live QA Control Center (server.mjs · index.html · statusline.mjs)
 qa/requirements → analysis → test-cases → exploration → observations
 qa/execution/       execution-log.md · last-run.json · tc-results.json · traceability-matrix.md (generated)
 qa/bugs/drafts/<PRIMARY-TC-ID>__BUG-DRAFT-NNN-<module>-<slug>/BUG-DRAFT-NNN.md
@@ -89,9 +93,9 @@ qa/bugs/verified/<PRIMARY-TC-ID>__BUG-NNN-<module>-<slug>/BUG-NNN.md
 | `/create-test-cases` | 2 | Writes traceable test cases from the template, plus a CSV export |
 | `/explore-live-app` | 3 | Uses Playwright MCP to record real locators, a drift report, proposed TC updates, and an observations log |
 | `/sync-test-cases` | 4 ⏸ | Applies approved drift to the test cases |
-| `/write-automation` | 5 | Writes POM pages, components, and specs from verified locators |
+| `/write-automation` | 5 | Writes POM pages, components, and specs from verified locators, one batch (8 TCs from `npm run tc:todo`) per run |
 | `/run-tests` | 6 | Runs the full suite or a smoke/regression/@tag group; writes the execution log and MP4 videos |
-| `/triage-failures` | 7 | Separates flaky tests and broken selectors (self-healed) from defects (draft bugs) |
+| `/triage-failures` | 7 | Starts from `triage-prep`, then separates flaky tests and broken selectors (self-healed) from defects (draft bugs) |
 | `/draft-bug-report` | 8a | Writes a JIRA-formatted draft with screenshot and MP4 |
 | `/finalize-bug-report` | 8b ⏸ | Re-verifies, gets approval, and promotes the bug folder to `qa/bugs/verified/` |
 | `/export-test-cases` | util | CSV for Xray / Zephyr / TestRail / Excel, plus a traceability matrix |
@@ -104,7 +108,9 @@ qa/bugs/verified/<PRIMARY-TC-ID>__BUG-NNN-<module>-<slug>/BUG-NNN.md
 | `test:headed` · `test:ui` · `test:debug` · `report` | Debugging & reports |
 | `auth` · `auth:force` | Refresh expired role sessions · log every role in again (any shell) |
 | `preflight` | Check `.env`, roles, dependencies and `BASE_URL` reachability |
-| `test:verify -- <spec:line>` | Re-run specific tests 3× without overwriting the run record (used by triage) |
+| `test:verify -- <spec:line>` | Re-run specific tests 3× without overwriting the run record (used by triage). Quiet `dot` reporter, then a failure digest (file:line, TC ID, attempts, error) |
+| `tc:todo` | Automation to-do list: ready TCs without a spec (next module, first 8). `-- --module BMP` · `--limit N` · `--all` · `<TC IDs>` · `--json` |
+| `node scripts/triage-prep.mjs` | Compact triage digest of the last run: failures grouped by error signature, ticked failures, TCs that already have a `BUG-*` (`--all` · `--json`) |
 | `videos:convert` | `.webm` → JIRA-friendly `.mp4` (bundled ffmpeg) |
 | `docs:convert` | `.docx` requirements → Markdown |
 | `tc:export` | Test cases → CSV + REQ→TC matrix, and `qa/execution/traceability-matrix.md` (also runs after every test run) |
@@ -123,3 +129,7 @@ qa/bugs/verified/<PRIMARY-TC-ID>__BUG-NNN-<module>-<slug>/BUG-NNN.md
 `.env`, `.auth/` (saved sessions) and `.playwright-mcp/` (browser profile) are gitignored. Claude Code
 is denied read access to them (`.claude/settings.json`), and credentials typed in the MCP browser are
 redacted from the AI's context through Playwright MCP's `--secrets`.
+
+`.claude/settings.json` also denies reads of bulky or binary outputs that waste tokens: `qa/test-cases/_export/`,
+`qa/execution/traceability-matrix.md` (generated), `qa/execution/phases/`, `*.mp4`, `qa/**/*.png` and `*trace*.zip`. Use `tc:todo`,
+`triage-prep` and `last-run.json` instead.

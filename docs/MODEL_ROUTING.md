@@ -16,7 +16,7 @@ Each skill uses the cheapest model that does its job well. Each skill's model an
 | `create-test-cases` | inline (HITL) | sonnet | medium | — | skill | Structured generation; asks before overwriting |
 | `explore-live-app` | fork → `qa-explorer` | sonnet | medium | 30 | agent | Multi-step browser reasoning, drift judgement |
 | `sync-test-cases` | inline (HITL) | sonnet | medium | — | skill | Diff summary + approval |
-| `write-automation` | fork → `qa-automation-engineer` | **opus** | medium | 35 | agent | Code-generation quality matters most |
+| `write-automation` | fork → `qa-automation-engineer` | **opus** | medium | 35 | agent | Code-generation quality matters most; one batch of 8 TCs per run keeps it inside the turn limit |
 | `run-tests` | fork (general-purpose) | **haiku** | — | — | skill | Runs commands, summarises; keeps console output out of your chat |
 | `triage-failures` | fork → `qa-triager` | sonnet | medium | 20 | agent | Flaky vs defect judgement, self-healing |
 | `draft-bug-report` | inline | **haiku** | — | — | skill | Template formatting |
@@ -26,6 +26,11 @@ Each skill uses the cheapest model that does its job well. Each skill's model an
 **Inline vs fork.** Subagents can't ask the user questions, so any skill with an approval gate runs
 inline in your conversation. Long autonomous skills run in a forked subagent (`context: fork`) so
 their file reads, test output and browser snapshots stay out of your main context.
+
+**Turn limits.** `maxTurns` in the agent file caps a forked skill. If a subagent hits it before closing its stage, the parent session
+completes the remaining steps and runs `progress.mjs done|fail` (written into `run-tests` and `write-automation`; the dashboard also
+auto-settles stale `RUNNING` stages, see ARCHITECTURE). `write-automation` is batch-scoped (`npm run tc:todo`, first 8 TCs) so one run
+fits its 35 turns; `triage-failures` starts from `triage-prep` and probes before snapshotting to save tokens.
 
 **Split skills.** `finalize-bug-report` needs both: it hands each draft's verification (test re-runs +
 UI walk-through) to the `qa-triager` agent, receives a short verification record, and then runs the

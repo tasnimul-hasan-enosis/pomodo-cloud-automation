@@ -29,6 +29,9 @@ have expired since the last run.
 - Budget per page: **one** retry. If the page still does not load (timeout, blank page, 5xx), note it
   in the drift report as `ENVIRONMENT — <route> did not load (<error>)`, take a screenshot, and
   **move on** to the next page. Never loop.
+- **Probe before snapshot (triage):** when the failing locator is known, check it with `browser_find` or a small read-only
+  `browser_evaluate` first. Fall back to a full `browser_snapshot` if the probe is empty, ambiguous (>1 match), contradicts the
+  error, or you suspect structural drift. Never write a new locator that did not come from a full snapshot.
 - Use `browser_console_messages` / `browser_network_requests` only to gather evidence for a
   failure, not on every page.
 
