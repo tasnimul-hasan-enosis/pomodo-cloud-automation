@@ -89,6 +89,10 @@ the heading, and list the skipped IDs with the reason in your summary.
 7. `node scripts/progress.mjs done automation "<s> specs, <p> pages, <c> components"`.
    On an unrecoverable error: `node scripts/progress.mjs fail automation "<reason>"`.
 
+> **Turn-limit fallback:** if this forked subagent hits its turn limit or exits before closing `progress.mjs`,
+> the **parent session MUST** complete the remaining steps directly and then run
+> `node scripts/progress.mjs done automation "<summary>"` (or `fail automation "<reason>"`). Never leave `automation` `running`.
+
 ## Return
 Files created/changed, TC-IDs automated, test results, any app failures observed, next step: `/run-tests`.
 

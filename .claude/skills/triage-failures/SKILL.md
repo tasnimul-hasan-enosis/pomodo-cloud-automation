@@ -75,6 +75,10 @@ You are running as an isolated task. Input: `qa/execution/last-run.json` (+ `$AR
 5. `node scripts/progress.mjs done triage "<h> healed, <d> defects drafted, <o> other"`.
    On an unrecoverable error: `node scripts/progress.mjs fail triage "<reason>"` (ticked items stay ticked).
 
+> **Turn-limit fallback:** if this forked subagent hits its turn limit or exits before step 5 closed
+> `progress.mjs`, the **parent session MUST** finish the remaining steps directly and then run
+> `node scripts/progress.mjs done triage "<summary>"` (or `fail triage "<reason>"`). Never leave `triage` `running`.
+
 ## Return
 Per-test verdict table, files changed by self-healing, draft bugs created, and next step:
 `/finalize-bug-report` for drafts, `/sync-test-cases` for drift, `/run-tests` to confirm heals.

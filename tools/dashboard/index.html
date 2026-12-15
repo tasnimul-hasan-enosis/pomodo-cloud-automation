@@ -1324,6 +1324,23 @@
         color: var(--intr);
         font-size: 12px;
         white-space: nowrap;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .btn-stale {
+        font: inherit;
+        font-size: 11px;
+        line-height: 1;
+        padding: 2px 8px;
+        border-radius: 999px;
+        border: 1px solid currentColor;
+        background: transparent;
+        color: inherit;
+        cursor: pointer;
+      }
+      .btn-stale:hover {
+        background: color-mix(in srgb, currentColor 14%, transparent);
       }
       .focus.running {
         border-left-color: var(--run);
@@ -1792,7 +1809,7 @@
         }
       }
       /* Desktop: the whole dashboard fits one viewport; smaller screens scroll normally. */
-      @media (min-width: 1024px) and (min-height: 700px) {
+      @media (min-width: 1024px) and (min-height: 860px) {
         html,
         body {
           height: 100vh;
@@ -2828,7 +2845,7 @@
         el.innerHTML = `<div class="focus-left">
             <div class="focus-l1"><span class="focus-live"><span class="d"></span>${lead}</span>
               <span class="focus-title" title="${esc(detail)}"><span class="n">${String(m.num).padStart(2, '0')}/${String(total).padStart(2, '0')}</span>${esc(m.label)}${detail ? ` <span class="sep">·</span> <span class="focus-detail">${esc(detail)}</span>` : ''}</span>
-              ${stalled ? `<span class="focus-warn">No update for ${fmtDur((Date.now() - new Date(last)) / 1000)} — stalled?</span>` : ''}</div>
+              ${stalled ? `<span class="focus-warn">No update for ${fmtDur((Date.now() - new Date(last)) / 1000)} — stalled? <button type="button" class="btn-stale" data-clear-stale="${m.id}" title="Close this stale entry via scripts/progress.mjs">Clear Stale</button></span>` : ''}</div>
             <div class="focus-l2">${chips.join('')}</div>
           </div>
           <div class="focus-right">${runChip(mode === 'running' && m.id === 'execution')}
@@ -3010,6 +3027,25 @@
           return;
         }
         if (!ev.target.closest('.m-pop')) closeMetricPop();
+        const stale = ev.target.closest('[data-clear-stale]');
+        if (stale) {
+          stale.disabled = true;
+          return fetch('/api/progress/clear-stale', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ stage: stale.dataset.clearStale }),
+          })
+            .then((r) => r.json())
+            .then(() => fetch('/api/progress'))
+            .then((r) => r.json())
+            .then((st) => {
+              state = st;
+              renderAll();
+            })
+            .catch(() => {
+              stale.disabled = false;
+            });
+        }
         const act = ev.target.closest('[data-activity]');
         if (act) return openActivity(act.dataset.activity);
         const step = ev.target.closest('.step[data-id], [data-inspect]');

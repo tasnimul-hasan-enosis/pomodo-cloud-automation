@@ -99,6 +99,10 @@ You are running as an isolated task with the Playwright MCP browser. Focus: `$AR
 11. `browser_close`, then `node scripts/progress.mjs done exploration "<p> pages, <d> drifts, <o> observations"`.
     On an unrecoverable error: `browser_close`, then `node scripts/progress.mjs fail exploration "<reason>"`.
 
+> **Turn-limit fallback:** if this forked subagent hits its turn limit or exits before closing `progress.mjs`,
+> the **parent session MUST** complete the remaining steps directly and then run
+> `node scripts/progress.mjs done exploration "<summary>"` (or `fail exploration "<reason>"`). Never leave `exploration` `running`.
+
 ## Return
 Pages explored, locator maps written, drift counts by class, proposed files, observations added,
 suspected defects and the `BUG-DRAFT-NNN` drafts created (with confidence), and next step: `/sync-test-cases` (if any `.proposed.md`) or `/write-automation`.

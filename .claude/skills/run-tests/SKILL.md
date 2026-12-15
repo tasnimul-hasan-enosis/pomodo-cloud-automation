@@ -42,6 +42,10 @@ Argument: `$ARGUMENTS` (default: `smoke`).
    (use `fail` instead of `done` only if the run could not execute at all, e.g. config error).
    If nothing failed or was flaky, also run `node scripts/progress.mjs skip triage "No failures in <RUN-ID>"`.
 
+> **Turn-limit fallback:** if this forked subagent hits its turn limit or exits before closing `progress.mjs`,
+> the **parent session MUST** complete the remaining steps directly and then run
+> `node scripts/progress.mjs done execution "<summary>"` (or `fail execution "<reason>"`). Never leave `execution` `running`.
+
 ## Return
 A compact table (suite, passed/failed/flaky/skipped/did not run, per phase and total, duration),
 the skipped tests grouped by reason (`skippedTests[].reason` in `last-run.json`), the failing tests with TC-IDs and

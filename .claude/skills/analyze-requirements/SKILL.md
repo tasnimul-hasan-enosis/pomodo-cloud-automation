@@ -43,6 +43,10 @@ Target: `$ARGUMENTS` (if empty → every document in `qa/requirements/` without 
 6. **Finish:** `node scripts/progress.mjs done requirements "<n> requirements, <m> scenarios, <q> open questions"`
    On any unrecoverable error: `node scripts/progress.mjs fail requirements "<reason>"`.
 
+> **Turn-limit fallback:** if this forked subagent hits its turn limit or exits before closing `progress.mjs`,
+> the **parent session MUST** complete the remaining steps directly and then run
+> `node scripts/progress.mjs done requirements "<summary>"` (or `fail requirements "<reason>"`). Never leave `requirements` `running`.
+
 ## Return to the caller
 A short summary: files analysed, counts (requirements / scenarios by type / open questions),
 the top 3 highest-risk ambiguities, and the recommended next step: `/create-test-cases`.

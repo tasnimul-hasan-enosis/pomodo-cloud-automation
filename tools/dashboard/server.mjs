@@ -22,6 +22,7 @@
  * Binds to 127.0.0.1 by default. Never reads .env secrets: only BASE_URL / ENV_NAME are extracted.
  */
 import http from 'node:http';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -460,8 +461,53 @@ function readJson(file) {
     return null;
   }
 }
+
+// ---- Stale RUNNING reconciliation ----------------------------------------------------------
+// A forked subagent can hit its turn limit before it closes its stage, leaving progress.json on
+// `running`. When qa/execution already proves the work finished (a run that ended after the last
+// update, or a "### Triage" section for the latest run written after it), show the stage as settled.
+const STALL_MS = 15 * 60_000;
+const SETTLE_GRACE_MS = 2 * 60_000;
+function settleStaleStages(state) {
+  if (!state || !state.stages) return state;
+  const run = readJson(p('qa', 'execution', 'last-run.json')) || {};
+  const runEnd = Date.parse(run.finishedAt || '') || 0;
+  let logMtime = 0;
+  let logText = '';
+  try {
+    const f = p('qa', 'execution', 'execution-log.md');
+    logMtime = fs.statSync(f).mtimeMs;
+    logText = readText(f);
+  } catch {
+    /* no log yet */
+  }
+  const latest = latestLogHeading();
+  const runId = run.runId || latest?.runId;
+  const now = Date.now();
+  for (const [id, st] of Object.entries(state.stages)) {
+    if (st.status !== 'running') continue;
+    const upd = Date.parse(st.updatedAt || st.startedAt || '') || 0;
+    if (!upd || now - upd < SETTLE_GRACE_MS) continue;
+    let reason = '';
+    if (id === 'execution' && runEnd > upd) reason = `${run.runId} already completed`;
+    else if (
+      id === 'triage' &&
+      runId &&
+      logMtime > upd &&
+      logText.includes(`### Triage — ${runId}`)
+    )
+      reason = `triage of ${runId} already logged`;
+    if (!reason) continue;
+    st.status = 'done';
+    st.settled = true;
+    st.finishedAt = st.finishedAt || new Date(Math.max(runEnd, logMtime, upd)).toISOString();
+    st.detail = `Settled (${reason})${st.detail ? ` — ${st.detail}` : ''}`;
+    if (state.current === id) state.current = null;
+  }
+  return state;
+}
 function buildLiveFocus(modules, run) {
-  const prog = readJson(PROGRESS_FILE) || {};
+  const prog = settleStaleStages(readJson(PROGRESS_FILE) || {});
   const stages = prog.stages || {};
   const ids = STAGES.map((s) => s.id);
   const statusOf = (id) => stages[id]?.status || 'pending';
@@ -769,7 +815,7 @@ let lastMetrics = '';
 function readProgress() {
   const raw = readText(PROGRESS_FILE);
   try {
-    return JSON.stringify(JSON.parse(raw));
+    return JSON.stringify(settleStaleStages(JSON.parse(raw)));
   } catch {
     return JSON.stringify({ current: null, stages: {}, events: [], updatedAt: null });
   }
@@ -849,6 +895,46 @@ const server = http.createServer((req, res) => {
     }
     clients.add(res);
     req.on('close', () => clients.delete(res));
+    return;
+  }
+  if (url.pathname === '/api/progress/clear-stale') {
+    if (req.method !== 'POST') return json(res, 405, { error: 'POST only' });
+    const origin = req.headers.origin;
+    if (origin && new URL(origin).host !== req.headers.host)
+      return json(res, 403, { error: 'cross-origin request refused' });
+    let body = '';
+    req.on('data', (c) => (body += c));
+    req.on('end', () => {
+      let stage;
+      try {
+        stage = JSON.parse(body || '{}').stage;
+      } catch {
+        return json(res, 400, { error: 'invalid JSON' });
+      }
+      const state = JSON.parse(readProgress());
+      const st = state.stages?.[stage];
+      if (!STAGES.some((s) => s.id === stage) || !st)
+        return json(res, 400, { error: 'unknown stage' });
+      const last = Date.parse(st.updatedAt || st.startedAt || '') || 0;
+      if (st.status !== 'running' || Date.now() - last < STALL_MS)
+        return json(res, 409, { error: 'stage is not stalled' });
+      execFile(
+        process.execPath,
+        [
+          p('scripts', 'progress.mjs'),
+          'skip',
+          stage,
+          'Stale entry cleared from dashboard (previous session ended before closing the stage)',
+        ],
+        { cwd: ROOT },
+        (err) => {
+          if (err) return json(res, 500, { error: err.message });
+          pushProgress(true);
+          scheduleMetrics();
+          json(res, 200, { ok: true, stage });
+        },
+      );
+    });
     return;
   }
   if (url.pathname === '/api/progress') return json(res, 200, readProgress());
