@@ -1,11 +1,11 @@
 {
-  "runId": "RUN-20261215T142206",
+  "runId": "RUN-20261215T142718",
   "kind": "run",
   "suite": "@bmp",
   "status": "passed",
-  "startedAt": "2026-12-15T14:22:06.395Z",
-  "finishedAt": "2026-12-15T14:22:57.946Z",
-  "durationSec": 51.6,
+  "startedAt": "2026-12-15T14:27:18.211Z",
+  "finishedAt": "2026-12-15T14:28:33.121Z",
+  "durationSec": 74.9,
   "counts": {
     "passed": 10,
     "failed": 0,
