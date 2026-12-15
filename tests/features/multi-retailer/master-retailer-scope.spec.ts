@@ -149,6 +149,8 @@ test.describe('Group 04 - Master Retailer data scope', { tag: ['@regression', '@
       const { username } = getRole('master_retailer');
       const { navbar } = homePage;
       const expectUserMenu = async (where: string): Promise<void> => {
+        // The page's global AJAX loader covers the navbar while its data loads (RUN-20261215T121442 triage).
+        await homePage.waitForIdle();
         await navbar.userMenu.open();
         await expect(navbar.userMenu.label(techSupportLabel(distribuHq.name)), where).toBeVisible();
         await expect(navbar.userMenu.emailLink(username), where).toBeVisible();

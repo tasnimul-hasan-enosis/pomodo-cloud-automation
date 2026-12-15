@@ -47,8 +47,12 @@ export abstract class BasePage {
    */
   async waitForIdle(timeout = 30_000): Promise<void> {
     // CSS justified: the loader has no role or text (overlays.locators.md → "Reusable components seen").
+    // The `.loading` spinner inside the panel can be visible while the panel itself has no box (Location Quantities,
+    // triage RUN-20261215T121442), so both are checked.
     // eslint-disable-next-line playwright/no-raw-locators
-    const visibleLoaders = this.page.locator('.ajax-loader').filter({ visible: true });
+    const visibleLoaders = this.page
+      .locator('.ajax-loader, .ajax-loader .loading')
+      .filter({ visible: true });
     await expect(visibleLoaders).toHaveCount(0, { timeout });
   }
 

@@ -1365,3 +1365,28 @@ Flaky (no action, passed on retry; not re-investigated): 07-SU-SET-02, 10-INV-DP
 **Follow-ups:** live MCP snapshot was not taken in this triage; evidence is the verify run plus error-context snapshots and the 2026-12-11 UI walks recorded in the bugs. Consider `/sync-test-cases` for the Vendors on-open load question.
 
 **Update 2026-12-15 — 08-INV-VND-04 healed (REQUIREMENT_DRIFT, approved):** the Vendors grid loads only after **Search** (OBS-033). Test case updated and the spec now clicks **Search** before `searchByName`. Verify run (3 repeats, no retries): 3/3 passed, so the earlier PRODUCT_DEFECT/BUG-007 attribution for this test was wrong; the Vendors wording part of BUG-007 no longer reproduces.
+
+## RUN-20261215T121442 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T12:14:44.992Z |
+| Duration | 773.2s |
+| Suite / grep | `@rtl` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 28 / 3 / 1 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 16 / 3 / 1 / 0 / 0 |
+| serial | passed | 12 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/multi-retailer/company-selection.spec.ts:172` — chromium › features\multi-retailer\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer (chromium) [03-RTL-SEL-13]
+- [x] `tests/features/multi-retailer/master-retailer-scope.spec.ts:145` — chromium › features\multi-retailer\master-retailer-scope.spec.ts › Group 04 - Master Retailer data scope › 04-RTL-MST-05: Master Retailer user menu offers Change Location/Company (chromium) [04-RTL-MST-05]
+- [x] `tests/features/multi-retailer/master-retailer-scope.spec.ts:74` — chromium › features\multi-retailer\master-retailer-scope.spec.ts › Group 04 - Master Retailer data scope › 04-RTL-MST-08: Location Quantities columns sort and toggle (chromium) [04-RTL-MST-08]
+
+**Flaky** (passed on retry):
+
+- `tests/features/multi-retailer/master-retailer-scope.spec.ts:60` — chromium › features\multi-retailer\master-retailer-scope.spec.ts › Group 04 - Master Retailer data scope › 04-RTL-MST-03: Location Quantities shows quantity columns per linked company

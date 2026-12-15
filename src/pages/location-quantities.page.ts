@@ -66,6 +66,8 @@ export class LocationQuantitiesPage extends BasePage {
         r.request().method() === 'POST',
       { timeout: LocationQuantitiesPage.REFRESH_TIMEOUT },
     );
+    // The page's global AJAX loader (`.ajax-loader`) covers Search while the page data loads (triage RUN-20261215T121442).
+    await this.waitForIdle(60_000);
     await this.searchButton.click();
     await (await response).finished();
     await expect(this.grid.rangeLabel).toBeVisible({
@@ -84,6 +86,8 @@ export class LocationQuantitiesPage extends BasePage {
         r.request().method() === 'POST',
       { timeout: LocationQuantitiesPage.REFRESH_TIMEOUT },
     );
+    // The page's global AJAX loader (`.ajax-loader`) covers Search while the page data loads (triage RUN-20261215T121442).
+    await this.waitForIdle(60_000);
     await this.searchButton.click();
     await (await response).finished();
   }
