@@ -62,6 +62,24 @@ What you get:
 
 Stop it with **`Ctrl+C`** in its terminal. More detail: [Workflow guide §4](docs/WORKFLOW_GUIDE.md#4-watching-progress).
 
+## Repository structure & QA outputs
+
+```
+.claude/            skills · agents · settings        templates/   editable team formats (test case, bug report …)
+src/ tests/         POM pages/components · specs      scripts/     progress · qa-files · tc:export · run-suite …
+qa/requirements → analysis → test-cases → exploration → observations
+qa/execution/       execution-log.md · last-run.json · tc-results.json · traceability-matrix.md (generated)
+qa/bugs/drafts/<PRIMARY-TC-ID>__BUG-DRAFT-NNN-<module>-<slug>/BUG-DRAFT-NNN.md
+qa/bugs/verified/<PRIMARY-TC-ID>__BUG-NNN-<module>-<slug>/BUG-NNN.md
+```
+
+- **Bugs are self-contained folders:** the report plus all evidence (`BUG-NNN-1.png`, `BUG-NNN.mp4`, optional redacted
+  `BUG-NNN-request-response.txt`) side by side, linked with relative paths (`./BUG-NNN-1.png`). `NO-TC` replaces the
+  TC ID when no test case is linked. Promotion is blocked while a `*trace*.zip` or a `.env` secret value is in the folder.
+- **Confidence Score** (4 bands: 95–100 / 80–94 / 60–79 / <60) — rubric in the [Workflow guide](docs/WORKFLOW_GUIDE.md#bug-confidence-scale).
+- **`qa/execution/traceability-matrix.md`:** auto-generated KPIs, per-area summary and a TC → requirement → spec → last result →
+  linked bug table. Refreshed by `npm run tc:export`, every test run and every bug promotion — never edit it by hand.
+
 ## Skills
 
 | Command | Stage | What it does |
@@ -75,7 +93,7 @@ Stop it with **`Ctrl+C`** in its terminal. More detail: [Workflow guide §4](doc
 | `/run-tests` | 6 | Runs the full suite or a smoke/regression/@tag group; writes the execution log and MP4 videos |
 | `/triage-failures` | 7 | Separates flaky tests and broken selectors (self-healed) from defects (draft bugs) |
 | `/draft-bug-report` | 8a | Writes a JIRA-formatted draft with screenshot and MP4 |
-| `/finalize-bug-report` | 8b ⏸ | Re-verifies, gets approval, and moves the bug to `qa/bugs/verified/` |
+| `/finalize-bug-report` | 8b ⏸ | Re-verifies, gets approval, and promotes the bug folder to `qa/bugs/verified/` |
 | `/export-test-cases` | util | CSV for Xray / Zephyr / TestRail / Excel, plus a traceability matrix |
 
 ## npm scripts
@@ -89,7 +107,7 @@ Stop it with **`Ctrl+C`** in its terminal. More detail: [Workflow guide §4](doc
 | `test:verify -- <spec:line>` | Re-run specific tests 3× without overwriting the run record (used by triage) |
 | `videos:convert` | `.webm` → JIRA-friendly `.mp4` (bundled ffmpeg) |
 | `docs:convert` | `.docx` requirements → Markdown |
-| `tc:export` | Test cases → CSV + traceability matrix |
+| `tc:export` | Test cases → CSV + REQ→TC matrix, and `qa/execution/traceability-matrix.md` (also runs after every test run) |
 | `dashboard` | Live QA Control Center at http://localhost:4567 |
 | `verify` | typecheck + lint + format check |
 

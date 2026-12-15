@@ -32,7 +32,7 @@ state, tell the QA engineer where they are, and invoke the right single-purpose 
 | 5 | Automation | every TC without a `Manual only` / `Deprecated` / `Clarification needed` callout has a spec with its ID in a `tc` annotation | `write-automation` |
 | 6 | Execution | `qa/execution/last-run.json` exists | `run-tests` |
 | 7 | Triage | the latest run in `qa/execution/execution-log.md` has no unticked `- [ ]` failures | `triage-failures` |
-| 8 | Bug reports | no drafts in `qa/bugs/drafts/` awaiting verification | `draft-bug-report` → `finalize-bug-report` |
+| 8 | Bug reports | no draft folders in `qa/bugs/drafts/*/` awaiting verification | `draft-bug-report` → `finalize-bug-report` |
 
 Also show `node scripts/progress.mjs status`. A stage shown as `(prev)` finished in an earlier cycle
 and is outdated (an earlier stage has run again since).

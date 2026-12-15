@@ -15,7 +15,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { spawn } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -77,5 +77,10 @@ child.on('exit', (code) => {
   } catch {
     /* reporter did not run (e.g. config error) — Playwright already printed why */
   }
+  // keep qa/execution/traceability-matrix.md in step with the newest result
+  spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'export-test-cases-csv.mjs')], {
+    cwd: ROOT,
+    stdio: 'ignore',
+  });
   process.exit(code ?? 1);
 });

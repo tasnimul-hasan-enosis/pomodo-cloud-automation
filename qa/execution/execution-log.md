@@ -1178,3 +1178,33 @@ New / reworked specs (QA decisions A–D):
 - [ ] `tests/features/customers/add-customer.spec.ts:474` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-11: Letters in Phone are rejected (serial-state) [04-CUS-ADD-11]
 - [ ] `tests/features/customers/landing-list.spec.ts:162` — serial-state › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › Creates one QA-AUTO customer (deactivated afterwards) › 01-CUS-LST-12: Long names in the grid do not break the layout (serial-state) [01-CUS-LST-12]
 - [ ] `tests/features/customers/landing-list.spec.ts:224` — serial-state › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › Creates one QA-AUTO customer (deactivated afterwards) › 01-CUS-LST-15: Long company name does not clip the Edit page heading (serial-state) [01-CUS-LST-15]
+
+## RUN-20261215T063552 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T06:35:54.827Z |
+| Duration | 1169.8s |
+| Suite / grep | `@cus` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 61 / 7 / 2 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 52 / 3 / 2 / 0 / 0 |
+| serial | failed | 9 / 4 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/customers/filters.spec.ts:278` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-10: Search with no match (chromium) [02-CUS-FLT-10]
+- [ ] `tests/features/customers/payments-ar-summary.spec.ts:21` — chromium › features\customers\payments-ar-summary.spec.ts › Group 07 - Customer Payments grid › 07-CUS-PAY-01: Customer Payments empty state (chromium) [07-CUS-PAY-01]
+- [ ] `tests/features/customers/prospects.spec.ts:54` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-03: Prospects search with no match (chromium) [05-CUS-PRS-03]
+- [ ] `tests/features/customers/add-customer.spec.ts:429` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-10: Invalid e-mail is rejected (serial-state) [04-CUS-ADD-10]
+- [ ] `tests/features/customers/add-customer.spec.ts:474` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-11: Letters in Phone are rejected (serial-state) [04-CUS-ADD-11]
+- [ ] `tests/features/customers/landing-list.spec.ts:162` — serial-state › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › Creates one QA-AUTO customer (deactivated afterwards) › 01-CUS-LST-12: Long names in the grid do not break the layout (serial-state) [01-CUS-LST-12]
+- [ ] `tests/features/customers/landing-list.spec.ts:224` — serial-state › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › Creates one QA-AUTO customer (deactivated afterwards) › 01-CUS-LST-15: Long company name does not clip the Edit page heading (serial-state) [01-CUS-LST-15]
+
+**Flaky** (passed on retry):
+
+- `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as non_tech_user
+- `tests/auth/auth.setup.ts:76` — setup › auth\auth.setup.ts › authenticate as tech_user

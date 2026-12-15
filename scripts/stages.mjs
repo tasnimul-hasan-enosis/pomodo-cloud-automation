@@ -8,6 +8,7 @@
 //   caption        → 2-3 word micro-caption shown under the stage label in the pipeline bar
 //   inputs/outputs → folders shown in the dashboard stage inspector
 //   artifacts      → [dir, filename regex] pairs the dashboard lists as generated files
+//                    (a trailing '/*' on dir scans one level of sub-folders, e.g. co-located bug folders)
 export const STAGES = [
   {
     id: 'requirements',
@@ -133,7 +134,7 @@ export const STAGES = [
     outputs: ['src/', 'qa/execution/execution-log.md', 'qa/bugs/drafts/'],
     artifacts: [
       ['qa/execution', /execution-log\.md$/],
-      ['qa/bugs/drafts', /\.md$/],
+      ['qa/bugs/drafts/*', /^BUG-DRAFT-\d+\.md$/],
     ],
   },
   {
@@ -148,11 +149,12 @@ export const STAGES = [
     badges: ['gate', 'mcp'],
     description:
       'Drafts JIRA-ready bug reports with screenshot + MP4 evidence, verifies each draft (test re-run + verbatim UI walk-through via the qa-triager agent) and moves it to verified only after QA approval.',
-    inputs: ['qa/bugs/drafts/', 'qa/bugs/attachments/'],
-    outputs: ['qa/bugs/verified/', 'qa/bugs/attachments/'],
+    inputs: ['qa/bugs/drafts/'],
+    outputs: ['qa/bugs/verified/', 'qa/execution/traceability-matrix.md'],
     artifacts: [
-      ['qa/bugs/drafts', /\.md$/],
-      ['qa/bugs/verified', /\.md$/],
+      // 'dir/*' = one level of co-located bug folders (<TC>__BUG-NNN-<module>-<slug>/BUG-NNN.md)
+      ['qa/bugs/drafts/*', /^BUG-DRAFT-\d+\.md$/],
+      ['qa/bugs/verified/*', /^BUG-\d+\.md$/],
     ],
   },
 ];

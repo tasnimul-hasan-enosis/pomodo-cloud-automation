@@ -33,6 +33,18 @@ if (!fs.existsSync(CLI)) {
 }
 
 const args = process.argv.slice(2);
+// Refresh qa/execution/traceability-matrix.md (+ CSV exports) with the new results.
+const refreshMatrix = () => {
+  const exp = spawnSync(
+    process.execPath,
+    [path.join(ROOT, 'scripts', 'export-test-cases-csv.mjs')],
+    {
+      cwd: ROOT,
+      stdio: 'inherit',
+    },
+  );
+  if (exp.status !== 0) console.warn('[run-suite] tc:export failed — run: npm run tc:export');
+};
 const run = (extraArgs, extraEnv) =>
   spawnSync(process.execPath, [CLI, 'test', ...args, ...extraArgs], {
     cwd: ROOT,
@@ -42,7 +54,9 @@ const run = (extraArgs, extraEnv) =>
 
 if (args.some((a) => a === '--project' || a.startsWith('--project='))) {
   console.log('[run-suite] --project given → single run (no phases)');
-  process.exit(run([], {}));
+  const code = run([], {});
+  refreshMatrix();
+  process.exit(code);
 }
 
 const runId = `RUN-${new Date().toISOString().replace(/[-:]/g, '').slice(0, 15)}`;
@@ -66,4 +80,5 @@ try {
       `Phase 1 results: qa/execution/phases/${runId}.parallel.json`,
   );
 }
+refreshMatrix();
 process.exit(parallel || serial);

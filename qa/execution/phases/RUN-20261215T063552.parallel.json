@@ -1,0 +1,167 @@
+{
+  "runId": "RUN-20261215T063552",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "@cus",
+  "status": "failed",
+  "startedAt": "2026-12-15T06:35:54.827Z",
+  "finishedAt": "2026-12-15T06:40:19.648Z",
+  "durationSec": 264.8,
+  "counts": {
+    "passed": 52,
+    "failed": 3,
+    "flaky": 2,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-10: Search with no match",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 278,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cus"
+      ],
+      "testCaseIds": [
+        "02-CUS-FLT-10"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: An empty grid must show its informational message (REQ-GRID-002-a)\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: /^Company/ }) }).getByRole('cell', { name: 'There are no customers matching your search.' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-customers-filters-87abd-FLT-10-Search-with-no-match-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-customers-filters-87abd-FLT-10-Search-with-no-match-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-customers-filters-87abd-FLT-10-Search-with-no-match-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-customers-filters-87abd-FLT-10-Search-with-no-match-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\customers\\payments-ar-summary.spec.ts › Group 07 - Customer Payments grid › 07-CUS-PAY-01: Customer Payments empty state",
+      "file": "tests/features/customers/payments-ar-summary.spec.ts",
+      "line": 21,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cus"
+      ],
+      "testCaseIds": [
+        "07-CUS-PAY-01"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: An empty grid must show no data rows (REQ-GRID-002-a)\n\nexpect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: /^Payment #/ }) }).getByRole('row').filter({ has: getByRole('cell') }).filter({ hasNot: getByRole('cell', { name: /^(There are no payments in the system yet\\.|There are no payments matching your search\\.)$/ }) })\nExpected: 0\nReceived: 10\nTimeout:  10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-customers-payment-df222-stomer-Payments-empty-state-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-customers-payment-df222-stomer-Payments-empty-state-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-customers-payment-df222-stomer-Payments-empty-state-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-customers-payment-df222-stomer-Payments-empty-state-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\customers\\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-03: Prospects search with no match",
+      "file": "tests/features/customers/prospects.spec.ts",
+      "line": 54,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cus"
+      ],
+      "testCaseIds": [
+        "05-CUS-PRS-03"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: An empty grid must show its informational message (REQ-GRID-002-a)\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: /^Company/ }) }).getByRole('cell', { name: 'There are no customers matching your search.' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-customers-prospec-e5eb1-spects-search-with-no-match-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-customers-prospec-e5eb1-spects-search-with-no-match-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-customers-prospec-e5eb1-spects-search-with-no-match-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-customers-prospec-e5eb1-spects-search-with-no-match-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [
+    {
+      "title": "setup › auth\\auth.setup.ts › authenticate as non_tech_user",
+      "file": "tests/auth/auth.setup.ts",
+      "line": 76,
+      "project": "setup",
+      "tags": [],
+      "testCaseIds": [],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    },
+    {
+      "title": "setup › auth\\auth.setup.ts › authenticate as tech_user",
+      "file": "tests/auth/auth.setup.ts",
+      "line": 76,
+      "project": "setup",
+      "tags": [],
+      "testCaseIds": [],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    }
+  ],
+  "skippedTests": [],
+  "didNotRun": []
+}

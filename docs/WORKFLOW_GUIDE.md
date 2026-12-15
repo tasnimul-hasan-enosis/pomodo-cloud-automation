@@ -149,22 +149,30 @@ Claude re-runs each failure, inspects the live page via MCP, and classifies it:
 | `SELECTOR_BROKEN` / `FLAKY_TIMING` / `TEST_DATA` | Test code is **self-healed** (locators/waits only, never assertions) and re-run 3× |
 | `ENVIRONMENT` | No change — re-run later |
 | `REQUIREMENT_DRIFT` | Goes to `/sync-test-cases` |
-| `PRODUCT_DEFECT` | A **draft** bug is created in `qa/bugs/drafts/` |
+| `PRODUCT_DEFECT` | A **draft** bug folder is created in `qa/bugs/drafts/<TC>__BUG-DRAFT-NNN-<module>-<slug>/` |
 
 ### ⑧ Bug reports — `/draft-bug-report` → `/finalize-bug-report` ⏸
-- **Draft** (`qa/bugs/drafts/BUG-DRAFT-007.md`): follows `templates/bug-report.template.md`.
+- **Draft** (`qa/bugs/drafts/<PRIMARY-TC-ID>__BUG-DRAFT-007-<module>-<slug>/BUG-DRAFT-007.md`, e.g.
+  `04-SU-MOD-05__BUG-DRAFT-007-su-double-save/`): follows `templates/bug-report.template.md`. `BUG-DRAFT-NNN` is auto-selected
+  (next free number); `<PRIMARY-TC-ID>` is the main linked test case or `NO-TC`, and every other affected TC ID is listed in
+  Tracking → `Linked test case / run:`.
   - A **reporter-facing** part: Test Environment, Bug Title, **Severity**, Steps To Reproduce,
     Observed/Expected Behavior, Attachment(s).
   - An **internal Tracking** part: requirement source, linked test case/run, severity rationale
     (why, not the level — that's set once in Severity above), confidence, walk-through and
     verification status.
-  - Evidence goes in `qa/bugs/attachments/BUG-DRAFT-007/` as `BUG-DRAFT-007-1.png`, `BUG-DRAFT-007.mp4`
-    and `BUG-DRAFT-007-trace.zip`.
+  - Evidence goes **in the same folder** as `BUG-DRAFT-007-1.png`, `BUG-DRAFT-007.mp4` and, optionally, a
+    **redacted** `BUG-DRAFT-007-request-response.txt` (no cookies, tokens, passwords or personal data), and is linked with
+    relative paths (`./BUG-DRAFT-007-1.png`). Do not keep Playwright traces there: they hold cookies and logins.
   - Drafts are *unverified* — they never go to JIRA.
 - **Finalize**: Claude re-runs the test 3× and **walks the steps verbatim in the live app** (Playwright
   MCP) as the stated role. It then sets the confidence score, checks the evidence, and **asks you to
-  approve**. Only then does it move the report to `qa/bugs/verified/BUG-007-<module>-<slug>.md` (e.g. `BUG-007-ord-total-rounding.md`), renaming the
-  attachments to `BUG-007-1.png`, `BUG-007.mp4` and so on.
+  approve**. Only then does it promote the folder to `qa/bugs/verified/<PRIMARY-TC-ID>__BUG-007-<module>-<slug>/BUG-007.md`
+  (e.g. `05-ORD-TOT-02__BUG-007-ord-total-rounding/`), renaming the evidence to `BUG-007-1.png`, `BUG-007.mp4` and so on.
+  Promotion steps: (1) `promote-bug prepare` — **blocked** while the draft folder contains a `*trace*.zip` or any `.md`/`.txt` file
+  holding a `.env` secret value (it names the file and variable, never the value); otherwise it allocates `BUG-007` and copies the
+  evidence; (2) the report is written to the verified folder (second approval prompt); (3) `promote-bug finish` deletes the draft
+  folder and regenerates the traceability matrix.
 - Filing: create a Bug in JIRA, paste everything **above** the `Internal tracking` marker, and attach the
   files listed under Attachment(s). The Tracking section stays in the repo.
 
@@ -176,12 +184,13 @@ real, correctly described product defect. Pick the highest band whose conditions
 
 | Score | Band | Conditions |
 |---|---|---|
-| 90–100% | Confirmed | Reproduced every time (3/3 re-runs or repeated manual tries) **and** steps UI-walked verbatim **and** expected behaviour is stated explicitly in a requirement |
-| 70–89% | Strong | Reproduced consistently, but **one** of these is missing: steps not UI-walked, or expected behaviour inferred from common web conventions or the coverage checklist rather than written down |
-| 50–69% | Probable | Intermittent (e.g. 1–2/3), **or** the requirement is ambiguous (an open `Q-NNN`), **or** seen only in exploration without a re-run |
-| < 50% | Unconfirmed | Not reproduced, or based on a single observation. **Keep as draft**; don't verify |
+| 95–100% | Confirmed | Reproduced across **2+ independent sources or roles** (e.g. automated re-run **and** manual UI walk, or two different roles) **with attachments** (screenshot + MP4) |
+| 80–94% | Strong | Reproduced **repeatedly by one role** (e.g. 3/3 re-runs or repeated manual tries) **with attachments** |
+| 60–79% | Probable | **Single reproduction**, or partial evidence (e.g. missing video/screenshot, steps not UI-walked, intermittent) |
+| < 60% | Unconfirmed | Not reproduced, or evidence too thin. **State what is missing**; keep as draft, don't verify |
 
-Write it as `NN%. <one-line basis>`, e.g. `85%. Re-run 3/3; expected behaviour inferred from checklist A1, no written rule`.
+Write it as `NN%. <one-line justification>`, e.g. `88%. Re-run 3/3 and UI-walked by master_retailer; screenshots + MP4 attached`.
+For `<60%` the line must say what is missing, e.g. `40%. Not reproduced on re-verification; need a second reproduction and a video`.
 
 #### Bug severity scale
 Every bug report carries a **Severity** in its reporter-facing section (set once; the Tracking
@@ -196,6 +205,14 @@ condition is met.
 | S4 - Low | Cosmetic | Cosmetic or copy issue with no functional impact |
 
 Write it as `S{n} - <Level>`, e.g. `S2 - High`.
+
+#### Traceability matrix
+`qa/execution/traceability-matrix.md` is **generated, never hand-edited**. It has (a) KPI counts, (b) a per-area summary and
+(c) one row per test case: `TC ID | Title | Req ID | Area | Spec Link | Last Result | Last Run | Linked Bug`. Spec links are relative
+(`../../tests/…#L<line>`); *Linked Bug* links to `../bugs/verified/<folder>/BUG-NNN.md` (or `../bugs/drafts/…` marked *(draft)*) for
+every TC ID found in the folder name or in the report's `Linked test case / run:` line. Last results come from
+`qa/execution/tc-results.json`, which the execution-log reporter updates after every run and verify-run; a TC shows *Not run* until it has
+run once. Regenerate it any time with `npm run tc:export` (it also runs at the end of every test run and after each bug promotion).
 
 ---
 

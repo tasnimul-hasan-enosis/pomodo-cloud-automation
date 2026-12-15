@@ -1,0 +1,386 @@
+{
+  "01-CUS-LST-01": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "01-CUS-LST-02": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "01-CUS-LST-03": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "01-CUS-LST-04": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "01-CUS-LST-05": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "01-CUS-LST-06": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "01-CUS-LST-07": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "01-CUS-LST-09": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "01-CUS-LST-10": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "01-CUS-LST-11": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "01-CUS-LST-12": {
+    "result": "failed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:55:26.441Z"
+  },
+  "01-CUS-LST-13": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "01-CUS-LST-14": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "01-CUS-LST-15": {
+    "result": "failed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:55:26.441Z"
+  },
+  "02-CUS-FLT-01": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-02": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-03": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-04": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-05": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:55:26.441Z"
+  },
+  "02-CUS-FLT-06": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-07": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-08": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-09": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-10": {
+    "result": "failed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-11": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-12": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-13": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-14": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-15": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-16": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-17": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-18": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-19": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-20": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "02-CUS-FLT-21": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:55:26.441Z"
+  },
+  "02-CUS-FLT-22": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:55:26.441Z"
+  },
+  "03-CUS-GRD-01": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "03-CUS-GRD-04": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "03-CUS-GRD-05": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "03-CUS-GRD-09": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "03-CUS-GRD-10": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "03-CUS-GRD-11": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "04-CUS-ADD-01": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "04-CUS-ADD-02": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:55:26.441Z"
+  },
+  "04-CUS-ADD-03": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "04-CUS-ADD-04": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:55:26.441Z"
+  },
+  "04-CUS-ADD-05": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:55:26.441Z"
+  },
+  "04-CUS-ADD-06": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:55:26.441Z"
+  },
+  "04-CUS-ADD-07": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:55:26.441Z"
+  },
+  "04-CUS-ADD-08": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:55:26.441Z"
+  },
+  "04-CUS-ADD-09": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "04-CUS-ADD-10": {
+    "result": "failed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:55:26.441Z"
+  },
+  "04-CUS-ADD-11": {
+    "result": "failed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:55:26.441Z"
+  },
+  "05-CUS-PRS-01": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "05-CUS-PRS-02": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "05-CUS-PRS-03": {
+    "result": "failed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "06-CUS-CFG-01": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "06-CUS-CFG-02": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "07-CUS-PAY-01": {
+    "result": "failed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "07-CUS-PAY-02": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "07-SU-SET-01": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "07-SU-SET-02": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "07-SU-SET-03": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  },
+  "08-CUS-ARS-01": {
+    "result": "passed",
+    "runId": "RUN-20261215T063552",
+    "kind": "run",
+    "at": "2026-12-15T06:40:19.648Z"
+  }
+}

@@ -45,12 +45,15 @@ You are running as an isolated task. Input: `qa/execution/last-run.json` (+ `$AR
       - TEST_DATA → make the test create its own data or fix setup; re-run.
       - ENVIRONMENT → no code change; recommend re-running later.
       - REQUIREMENT_DRIFT → no code change; note for `/sync-test-cases`.
-      - PRODUCT_DEFECT → first check `qa/bugs/drafts/` and `qa/bugs/verified/` for a duplicate (same TC or
+      - PRODUCT_DEFECT → first check `qa/bugs/drafts/*/` and `qa/bugs/verified/*/` for a duplicate (same TC or
         same screen + symptom, e.g. drafted by an interrupted earlier triage). If one exists, add the new
-        evidence to it. Otherwise take the next free `BUG-DRAFT-<NNN>` and copy evidence to
-        `qa/bugs/attachments/BUG-DRAFT-<NNN>/` named with the bug ID: `BUG-DRAFT-<NNN>-1.png` (more
-        screenshots `-2.png`…), `BUG-DRAFT-<NNN>.mp4` (from `npm run videos:convert`),
-        `BUG-DRAFT-<NNN>-trace.zip`. Then create `qa/bugs/drafts/BUG-DRAFT-<NNN>.md` from
+        evidence to it. Otherwise take the next free `BUG-DRAFT-<NNN>` (auto-selected) and create the co-located
+        folder `qa/bugs/drafts/<PRIMARY-TC-ID>__BUG-DRAFT-<NNN>-<module>-<slug>/` (`NO-TC` if no test case; other
+        affected TC IDs go in Tracking → Linked test case / run). Copy evidence **into that folder** named with
+        the bug ID: `BUG-DRAFT-<NNN>-1.png` (more screenshots `-2.png`…), `BUG-DRAFT-<NNN>.mp4` (from
+        `npm run videos:convert`), optional redacted `BUG-DRAFT-<NNN>-request-response.txt`; do not copy
+        Playwright traces (they block promotion). Reference files with relative paths (`./BUG-DRAFT-<NNN>-1.png`).
+        Then create `<folder>/BUG-DRAFT-<NNN>.md` from
         `templates/bug-report.template.md`, following the writing rules in its header comment
         (UI names in steps, no IDs in Observed/Expected, environment from
         `node scripts/print-config.mjs` + `node scripts/env-info.mjs`). In Tracking set

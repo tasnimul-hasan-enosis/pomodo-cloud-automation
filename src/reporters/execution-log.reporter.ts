@@ -88,6 +88,9 @@ const LAST_RUN = path.join(LOG_DIR, 'last-run.json');
 const PHASE_DIR = path.join(LOG_DIR, 'phases');
 const VERIFY_DIR = path.join(LOG_DIR, 'verify');
 const LAST_VERIFY = path.join(VERIFY_DIR, 'last-verify.json');
+// Latest result per test case (all runs, incl. verify runs) — feeds qa/execution/traceability-matrix.md.
+const TC_RESULTS = path.join(LOG_DIR, 'tc-results.json');
+const TC_RANK: Record<string, number> = { passed: 0, skipped: 1, flaky: 2, failed: 3 };
 const SETUP_PROJECTS = new Set(['setup', 'qa-setup']);
 const isVerifyRun = () => process.env.QA_RUN_KIND === 'verify';
 const runPhase = () => process.env.QA_RUN_PHASE; // 'parallel' | 'serial' | undefined
@@ -114,6 +117,7 @@ export default class ExecutionLogReporter implements Reporter {
   private failures: TestRecord[] = [];
   private flaky: TestRecord[] = [];
   private skippedTests: SkipRecord[] = [];
+  private tcOutcomes = new Map<string, string>();
   // `playwright test --list` only lists tests; it must never replace the real run record.
   private readonly listOnly = process.argv.includes('--list');
 
@@ -167,6 +171,20 @@ export default class ExecutionLogReporter implements Reporter {
         contentType: a.contentType,
       })),
     });
+
+    const tcStatus =
+      outcome === 'expected'
+        ? 'passed'
+        : outcome === 'skipped'
+          ? 'skipped'
+          : outcome === 'flaky'
+            ? 'flaky'
+            : 'failed';
+    for (const a of test.annotations) {
+      if (a.type !== 'tc' || !a.description) continue;
+      const prev = this.tcOutcomes.get(a.description);
+      if (!prev || TC_RANK[tcStatus] > TC_RANK[prev]) this.tcOutcomes.set(a.description, tcStatus);
+    }
 
     if (outcome === 'expected') this.counts.passed++;
     else if (outcome === 'skipped') {
@@ -226,6 +244,8 @@ export default class ExecutionLogReporter implements Reporter {
       didNotRun,
     };
 
+    this.saveTcResults(runId, finishedAt);
+
     if (isVerifyRun()) {
       fs.mkdirSync(VERIFY_DIR, { recursive: true });
       fs.writeFileSync(LAST_VERIFY, JSON.stringify(own, null, 2));
@@ -244,6 +264,21 @@ export default class ExecutionLogReporter implements Reporter {
     const summary = runPhase() === 'serial' ? this.merge(own) : own;
     fs.writeFileSync(LAST_RUN, JSON.stringify(summary, null, 2));
     this.appendLog(summary);
+  }
+
+  /** Merge this run's per-test-case outcomes into qa/execution/tc-results.json. */
+  private saveTcResults(runId: string, at: Date): void {
+    if (!this.tcOutcomes.size) return;
+    let all: Record<string, unknown> = {};
+    try {
+      all = JSON.parse(fs.readFileSync(TC_RESULTS, 'utf8'));
+    } catch {
+      /* first run */
+    }
+    for (const [tc, result] of this.tcOutcomes)
+      all[tc] = { result, runId, kind: isVerifyRun() ? 'verify' : 'run', at: at.toISOString() };
+    const sorted = Object.fromEntries(Object.entries(all).sort(([a], [b]) => a.localeCompare(b)));
+    fs.writeFileSync(TC_RESULTS, JSON.stringify(sorted, null, 2));
   }
 
   /** Combine the stored parallel phase with this serial phase into one run record. */

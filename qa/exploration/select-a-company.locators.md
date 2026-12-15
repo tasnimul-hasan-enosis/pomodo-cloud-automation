@@ -32,7 +32,7 @@
 - Opening `/Account/SelectRetailer` directly still renders the grid: row "Select | dishq | Distribu-HQ | (empty)" and row
   "Select | diswh | Evolve | Current Selection" (Distribu-Houston absent because it was unlinked at that moment). Security
   defect BUG-001; covered by 03-RTL-SEL-13 via `rowByCode(code)` (unchanged locators) + `waitUntilSettled(ownCode)`.
-- Screenshot: `qa/bugs/attachments/BUG-001/BUG-001-1.png`. No Select was clicked.
+- Screenshot: `qa/bugs/verified/03-RTL-SEL-13__BUG-001-rtl-retailer-bypass/BUG-001-1.png`. No Select was clicked.
 
 ## Slice 4 re-check 2026-12-10 (~12:11 UTC, Playwright MCP, read-only)
 - `sub_retailer_1` sign-in goes **straight to `/`** "My Pomodo Dashboard" (user menu "Tech Support Evolve") — no Select a Company

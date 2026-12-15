@@ -8,6 +8,10 @@
  *   node scripts/export-test-cases-csv.mjs --strict-grids → also exit 1 on grid-register gaps (see below)
  *
  * Also writes qa/test-cases/_export/traceability-matrix.csv (REQ → test case IDs).
+ * Also writes qa/execution/traceability-matrix.md — a 100% generated Markdown matrix (KPIs, per-area summary and
+ * TC → requirement → spec → last result → linked bug) built from the test cases, the tests/ spec files,
+ * qa/execution/tc-results.json (written by the execution-log reporter) and the co-located bug folders in
+ * qa/bugs/{drafts,verified}/. run-suite.mjs and `qa-files.mjs promote-bug finish` regenerate it.
  *
  * Parsing contract (see templates/test-case.template.md):
  *   - Groups:     ## Group <NN> - <Name>, then "Source: …. Group precondition: …." paragraph
@@ -266,6 +270,181 @@ for (const [req, ids] of [...matrix.entries()].sort())
 const mFile = path.join(OUT_DIR, 'traceability-matrix.csv');
 fs.writeFileSync(mFile, '﻿' + mRows.join('\r\n'));
 
+// ---- qa/execution/traceability-matrix.md (generated; never edit by hand) ----
+function walkFiles(dir, re, out = []) {
+  if (!fs.existsSync(dir)) return out;
+  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+    const full = path.join(dir, e.name);
+    if (e.isDirectory()) walkFiles(full, re, out);
+    else if (re.test(e.name)) out.push(full);
+  }
+  return out;
+}
+const EXEC_DIR = path.resolve('qa/execution');
+const relFromExec = (p) => path.relative(EXEC_DIR, p).replace(/\\/g, '/');
+const TC_ID_RE = /\b\d{2,}-[A-Z0-9]+-[A-Z0-9]+-\d{2,}\b/g;
+
+// spec link: first test whose title starts with the TC ID ('NN-AREA-SUB-NN: <title>')
+const specOf = new Map();
+for (const file of walkFiles(path.resolve('tests'), /\.ts$/).sort()) {
+  fs.readFileSync(file, 'utf8')
+    .split(/\r?\n/)
+    .forEach((line, i) => {
+      const m = line.match(/['"`](\d{2,}-[A-Z0-9]+-[A-Z0-9]+-\d{2,}):/);
+      if (m && !specOf.has(m[1])) specOf.set(m[1], { file, line: i + 1 });
+    });
+}
+
+// last results persisted by src/reporters/execution-log.reporter.ts
+let tcResults = {};
+try {
+  tcResults = JSON.parse(fs.readFileSync(path.join(EXEC_DIR, 'tc-results.json'), 'utf8'));
+} catch {
+  /* no run recorded yet */
+}
+
+// bugs: co-located folders <PRIMARY-TC-ID|NO-TC>__<BUG-ID>-<module>-<slug>/<BUG-ID>.md
+const bugsOf = new Map(); // TC id → [{ id, link, verified }]
+const bugTotals = { verified: 0, drafts: 0 };
+for (const kind of ['verified', 'drafts']) {
+  const root = path.resolve('qa/bugs', kind);
+  if (!fs.existsSync(root)) continue;
+  for (const d of fs.readdirSync(root, { withFileTypes: true }).filter((x) => x.isDirectory())) {
+    const m = d.name.match(
+      /^(NO-TC|\d{2,}-[A-Z0-9]+-[A-Z0-9]+-\d{2,})__(BUG-DRAFT-\d+|BUG-\d+)(?:-[a-z0-9-]+)?$/,
+    );
+    const mdFile = m && path.join(root, d.name, `${m[2]}.md`);
+    if (!m || !fs.existsSync(mdFile)) continue;
+    bugTotals[kind]++;
+    const linked = new Set(m[1] === 'NO-TC' ? [] : [m[1]]);
+    for (const line of fs.readFileSync(mdFile, 'utf8').split(/\r?\n/))
+      if (/^- Linked test case/i.test(line))
+        for (const id of line.match(TC_ID_RE) ?? []) linked.add(id);
+    for (const id of linked) {
+      if (!bugsOf.has(id)) bugsOf.set(id, []);
+      bugsOf.get(id).push({ id: m[2], link: relFromExec(mdFile), verified: kind === 'verified' });
+    }
+  }
+}
+
+const esc = (s) =>
+  String(s ?? '')
+    .replace(/\|/g, '\\|')
+    .replace(/\s+/g, ' ')
+    .trim();
+const areaOf = (id) => id.split('-')[1] ?? '?';
+const RESULT_LABEL = { passed: 'Passed', failed: 'Failed', flaky: 'Flaky', skipped: 'Skipped' };
+const rowsOut = cases.map((tc) => {
+  const spec = specOf.get(tc.id);
+  const res = tcResults[tc.id];
+  const bugs = bugsOf.get(tc.id) ?? [];
+  return {
+    id: tc.id,
+    area: areaOf(tc.id),
+    status: statusOf(tc),
+    automated: Boolean(spec),
+    result: res ? (RESULT_LABEL[res.result] ?? res.result) : 'Not run',
+    resultKey: res?.result ?? 'notrun',
+    bugCount: bugs.length,
+    cells: [
+      tc.id,
+      esc(tc.title),
+      esc([...new Set(tc.meta['Requirements']?.match(/REQ-[A-Z0-9]+-\d+/g) ?? [])].join(', ')) ||
+        '—',
+      areaOf(tc.id),
+      spec
+        ? `[${path
+            .relative(process.cwd(), spec.file)
+            .replace(/\\/g, '/')
+            .replace(/^tests\//, '')}:${spec.line}](${relFromExec(spec.file)}#L${spec.line})`
+        : '—',
+      res ? (RESULT_LABEL[res.result] ?? res.result) : 'Not run',
+      res?.at ? res.at.slice(0, 10) + (res.runId ? ` (${res.runId})` : '') : '—',
+      bugs.length
+        ? bugs.map((b) => `[${b.id}${b.verified ? '' : ' (draft)'}](${b.link})`).join(', ')
+        : '—',
+    ],
+  };
+});
+const count = (pred) => rowsOut.filter(pred).length;
+const allReqs = new Set(
+  cases.flatMap((tc) => tc.meta['Requirements']?.match(/REQ-[A-Z0-9]+-\d+/g) ?? []),
+);
+const kpis = [
+  ['Test cases', rowsOut.length],
+  ['Requirements traced', allReqs.size],
+  ['Automated (spec found)', count((r) => r.automated)],
+  ['Manual only / needs clarification / deprecated', count((r) => r.status !== 'Ready')],
+  ['Last result: Passed', count((r) => r.resultKey === 'passed')],
+  ['Last result: Failed', count((r) => r.resultKey === 'failed')],
+  ['Last result: Flaky', count((r) => r.resultKey === 'flaky')],
+  ['Last result: Skipped', count((r) => r.resultKey === 'skipped')],
+  ['Last result: Not run', count((r) => r.resultKey === 'notrun')],
+  ['Verified bugs', bugTotals.verified],
+  ['Draft bugs', bugTotals.drafts],
+  ['Test cases with a linked bug', count((r) => r.bugCount > 0)],
+];
+const areas = [...new Set(rowsOut.map((r) => r.area))].sort();
+const areaRows = areas.map((a) => {
+  const rs = rowsOut.filter((r) => r.area === a);
+  const n = (k) => rs.filter((r) => r.resultKey === k).length;
+  return [
+    a,
+    rs.length,
+    rs.filter((r) => r.automated).length,
+    n('passed'),
+    n('failed'),
+    n('flaky'),
+    n('skipped'),
+    n('notrun'),
+    rs.filter((r) => r.bugCount).length,
+  ];
+});
+const table = (head, body) =>
+  [
+    `| ${head.join(' | ')} |`,
+    `|${head.map(() => '---').join('|')}|`,
+    ...body.map((r) => `| ${r.join(' | ')} |`),
+  ].join('\n');
+const md = [
+  '# Traceability Matrix',
+  '',
+  '> Generated by `npm run tc:export` (also run at the end of every test run and bug promotion). **Do not edit** — changes are overwritten.',
+  '> Sources: `qa/test-cases/*.test-cases.md`, `tests/**/*.spec.ts`, `qa/execution/tc-results.json`, `qa/bugs/{drafts,verified}/*/`.',
+  '',
+  '## Summary',
+  '',
+  table(['KPI', 'Count'], kpis),
+  '',
+  '## By area',
+  '',
+  table(
+    [
+      'Area',
+      'Test cases',
+      'Automated',
+      'Passed',
+      'Failed',
+      'Flaky',
+      'Skipped',
+      'Not run',
+      'With linked bug',
+    ],
+    areaRows,
+  ),
+  '',
+  '## Test cases',
+  '',
+  table(
+    ['TC ID', 'Title', 'Req ID', 'Area', 'Spec Link', 'Last Result', 'Last Run', 'Linked Bug'],
+    rowsOut.map((r) => r.cells),
+  ),
+  '',
+].join('\n');
+const matrixMd = path.join(EXEC_DIR, 'traceability-matrix.md');
+fs.mkdirSync(EXEC_DIR, { recursive: true });
+fs.writeFileSync(matrixMd, md);
+
 // ---- grid register check (REQ-GRID-001 sorting, REQ-GRID-002 empty message) ----
 const GRID_CHECKS = [
   { label: 'sort', req: 'REQ-GRID-001', status: 'Sort status', tc: 'Sort TC' },
@@ -339,6 +518,7 @@ console.log(
   `✔ ${cases.length} test cases from ${files.length} file(s) → ${path.relative(process.cwd(), tcFile)}`,
 );
 console.log(`✔ ${matrix.size} requirements → ${path.relative(process.cwd(), mFile)}`);
+console.log(`✔ ${cases.length} test cases → ${path.relative(process.cwd(), matrixMd)}`);
 if (gridSummary)
   console.log(
     `✔ Grid register: ${Object.entries(gridSummary)

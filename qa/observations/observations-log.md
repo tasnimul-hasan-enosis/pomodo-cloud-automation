@@ -697,7 +697,7 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 | Role | tech_user |
 | Related REQ / TC | REQ-INV-034 / 08-INV-VND-03, 08-INV-VND-04 |
 | Status | New |
-| Evidence | `qa/bugs/verified/BUG-007-inv-empty-search-message.md` (Tracking) |
+| Evidence | `qa/bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md` (Tracking) |
 
 **What we observed:** During exploration earlier on 2026-12-11 the Vendors grid loaded 143 vendors when the page opened. Later the same day it sends no grid request on open and shows "There are no vendors in the system yet." until **Search** is clicked. Decision 2026-12-11: logged as an observation, not a defect; the wrong "in the system yet" wording is part of BUG-007.
 

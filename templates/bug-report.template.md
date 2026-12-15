@@ -6,14 +6,21 @@
   Placeholders are written as [square brackets] so they stay visible in Markdown preview
   (text in angle brackets is treated as an HTML tag and hidden). Replace each one with real values.
 
-  Lifecycle (file name = bug ID):
-    qa/bugs/drafts/BUG-DRAFT-NNN.md   →   qa/bugs/verified/BUG-NNN-<module>-<slug>.md
-    (e.g. BUG-001-rtl-retailer-bypass.md: module = lower-case area code, slug = 2-3 words; the ID stays BUG-NNN)
-  Attachments (one folder per bug, files prefixed with the bug ID):
-    qa/bugs/attachments/BUG-ID/BUG-ID-1.png, BUG-ID-2.png …   screenshots
-    qa/bugs/attachments/BUG-ID/BUG-ID.mp4                      video (H.264, from npm run videos:convert)
-    qa/bugs/attachments/BUG-ID/BUG-ID-trace.zip                Playwright trace (internal; listed in Tracking)
-  When a draft is verified, the folder AND the file prefixes are renamed BUG-DRAFT-NNN → BUG-NNN.
+  Lifecycle — one self-contained folder per bug (report + ALL evidence together):
+    qa/bugs/drafts/<PRIMARY-TC-ID>__BUG-DRAFT-NNN-<module>-<slug>/BUG-DRAFT-NNN.md
+      →  qa/bugs/verified/<PRIMARY-TC-ID>__BUG-NNN-<module>-<slug>/BUG-NNN.md
+    (e.g. 03-RTL-SEL-13__BUG-001-rtl-retailer-bypass/BUG-001.md: module = lower-case area code, slug = 2-3 words;
+     <PRIMARY-TC-ID> = the main linked test case, or NO-TC when there is none. Every other affected TC ID goes
+     in "Linked test case / run" below. The folder is created with the draft; BUG-DRAFT-NNN is the next free number.)
+  Evidence lives in the same folder, referenced with relative paths (./BUG-ID-1.png):
+    BUG-ID-1.png, BUG-ID-2.png …          screenshots
+    BUG-ID.mp4                            video (H.264, from npm run videos:convert)
+    BUG-ID-request-response.txt           optional: the failing request/response, REDACTED (no cookies, tokens,
+                                          passwords or personal data) — a .txt log, never a HAR
+    Playwright traces (*trace*.zip) record cookies and logins: never keep one in a bug folder you plan to
+    promote — promotion is blocked while one exists (and while a .env secret appears in any .md/.txt file).
+  When a draft is verified, the folder is created anew under verified/ and the file prefixes are renamed
+  BUG-DRAFT-NNN → BUG-NNN.
 
   Where values come from:
     Environment / Application URL      → node scripts/print-config.mjs   (ENV_NAME, BASE_URL)
@@ -39,7 +46,10 @@
       S4 - Low: cosmetic / copy issue, no functional impact.
       Write the Tracking "Severity rationale" line in terms of user impact and workaround — it explains
       the level set above, never repeats it.
-    - Confidence Score: use the scale in docs/WORKFLOW_GUIDE.md → "Bug confidence scale".
+    - Confidence Score: use the 4-band rubric in docs/WORKFLOW_GUIDE.md → "Bug confidence scale"
+      (95–100% 2+ independent sources/roles + attachments · 80–94% repeated by 1 role + attachments ·
+      60–79% single reproduction or partial evidence · <60% unconfirmed, say what is missing) and add a
+      one-line justification.
   Remove these guidance comments in real reports; keep the "Internal tracking" marker line.
 -->
 
@@ -74,14 +84,16 @@ In simple sentences, describe what the user should be able to do and the result.
 
 **Attachment(s):**
 
-Screenshot(s): `qa/bugs/attachments/[BUG-ID]/[BUG-ID]-1.png`
+Screenshot(s): `./[BUG-ID]-1.png`
 
-Video(s): `qa/bugs/attachments/[BUG-ID]/[BUG-ID].mp4`
+Video(s): `./[BUG-ID].mp4`
+
+Log(s) (optional, redacted): `./[BUG-ID]-request-response.txt`
 
 <!-- For several files, put `Screenshot(s):` alone on its line and list one path per bullet below it:
 Screenshot(s):
-- `qa/bugs/attachments/BUG-ID/BUG-ID-1.png`
-- `qa/bugs/attachments/BUG-ID/BUG-ID-2.png`
+- `./BUG-ID-1.png`
+- `./BUG-ID-2.png`
 -->
 
 <!-- Internal tracking (QA only; keep below the reporter-facing format above) -->
@@ -89,9 +101,9 @@ Screenshot(s):
 Tracking:
 
 - Requirement source: [REQ-ID(s) and source document/section, e.g. REQ-AUTH-003 — qa/requirements/login.md §2.3 | "No written requirement — expected behaviour based on (reason)"]
-- Linked test case / run: [TC-ID · `tests/...spec.ts:line` · RUN-ID from qa/execution/execution-log.md · trace `qa/bugs/attachments/[BUG-ID]/[BUG-ID]-trace.zip` | "Found during exploration / manual testing"]
+- Linked test case / run: [primary TC-ID first, then every other affected TC-ID · `tests/...spec.ts:line` · RUN-ID from qa/execution/execution-log.md | "Found during exploration / manual testing"] (the matrix qa/execution/traceability-matrix.md links the bug to every TC ID listed here)
 - Environment and build: [ENV_NAME · BASE_URL · build · Google Chrome version · OS/viewport — same values as Test Environment]
 - Severity rationale: [why the Severity above fits, in terms of user impact and workaround]
-- Confidence Score: [NN%]. [one-line basis per the WORKFLOW confidence scale]
+- Confidence Score: [NN%]. [one-line justification per the 4-band rubric in docs/WORKFLOW_GUIDE.md; for <60% state what is missing]
 - Steps UI walk-through: [walked verbatim by (role) on (YYYY-MM-DD) | Steps not UI-walked: (reason)]
 - Verification status: [Draft | Verified by (QA name) on (YYYY-MM-DD)]

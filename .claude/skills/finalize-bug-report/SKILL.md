@@ -9,7 +9,7 @@ allowed-tools: Read, Glob, Grep, Write, Edit, Bash(node scripts/*), Agent, AskUs
 
 # Finalize Bug Report (HITL gate)
 
-Target: `$ARGUMENTS` (default: every file in `qa/bugs/drafts/`).
+Target: `$ARGUMENTS` (default: every `BUG-DRAFT-NNN.md` in the folders under `qa/bugs/drafts/*/`).
 Format rules: header comment of `templates/bug-report.template.md`.
 
 ## How this skill is split
@@ -27,7 +27,7 @@ Format rules: header comment of `templates/bug-report.template.md`.
 
    **Hand off verification.** `progress step bug-report "Verifying <ID> (qa-triager)"`, then call the
    Agent tool with `subagent_type: qa-triager`. In the prompt, give the draft path and ask it to do
-   steps 2.1–2.6 below **exactly as written**, update the draft in `qa/bugs/drafts/` in place, never
+   steps 2.1–2.6 below **exactly as written**, update the draft in its `qa/bugs/drafts/<TC>__BUG-DRAFT-NNN-…/` folder in place, never
    write to `qa/bugs/verified/`, never run `scripts/progress.mjs` (you report progress, not the subagent), run `browser_close` when done, and reply **only** with this record:
    ```
    ID: <BUG-DRAFT-ID>
@@ -36,7 +36,7 @@ Format rules: header comment of `templates/bug-report.template.md`.
    Steps changed: yes (<one line why>) | no
    Reproduced: yes | no
    Confidence: <NN>% — <one-line basis>
-   Evidence: <files in qa/bugs/attachments/<ID>/> | missing: <what>
+   Evidence: <files in the draft's bug folder> | missing: <what>
    Quality fixes: <short list> | none
    ```
    Then read the updated draft and continue with step 2.7. Steps 2.1–2.6 (done by the subagent):
@@ -54,16 +54,21 @@ Format rules: header comment of `templates/bug-report.template.md`.
         `Steps not UI-walked: <reason>` (e.g. app unreachable, destructive action on shared env).
    3. **Not reproduced** (0/3 re-runs AND walk-through doesn't show it) → do not finalise; recommend
       `/triage-failures`, leave it as a draft and lower the confidence score.
-   4. **Confidence Score:** set it from the scale in `docs/WORKFLOW_GUIDE.md` ("Bug confidence scale"),
-      with a one-line basis (e.g. `92%. Re-run 3/3 and UI-walked; requirement explicit`).
-   5. **Evidence check** in `qa/bugs/attachments/<ID>/`: `<ID>-1.png` (+ more) and `<ID>.mp4` exist;
-      convert a `.webm` if needed (`node scripts/convert-videos.mjs <file.webm> --out <dir>`, then
-      rename to `<ID>.mp4`). The Attachment(s) section lists only files that exist.
+   4. **Confidence Score:** set it with the 4-band rubric in `docs/WORKFLOW_GUIDE.md` ("Bug confidence scale"):
+      `95–100%` reproduced across 2+ independent sources/roles with attachments · `80–94%` reproduced
+      repeatedly by 1 role with attachments · `60–79%` single reproduction or partial evidence · `<60%`
+      unconfirmed (state what is missing). Always add a one-line justification
+      (e.g. `88%. Re-run 3/3 and UI-walked by master_retailer; screenshots + MP4 attached`).
+   5. **Evidence check** in the draft's own bug folder: `<ID>-1.png` (+ more) and `<ID>.mp4` exist;
+      convert a `.webm` if needed (`node scripts/convert-videos.mjs <file.webm> --out <bug folder>`, then
+      rename to `<ID>.mp4`). The Attachment(s) section lists only files that exist, as relative paths
+      (`./<ID>-1.png`). An optional `<ID>-request-response.txt` must be redacted. Delete any `*trace*.zip`
+      from the folder (promotion is blocked while one exists).
    6. **Quality check:** title is one sentence (what/when/who); **Severity** is one of
       `S1 - Critical`/`S2 - High`/`S3 - Medium`/`S4 - Low` and matches the Tracking severity rationale;
       step 1 is the URL and later steps use UI names only (no URL paths/API calls); observed/expected
       use simple sentences with exact labels and no REQ/TC/run IDs; Tracking is complete; no
-      credentials, tokens or personal data anywhere.
+      credentials, tokens or personal data anywhere (a .env secret value in any .md/.txt file also blocks promotion).
    Steps 2.7–2.9 (done by you, inline). If the record says `Reproduced: no`, skip the gate: keep it as
    a draft and recommend `/triage-failures`.
    7. `node scripts/progress.mjs wait bug-report "Awaiting QA approval for <ID>"`
@@ -75,21 +80,23 @@ Format rules: header comment of `templates/bug-report.template.md`.
       1. Choose the file-name suffix `<module>-<slug>`: `<module>` = lower-case area code of the linked
          TC/REQ (e.g. `rtl`, `rbac`, `su`), `<slug>` = 2-3 lower-case words naming the defect (e.g.
          `role-bypass`). Run `node scripts/qa-files.mjs promote-bug prepare <BUG-DRAFT-ID> --by "<QA name>" --name <module>-<slug>`; it picks the next
-         `BUG-<NNN>` and copies the attachments to `qa/bugs/attachments/BUG-<NNN>/` with renamed files. It
-         rewrites the draft in place (IDs and paths, `Verification status: Verified by …`, plus a
+         `BUG-<NNN>`, creates `qa/bugs/verified/<PRIMARY-TC-ID>__BUG-<NNN>-<module>-<slug>/` and copies the
+         evidence into it with renamed files. **It refuses to run** if the draft folder contains a
+         `*trace*.zip` or a `.env` secret value appears in an .md/.txt file there — fix that, then run it again.
+         It rewrites the draft in place (IDs and paths, `Verification status: Verified by …`, plus a
          `Promoted from:` line).
-      2. Read the rewritten draft and write it unchanged to `qa/bugs/verified/BUG-<NNN>-<module>-<slug>.md` (path printed by prepare) with the
+      2. Read the rewritten draft and write it unchanged to `<verified folder>/BUG-<NNN>.md` (path printed by prepare) with the
          Write tool (Claude Code will prompt for permission on this folder; that second gate is expected).
-      3. `node scripts/qa-files.mjs promote-bug finish <BUG-DRAFT-ID>` deletes the draft and the old
-         attachments folder only after it finds the verified report.
+      3. `node scripts/qa-files.mjs promote-bug finish <BUG-DRAFT-ID>` deletes the whole draft folder only
+         after it finds the verified report, then regenerates `qa/execution/traceability-matrix.md`.
       **Reject** → move the content to `qa/observations/observations-log.md` if it is a UX
-      observation. Then `node scripts/qa-files.mjs discard qa/bugs/drafts/<ID>.md --with-attachments`,
+      observation. Then `node scripts/qa-files.mjs discard <BUG-DRAFT-ID>` (removes the whole draft folder),
       and log the decision in the execution log.
 3. `node scripts/progress.mjs done bug-report "<v> verified, <k> kept as draft, <r> rejected"`.
    On an unrecoverable error: `node scripts/progress.mjs fail bug-report "<reason>"`.
 
 ## Return
-For each verified bug: path, Bug Title, confidence score, and the attachment files to upload. Remind
+For each verified bug: folder path, Bug Title, confidence score, and the attachment files to upload. Remind
 the user that the reports are **ready to paste into JIRA**: paste everything above the `Internal tracking`
 marker into the issue and attach the files. The Tracking section stays in the repo. No API calls are made.
 

@@ -32,6 +32,9 @@ tools/dashboard/ server.mjs + index.html (live QA Control Center) · statusline.
 templates/       requirement-analysis · test-case · bug-report · observation · execution-log-entry
 checklists/      web-app-coverage-checklist.md
 qa/              project artifacts (see qa/README.md)
+  execution/     execution-log.md · last-run.json · tc-results.json · traceability-matrix.md (generated)
+  bugs/drafts/   <PRIMARY-TC-ID>__BUG-DRAFT-NNN-<module>-<slug>/BUG-DRAFT-NNN.md + evidence (png / mp4 / redacted txt)
+  bugs/verified/ <PRIMARY-TC-ID>__BUG-NNN-<module>-<slug>/BUG-NNN.md + evidence   (NO-TC when no test case is linked)
 ```
 
 ## Page Object Model rules
@@ -87,7 +90,20 @@ of the AI's context.
 
 `qa/requirements/*.docx|md` → `REQ-…` in `qa/analysis` → `01-AREA-SUB-01` IDs in `qa/test-cases` →
 locators in `qa/exploration` → specs with `annotation: tc` → `qa/execution/last-run.json` (carries test case IDs) →
-bug report links TC + REQ. `npm run tc:export` writes the REQ→TC matrix.
+bug report links TC + REQ. `npm run tc:export` writes the REQ→TC CSV matrix and the generated
+`qa/execution/traceability-matrix.md` (TC → REQ → spec → last result → linked bug), fed by `qa/execution/tc-results.json`
+(written by the reporter) and the co-located bug folders.
+
+### Artifact schema: bug folder
+
+| Part | Rule |
+|---|---|
+| Folder | `<PRIMARY-TC-ID\|NO-TC>__<BUG-ID>-<module>-<slug>` under `qa/bugs/drafts/` (`BUG-DRAFT-NNN`) or `qa/bugs/verified/` (`BUG-NNN`) |
+| Report | `<BUG-ID>.md` per `templates/bug-report.template.md` (reporter-facing part + `Tracking:`); secondary TCs in `Linked test case / run:` |
+| Evidence | `<BUG-ID>-N.png`, `<BUG-ID>.mp4`, optional redacted `<BUG-ID>-request-response.txt` — same folder, relative links `./…` |
+| Confidence | 4-band rubric (95–100 / 80–94 / 60–79 / <60) + one-line justification (`docs/WORKFLOW_GUIDE.md`) |
+| Promotion guard | `qa-files.mjs promote-bug prepare` fails on any `*trace*.zip` or a `.env` secret value in `.md`/`.txt`; `.gitignore` has `qa/bugs/**/*trace*.zip` |
+| Consumers | `qa-files.mjs`, `tools/dashboard/server.mjs` and `scripts/stages.mjs` scan `qa/bugs/{drafts,verified}/*/`; the matrix generator links each folder |
 
 ## Human-in-the-loop gates
 

@@ -47,6 +47,17 @@ const listFiles = (dir, re = /./) => {
     return [];
   }
 };
+// One level of sub-folders: <dir>/<folder>/<file matching re> (co-located bug folders).
+const listNested = (dir, re = /./) => {
+  try {
+    return fs
+      .readdirSync(dir, { withFileTypes: true })
+      .filter((d) => d.isDirectory())
+      .flatMap((d) => listFiles(path.join(dir, d.name), re));
+  } catch {
+    return [];
+  }
+};
 const walk = (dir, re, out = []) => {
   let entries;
   try {
@@ -216,9 +227,10 @@ function metrics() {
   }
 
   // Bugs & observations
-  const draftFiles = listFiles(p('qa', 'bugs', 'drafts'), /^BUG-DRAFT-\d+\.md$/);
-  // BUG-001.md or BUG-001-<module>-<slug>.md (naming convention, see CLAUDE.md)
-  const verifiedFiles = listFiles(p('qa', 'bugs', 'verified'), /^BUG-\d+(?:-[a-z0-9-]+)?\.md$/);
+  // Co-located bug folders (CLAUDE.md): qa/bugs/drafts/<TC>__BUG-DRAFT-NNN-<module>-<slug>/BUG-DRAFT-NNN.md
+  // and qa/bugs/verified/<TC>__BUG-NNN-<module>-<slug>/BUG-NNN.md
+  const draftFiles = listNested(p('qa', 'bugs', 'drafts'), /^BUG-DRAFT-\d+\.md$/);
+  const verifiedFiles = listNested(p('qa', 'bugs', 'verified'), /^BUG-\d+\.md$/);
   const observations = new Set(
     [...readText(p('qa', 'observations', 'observations-log.md')).matchAll(/\bOBS-\d{3}\b/g)].map(
       (m) => m[0],
@@ -359,7 +371,9 @@ function artifacts(stageId) {
   const groups = [];
   for (const [dir, re] of stage.artifacts || []) {
     const files = [];
-    for (const f of listFiles(p(...dir.split('/')), re)) {
+    const nested = dir.endsWith('/*');
+    const base = p(...dir.replace(/\/\*$/, '').split('/'));
+    for (const f of nested ? listNested(base, re) : listFiles(base, re)) {
       if (seen.has(f)) continue;
       seen.add(f);
       const st = fs.statSync(f);
@@ -374,7 +388,7 @@ function artifacts(stageId) {
     }
     if (files.length)
       groups.push({
-        dir,
+        dir: dir.replace(/\/\*$/, ''),
         files: files.sort((a, b) => b.mtime.localeCompare(a.mtime)).slice(0, 40),
       });
   }
