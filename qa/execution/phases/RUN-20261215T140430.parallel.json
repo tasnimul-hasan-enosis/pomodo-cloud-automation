@@ -1,0 +1,156 @@
+{
+  "runId": "RUN-20261215T140430",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "@bmp",
+  "status": "failed",
+  "startedAt": "2026-12-15T14:04:32.875Z",
+  "finishedAt": "2026-12-15T14:06:10.787Z",
+  "durationSec": 97.9,
+  "counts": {
+    "passed": 7,
+    "failed": 3,
+    "flaky": 0,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\bumpbar\\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-08: Refresh and Back/Forward on Bumpbar Configuration",
+      "file": "tests/features/bumpbar/bumpbar-configuration.spec.ts",
+      "line": 34,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@bmp"
+      ],
+      "testCaseIds": [
+        "01-BMP-CFG-08"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Bumpbar, Delivery Bumpbar', level: 2 })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-bumpbar-bumpbar-c-91eeb-rd-on-Bumpbar-Configuration-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-bumpbar-bumpbar-c-91eeb-rd-on-Bumpbar-Configuration-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-bumpbar-bumpbar-c-91eeb-rd-on-Bumpbar-Configuration-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-bumpbar-bumpbar-c-91eeb-rd-on-Bumpbar-Configuration-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\bumpbar\\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-01: tech_user opens Bumpbar Configuration",
+      "file": "tests/features/bumpbar/bumpbar-configuration.spec.ts",
+      "line": 16,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@bmp",
+        "@smoke"
+      ],
+      "testCaseIds": [
+        "01-BMP-CFG-01"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Bumpbar, Delivery Bumpbar', level: 2 })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-bumpbar-bumpbar-c-9ee8d-opens-Bumpbar-Configuration-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-bumpbar-bumpbar-c-9ee8d-opens-Bumpbar-Configuration-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-bumpbar-bumpbar-c-9ee8d-opens-Bumpbar-Configuration-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-bumpbar-bumpbar-c-9ee8d-opens-Bumpbar-Configuration-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\bumpbar\\entry-points.spec.ts › Group 03 - Bumpbar entry points › 03-BMP-NAV-01: No role has a top-level Bumpbar navbar entry",
+      "file": "tests/features/bumpbar/entry-points.spec.ts",
+      "line": 12,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@bmp"
+      ],
+      "testCaseIds": [
+        "03-BMP-NAV-01"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: tech_user: no \"Bumpbar\" navbar entry\n\nexpect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('navigation').filter({ has: getByRole('link', { name: 'Home', exact: true, includeHidden: true }) }).getByRole('link', { name: 'Bumpbar', exact: true })\nExpected: 0\nReceived: 1\nTimeout:  10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-bumpbar-entry-poi-e933f--level-Bumpbar-navbar-entry-chromium-retry1/test-failed-4.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "test-results/features-bumpbar-entry-poi-e933f--level-Bumpbar-navbar-entry-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "test-results/features-bumpbar-entry-poi-e933f--level-Bumpbar-navbar-entry-chromium-retry1/test-failed-3.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "screenshot",
+          "path": "test-results/features-bumpbar-entry-poi-e933f--level-Bumpbar-navbar-entry-chromium-retry1/test-failed-2.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-bumpbar-entry-poi-e933f--level-Bumpbar-navbar-entry-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-bumpbar-entry-poi-e933f--level-Bumpbar-navbar-entry-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-bumpbar-entry-poi-e933f--level-Bumpbar-navbar-entry-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [],
+  "skippedTests": [],
+  "didNotRun": []
+}

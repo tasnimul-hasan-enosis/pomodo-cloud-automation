@@ -35,6 +35,8 @@ Customer Reports, Inventory Reports, E-mail Reports, POS Reports, User Reports, 
 |---|---|---|---|
 | Configuration heading | getByRole('heading', { name: 'Pomodo Configuration', level: 3 }) | heading "Pomodo Configuration" [level=3] | title "Pomodo Configuration" |
 | Reports heading | getByRole('heading', { name: 'Pomodo Reports', level: 3 }) | heading "Pomodo Reports" [level=3] | |
+| Delivery Bumpbar category | sidebar.getByRole('heading', { level: 4 }).getByRole('button', { name: /^\W*Delivery Bumpbar\W*$/ }) | button " Delivery Bumpbar " → [expanded] after click | verified 2026-12-15 ~13:52 UTC, tech_user CWC (Bumpbar suite) |
+| Delivery Bumpbar reports | sidebar.getByRole('tabpanel').getByRole('link', { name: /^\W*My Trips\W*$/ }) / Activity Log / Status Report | link "My Trips " → `/MyHub/TripPlanner`, link "Activity Log " → `/MyHub/BumpbarActivityLog`, link "Status Report " → `/MyHub/BumpbarStatusReport` | exactly these three links, in this order; nothing opened |
 
 ## Customers (`/Customers/Index`, `tech_user`)
 

@@ -9,13 +9,13 @@
 |---|---|
 | Test cases | 492 |
 | Requirements traced | 215 |
-| Automated (spec found) | 281 |
+| Automated (spec found) | 288 |
 | Manual only / needs clarification / deprecated | 181 |
-| Last result: Passed | 152 |
+| Last result: Passed | 159 |
 | Last result: Failed | 21 |
 | Last result: Flaky | 4 |
 | Last result: Skipped | 0 |
-| Last result: Not run | 315 |
+| Last result: Not run | 308 |
 | Verified bugs | 17 |
 | Draft bugs | 0 |
 | Test cases with a linked bug | 24 |
@@ -24,7 +24,7 @@
 
 | Area | Test cases | Automated | Passed | Failed | Flaky | Skipped | Not run | With linked bug |
 |---|---|---|---|---|---|---|---|---|
-| BMP | 13 | 0 | 0 | 0 | 0 | 0 | 13 | 0 |
+| BMP | 13 | 7 | 7 | 0 | 0 | 0 | 6 | 0 |
 | CFG | 59 | 45 | 6 | 1 | 0 | 0 | 52 | 0 |
 | CUS | 65 | 61 | 54 | 7 | 0 | 0 | 4 | 11 |
 | HOME | 49 | 48 | 6 | 3 | 0 | 0 | 40 | 1 |
@@ -39,18 +39,18 @@
 
 | TC ID | Title | Req ID | Area | Spec Link | Last Result | Last Run | Linked Bug |
 |---|---|---|---|---|---|---|---|
-| 01-BMP-CFG-01 | tech_user opens Bumpbar Configuration | REQ-BMP-001 | BMP | — | Not run | — | — |
+| 01-BMP-CFG-01 | tech_user opens Bumpbar Configuration | REQ-BMP-001 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:16](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L16) | Passed | 2026-12-15 (RUN-20261215T142030) | — |
 | 01-BMP-CFG-02 | non_tech_user opens Bumpbar Configuration | REQ-BMP-001 | BMP | — | Not run | — | — |
-| 01-BMP-CFG-03 | Bumpbar Configuration is not valid for HQ | REQ-BMP-002 | BMP | — | Not run | — | — |
+| 01-BMP-CFG-03 | Bumpbar Configuration is not valid for HQ | REQ-BMP-002 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:80](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L80) | Passed | 2026-12-15 (RUN-20261215T142030) | — |
 | 01-BMP-CFG-04 | Open Bumpbar Configuration and leave without saving | REQ-BMP-006 | BMP | — | Not run | — | — |
 | 01-BMP-CFG-05 | Unsaved edits on Bumpbar Configuration then navigate away | REQ-BMP-006 | BMP | — | Not run | — | — |
 | 01-BMP-CFG-06 | sub_retailer_1 has no Bumpbar Configuration | REQ-BMP-007 | BMP | — | Not run | — | — |
-| 01-BMP-CFG-07 | Anonymous access to Bumpbar Configuration redirects to login | REQ-BMP-008 | BMP | — | Not run | — | — |
-| 01-BMP-CFG-08 | Refresh and Back/Forward on Bumpbar Configuration | REQ-BMP-001 | BMP | — | Not run | — | — |
-| 01-BMP-CFG-09 | Network failure while opening Bumpbar Configuration | REQ-BMP-001 | BMP | — | Not run | — | — |
-| 02-BMP-DLV-01 | Delivery Bumpbar category lists its three reports | REQ-BMP-003 | BMP | — | Not run | — | — |
+| 01-BMP-CFG-07 | Anonymous access to Bumpbar Configuration redirects to login | REQ-BMP-008 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:99](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L99) | Passed | 2026-12-15 (RUN-20261215T142030) | — |
+| 01-BMP-CFG-08 | Refresh and Back/Forward on Bumpbar Configuration | REQ-BMP-001 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:33](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L33) | Passed | 2026-12-15 (RUN-20261215T142030) | — |
+| 01-BMP-CFG-09 | Network failure while opening Bumpbar Configuration | REQ-BMP-001 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:60](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L60) | Passed | 2026-12-15 (RUN-20261215T142030) | — |
+| 02-BMP-DLV-01 | Delivery Bumpbar category lists its three reports | REQ-BMP-003 | BMP | [features/bumpbar/delivery-reports.spec.ts:15](../../tests/features/bumpbar/delivery-reports.spec.ts#L15) | Passed | 2026-12-15 (RUN-20261215T142030) | — |
 | 02-BMP-DLV-02 | Each Delivery Bumpbar report opens without error | REQ-BMP-003 | BMP | — | Not run | — | — |
-| 03-BMP-NAV-01 | No role has a top-level Bumpbar navbar entry | REQ-BMP-004 | BMP | — | Not run | — | — |
+| 03-BMP-NAV-01 | Bumpbar navbar entry is shown only for roles with Bumpbar access | REQ-BMP-004 | BMP | [features/bumpbar/entry-points.spec.ts:18](../../tests/features/bumpbar/entry-points.spec.ts#L18) | Passed | 2026-12-15 (RUN-20261215T142030) | — |
 | 03-BMP-NAV-02 | Super User Modules tab lists the Bumpbar items | REQ-BMP-005 | BMP | — | Not run | — | — |
 | 01-CFG-PAG-01 | Open Configuration as Tech User | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:20](../../tests/features/configuration/configuration-page.spec.ts#L20) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 01-CFG-PAG-02 | Open Configuration as Master Retailer | REQ-CFG-001, REQ-CFG-016 | CFG | [features/configuration/configuration-page.spec.ts:152](../../tests/features/configuration/configuration-page.spec.ts#L152) | Not run | — | — |
@@ -528,6 +528,6 @@
 | 06-SU-ACC-02 | Non-Tech User cannot open the System Administration portal | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-03 | Tech User cannot open other portal routes | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-04 | Unauthenticated user cannot open the portal | REQ-SU-003 | SU | [features/super-user/portal-access.spec.ts:13](../../tests/features/super-user/portal-access.spec.ts#L13) | Not run | — | — |
-| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-15 (RUN-20261215T133927) | — |
-| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-15 (RUN-20261215T133927) | — |
-| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-15 (RUN-20261215T133927) | — |
+| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-15 (RUN-20261215T142030) | — |
+| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-15 (RUN-20261215T142030) | — |
+| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-15 (RUN-20261215T142030) | — |

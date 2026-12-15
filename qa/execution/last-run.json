@@ -1,184 +1,21 @@
 {
-  "runId": "RUN-20261215T121442",
+  "runId": "RUN-20261215T142206",
   "kind": "run",
-  "suite": "@rtl",
-  "status": "failed",
-  "startedAt": "2026-12-15T12:14:44.992Z",
-  "finishedAt": "2026-12-15T12:27:40.484Z",
-  "durationSec": 773.2,
+  "suite": "@bmp",
+  "status": "passed",
+  "startedAt": "2026-12-15T14:22:06.395Z",
+  "finishedAt": "2026-12-15T14:22:57.946Z",
+  "durationSec": 51.6,
   "counts": {
-    "passed": 28,
-    "failed": 3,
-    "flaky": 1,
+    "passed": 10,
+    "failed": 0,
+    "flaky": 0,
     "skipped": 0,
     "timedOut": 0,
     "didNotRun": 0
   },
-  "failures": [
-    {
-      "title": "chromium › features\\multi-retailer\\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer",
-      "file": "tests/features/multi-retailer/company-selection.spec.ts",
-      "line": 172,
-      "project": "chromium",
-      "tags": [
-        "@regression",
-        "@rtl",
-        "@security"
-      ],
-      "testCaseIds": [
-        "03-RTL-SEL-13"
-      ],
-      "status": "failed",
-      "retries": 1,
-      "flaky": false,
-      "error": "Error: expect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('table').getByRole('row').filter({ has: getByRole('cell', { name: 'Select', exact: true }) }).filter({ has: getByRole('cell', { name: 'dishq', exact: true }) })\nExpected: 0\nReceived: 1\nTimeout:  10000ms\n\nCall log:",
-      "attachments": [
-        {
-          "name": "screenshot",
-          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/test-failed-1.png",
-          "contentType": "image/png"
-        },
-        {
-          "name": "video",
-          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/video.webm",
-          "contentType": "video/webm"
-        },
-        {
-          "name": "error-context",
-          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/error-context.md",
-          "contentType": "text/markdown"
-        },
-        {
-          "name": "trace",
-          "path": "test-results/features-multi-retailer-co-00ecc-ough-Account-SelectRetailer-chromium-retry1/trace.zip",
-          "contentType": "application/zip"
-        }
-      ]
-    },
-    {
-      "title": "chromium › features\\multi-retailer\\master-retailer-scope.spec.ts › Group 04 - Master Retailer data scope › 04-RTL-MST-05: Master Retailer user menu offers Change Location/Company",
-      "file": "tests/features/multi-retailer/master-retailer-scope.spec.ts",
-      "line": 145,
-      "project": "chromium",
-      "tags": [
-        "@regression",
-        "@rtl"
-      ],
-      "testCaseIds": [
-        "04-RTL-MST-05"
-      ],
-      "status": "failed",
-      "retries": 1,
-      "flaky": false,
-      "error": "TimeoutError: locator.click: Timeout 10000ms exceeded.\nCall log:\n  - waiting for getByRole('navigation').filter({ has: getByRole('link', { name: 'Home', exact: true, includeHidden: true }) }).getByRole('link', { name: 'Inventory', exact: true })\n    - locator resolved to <a class=\"nav-link-item\" href=\"/Inventory/Index\">Inventory</a>\n  - attempting click action\n    - waiting for element to be visible, enabled and stable\n    - element is visible, enabled and stable\n    - scrolling into view if needed",
-      "attachments": [
-        {
-          "name": "video",
-          "path": "test-results/features-multi-retailer-ma-8beb6-ers-Change-Location-Company-chromium-retry1/video.webm",
-          "contentType": "video/webm"
-        },
-        {
-          "name": "error-context",
-          "path": "test-results/features-multi-retailer-ma-8beb6-ers-Change-Location-Company-chromium-retry1/error-context.md",
-          "contentType": "text/markdown"
-        },
-        {
-          "name": "trace",
-          "path": "test-results/features-multi-retailer-ma-8beb6-ers-Change-Location-Company-chromium-retry1/trace.zip",
-          "contentType": "application/zip"
-        }
-      ]
-    },
-    {
-      "title": "chromium › features\\multi-retailer\\master-retailer-scope.spec.ts › Group 04 - Master Retailer data scope › 04-RTL-MST-08: Location Quantities columns sort and toggle",
-      "file": "tests/features/multi-retailer/master-retailer-scope.spec.ts",
-      "line": 74,
-      "project": "chromium",
-      "tags": [
-        "@regression",
-        "@rtl"
-      ],
-      "testCaseIds": [
-        "04-RTL-MST-08"
-      ],
-      "status": "failed",
-      "retries": 1,
-      "flaky": false,
-      "error": "Error: REQ-GRID-001: first click on \"Item Code\" (text) should sort the column\n\nREQ-GRID-001: first click on \"Item Code\" (text) should sort the column\n\nexpect(received).toMatch(expected)\n\nExpected pattern: /^(asc|desc)$/\nReceived string:  \"icon asc but rows are unsorted\"",
-      "attachments": [
-        {
-          "name": "screenshot",
-          "path": "test-results/features-multi-retailer-ma-41f70-ies-columns-sort-and-toggle-chromium-retry1/test-failed-1.png",
-          "contentType": "image/png"
-        },
-        {
-          "name": "video",
-          "path": "test-results/features-multi-retailer-ma-41f70-ies-columns-sort-and-toggle-chromium-retry1/video.webm",
-          "contentType": "video/webm"
-        },
-        {
-          "name": "error-context",
-          "path": "test-results/features-multi-retailer-ma-41f70-ies-columns-sort-and-toggle-chromium-retry1/error-context.md",
-          "contentType": "text/markdown"
-        },
-        {
-          "name": "trace",
-          "path": "test-results/features-multi-retailer-ma-41f70-ies-columns-sort-and-toggle-chromium-retry1/trace.zip",
-          "contentType": "application/zip"
-        }
-      ]
-    }
-  ],
-  "flaky": [
-    {
-      "title": "chromium › features\\multi-retailer\\master-retailer-scope.spec.ts › Group 04 - Master Retailer data scope › 04-RTL-MST-03: Location Quantities shows quantity columns per linked company",
-      "file": "tests/features/multi-retailer/master-retailer-scope.spec.ts",
-      "line": 60,
-      "project": "chromium",
-      "tags": [
-        "@regression",
-        "@rtl"
-      ],
-      "testCaseIds": [
-        "04-RTL-MST-03"
-      ],
-      "status": "passed",
-      "retries": 1,
-      "flaky": true,
-      "error": "",
-      "attachments": []
-    }
-  ],
+  "failures": [],
+  "flaky": [],
   "skippedTests": [],
-  "didNotRun": [],
-  "phases": [
-    {
-      "phase": "parallel",
-      "status": "failed",
-      "startedAt": "2026-12-15T12:14:44.992Z",
-      "durationSec": 374.2,
-      "counts": {
-        "passed": 16,
-        "failed": 3,
-        "flaky": 1,
-        "skipped": 0,
-        "timedOut": 0,
-        "didNotRun": 0
-      }
-    },
-    {
-      "phase": "serial",
-      "status": "passed",
-      "startedAt": "2026-12-15T12:21:01.480Z",
-      "durationSec": 399,
-      "counts": {
-        "passed": 12,
-        "failed": 0,
-        "flaky": 0,
-        "skipped": 0,
-        "timedOut": 0,
-        "didNotRun": 0
-      }
-    }
-  ]
+  "didNotRun": []
 }

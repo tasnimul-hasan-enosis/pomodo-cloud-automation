@@ -113,6 +113,29 @@ chosen, so 07-CFG-PIC-03 step 2 cannot be performed at CWC. Three `<select>` ele
 | Not-activated banner | getByText('These modules are not activated. Please call for more details!') | text + generic "(814) 288-5034, option 1;" | **new**: CWC sees no bumpbar settings, only this banner (Bumpbar suite owns the content) |
 | Side list | section "Shipping & Delivery Control" is [expanded] on this page | button " Shipping & Delivery Control " [expanded] | the current section opens automatically on every sub-page |
 
+### Re-check 2026-12-15 ~13:52 UTC (automation stage, Bumpbar suite, tech_user CWC, read-only) — module now enabled (OBS-040)
+
+With Shipping & Delivery Control → **Bumpbar** switched on for CWC (OBS-040), the page **no longer shows** the h2
+"Bumpbar, Delivery Bumpbar" nor the not-activated banner. It renders a settings form instead (nothing changed, never saved):
+
+| Element | Recommended Playwright locator | Snapshot evidence (role "name") | Notes |
+|---|---|---|---|
+| Heading (module on) | getByRole('heading', { name: 'Bumpbar Configuration', level: 1 }) | heading "Bumpbar Configuration" [level=1] | page title "Bumpbar Configuration"; drift vs 01-BMP-CFG-01/-08 expected heading |
+| Form controls | getByRole('textbox').or(getByRole('combobox')).or(getByRole('spinbutton')) | group "Default Tag Type" → combobox (Select a default tag type / Pdf / Doc / Txt); group "Custom Tag Message" → textbox "Custom Tag Message" [disabled]; group "Bumpbar Column Headers" → table (Queue, Default, Custom Name; rows Pending, In Process, Shipped, On Hold, each with an unnamed textbox) | same "page form controls" locator as `retailer-module-pages.locators.md` → Denied routes |
+| Options | group "Bumpbar options" | generics with pointer cursor: "Show Reference in Bumpbar", "Show Move to Complete", "Allow Tender in Shipped Tab", "Auto Move to Complete" | no button role |
+| Save / Cancel | getByText('Save', { exact: true }) / getByRole('link', { name: 'Cancel' }) | generic "Save" (no button role); link "Cancel" → `/Configuration/Index` | never click Save |
+| Navbar entry | getByRole('navigation').getByRole('link', { name: 'Bumpbar', exact: true }) | link "Bumpbar" → `/Bumpbar/ShippingBumpBar` | shown for tech_user CWC (see customers.locators.md 2026-12-14) |
+
+### Network failure (01-BMP-CFG-09) — verified 2026-12-15 ~13:52 UTC
+
+`page.route('**/Configuration/BumpbarConfigure', r => r.abort())` then `page.goto(...)` → `page.goto` rejects with
+`net::ERR_FAILED`; the tab shows Chromium's own error page (`chrome-error://chromewebdata/`). The route was removed
+afterwards and the page loaded normally again.
+
+| Element | Recommended Playwright locator | Snapshot evidence (role "name") | Notes |
+|---|---|---|---|
+| Browser error heading | getByRole('heading', { name: /This site can.t be reached/, level: 1 }) | heading "This site can’t be reached" [level=1] + paragraph "The webpage at https://…/Configuration/BumpbarConfigure might be temporarily down …" + text "ERR_FAILED" | curly apostrophe → `.` in the RegExp; Chromium only (all projects use Chrome/Pixel 7 = Chromium). No navbar, side list or Bumpbar heading rendered |
+
 ## Tech User Config Options (`/Configuration/TechUserOptions`, tech_user CWC) — **tabbed layout**
 
 | Element | Recommended Playwright locator | Snapshot evidence (role "name") | Notes |

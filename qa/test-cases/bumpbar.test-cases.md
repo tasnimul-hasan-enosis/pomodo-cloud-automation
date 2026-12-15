@@ -1,12 +1,14 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/bumpbar.analysis.md` · Last synced with live app: 2026-12-09 (discovery) · Owner: QA
+Source analysis: `qa/analysis/bumpbar.analysis.md` · Last synced with live app: 2026-12-15 (01-BMP-CFG-01, -08, 03-BMP-NAV-01) · Owner: QA
 
 ## Group 01 - Bumpbar Configuration
 
 Source: `qa/requirements/bumpbar.md`, §1 and §2.1. Group precondition: Page `/Configuration/BumpbarConfigure` (**Configuration → Shipping & Delivery Control → Bumpbar Configuration**); read-only, never save (Q-BMP-001).
 
 ### 01-BMP-CFG-01 - tech_user opens Bumpbar Configuration
+
+> Synced 2026-12-15 (QA-approved drift): the Bumpbar module is now enabled for `Cake & Wedding Cottage` (supersedes `OBS-040`); the old disabled placeholder heading **Bumpbar, Delivery Bumpbar** no longer renders.
 
 | Field | Value |
 | --- | --- |
@@ -20,7 +22,7 @@ Source: `qa/requirements/bumpbar.md`, §1 and §2.1. Group precondition: Page `/
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Log in as Tech User and open **Configuration → Shipping & Delivery Control → Bumpbar Configuration**. | `/Configuration/BumpbarConfigure` opens. |
-| 2 | Read the heading. | The heading is **Bumpbar, Delivery Bumpbar**. |
+| 2 | Read the heading. | The active **Bumpbar Configuration** settings form is shown: heading **Bumpbar Configuration** (page title **Bumpbar Configuration**) with its form controls. |
 
 ### 01-BMP-CFG-02 - non_tech_user opens Bumpbar Configuration
 
@@ -127,6 +129,8 @@ Source: `qa/requirements/bumpbar.md`, §1 and §2.1. Group precondition: Page `/
 
 ### 01-BMP-CFG-08 - Refresh and Back/Forward on Bumpbar Configuration
 
+> Synced 2026-12-15 (QA-approved drift): Bumpbar module now enabled for `Cake & Wedding Cottage` (supersedes `OBS-040`); expected heading is **Bumpbar Configuration**, not the disabled placeholder.
+
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
@@ -138,7 +142,7 @@ Source: `qa/requirements/bumpbar.md`, §1 and §2.1. Group precondition: Page `/
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Refresh the page, then navigate elsewhere and use Back and Forward. | The page reloads with the heading **Bumpbar, Delivery Bumpbar** intact. |
+| 1 | Refresh the page, then navigate elsewhere and use Back and Forward. | The page reloads with the active **Bumpbar Configuration** settings form (heading **Bumpbar Configuration**) intact. |
 
 ### 01-BMP-CFG-09 - Network failure while opening Bumpbar Configuration
 
@@ -198,7 +202,9 @@ Source: `qa/requirements/bumpbar.md`, §1.1. Group precondition: CWC only: **Rep
 
 Source: `qa/requirements/bumpbar.md`, §1.1, §1.4. Group precondition: Bumpbar has no top-level module; read-only navbar inspection.
 
-### 03-BMP-NAV-01 - No role has a top-level Bumpbar navbar entry
+### 03-BMP-NAV-01 - Bumpbar navbar entry is shown only for roles with Bumpbar access
+
+> Synced 2026-12-15 (QA-approved drift): Bumpbar is now enabled for `Cake & Wedding Cottage`, so its users see a top-level **Bumpbar** link; the entry is configured per company, so roles of companies without Bumpbar access still do not see it.
 
 | Field | Value |
 | --- | --- |
@@ -211,8 +217,9 @@ Source: `qa/requirements/bumpbar.md`, §1.1, §1.4. Group precondition: Bumpbar 
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Log in and read the navbar entries. | No **Bumpbar** entry is present. |
-| 2 | Repeat for the other three retailer roles. | No **Bumpbar** entry for any role. |
+| 1 | Log in as `tech_user` and read the navbar entries. | A top-level **Bumpbar** link is present and points to `/Bumpbar/ShippingBumpBar`. |
+| 2 | Repeat for `non_tech_user` (same company). | The same **Bumpbar** link to `/Bumpbar/ShippingBumpBar` is shown. |
+| 3 | Repeat for `master_retailer` and `sub_retailer_1` (companies without Bumpbar access). | No **Bumpbar** entry is present. |
 
 ### 03-BMP-NAV-02 - Super User Modules tab lists the Bumpbar items
 

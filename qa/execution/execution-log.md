@@ -1390,3 +1390,217 @@ Flaky (no action, passed on retry; not re-investigated): 07-SU-SET-02, 10-INV-DP
 **Flaky** (passed on retry):
 
 - `tests/features/multi-retailer/master-retailer-scope.spec.ts:60` — chromium › features\multi-retailer\master-retailer-scope.spec.ts › Group 04 - Master Retailer data scope › 04-RTL-MST-03: Location Quantities shows quantity columns per linked company
+
+## RUN-20261215T135637 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T13:56:40.114Z |
+| Duration | 99.7s |
+| Suite / grep | `@bmp` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 6 / 4 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 6 / 4 / 0 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/bumpbar/bumpbar-configuration.spec.ts:61` — chromium › features\bumpbar\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-09: Network failure while opening Bumpbar Configuration (chromium) [01-BMP-CFG-09]
+- [ ] `tests/features/bumpbar/bumpbar-configuration.spec.ts:34` — chromium › features\bumpbar\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-08: Refresh and Back/Forward on Bumpbar Configuration (chromium) [01-BMP-CFG-08]
+- [ ] `tests/features/bumpbar/bumpbar-configuration.spec.ts:16` — chromium › features\bumpbar\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-01: tech_user opens Bumpbar Configuration (chromium) [01-BMP-CFG-01]
+- [ ] `tests/features/bumpbar/entry-points.spec.ts:12` — chromium › features\bumpbar\entry-points.spec.ts › Group 03 - Bumpbar entry points › 03-BMP-NAV-01: No role has a top-level Bumpbar navbar entry (chromium) [03-BMP-NAV-01]
+
+## RUN-20261215T135822 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T13:58:24.152Z |
+| Duration | 96.3s |
+| Suite / grep | `@bmp` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 6 / 4 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 6 / 4 / 0 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/bumpbar/bumpbar-configuration.spec.ts:61` — chromium › features\bumpbar\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-09: Network failure while opening Bumpbar Configuration (chromium) [01-BMP-CFG-09]
+- [ ] `tests/features/bumpbar/bumpbar-configuration.spec.ts:34` — chromium › features\bumpbar\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-08: Refresh and Back/Forward on Bumpbar Configuration (chromium) [01-BMP-CFG-08]
+- [ ] `tests/features/bumpbar/bumpbar-configuration.spec.ts:16` — chromium › features\bumpbar\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-01: tech_user opens Bumpbar Configuration (chromium) [01-BMP-CFG-01]
+- [ ] `tests/features/bumpbar/entry-points.spec.ts:12` — chromium › features\bumpbar\entry-points.spec.ts › Group 03 - Bumpbar entry points › 03-BMP-NAV-01: No role has a top-level Bumpbar navbar entry (chromium) [03-BMP-NAV-01]
+
+## RUN-20261215T140003 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T14:00:05.230Z |
+| Duration | 96.7s |
+| Suite / grep | `@bmp` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 6 / 4 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 6 / 4 / 0 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/bumpbar/bumpbar-configuration.spec.ts:61` — chromium › features\bumpbar\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-09: Network failure while opening Bumpbar Configuration (chromium) [01-BMP-CFG-09]
+- [ ] `tests/features/bumpbar/bumpbar-configuration.spec.ts:34` — chromium › features\bumpbar\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-08: Refresh and Back/Forward on Bumpbar Configuration (chromium) [01-BMP-CFG-08]
+- [ ] `tests/features/bumpbar/bumpbar-configuration.spec.ts:16` — chromium › features\bumpbar\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-01: tech_user opens Bumpbar Configuration (chromium) [01-BMP-CFG-01]
+- [ ] `tests/features/bumpbar/entry-points.spec.ts:12` — chromium › features\bumpbar\entry-points.spec.ts › Group 03 - Bumpbar entry points › 03-BMP-NAV-01: No role has a top-level Bumpbar navbar entry (chromium) [03-BMP-NAV-01]
+
+## RUN-20261215T140420 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T14:04:21.918Z |
+| Duration | 0s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 0 / 0 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 0 / 0 / 0 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+## RUN-20261215T140423 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T14:04:24.202Z |
+| Duration | 0s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 0 / 0 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 0 / 0 / 0 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+## RUN-20261215T140425 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T14:04:26.462Z |
+| Duration | 0s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 0 / 0 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 0 / 0 / 0 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+## RUN-20261215T140430 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T14:04:32.875Z |
+| Duration | 97.9s |
+| Suite / grep | `@bmp` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 7 / 3 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 7 / 3 / 0 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/bumpbar/bumpbar-configuration.spec.ts:34` — chromium › features\bumpbar\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-08: Refresh and Back/Forward on Bumpbar Configuration (chromium) [01-BMP-CFG-08]
+- [ ] `tests/features/bumpbar/bumpbar-configuration.spec.ts:16` — chromium › features\bumpbar\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-01: tech_user opens Bumpbar Configuration (chromium) [01-BMP-CFG-01]
+- [ ] `tests/features/bumpbar/entry-points.spec.ts:12` — chromium › features\bumpbar\entry-points.spec.ts › Group 03 - Bumpbar entry points › 03-BMP-NAV-01: No role has a top-level Bumpbar navbar entry (chromium) [03-BMP-NAV-01]
+
+## RUN-20261215T140613 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T14:06:15.425Z |
+| Duration | 95.4s |
+| Suite / grep | `@bmp` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 7 / 3 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 7 / 3 / 0 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/bumpbar/bumpbar-configuration.spec.ts:34` — chromium › features\bumpbar\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-08: Refresh and Back/Forward on Bumpbar Configuration (chromium) [01-BMP-CFG-08]
+- [ ] `tests/features/bumpbar/bumpbar-configuration.spec.ts:16` — chromium › features\bumpbar\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-01: tech_user opens Bumpbar Configuration (chromium) [01-BMP-CFG-01]
+- [ ] `tests/features/bumpbar/entry-points.spec.ts:12` — chromium › features\bumpbar\entry-points.spec.ts › Group 03 - Bumpbar entry points › 03-BMP-NAV-01: No role has a top-level Bumpbar navbar entry (chromium) [03-BMP-NAV-01]
+
+## RUN-20261215T140753 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T14:07:55.346Z |
+| Duration | 109.9s |
+| Suite / grep | `@bmp` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 7 / 3 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 7 / 3 / 0 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/bumpbar/bumpbar-configuration.spec.ts:34` — chromium › features\bumpbar\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-08: Refresh and Back/Forward on Bumpbar Configuration (chromium) [01-BMP-CFG-08]
+- [ ] `tests/features/bumpbar/bumpbar-configuration.spec.ts:16` — chromium › features\bumpbar\bumpbar-configuration.spec.ts › Group 01 - Bumpbar Configuration › Tech User › 01-BMP-CFG-01: tech_user opens Bumpbar Configuration (chromium) [01-BMP-CFG-01]
+- [ ] `tests/features/bumpbar/entry-points.spec.ts:12` — chromium › features\bumpbar\entry-points.spec.ts › Group 03 - Bumpbar entry points › 03-BMP-NAV-01: No role has a top-level Bumpbar navbar entry (chromium) [03-BMP-NAV-01]
+
+## RUN-20261215T141827 — PASSED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T14:18:27.263Z |
+| Duration | 58.3s |
+| Suite / grep | `@bmp` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 10 / 0 / 0 / 0 / 0 |
+
+## RUN-20261215T141932 — PASSED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T14:19:32.433Z |
+| Duration | 54.4s |
+| Suite / grep | `@bmp` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 10 / 0 / 0 / 0 / 0 |
+
+## RUN-20261215T142030 — PASSED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T14:20:30.112Z |
+| Duration | 56s |
+| Suite / grep | `@bmp` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 10 / 0 / 0 / 0 / 0 |
+
+## RUN-20261215T142206 — PASSED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-15T14:22:06.395Z |
+| Duration | 51.6s |
+| Suite / grep | `@bmp` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 10 / 0 / 0 / 0 / 0 |
