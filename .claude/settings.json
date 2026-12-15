@@ -22,9 +22,23 @@
       "Edit(/qa/bugs/verified/**)",
       "Edit(/.mcp.json)",
       "Edit(/playwright.config.ts)",
-      "Bash(git push*)"
+      "Bash(git push*)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
     ],
-    "deny": ["Read(/.env)", "Read(/.env.*)", "Read(/.auth/**)", "Edit(/.env)", "Edit(/.auth/**)"]
+    "deny": [
+      "Read(/.env)",
+      "Read(/.env.*)",
+      "Read(/.auth/**)",
+      "Edit(/.env)",
+      "Edit(/.auth/**)",
+      "Read(../pomodocloud/**)",
+      "Edit(../pomodocloud/**)",
+      "Write(../pomodocloud/**)",
+      "Read(../app-source/**)",
+      "Edit(../app-source/**)",
+      "Write(../app-source/**)"
+    ]
   },
   "enabledMcpjsonServers": ["playwright"],
   "statusLine": {

@@ -87,7 +87,7 @@ jobs:
         env:
           GREP: ${{ steps.suite.outputs.grep }}
         run: |
-          if [ -n "$GREP" ]; then npx playwright test --grep "$GREP"; else npx playwright test; fi
+          if [ -n "$GREP" ]; then node scripts/run-suite.mjs --grep "$GREP"; else node scripts/run-suite.mjs; fi
       - name: Convert failure videos to MP4
         if: failure()
         run: npm run videos:convert

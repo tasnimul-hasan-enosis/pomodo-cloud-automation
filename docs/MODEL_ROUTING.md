@@ -9,19 +9,19 @@ Each skill uses the cheapest model that does its job well. Each skill's model an
 - **Everything else** (inline skills, and `run-tests`, which forks without an agent) → the skill's
   own frontmatter in `.claude/skills/<skill>/SKILL.md`.
 
-| Skill | Runs | Model | Effort | Set in | Why |
-|---|---|---|---|---|---|
-| `qa-workflow` | inline | sonnet | medium | skill | Reads state, recommends the next step |
-| `analyze-requirements` | fork → `qa-analyst` | sonnet | high | agent | Careful reading of long documents |
-| `create-test-cases` | inline (HITL) | sonnet | high | skill | Structured generation; asks before overwriting |
-| `explore-live-app` | fork → `qa-explorer` | **opus** | high | agent | Multi-step browser reasoning, drift judgement |
-| `sync-test-cases` | inline (HITL) | sonnet | high | skill | Diff summary + approval |
-| `write-automation` | fork → `qa-automation-engineer` | **opus** | high | agent | Code-generation quality matters most |
-| `run-tests` | fork (general-purpose) | **haiku** | — | skill | Runs commands, summarises; keeps console output out of your chat |
-| `triage-failures` | fork → `qa-triager` | **opus** | medium | agent | Flaky vs defect judgement, self-healing |
-| `draft-bug-report` | inline | **haiku** | — | skill | Template formatting |
-| `finalize-bug-report` | inline (HITL) + `qa-triager` for verification | sonnet (gate) / opus (verify) | medium | skill + agent | Verification by subagent, approval gate inline |
-| `export-test-cases` | inline | **haiku** | — | skill | Runs a script |
+| Skill | Runs | Model | Effort | maxTurns | Set in | Why |
+|---|---|---|---|---|---|---|
+| `qa-workflow` | inline | sonnet | low | — | skill | Reads state, recommends the next step |
+| `analyze-requirements` | fork → `qa-analyst` | sonnet | medium | 20 | agent | Careful reading of long documents |
+| `create-test-cases` | inline (HITL) | sonnet | medium | — | skill | Structured generation; asks before overwriting |
+| `explore-live-app` | fork → `qa-explorer` | sonnet | medium | 30 | agent | Multi-step browser reasoning, drift judgement |
+| `sync-test-cases` | inline (HITL) | sonnet | medium | — | skill | Diff summary + approval |
+| `write-automation` | fork → `qa-automation-engineer` | **opus** | medium | 35 | agent | Code-generation quality matters most |
+| `run-tests` | fork (general-purpose) | **haiku** | — | — | skill | Runs commands, summarises; keeps console output out of your chat |
+| `triage-failures` | fork → `qa-triager` | sonnet | medium | 20 | agent | Flaky vs defect judgement, self-healing |
+| `draft-bug-report` | inline | **haiku** | — | — | skill | Template formatting |
+| `finalize-bug-report` | inline (HITL) + `qa-triager` for verification | sonnet | medium | 20 (agent) | skill + agent | Verification by subagent, approval gate inline |
+| `export-test-cases` | inline | **haiku** | — | — | skill | Runs a script |
 
 **Inline vs fork.** Subagents can't ask the user questions, so any skill with an approval gate runs
 inline in your conversation. Long autonomous skills run in a forked subagent (`context: fork`) so
@@ -36,5 +36,5 @@ approval gate inline with you.
   for `skill`, edit them in `.claude/skills/<skill>/SKILL.md`. Don't add them in both places.
 - Values: `haiku`, `sonnet`, `opus`, `inherit` (use your session's model), or a full model ID.
   Effort: `low`, `medium`, `high`, `xhigh`, `max` (the levels available depend on the model).
-- To save cost: move `qa-explorer` or `qa-triager` to `sonnet`. For maximum quality on hard
-  apps: raise `qa-automation-engineer` to `effort: xhigh`.
+- To raise quality on hard apps: move `qa-explorer` or `qa-triager` to `opus`, or raise
+  `qa-automation-engineer` to `effort: xhigh`.
