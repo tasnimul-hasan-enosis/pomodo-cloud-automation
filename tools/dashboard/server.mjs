@@ -9,7 +9,12 @@
  *   event: progress  → .qa-progress/progress.json (written by scripts/progress.mjs)
  *   event: metrics   → KPI numbers computed from qa/ and tests/ (recomputed when files change)
  * JSON endpoints:
- *   /api/metrics (alias /api/summary) → KPI numbers incl. bugs.items with confidence
+ *   /api/metrics (alias /api/summary) → KPI numbers incl. bugs.items with confidence, plus the
+ *                               additive tcBreakdown (ready/blocked), modules (per-area health),
+ *                               confidenceSummary (severity × confidence band) and liveFocus
+ *                               (active/last stage, module, TC/REQ ids, batch, agent — parsed from
+ *                               progress.json, last-run.json, execution-log.md and, if present,
+ *                               qa/execution/current-task.json)
  *   /api/meta                 → stages + model / run mode read from skill & agent frontmatter
  *   /api/artifacts?stage=<id> → generated files for one stage, grouped by source dir (paths + mtimes
  *                               only, never contents)
@@ -167,6 +172,7 @@ function metrics() {
   const coveredReqs = new Set(); // REQ-IDs referenced by at least one test case (same rule as the CSV export)
   for (const f of tcFiles) {
     const t = readText(f);
+    const docName = docLabel(f);
     const synced = /Last synced with live app:\s*\d{4}-\d{2}-\d{2}/.test(t);
     const parts = t.split(/^### /m).slice(1);
     for (const part of parts) {
@@ -177,6 +183,8 @@ function metrics() {
       const head = part.split(/^\|/m)[0];
       tcs.push({
         id,
+        area: id.split('-')[1],
+        doc: docName,
         synced,
         deprecated: /^>\s*Deprecated/m.test(head),
         manual: /^>\s*Manual only/m.test(head),
@@ -200,6 +208,8 @@ function metrics() {
       annotated.add(m[1]);
   }
   const covered = automatable.filter((t) => annotated.has(t.id)).length;
+  const tcBreakdown = buildTcBreakdown(tcs, openQuestions.size, questions.size);
+  const modules = buildModules(tcs, annotated);
 
   // Execution
   let run = null;
@@ -239,6 +249,10 @@ function metrics() {
   ).size;
 
   if (run) run.breakdown = failureBreakdown(rawFailures, draftFiles, verifiedFiles);
+  const bugItems = [
+    ...draftFiles.map((f) => bugItem(f, false)),
+    ...verifiedFiles.map((f) => bugItem(f, true)),
+  ];
 
   return {
     requirements: {
@@ -263,13 +277,326 @@ function metrics() {
       verified: verifiedFiles.length,
       observations,
       severities: { verified: severityCounts(verifiedFiles), drafts: severityCounts(draftFiles) },
-      items: [
-        ...draftFiles.map((f) => bugItem(f, false)),
-        ...verifiedFiles.map((f) => bugItem(f, true)),
-      ],
+      items: bugItems,
     },
+    // Additive fields (dashboard redesign) — every pre-existing field above is unchanged.
+    tcBreakdown,
+    modules,
+    confidenceSummary: buildConfidenceSummary(bugItems),
+    liveFocus: buildLiveFocus(modules, run),
     computedAt: new Date().toISOString(),
   };
+}
+
+// ---------------------------------------------------------------- dashboard redesign helpers
+// "qa/test-cases/customers.test-cases.md" → "Customers"; "home-navigation…" → "Home Navigation".
+const docLabel = (file) =>
+  path
+    .basename(file)
+    .replace(/\.test-cases\.md$/, '')
+    .split('-')
+    .map((w) => (/^(rbac|su|api|ui)$/i.test(w) ? w.toUpperCase() : cap(w)))
+    .join(' ');
+
+// Latest result per TC, written by the execution-log reporter.
+function readTcResults() {
+  try {
+    return JSON.parse(readText(p('qa', 'execution', 'tc-results.json'))) || {};
+  } catch {
+    return {};
+  }
+}
+
+// total = ready + blocked, exactly. A TC is "ready" when it is neither Deprecated, Manual only, nor
+// awaiting a clarification (same rule as automation.automatable). Each blocked TC is counted once, in
+// the first matching bucket: Deprecated → Clarification needed → Manual only.
+function buildTcBreakdown(tcs, openQs, totalQs) {
+  const out = {
+    total: tcs.length,
+    ready: 0,
+    blocked: 0,
+    clarification: 0,
+    manual: 0,
+    deprecated: 0,
+  };
+  for (const t of tcs) {
+    t.state = blockedState(t);
+    if (t.state === 'ready') out.ready += 1;
+    else {
+      out.blocked += 1;
+      out[t.state] += 1;
+    }
+  }
+  out.openQuestions = openQs;
+  out.questionsTotal = totalQs;
+  return out;
+}
+const blockedState = (t) =>
+  t.deprecated ? 'deprecated' : t.clarification ? 'clarification' : t.manual ? 'manual' : 'ready';
+
+// Per module (area code in the TC id, e.g. CUS in 04-CUS-ADD-10): exclusive buckets that sum to total.
+//   blocked   → Deprecated / Manual only / Clarification needed
+//   passing   → ready, last result passed (or flaky = passed on retry)
+//   failing   → ready, last result failed / timed out
+//   untested  → ready + automated, no recorded result yet
+//   manualGap → ready but not automated yet (the gap)
+// Application-flow order for Module Coverage & Health (not alphabetical). Unlisted/future modules
+// follow, ordered by their earliest TC group prefix (01-, 02-, …) and then by TC count.
+const MODULE_FLOW = [
+  ['HOME', 'Home & Navigation'],
+  ['AUTH', 'Authentication'],
+  ['RBAC', 'RBAC Cascade'],
+  ['USR', 'Users'],
+  ['CFG', 'Configuration'],
+  ['RTL', 'Multi Retailer'],
+  ['CUS', 'Customers'],
+  ['INV', 'Inventory'],
+  ['ORD', 'Orders'],
+  ['POS', 'Point of Sale'],
+  ['BMP', 'Bumpbar'],
+  ['RPT', 'Reports'],
+  ['SET', 'Settings'],
+  ['LOC', 'Localization'],
+];
+
+function buildModules(tcs, annotated) {
+  const results = readTcResults();
+  const byArea = new Map();
+  for (const t of tcs) {
+    if (!byArea.has(t.area))
+      byArea.set(t.area, {
+        code: t.area,
+        name: MODULE_FLOW.find(([c]) => c === t.area)?.[1] || t.doc,
+        firstGroup: 999,
+        total: 0,
+        passing: 0,
+        failing: 0,
+        untested: 0,
+        notAutomated: 0,
+        blocked: 0,
+        automated: 0,
+      });
+    const m = byArea.get(t.area);
+    m.total += 1;
+    m.firstGroup = Math.min(m.firstGroup, Number(t.id.split('-')[0]) || 999);
+    const state = t.state || blockedState(t);
+    const auto = annotated.has(t.id);
+    if (state !== 'ready') {
+      m.blocked += 1;
+      continue;
+    }
+    if (auto) m.automated += 1;
+    const r = results[t.id]?.result;
+    if (r === 'passed' || r === 'flaky') m.passing += 1;
+    else if (r === 'failed' || r === 'timedOut') m.failing += 1;
+    else if (auto) m.untested += 1;
+    else m.notAutomated += 1;
+  }
+  const rank = (m) => {
+    const i = MODULE_FLOW.findIndex(([c]) => c === m.code);
+    return i >= 0 ? i : MODULE_FLOW.length;
+  };
+  return [...byArea.values()]
+    .sort(
+      (a, b) =>
+        rank(a) - rank(b) ||
+        a.firstGroup - b.firstGroup ||
+        b.total - a.total ||
+        a.code.localeCompare(b.code),
+    )
+    .map((m) => {
+      const out = { ...m };
+      delete out.firstGroup;
+      return out;
+    });
+}
+
+// Verified vs draft bugs by severity and by the 4-band confidence score (CLAUDE.md rubric).
+const CONF_BANDS = [
+  ['95-100', '95–100%', (n) => n >= 95],
+  ['80-94', '80–94%', (n) => n >= 80 && n < 95],
+  ['60-79', '60–79%', (n) => n >= 60 && n < 80],
+  ['lt60', '<60%', (n) => n < 60],
+];
+function buildConfidenceSummary(items) {
+  const bands = CONF_BANDS.map(([key, label]) => ({ key, label, verified: 0, drafts: 0 }));
+  const unscored = { verified: 0, drafts: 0 };
+  const severity = {
+    verified: { S1: 0, S2: 0, S3: 0, S4: 0, unset: 0 },
+    drafts: { S1: 0, S2: 0, S3: 0, S4: 0, unset: 0 },
+  };
+  for (const it of items) {
+    const side = it.verified ? 'verified' : 'drafts';
+    severity[side][it.severity || 'unset'] += 1;
+    const score = it.confidence?.score;
+    const i = typeof score === 'number' ? CONF_BANDS.findIndex(([, , fn]) => fn(score)) : -1;
+    if (i >= 0) bands[i][side] += 1;
+    else unscored[side] += 1;
+  }
+  const scores = items.map((i) => i.confidence?.score).filter((n) => typeof n === 'number');
+  const avgConfidence = scores.length
+    ? Math.round(scores.reduce((x, y) => x + y, 0) / scores.length)
+    : null;
+  return {
+    bands,
+    unscored,
+    avgConfidence,
+    severity,
+    verified: items.filter((i) => i.verified).length,
+    drafts: items.filter((i) => !i.verified).length,
+  };
+}
+
+// What the pipeline is doing right now, parsed from .qa-progress/progress.json (the stage detail line
+// and the stage's recent events), qa/execution/last-run.json + execution-log.md, and — only when
+// present — qa/execution/current-task.json. No agent or skill has to change to feed it.
+//   current-task.json (all keys optional): { stage, module, tc | tcs[], req | reqs[], batch: "6/17" |
+//   {done,total}, agent | subagent, model, detail, startedAt }
+const ACTIVE_STATUS = new Set(['running', 'waiting']);
+function readJson(file) {
+  try {
+    return JSON.parse(readText(file));
+  } catch {
+    return null;
+  }
+}
+function buildLiveFocus(modules, run) {
+  const prog = readJson(PROGRESS_FILE) || {};
+  const stages = prog.stages || {};
+  const ids = STAGES.map((s) => s.id);
+  const statusOf = (id) => stages[id]?.status || 'pending';
+  const byUpdated = ids
+    .filter((id) => stages[id]?.updatedAt)
+    .sort((a, b) => String(stages[b].updatedAt).localeCompare(String(stages[a].updatedAt)));
+  let stageId =
+    (prog.current && stages[prog.current] && prog.current) ||
+    ids.find((id) => ACTIVE_STATUS.has(statusOf(id))) ||
+    ids.find((id) => statusOf(id) === 'interrupted') ||
+    byUpdated[0] ||
+    null;
+  let mode = 'idle';
+  if (stageId && ACTIVE_STATUS.has(statusOf(stageId)))
+    mode = statusOf(stageId) === 'waiting' ? 'waiting' : 'running';
+  else if (ids.some((id) => statusOf(id) === 'interrupted')) {
+    stageId = ids.find((id) => statusOf(id) === 'interrupted');
+    mode = 'interrupted';
+  }
+
+  // opportunistic current-task.json (ignored when stale: > 30 min since last write)
+  const taskFile = p('qa', 'execution', 'current-task.json');
+  let task = null;
+  try {
+    if (Date.now() - fs.statSync(taskFile).mtimeMs < 30 * 60_000) task = readJson(taskFile);
+  } catch {
+    /* absent */
+  }
+  if (task?.stage && ids.includes(task.stage)) {
+    stageId = task.stage;
+    if (mode === 'idle') mode = 'running';
+  }
+
+  const st = stageId ? stages[stageId] || {} : {};
+  const events = (prog.events || []).filter((e) => e.stage === stageId).slice(-6);
+  const text = [task?.detail, st.detail, ...events.map((e) => e.detail).reverse()]
+    .filter(Boolean)
+    .join(' \n ');
+  const detailText = [task?.detail, st.detail].filter(Boolean).join(' · ');
+  const toArr = (v) => (Array.isArray(v) ? v : v ? [v] : []);
+  const uniq = (a) => [...new Set(a)];
+
+  const tcIds = uniq([
+    ...toArr(task?.tcs),
+    ...toArr(task?.tc),
+    ...(text.match(TC_ID_RE) || []),
+  ]).slice(0, 6);
+  const reqIds = uniq([
+    ...toArr(task?.reqs),
+    ...toArr(task?.req),
+    ...(text.match(/\bREQ-[A-Z0-9]+-\d{3}\b/g) || []),
+  ]).slice(0, 6);
+
+  // batch counter "6/17" (or task.batch {done,total}); skip dates / ISO times.
+  let batch = null;
+  if (task?.batch && typeof task.batch === 'object' && task.batch.total)
+    batch = { done: Number(task.batch.done) || 0, total: Number(task.batch.total) };
+  else {
+    const bm =
+      String(task?.batch || '').match(/(\d+)\s*\/\s*(\d+)/) ||
+      detailText.match(/(?<![\d/.-])(\d{1,4})\s*\/\s*(\d{1,4})(?![\d/-])/);
+    if (bm && Number(bm[2]) > 0 && Number(bm[1]) <= Number(bm[2]))
+      batch = { done: Number(bm[1]), total: Number(bm[2]) };
+  }
+
+  // module: explicit → TC/REQ ids → @tag (suite) → doc name / area code mentioned in the text
+  const codes = new Set(modules.map((m) => m.code));
+  const asModule = (code) => {
+    const m = modules.find((x) => x.code === String(code).toUpperCase());
+    return m ? { code: m.code, name: m.name } : null;
+  };
+  let mod = task?.module ? asModule(task.module) || { code: String(task.module), name: '' } : null;
+  if (!mod) for (const id of tcIds) if ((mod = asModule(id.split('-')[1]))) break;
+  if (!mod) for (const id of reqIds) if ((mod = asModule(id.split('-')[1]))) break;
+  if (!mod) {
+    const tag = (stageId === 'execution' && run?.suite ? `${run.suite} ${text}` : text).match(
+      /@([a-z]+)\b/i,
+    );
+    if (tag) mod = asModule(tag[1]);
+  }
+  if (!mod) {
+    const words = text.match(/\b[A-Za-z]{2,}\b/g) || [];
+    mod =
+      modules
+        .map((m) => m)
+        .find((m) => words.some((w) => w.toUpperCase() === m.code && codes.has(w.toUpperCase()))) ||
+      modules.find((m) =>
+        new RegExp(`\\b${m.name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b`, 'i').test(text),
+      ) ||
+      null;
+    mod = mod ? { code: mod.code, name: mod.name } : null;
+  }
+
+  const agent =
+    task?.subagent ||
+    task?.agent ||
+    text.match(/\b(qa-(?:analyst|automation-engineer|explorer|triager))\b/)?.[1] ||
+    null;
+
+  return {
+    mode, // running | waiting | interrupted | idle
+    source: task ? 'current-task.json' : 'progress.json',
+    stage: stageId,
+    status: stageId ? statusOf(stageId) : null,
+    detail: task?.detail || st.detail || '',
+    startedAt: task?.startedAt || st.startedAt || null,
+    updatedAt: st.updatedAt || null,
+    finishedAt: st.finishedAt || null,
+    module: mod,
+    tcIds,
+    reqIds,
+    batch,
+    agent,
+    model: task?.model || null,
+    lastRun: run
+      ? {
+          runId: run.runId,
+          suite: run.suite,
+          status: run.status,
+          startedAt: run.startedAt,
+          durationSec: run.durationSec,
+          counts: run.counts,
+          passRate: run.passRate,
+          logHeading: latestLogHeading(),
+        }
+      : null,
+  };
+}
+// Newest "## RUN-… — STATUS" heading in qa/execution/execution-log.md.
+function latestLogHeading() {
+  const all = [
+    ...readText(p('qa', 'execution', 'execution-log.md')).matchAll(/^## (RUN-\S+) — (\w+)/gm),
+  ];
+  const m = all[all.length - 1];
+  return m ? { runId: m[1], status: m[2] } : null;
 }
 
 // A test case id (NN-AREA-SUB-NN, see CLAUDE.md traceability rule) anywhere in team-written prose.
@@ -478,7 +805,10 @@ const scheduleMetrics = () => {
 
 fs.mkdirSync(PROGRESS_DIR, { recursive: true });
 try {
-  fs.watch(PROGRESS_DIR, () => pushProgress());
+  fs.watch(PROGRESS_DIR, () => {
+    pushProgress();
+    scheduleMetrics(); // liveFocus is derived from progress.json
+  });
 } catch {
   /* polling fallback below */
 }

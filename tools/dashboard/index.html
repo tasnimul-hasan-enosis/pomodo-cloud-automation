@@ -18,24 +18,34 @@
     </script>
     <style>
       :root {
-        --bg: #f7f8fa;
+        /* surfaces: canvas < card < recessed (chips, bar tracks) */
+        --bg: #f3f5f9;
         --surface: #ffffff;
-        --surface-2: #f4f5f8;
-        --surface-3: #eceef3;
-        --border: #e6e8ee;
-        --border-strong: #d0d5dd;
+        --surface-2: #f7f8fb;
+        --surface-3: #e8ebf2;
+        --border: #e2e6ee;
+        --border-strong: #cbd2de;
         --text: #0f172a;
         --text-2: #344054;
-        --muted: #6b7385;
+        --muted: #5f6b80;
         --accent: #6366f1;
         --accent-soft: #eef0ff;
-        --run: #2563eb;
-        --wait: #d97706;
-        --ok: #059669;
-        --fail: #dc2626;
-        --skip: #94a3b8;
-        --intr: #ea580c;
+        --run: #2f5fd0;
+        /* semantic text/icon colours (WCAG AA on card surfaces) */
+        --ok: #0b7a55;
+        --c-auto: #4f5bd5;
+        --wait: #94650a;
+        --fail: #c0304e;
+        --intr: #bf4f1c;
+        --skip: #5f6b80;
         --pending: #98a2b3;
+        /* semantic data-viz fills (bars, dots): pass · automated · ready/medium · high · fail/critical · blocked/low */
+        --v-pass: #12a071;
+        --v-auto: #6471e8;
+        --v-ready: #c48a18;
+        --v-high: #e07a4a;
+        --v-fail: #d9475f;
+        --v-mute: #8c99ae;
         --shadow: 0 1px 2px rgba(16, 24, 40, 0.04);
         --shadow-lg: 0 12px 32px -8px rgba(16, 24, 40, 0.18), 0 4px 8px -4px rgba(16, 24, 40, 0.08);
         --radius: 12px;
@@ -43,24 +53,31 @@
         color-scheme: light;
       }
       [data-theme='dark'] {
-        --bg: #0a0c10;
-        --surface: #111419;
-        --surface-2: #161a21;
-        --surface-3: #1d222b;
-        --border: #222833;
-        --border-strong: #343b49;
-        --text: #e6e8ee;
-        --text-2: #c3c8d4;
-        --muted: #8a93a6;
+        --bg: #11141b;
+        --surface: #171b24;
+        --surface-2: #1c212b;
+        --surface-3: #272d3a;
+        --border: #2a303d;
+        --border-strong: #3b4252;
+        --text: #e6e9f0;
+        --text-2: #c3c9d6;
+        --muted: #8f99ac;
         --accent: #818cf8;
         --accent-soft: rgba(129, 140, 248, 0.12);
-        --run: #60a5fa;
-        --wait: #fbbf24;
-        --ok: #34d399;
-        --fail: #f87171;
-        --skip: #64748b;
-        --intr: #fb923c;
+        --run: #7aa2f7;
+        --ok: #3dbd8d;
+        --c-auto: #9aa5f7;
+        --wait: #dba646;
+        --fail: #ec6a82;
+        --intr: #ee8f64;
+        --skip: #8f99ac;
         --pending: #5b6474;
+        --v-pass: #2fae80;
+        --v-auto: #7480ee;
+        --v-ready: #c99a3a;
+        --v-high: #e08658;
+        --v-fail: #dc5b73;
+        --v-mute: #5d697e;
         --shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
         --shadow-lg: 0 16px 40px -8px rgba(0, 0, 0, 0.6);
         color-scheme: dark;
@@ -87,13 +104,6 @@
         min-height: 100vh;
         display: flex;
         flex-direction: column;
-      }
-      /* Desktop: lock the page to one screen; only the activity feed scrolls. */
-      @media (min-width: 1000px) and (min-height: 620px) {
-        body {
-          height: 100vh;
-          overflow: hidden;
-        }
       }
       svg.i {
         width: 16px;
@@ -519,96 +529,6 @@
         color: var(--muted);
       }
 
-      /* ---------- Active status bar ---------- */
-      .statusbar {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        margin: 8px 14px 14px;
-        padding: 7px 8px 7px 12px;
-        min-height: 40px;
-        border-radius: 9px;
-        background: var(--surface-2);
-        border: 1px solid var(--border);
-        font-size: 13px;
-        white-space: nowrap;
-        overflow: hidden;
-      }
-      .sb-dot {
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        flex: none;
-        background: var(--pending);
-      }
-      .statusbar.running .sb-dot {
-        background: var(--run);
-        animation: blink 1.2s ease-in-out infinite;
-      }
-      .statusbar.waiting .sb-dot {
-        background: var(--wait);
-        animation: blink 1.6s ease-in-out infinite;
-      }
-      .statusbar.done .sb-dot {
-        background: var(--ok);
-      }
-      .statusbar.failed .sb-dot {
-        background: var(--fail);
-      }
-      .statusbar.interrupted .sb-dot {
-        background: var(--intr);
-      }
-      .sb-lead {
-        font-weight: 600;
-      }
-      .statusbar.running .sb-lead {
-        color: var(--run);
-      }
-      .statusbar.waiting .sb-lead {
-        color: var(--wait);
-      }
-      .statusbar.done .sb-lead {
-        color: var(--ok);
-      }
-      .statusbar.interrupted .sb-lead {
-        color: var(--intr);
-      }
-      .sb-text {
-        flex: 1;
-        min-width: 0;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        color: var(--text-2);
-      }
-      .sb-text .sep {
-        color: var(--border-strong);
-        margin: 0 6px;
-      }
-      .sb-text .dim {
-        color: var(--muted);
-      }
-      .sb-text .warn {
-        color: var(--intr);
-        font-weight: 550;
-      }
-      .sb-model {
-        font-size: 12px;
-        color: var(--accent);
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-      }
-      .sb-model svg.i {
-        width: 13px;
-        height: 13px;
-      }
-      .sb-timer {
-        font-family: var(--mono);
-        font-size: 13px;
-        font-weight: 600;
-        font-variant-numeric: tabular-nums;
-        color: var(--text);
-      }
       .btn {
         display: inline-flex;
         align-items: center;
@@ -666,12 +586,69 @@
       }
       .m-sub {
         font-size: 12px;
+        line-height: 1.4;
         color: var(--muted);
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
         min-width: 0;
         flex: 1;
+      }
+      .m-sub b {
+        color: var(--text-2);
+        font-weight: 600;
+      }
+      .m-sub-row {
+        align-items: flex-start;
+      }
+      .info-ico {
+        margin-top: 2px;
+      }
+      /* slim segmented bars used on KPI cards and charts */
+      .mbar {
+        display: flex;
+        height: 6px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: var(--surface-3);
+        margin-top: 8px;
+      }
+      .mbar > span {
+        display: block;
+        height: 100%;
+      }
+      .mbar > span + span {
+        border-left: 1px solid var(--surface);
+      }
+      .sev-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 4px 6px;
+        margin-top: 7px;
+      }
+      .sev-grid .sg {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 11px;
+        line-height: 1.2;
+        padding: 3px 6px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        background: var(--surface-2);
+        color: var(--text-2);
+        white-space: nowrap;
+        min-width: 0;
+      }
+      .sev-grid .sg i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        flex: none;
+      }
+      .sev-grid .sg b {
+        margin-left: auto;
+        font-variant-numeric: tabular-nums;
+      }
+      .sev-grid .sg.zero {
+        color: var(--muted);
       }
       .info-ico {
         flex: none;
@@ -809,11 +786,6 @@
         flex: 1;
         min-height: 0;
         overflow-y: auto;
-      }
-      @media not ((min-width: 1000px) and (min-height: 620px)) {
-        .feed {
-          max-height: 460px;
-        }
       }
       .ev {
         display: grid;
@@ -1314,6 +1286,564 @@
           opacity: 0;
         }
       }
+
+      /* ---------- Live execution focus (2 zones) ---------- */
+      .focus {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px 24px;
+        align-items: center;
+        padding: 10px 16px;
+        border-left: 4px solid var(--border-strong);
+      }
+      .focus-left {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+        min-width: 0;
+      }
+      .focus-l1 {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 4px 12px;
+        min-width: 0;
+      }
+      .focus-l2 {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .focus-right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        justify-content: flex-end;
+      }
+      .focus-warn {
+        color: var(--intr);
+        font-size: 12px;
+        white-space: nowrap;
+      }
+      .focus.running {
+        border-left-color: var(--run);
+      }
+      .focus.waiting {
+        border-left-color: var(--wait);
+      }
+      .focus.interrupted {
+        border-left-color: var(--intr);
+      }
+      .focus.idle {
+        border-left-color: var(--v-mute);
+      }
+      .focus-live {
+        --tone: var(--skip);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        height: 22px;
+        padding: 0 9px;
+        border-radius: 999px;
+        border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+        background: color-mix(in srgb, var(--tone) 11%, transparent);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--tone);
+        white-space: nowrap;
+      }
+      .focus-live .d {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: currentColor;
+      }
+      .focus.running .focus-live {
+        --tone: var(--run);
+      }
+      .focus.waiting .focus-live {
+        --tone: var(--wait);
+      }
+      .focus.interrupted .focus-live {
+        --tone: var(--intr);
+      }
+      .focus.running .focus-live .d,
+      .focus.waiting .focus-live .d {
+        animation: focusPulse 1.6s ease-out infinite;
+      }
+      @keyframes focusPulse {
+        0% {
+          box-shadow: 0 0 0 0 color-mix(in srgb, currentColor 55%, transparent);
+        }
+        100% {
+          box-shadow: 0 0 0 8px transparent;
+        }
+      }
+      .focus-title {
+        font-size: 15px;
+        font-weight: 650;
+        letter-spacing: -0.01em;
+        min-width: 0;
+      }
+      .focus-title .n {
+        color: var(--muted);
+        font-family: var(--mono);
+        font-size: 13px;
+        margin-right: 6px;
+      }
+      .focus-title .sep {
+        color: var(--muted);
+        font-weight: 400;
+      }
+      .focus-detail {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-2);
+      }
+      .chip,
+      .run-chip {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 6px;
+        min-width: 0;
+        padding: 2px 9px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        background: var(--surface-2);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+      .chip .k,
+      .run-chip .k {
+        white-space: nowrap;
+        font-size: 10.5px;
+        color: var(--muted);
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+      .chip .v,
+      .run-chip .v {
+        font-weight: 550;
+        font-variant-numeric: tabular-nums;
+        color: var(--text);
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .chip .v .mono {
+        font-weight: 500;
+      }
+      .chip .v .muted {
+        font-weight: 400;
+      }
+      .chip .v .mbar {
+        display: inline-flex;
+        width: 56px;
+        margin: 0 0 0 6px;
+        vertical-align: middle;
+      }
+      .run-chip {
+        padding: 5px 11px;
+        background: var(--surface-2);
+      }
+      .run-chip .v {
+        overflow: visible;
+        text-overflow: clip;
+        font-weight: 500;
+        color: var(--text-2);
+      }
+      .run-chip .v b {
+        font-weight: 600;
+        color: var(--text);
+      }
+      .run-chip .rc-p {
+        color: var(--ok);
+      }
+      .run-chip .rc-f {
+        color: var(--fail);
+      }
+      .run-chip .rc-w {
+        color: var(--wait);
+      }
+      .btn.primary {
+        background: var(--text);
+        color: var(--surface);
+        border-color: var(--text);
+      }
+      .btn.primary:hover {
+        color: var(--surface);
+        opacity: 0.88;
+      }
+
+      /* ---------- Charts ---------- */
+      .charts {
+        display: grid;
+        grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+        gap: 14px;
+      }
+      .chart-body {
+        padding: 2px 18px 12px;
+      }
+      .legend {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 14px;
+        font-size: 11.5px;
+        color: var(--text-2);
+        padding: 0 18px 8px;
+      }
+      .legend span {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+      }
+      .legend i,
+      .swatch {
+        width: 10px;
+        height: 10px;
+        border-radius: 3px;
+        display: inline-block;
+        flex: none;
+      }
+      .crow {
+        display: grid;
+        grid-template-columns: 150px minmax(0, 1fr) 68px;
+        gap: 10px;
+        align-items: center;
+        padding: 0;
+        height: 22px;
+        flex: none;
+        font-size: 12.5px;
+      }
+      .crow.mod:hover,
+      .crow.mod:focus-visible {
+        background: var(--surface-2);
+        border-radius: 5px;
+        outline: none;
+      }
+      .ctrack {
+        height: 11px;
+        border-radius: 6px;
+        background: var(--surface-3);
+        min-width: 0;
+        overflow: hidden;
+      }
+      .crow.def .ctrack {
+        height: 10px;
+      }
+      .cbar > span + span {
+        border-left: 1px solid var(--surface);
+      }
+      .mod-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+      .def-body {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .def-sec {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+      }
+      .def-rows {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-evenly;
+      }
+      .def-div {
+        flex: none;
+        height: 1px;
+        background: var(--border);
+      }
+      .def-foot {
+        flex: none;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 4px 12px;
+        padding: 8px 12px;
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        background: var(--surface-2);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .def-foot b {
+        color: var(--text);
+        font-variant-numeric: tabular-nums;
+      }
+      .def-foot i {
+        width: 1px;
+        height: 12px;
+        background: var(--border-strong);
+      }
+      .crow .num .cov {
+        color: var(--muted);
+        font-size: 11.5px;
+      }
+      .crow.def {
+        grid-template-columns: 74px minmax(0, 1fr) 38px;
+        gap: 8px;
+      }
+      .def-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 24px;
+        align-content: start;
+      }
+      .def-note {
+        grid-column: 1 / -1;
+        font-size: 11.5px;
+        margin-top: 4px;
+      }
+      .crow .lbl b {
+        margin-right: 0;
+      }
+      .crow .lbl .bad {
+        color: var(--fail);
+        font-size: 11px;
+        font-weight: 650;
+        margin-left: 4px;
+      }
+      .chart-tip {
+        position: fixed;
+        z-index: 60;
+        pointer-events: none;
+        min-width: 220px;
+        padding: 9px 11px;
+        border-radius: 9px;
+        background: var(--surface);
+        border: 1px solid var(--border-strong);
+        box-shadow: var(--shadow-lg);
+        font-size: 12px;
+        color: var(--text-2);
+      }
+      .chart-tip[hidden] {
+        display: none;
+      }
+      .tt-h {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        margin-bottom: 5px;
+        color: var(--text);
+      }
+      .tt-h span {
+        color: var(--muted);
+      }
+      .tt-r {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        padding: 1px 0;
+      }
+      .tt-r b {
+        margin-left: auto;
+        font-variant-numeric: tabular-nums;
+        color: var(--text);
+      }
+      .tt-f {
+        display: flex;
+        justify-content: space-between;
+        gap: 14px;
+        margin-top: 5px;
+        padding-top: 5px;
+        border-top: 1px solid var(--border);
+      }
+      .tt-f b {
+        color: var(--text);
+      }
+      .crow .lbl {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .crow .lbl b {
+        font-family: var(--mono);
+        font-weight: 600;
+        font-size: 12px;
+        margin-right: 6px;
+      }
+      .crow .num {
+        min-width: 0;
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        color: var(--text-2);
+        white-space: nowrap;
+      }
+      .crow.mod .num {
+        min-width: 68px;
+      }
+      .cbar {
+        display: flex;
+        height: 100%;
+        border-radius: 6px;
+        overflow: hidden;
+        background: transparent;
+      }
+      .cbar > span {
+        display: block;
+        height: 100%;
+        min-width: 2px;
+      }
+      .cbar > span.draft {
+        background-image: repeating-linear-gradient(
+          135deg,
+          transparent 0 3px,
+          color-mix(in srgb, var(--surface) 55%, transparent) 3px 5px
+        );
+      }
+      .csub {
+        font-size: 11px;
+        font-weight: 650;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+        margin: 4px 0 4px;
+      }
+      .csub:first-child {
+        margin-top: 0;
+      }
+
+      /* ---------- Activity drawer ---------- */
+      .dr-body.flush {
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        flex: 1;
+      }
+      .act-bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        border-bottom: 1px solid var(--border);
+      }
+      .act-bar .filters {
+        margin-left: 0;
+        flex-wrap: wrap;
+      }
+      .drawer .feed {
+        flex: 1;
+        min-height: 0;
+        overflow-y: auto;
+      }
+      .drawer .ev {
+        grid-template-columns: 58px 20px 1fr;
+        gap: 2px 10px;
+        padding: 9px 20px;
+      }
+      .drawer .ev .t {
+        grid-row: 1 / span 2;
+      }
+      .drawer .ev .st-ico {
+        grid-row: 1 / span 2;
+      }
+      .drawer .ev .stage-badge {
+        grid-column: 3;
+        justify-self: start;
+      }
+      .drawer .ev .msg {
+        grid-column: 3;
+      }
+      .linkbtn {
+        background: none;
+        border: 0;
+        padding: 0;
+        color: var(--accent);
+        font-size: 12px;
+        cursor: pointer;
+        text-decoration: underline;
+      }
+      @media (max-width: 1279px) {
+        .run-chip .v {
+          white-space: normal;
+        }
+      }
+      @media (max-width: 999px) {
+        .charts {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .focus {
+          grid-template-columns: 1fr;
+        }
+        .focus-right {
+          justify-content: flex-start;
+          flex-wrap: wrap;
+        }
+        .run-chip .v {
+          white-space: normal;
+        }
+      }
+      @media (max-width: 640px) {
+        .crow {
+          grid-template-columns: 110px 1fr 60px;
+          gap: 6px;
+        }
+      }
+      /* Desktop: the whole dashboard fits one viewport; smaller screens scroll normally. */
+      @media (min-width: 1024px) and (min-height: 700px) {
+        html,
+        body {
+          height: 100vh;
+          overflow: hidden;
+        }
+        body {
+          min-height: 0;
+        }
+        main {
+          display: grid;
+          grid-template-rows: auto auto auto minmax(0, 1fr);
+          gap: 14px;
+          padding: 14px 20px 16px;
+          overflow: hidden;
+        }
+        .charts {
+          min-height: 0;
+          gap: 14px;
+          grid-template-rows: minmax(0, 1fr);
+        }
+        .charts > .panel {
+          display: flex;
+          flex-direction: column;
+          min-height: 0;
+          overflow: hidden;
+        }
+        .charts .panel-head {
+          min-height: 38px;
+          padding: 8px 18px;
+          flex: none;
+        }
+        #modChart,
+        #defChart {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          min-height: 0;
+        }
+        .legend {
+          flex: none;
+        }
+        .chart-body {
+          flex: 1;
+          min-height: 0;
+          overflow-y: auto;
+          padding-bottom: 16px;
+        }
+        .topbar {
+          padding: 6px 20px;
+        }
+      }
       @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
@@ -1335,9 +1865,6 @@
         }
         .metric:nth-child(n + 4) {
           border-top: 1px solid var(--border);
-        }
-        .sb-model {
-          display: none;
         }
       }
       @media (max-width: 640px) {
@@ -1381,26 +1908,38 @@
           <span class="meta" id="pipeMeta">0 of 8 complete</span>
           <span class="spacer"></span>
           <span class="meta">Select a stage to inspect</span>
+          <button type="button" class="btn" id="actBtn" data-activity="" aria-haspopup="dialog">
+            Activity Log (0)
+          </button>
         </div>
         <ol class="steps" id="pipeline"></ol>
-        <div class="statusbar" id="statusbar" aria-live="polite"></div>
       </section>
+
+      <section
+        class="panel focus idle"
+        id="focus"
+        aria-label="Live execution focus"
+        aria-live="polite"
+      ></section>
 
       <section class="panel metrics" id="metrics" aria-label="QA summary"></section>
 
-      <section class="panel activity" aria-labelledby="feedH">
-        <div class="panel-head">
-          <h2 id="feedH">Activity</h2>
-          <span class="meta" id="feedCount"></span>
-          <div class="filters" id="filters" hidden>
-            <div id="statusFilters" style="display: flex; gap: 6px"></div>
-            <select id="stageFilter" aria-label="Filter by stage">
-              <option value="">All stages</option>
-            </select>
+      <div class="charts">
+        <section class="panel" aria-labelledby="modH">
+          <div class="panel-head">
+            <h2 id="modH">Module Coverage &amp; Health</h2>
+            <span class="meta" id="modMeta"></span>
           </div>
-        </div>
-        <div class="feed" id="feed"></div>
-      </section>
+          <div id="modChart"></div>
+        </section>
+        <section class="panel" aria-labelledby="defH">
+          <div class="panel-head">
+            <h2 id="defH">Defects &amp; Confidence</h2>
+            <span class="meta" id="defMeta"></span>
+          </div>
+          <div id="defChart"></div>
+        </section>
+      </div>
     </main>
 
     <div class="scrim" id="scrim"></div>
@@ -1572,6 +2111,7 @@
       let filterStage = '';
       let connected = false; // SSE socket state
       let everConnected = false;
+      let activityOpen = false; // the right-hand drawer shows the Activity Log instead of a stage
       let feedShown = 0;
       let feedTotal = 0;
 
@@ -1706,62 +2246,11 @@
           .join('');
       }
 
-      // ------------------------------------------------------------------ active status bar
-      // Shows the active stage (running/waiting/failed/interrupted) by default, but a clicked stage
-      // (the drawer's `selected`) takes over the banner even if it is merely pending — so its full
-      // 1-line description (and, once gated, its Action needed) is always on screen, not hover-only.
-      function renderStatus() {
-        const bar = $('statusbar');
-        if (!meta.stages.length) return;
-        const total = meta.stages.length;
-        const m = (selected && meta.stages.find((x) => x.id === selected)) || focusStage();
-        const [runLabel] = runStatus();
-        const sep = '<span class="sep">·</span>';
-        if (m) {
-          const st = stageState(m.id);
-          const waiting = st.status === 'waiting';
-          const ex = activeExec(m, st);
-          const sec = stageDurSec(st);
-          const last = st.updatedAt || state.updatedAt;
-          const stalled = st.status === 'running' && last && Date.now() - new Date(last) > STALL_MS;
-          const lead = {
-            running: 'Running',
-            waiting: 'Needs your approval',
-            interrupted: 'Interrupted',
-            failed: 'Failed',
-          }[st.status];
-          const tagline = esc(firstSentence(m.description));
-          const detail =
-            st.status === 'interrupted'
-              ? 'Resume with <code>/qa-workflow resume</code>'
-              : waiting && GATE_NEXT[m.id]
-                ? `${esc(GATE_NEXT[m.id])}${st.detail ? ` — ${esc(st.detail)}` : ''}`
-                : esc(st.detail || '');
-          bar.className = `statusbar ${st.status}`;
-          bar.innerHTML = `<span class="sb-dot"></span>
-            <span class="sb-text">${lead ? `<span class="sb-lead">${lead}</span>${sep}` : ''}<b>Stage ${m.num}/${total}: ${esc(m.label)}</b>${sep}<span class="dim">${tagline}</span>${detail ? `${sep}<span class="dim">${detail}</span>` : ''}${stalled ? `${sep}<span class="warn">No update for ${fmtDur((Date.now() - new Date(last)) / 1000)} — stalled?</span>` : ''}</span>
-            ${ex ? `<span class="sb-model" title="Read from ${esc(ex.agent ? `.claude/agents/${ex.agent}.md` : `.claude/skills/${ex.skill}/SKILL.md`)}">${svg('cpu')}${esc(execLabel(ex, waiting))}</span>` : ''}
-            ${sec != null ? `<span class="sb-timer" id="sbTimer">${clock(sec)}</span>` : ''}
-            <button type="button" class="btn" data-inspect="${m.id}">${svg('inspect')}Inspect stage</button>`;
-          return;
-        }
-        if (runLabel === 'Completed') {
-          const runSec =
-            state.runStartedAt && state.updatedAt
-              ? (new Date(state.updatedAt) - new Date(state.runStartedAt)) / 1000
-              : null;
-          bar.className = 'statusbar done';
-          bar.innerHTML = `<span class="sb-dot"></span><span class="sb-text"><span class="sb-lead">Completed</span>${sep}All ${total} stages finished${sep}<span class="dim">Verified bug reports available in <code>qa/bugs/verified/</code></span></span>${runSec != null ? `<span class="sb-timer">${clock(runSec)}</span>` : ''}`;
-          return;
-        }
-        bar.className = 'statusbar';
-        bar.innerHTML = `<span class="sb-dot"></span><span class="sb-text"><span class="sb-lead">Idle</span>${sep}<span class="dim">Run <code>/qa-workflow</code> in Claude Code to begin</span></span>`;
-      }
-
       // ------------------------------------------------------------------ metric strip
       // Severity color: S1 red (critical) → S2 orange → S3 amber → S4 grey, same scale everywhere
       // a severity shows up (KPI card, artifact file rows, failure breakdown).
       const SEV_TONE = { S1: 'fail', S2: 'intr', S3: 'wait', S4: 'skip' };
+      const SEV_VIZ = { S1: 'v-fail', S2: 'v-high', S3: 'v-ready', S4: 'v-mute' };
       const SEV_LABEL = { S1: 'Critical', S2: 'High', S3: 'Medium', S4: 'Low' };
       const sevBadge = (level) => {
         if (!level || !SEV_TONE[level]) return '';
@@ -1784,13 +2273,33 @@
       // Every KPI card shows its breakdown as always-visible micro-text (never hover-only); a ⓘ
       // button next to it opens a click-toggled popover (full width, below the cards) with the
       // formula/exclusions — so the explanation works on touch too, not just mouse hover.
-      const metric = (key, label, value, sub, tip = '') =>
+      const metric = (key, label, value, sub, tip = '', extra = '') =>
         `<div class="metric"><div class="m-label">${esc(label)}</div><div class="m-val">${value}</div>
           <div class="m-sub-row"><div class="m-sub">${sub}</div>${
             tip
               ? `<button class="info-ico" type="button" data-pop="${key}" data-tip="${esc(tip)}" aria-expanded="false" aria-label="How ${esc(label)} is calculated">${svg('info')}</button>`
               : ''
-          }</div></div>`;
+          }</div>${extra}</div>`;
+      // Slim segmented bar: segs = [{ n, color, label }]; widths are % of `total` (default: their sum).
+      const miniBar = (segs, total) => {
+        const sum = total ?? segs.reduce((a, x) => a + x.n, 0);
+        const label = segs.map((x) => `${x.n} ${x.label}`).join(', ');
+        return `<div class="mbar" role="img" aria-label="${esc(label)}" title="${esc(label)}">${segs
+          .filter((x) => x.n > 0 && sum > 0)
+          .map(
+            (x) =>
+              `<span style="width:${((x.n / sum) * 100).toFixed(2)}%;background:${x.color}"></span>`,
+          )
+          .join('')}</div>`;
+      };
+      // Verified-bug severities as a 2×2 grid of fully labelled badges (S1 Critical: 2 …).
+      const sevGrid = (counts) =>
+        `<div class="sev-grid">${['S1', 'S2', 'S3', 'S4']
+          .map(
+            (k) =>
+              `<span class="sg${counts?.[k] ? '' : ' zero'}" title="${k} - ${SEV_LABEL[k]}: ${counts?.[k] || 0} verified"><i style="background:var(--${SEV_VIZ[k]})"></i>${k} ${SEV_LABEL[k]}: <b>${counts?.[k] || 0}</b></span>`,
+          )
+          .join('')}</div>`;
       function closeMetricPop() {
         const pop = $('metricPop');
         if (!pop || pop.hidden) return;
@@ -1822,6 +2331,26 @@
                 ? 'var(--wait)'
                 : 'var(--fail)';
         const bugsTip = `${b.verified} bug reports have been re-verified (test re-run + verbatim UI walk-through) and approved into qa/bugs/verified/. ${b.drafts} more are still unverified drafts in qa/bugs/drafts/, awaiting /finalize-bug-report. ${b.observations} separate non-bug UX observations were logged. Severity: S1 Critical, S2 High, S3 Medium, S4 Low (docs/WORKFLOW_GUIDE.md → "Bug severity scale"). The S1/S2/S3/S4 badges below count verified bugs only (qa/bugs/verified/) — draft bugs are excluded from the severity breakdown until approved.`;
+        const tb = k.tcBreakdown || {
+          total: t.total,
+          ready: a.automatable,
+          blocked: t.total - a.automatable,
+          clarification: 0,
+          manual: 0,
+          deprecated: t.deprecated,
+        };
+        const leftTcs = Math.max(0, a.automatable - a.covered);
+        const pctAll = tb.total ? Math.round((a.covered / tb.total) * 1000) / 10 : 0;
+        const blockedParts = [
+          [tb.clarification, 'awaiting a clarification (open question — blocked until answered)'],
+          [tb.manual, 'marked Manual only (cannot be automated)'],
+          [tb.deprecated, 'Deprecated'],
+        ]
+          .filter(([n]) => n)
+          .map(([n, why]) => `${n} ${why}`)
+          .join(' + ');
+        const sev = b.severities.verified;
+        const ce = e?.counts || {};
         $('metrics').innerHTML =
           [
             metric(
@@ -1829,37 +2358,69 @@
               'Requirements',
               r.reqIds,
               `${r.covered ?? '—'} with TCs · ${r.questions} open Qs`,
-              `${r.reqIds} requirements defined in the analyses; ${r.covered ?? '—'} are referenced by at least one test case (the traceability matrix count). ${r.analyzed}/${r.docs || r.analyzed} docs analyzed · ${r.questions} of ${r.questionsTotal ?? '—'} questions still open.`,
+              `${r.reqIds} requirements defined in the analyses; ${r.covered ?? '—'} are referenced by at least one test case (the traceability matrix count) — ${r.reqIds ? Math.round(((r.covered || 0) / r.reqIds) * 100) : 0}% coverage. ${r.analyzed}/${r.docs || r.analyzed} docs analyzed · ${r.questions} of ${r.questionsTotal ?? '—'} questions still open.`,
+              miniBar(
+                [
+                  { n: r.covered || 0, color: 'var(--v-pass)', label: 'with test cases' },
+                  {
+                    n: Math.max(0, r.reqIds - (r.covered || 0)),
+                    color: 'var(--surface-3)',
+                    label: 'without',
+                  },
+                ],
+                r.reqIds,
+              ),
             ),
             metric(
               'tc',
               'Test Cases',
-              t.active,
-              `${t.active} Active · ${t.synced} Synced${t.proposals ? ` · ${t.proposals} to sync` : t.deprecated ? ` · ${t.deprecated} Deprecated` : ''}`,
-              `${t.total} test cases written across ${t.files} file(s); ${t.active} are Active (${t.deprecated} Deprecated, kept as a gap — IDs are never reused). "Synced" = confirmed against the live app on or after its last edit.${t.proposals ? ` ${t.proposals} file(s) have pending drift (*.proposed.md) awaiting /sync-test-cases review.` : ''}`,
+              tb.total,
+              `<b>${tb.ready} Ready</b> · <b>${tb.blocked} Blocked</b>${t.proposals ? ` · ${t.proposals} to sync` : ''}`,
+              `${tb.total} test cases across ${t.files} file(s) = ${tb.ready} Ready + ${tb.blocked} Blocked. Ready = can be automated now. Blocked (${tb.blocked}) = ${blockedParts || 'none'}; these are excluded from the ready/automation count until unblocked. ${tb.openQuestions ?? r.questions} open questions in the analyses are what keep clarification-blocked TCs waiting. ${t.deprecated} Deprecated; ${t.synced} synced with the live app.${t.proposals ? ` ${t.proposals} file(s) have pending drift (*.proposed.md).` : ''}`,
+              miniBar([
+                { n: tb.ready, color: 'var(--v-ready)', label: 'ready' },
+                { n: tb.blocked, color: 'var(--v-mute)', label: 'blocked' },
+              ]),
             ),
             metric(
               'auto',
               'Automation Coverage',
               a.coverage != null ? `${a.coverage}%` : '—',
-              `${a.covered} / ${a.automatable} ready TCs`,
-              `Automation Coverage = automated ÷ "ready" (automatable) test cases. ${a.covered} of ${a.automatable} have an automated test (${a.specs} feature specs so far). Excluded from "ready": Manual only TCs (can't be automated), TCs with an open clarification question (blocked until answered), and Deprecated TCs — so the % is never dragged down by test cases that were never meant to be automated.`,
+              `<b>${a.covered} / ${a.automatable}</b> ready TCs · ${leftTcs} left`,
+              `Automation Coverage = automated ÷ "ready" test cases = ${a.covered} ÷ ${a.automatable} = ${a.coverage ?? '—'}% (${a.specs} feature specs; ${leftTcs} ready TCs still need a test). Against ALL ${tb.total} test cases it is ${pctAll}% — the ${tb.blocked} Blocked TCs (${blockedParts || 'none'}) are excluded from the ready base so the % is never dragged down by test cases that can't be automated yet.`,
+              miniBar(
+                [
+                  { n: a.covered, color: 'var(--v-auto)', label: 'automated' },
+                  { n: leftTcs, color: 'var(--surface-3)', label: 'left to automate' },
+                ],
+                a.automatable,
+              ),
             ),
             metric(
               'pass',
               'Pass Rate',
               e?.passRate != null ? `<span style="color:${rateColor}">${e.passRate}%</span>` : '—',
               e
-                ? `${e.counts.passed || 0} passed · ${e.counts.failed || 0} failed · ${e.counts.flaky || 0} flaky (of ${e.executed} run)${e.notExecuted ? ` · ${e.notExecuted} not run` : ''}`
+                ? `${ce.passed || 0} passed · ${ce.failed || 0} failed · ${ce.flaky || 0} flaky (of ${e.executed} run)${e.notExecuted ? ` · ${e.notExecuted} not run` : ''}`
                 : 'No run yet',
               e
-                ? `${e.runId}${e.suite && e.suite !== '/.*/' ? ` (${e.suite} only — not the full suite)` : ''}, ${esc(ago(e.startedAt))}. Pass Rate = passed ÷ executed × 100 = ${e.counts.passed || 0} ÷ ${e.executed} × 100 = ${e.passRate}%. Flaky tests (${e.counts.flaky || 0}) failed at least once before succeeding on retry — they're shown separately in the sub-line and do NOT count toward Pass Rate. This is NOT out of the ${t.active} active test cases — it only counts the ${e.executed} Playwright tests that actually ran this time (including auth setup/smoke)${e.notExecuted ? `; ${e.notExecuted} more did not run (skipped/timed out) and are excluded from both sides of the ratio` : ''}.`
+                ? `${e.runId}${e.suite && e.suite !== '/.*/' ? ` (${e.suite} only — not the full suite)` : ''}, ${esc(ago(e.startedAt))}. Pass Rate = passed ÷ executed × 100 = ${ce.passed || 0} ÷ ${e.executed} × 100 = ${e.passRate}%. Flaky tests (${ce.flaky || 0}) failed at least once before succeeding on retry — they're shown separately and do NOT count toward Pass Rate. This is NOT out of the ${t.active} active test cases — it only counts the ${e.executed} Playwright tests that actually ran this time (including auth setup/smoke)${e.notExecuted ? `; ${e.notExecuted} more did not run (skipped/timed out) and are excluded from both sides of the ratio` : ''}.`
+                : '',
+              e
+                ? miniBar(
+                    [
+                      { n: ce.passed || 0, color: 'var(--v-pass)', label: 'passed' },
+                      { n: ce.failed || 0, color: 'var(--v-fail)', label: 'failed' },
+                      { n: ce.flaky || 0, color: 'var(--v-ready)', label: 'flaky' },
+                    ],
+                    e.executed,
+                  )
                 : '',
             ),
             `<div class="metric"><div class="m-label">Verified Bugs</div><div class="m-val">${b.verified}</div>
               <div class="m-sub-row"><div class="m-sub">${b.verified} verified · ${b.drafts} draft${b.drafts === 1 ? '' : 's'}</div>
                 <button class="info-ico" type="button" data-pop="bugs" data-tip="${esc(bugsTip)}" aria-expanded="false" aria-label="Bug status and severity breakdown">${svg('info')}</button></div>
-              ${severityRow(b.severities.verified)}</div>`,
+              ${sevGrid(sev)}</div>`,
           ].join('') + '<div class="m-pop" id="metricPop" hidden></div>';
       }
 
@@ -1908,11 +2469,12 @@
       }
       const TERMINAL = ['done', 'failed', 'skipped', 'interrupted'];
       function paintFeedCount() {
-        if (!feedTotal) return;
+        if (!feedTotal || !$('feedCount')) return;
         $('feedCount').textContent =
           `${feedShown === feedTotal ? feedTotal : `${feedShown} of ${feedTotal}`} events · updated ${ago(state.updatedAt)}`;
       }
       function renderFeed() {
+        if (!activityOpen || !$('feed')) return;
         const chrono = state.events || [];
         // A RUNNING event is superseded once the same stage later reports a terminal status.
         const lastEnd = {};
@@ -1961,9 +2523,10 @@
 
       // ------------------------------------------------------------------ drawer
       async function openDrawer(id) {
+        activityOpen = false;
+        $('drBody').classList.remove('flush');
         selected = id;
         renderPipeline();
-        renderStatus();
         renderDrawer();
         $('drawer').classList.add('open');
         $('drawer').setAttribute('aria-hidden', 'false');
@@ -1979,15 +2542,42 @@
             $('drFiles').innerHTML = '<span class="muted">Could not load artifacts.</span>';
         }
       }
+      // Right-hand slide-over with the full event stream (replaces the old in-page Activity panel).
+      function openActivity(stage = '') {
+        activityOpen = true;
+        selected = null;
+        filterStage = stage;
+        filterStatus = '';
+        renderPipeline();
+        $('drawer').setAttribute('aria-labelledby', 'actTitle');
+        $('drHead').innerHTML =
+          `<span class="node" style="display:grid;place-items:center">${svg('terminal')}</span>
+          <div style="flex:1;min-width:0"><div class="eyebrow">Pipeline</div>
+          <h3 id="actTitle">Activity Log</h3>
+          <p class="dr-tagline" style="margin:0"><span id="feedCount"></span></p></div>
+          <button class="icon-btn" id="drClose" type="button" aria-label="Close">${svg('x')}</button>`;
+        $('drBody').classList.add('flush');
+        $('drBody').innerHTML = `<div class="act-bar"><div class="filters" id="filters" hidden>
+            <div id="statusFilters" style="display: flex; gap: 6px"></div>
+            <select id="stageFilter" aria-label="Filter by stage"><option value="">All stages</option></select>
+          </div></div><div class="feed" id="feed"></div>`;
+        renderFeed();
+        $('drawer').classList.add('open');
+        $('drawer').setAttribute('aria-hidden', 'false');
+        $('scrim').classList.add('open');
+        setTimeout(() => $('drClose')?.focus(), 50);
+      }
       function closeDrawer() {
         const id = selected;
+        const wasActivity = activityOpen;
+        activityOpen = false;
+        $('drawer').setAttribute('aria-labelledby', 'drTitle');
         selected = null;
         $('drawer').classList.remove('open');
         $('drawer').setAttribute('aria-hidden', 'true');
         $('scrim').classList.remove('open');
         renderPipeline();
-        renderStatus();
-        document.querySelector(`.step[data-id="${id}"]`)?.focus();
+        (wasActivity ? $('actBtn') : document.querySelector(`.step[data-id="${id}"]`))?.focus();
       }
       function pathTags(list) {
         return `<div class="paths">${list
@@ -2029,6 +2619,7 @@
         return `<section class="dr-sec"><h4>Latest run (${esc(e.runId)})</h4>${stats}${breakdown}</section>`;
       }
       function renderDrawer() {
+        if (activityOpen) return;
         const m = meta.stages.find((x) => x.id === selected);
         if (!m) return;
         const s = stageState(m.id);
@@ -2046,10 +2637,8 @@
           <p class="dr-tagline">${esc(firstSentence(m.description))}</p>
           <div class="chips"><span class="pill ${s.status}"><span class="d"></span>${STATUS_TEXT[s.status] || s.status}</span>${sec != null ? `<span class="tag">${svg('clock')}<span id="drDur">${fmtDur(sec)}</span></span>` : ''}${s.stale ? '<span class="tag">Previous cycle</span>' : ''}</div></div>
           <button class="icon-btn" id="drClose" type="button" aria-label="Close">${svg('x')}</button>`;
-        const evs = (state.events || [])
-          .filter((e) => e.stage === m.id)
-          .slice(-8)
-          .reverse();
+        const allEvs = (state.events || []).filter((e) => e.stage === m.id);
+        const evs = allEvs.slice(-8).reverse();
         const loopNote =
           m.id === 'triage'
             ? 'Self-heal loop: fixes to locators, waits or test data go back to Automation, then re-run.'
@@ -2080,7 +2669,7 @@
             ${m.num === meta.stages.length && s.status === 'done' ? `<div class="note">${svg('loop')}Start a new cycle: <code>/qa-workflow reset</code></div>` : ''}</section>
           ${m.id === 'execution' || m.id === 'triage' ? renderExecutionSection() : ''}
           <section class="dr-sec"><h4>Generated artifacts</h4><div class="files" id="drFiles"><span class="muted">Loading…</span></div></section>
-          <section class="dr-sec"><h4>Recent activity</h4>${
+          <section class="dr-sec"><h4>Recent Stage Events${allEvs.length ? ` (${allEvs.length})` : ''}</h4>${
             evs.length
               ? evs
                   .map(
@@ -2089,7 +2678,7 @@
                   )
                   .join('')
               : '<span class="muted">No events for this stage yet.</span>'
-          }</section>`;
+          }${allEvs.length ? `<div style="margin-top:8px"><button type="button" class="linkbtn" data-activity="${m.id}">View all in Activity Log</button></div>` : ''}</section>`;
       }
       const fileRow = (f) =>
         `<div class="file">${sevBadge(f.severity)}${confBadge(f.confidence)}<a href="${esc(vscodeHref(f.path))}" title="Open in VS Code">${svg('file')}<span style="overflow:hidden;text-overflow:ellipsis">${esc(f.path)}</span></a>
@@ -2115,12 +2704,281 @@
           .join('');
       }
 
+      // ------------------------------------------------------------------ live execution focus
+      // Status comes from the live progress stream (instant); the parsed detail (module, TC/REQ ids,
+      // batch, agent, last run) comes from metrics.liveFocus, which the server derives from
+      // progress.json, execution-log.md, last-run.json and — if present — current-task.json.
+      let lfStart = null; // ms epoch of the stage whose elapsed timer is ticking
+      const fact = (k, v, cls = '') =>
+        `<div class="fact"><div class="k">${k}</div><div class="v ${cls}">${v}</div></div>`;
+      const idList = (ids) => ids.map((x) => esc(x)).join(', ');
+      function renderLiveFocus() {
+        const el = $('focus');
+        if (!el || !meta.stages.length) return;
+        const lf = metrics?.liveFocus || null;
+        let m = (lf?.stage && meta.stages.find((x) => x.id === lf.stage)) || focusStage();
+        const live = meta.stages.find((x) => ACTIVE.includes(stageState(x.id).status));
+        if (live)
+          m =
+            (state.current &&
+              meta.stages.find(
+                (x) => x.id === state.current && ACTIVE.includes(stageState(x.id).status),
+              )) ||
+            live;
+        const useLf = lf && m && lf.stage === m.id ? lf : null;
+        const total = meta.stages.length;
+        const run = lf?.lastRun || metrics?.execution || null;
+        const runChip = (hide) =>
+          run && !hide
+            ? `<div class="run-chip" title="${esc(`${run.runId} · ${run.status} · ${ago(run.startedAt)}`)}"><span class="k">Latest Run</span><span class="v"><b class="mono">${esc(run.runId)}</b>${run.suite && run.suite !== '/.*/' ? ` · <span class="mono">${esc(run.suite)}</span>` : ''} · <span class="rc-p">${run.counts?.passed || 0} passed</span> / <span class="rc-f">${run.counts?.failed || 0} failed</span> / <span class="rc-w">${run.counts?.flaky || 0} flaky</span>${run.durationSec != null ? ` · ${fmtDur(run.durationSec)}` : ''}</span></div>`
+            : '';
+        lfStart = null;
+        if (!m) {
+          el.className = 'panel focus idle';
+          el.innerHTML = `<div class="focus-left"><div class="focus-l1"><span class="focus-live"><span class="d"></span>Idle</span><span class="focus-title">Nothing is running</span><span class="focus-detail">Run <code>/qa-workflow</code> in Claude Code to begin.</span></div></div>
+            <div class="focus-right">${runChip(false)}</div>`;
+          return;
+        }
+        const st = stageState(m.id);
+        const mode = ACTIVE.includes(st.status)
+          ? st.status
+          : st.status === 'interrupted'
+            ? 'interrupted'
+            : 'idle';
+        const lead = {
+          running: 'Running',
+          waiting: 'Waiting',
+          interrupted: 'Interrupted',
+          idle: 'Idle',
+        }[mode];
+        const ex = activeExec(m, st);
+        const agent = useLf?.agent || ex?.agent || null;
+        const model = useLf?.model || ex?.model || null;
+        const detail = st.detail || useLf?.detail || '';
+        const chip = (k, v, cls = '') =>
+          `<span class="chip ${cls}"><span class="k">${k}</span><span class="v">${v}</span></span>`;
+        const chips = [];
+        const mod = useLf?.module;
+        chips.push(
+          chip(
+            'Module',
+            mod
+              ? `<span class="mono">${esc(mod.code)}</span> ${esc(mod.name || '')}`
+              : '<span class="muted">—</span>',
+          ),
+        );
+        const tcs = useLf?.tcIds || [];
+        const reqs = useLf?.reqIds || [];
+        if (tcs.length || reqs.length)
+          chips.push(
+            chip(
+              'Test Case / Requirement',
+              `<span class="mono">${idList([...tcs, ...reqs].slice(0, 3))}</span>${tcs.length + reqs.length > 3 ? ` <span class="muted">+${tcs.length + reqs.length - 3}</span>` : ''}`,
+            ),
+          );
+        const bt = useLf?.batch;
+        if (bt)
+          chips.push(
+            chip(
+              'Batch',
+              `${bt.done}/${bt.total} <span class="muted">(${Math.round((bt.done / bt.total) * 100)}%)</span>${miniBar(
+                [
+                  { n: bt.done, color: 'var(--v-auto)', label: 'done' },
+                  { n: bt.total - bt.done, color: 'var(--surface-3)', label: 'remaining' },
+                ],
+                bt.total,
+              )}`,
+            ),
+          );
+        chips.push(
+          chip(
+            'Agent',
+            agent || model
+              ? `${agent ? `<span class="mono">${esc(agent)}</span>` : 'Main session'}${model ? ` <span class="muted">· ${esc(model)}</span>` : ''}`
+              : '<span class="muted">—</span>',
+          ),
+        );
+        if (ACTIVE.includes(st.status)) {
+          lfStart = new Date(useLf?.startedAt || st.startedAt || Date.now()).getTime();
+          chips.push(
+            chip(
+              'Elapsed',
+              `<span id="lfTimer">${clock((Date.now() - lfStart) / 1000)}</span>`,
+              'mono',
+            ),
+          );
+        } else {
+          const when = st.finishedAt || st.updatedAt;
+          const sec = stageDurSec(st);
+          const parts = [sec != null ? fmtDur(sec) : null, when ? esc(ago(when)) : null].filter(
+            Boolean,
+          );
+          chips.push(
+            chip(
+              'Duration',
+              parts.length
+                ? parts.join(' <span class="muted">·</span> ')
+                : '<span class="muted">—</span>',
+            ),
+          );
+        }
+        const last = st.updatedAt || state.updatedAt;
+        const stalled = st.status === 'running' && last && Date.now() - new Date(last) > STALL_MS;
+        el.className = `panel focus ${mode}`;
+        el.innerHTML = `<div class="focus-left">
+            <div class="focus-l1"><span class="focus-live"><span class="d"></span>${lead}</span>
+              <span class="focus-title" title="${esc(detail)}"><span class="n">${String(m.num).padStart(2, '0')}/${String(total).padStart(2, '0')}</span>${esc(m.label)}${detail ? ` <span class="sep">·</span> <span class="focus-detail">${esc(detail)}</span>` : ''}</span>
+              ${stalled ? `<span class="focus-warn">No update for ${fmtDur((Date.now() - new Date(last)) / 1000)} — stalled?</span>` : ''}</div>
+            <div class="focus-l2">${chips.join('')}</div>
+          </div>
+          <div class="focus-right">${runChip(mode === 'running' && m.id === 'execution')}
+            <button type="button" class="btn primary" data-inspect="${m.id}">${svg('inspect')}Inspect Stage</button></div>`;
+      }
+
+      // ------------------------------------------------------------------ charts (CSS only)
+      const MOD_SEGS = [
+        ['passing', 'Passing', 'var(--v-pass)'],
+        ['failing', 'Failing', 'var(--v-fail)'],
+        ['untested', 'Automated · Not Run', 'var(--v-auto)'],
+        ['notAutomated', 'Ready · Not Automated', 'var(--v-ready)'],
+        ['blocked', 'Blocked', 'var(--v-mute)'],
+      ];
+      const legend = (items) =>
+        `<div class="legend">${items.map(([label, color, draft]) => `<span><i class="swatch" style="background:${color}${draft ? ';background-image:repeating-linear-gradient(135deg,transparent 0 3px,color-mix(in srgb,var(--surface) 55%,transparent) 3px 5px)' : ''}"></i>${label}</span>`).join('')}</div>`;
+      const pct = (n, d) => (d ? `${Math.round((n / d) * 1000) / 10}%` : '—');
+      function modTip(x) {
+        const ready = x.total - x.blocked;
+        const auto = x.passing + x.failing + x.untested;
+        return (
+          `<div class="tt-h"><div><b>${esc(x.code)}</b> · ${esc(x.name)}</div><span>${x.total} test cases</span></div>` +
+          MOD_SEGS.map(
+            ([k, l, c]) =>
+              `<div class="tt-r"><i class="swatch" style="background:${c}"></i>${esc(l)}<b>${x[k]}</b></div>`,
+          ).join('') +
+          `<div class="tt-f"><span>Automation coverage <b>${pct(auto, ready)}</b></span><span>Pass rate <b>${pct(x.passing, x.passing + x.failing)}</b></span></div>`
+        );
+      }
+      function renderCharts() {
+        const mods = metrics?.modules;
+        const cs = metrics?.confidenceSummary;
+        if (!mods) {
+          $('modChart').innerHTML = '<div class="chart-body muted">Loading…</div>';
+          $('defChart').innerHTML = '<div class="chart-body muted">Loading…</div>';
+          return;
+        }
+        const max = Math.max(1, ...mods.map((x) => x.total));
+        const tot = mods.reduce((a, x) => a + x.total, 0);
+        const sum = (k) => mods.reduce((a, x) => a + x[k], 0);
+        $('modMeta').textContent =
+          `${mods.length} modules · ${tot} test cases · ${sum('failing')} failing`;
+        $('modChart').innerHTML =
+          legend(MOD_SEGS.map(([k, l, c]) => [`${l} ${sum(k)}`, c])) +
+          `<div class="chart-body mod-body">${mods
+            .map((x) => {
+              const ready = x.total - x.blocked;
+              const cov = ready
+                ? Math.round(((x.passing + x.failing + x.untested) / ready) * 100)
+                : null;
+              return `<div class="crow mod" tabindex="0" data-tip="${esc(modTip(x))}" aria-label="${esc(`${x.code} ${x.name}: ${MOD_SEGS.map(([k, l]) => `${x[k]} ${l}`).join(', ')}`)}"><div class="lbl" title="${esc(`${x.code} · ${x.name}`)}">${esc(x.name)}${x.failing ? ` <span class="bad">${x.failing}✕</span>` : ''}</div>
+                <div class="ctrack"><div class="cbar" style="width:${((x.total / max) * 100).toFixed(1)}%">${MOD_SEGS.filter(
+                  ([k]) => x[k] > 0,
+                )
+                  .map(
+                    ([k, , c]) =>
+                      `<span style="width:${((x[k] / x.total) * 100).toFixed(2)}%;background:${c}"></span>`,
+                  )
+                  .join('')}</div></div>
+                <div class="num">${cov != null ? `<span class="cov">${cov}% · </span>` : ''}${x.total}</div></div>`;
+            })
+            .join('')}</div>`;
+
+        if (!cs) return;
+        const sevMax = Math.max(
+          1,
+          ...['S1', 'S2', 'S3', 'S4'].map((k) => cs.severity.verified[k] + cs.severity.drafts[k]),
+          ...cs.bands.map((b) => b.verified + b.drafts),
+        );
+        const row = (label, v, d, color) => {
+          const n = v + d;
+          return `<div class="crow def"><div class="lbl">${label}</div>
+            <div class="ctrack"><div class="cbar" role="img" aria-label="${esc(`${v} verified, ${d} draft`)}" title="${v} verified${d ? `, ${d} draft` : ''}" style="width:${(n / sevMax) * 100}%">${v ? `<span style="width:${(v / n) * 100}%;background:${color}"></span>` : ''}${d ? `<span class="draft" style="width:${(d / n) * 100}%;background:${color}"></span>` : ''}</div></div>
+            <div class="num">${n ? `${v}${d ? ` + ${d}` : ''}` : '0'}</div></div>`;
+        };
+        const CONF_TONE = {
+          '95-100': 'var(--v-pass)',
+          '80-94': 'var(--v-auto)',
+          '60-79': 'var(--v-ready)',
+          lt60: 'var(--v-mute)',
+        };
+        $('defMeta').textContent =
+          `${cs.verified} verified · ${cs.drafts} draft${cs.drafts === 1 ? '' : 's'}`;
+        const unscored = cs.unscored.verified + cs.unscored.drafts;
+        $('defChart').innerHTML =
+          legend([
+            ['Verified', 'var(--text-2)'],
+            ['Draft', 'var(--text-2)', true],
+          ]) +
+          `<div class="chart-body def-body">
+            <div class="def-sec"><div class="csub">By severity</div><div class="def-rows">${[
+              'S1',
+              'S2',
+              'S3',
+              'S4',
+            ]
+              .map((k) =>
+                row(
+                  `<b>${k}</b> ${SEV_LABEL[k]}`,
+                  cs.severity.verified[k],
+                  cs.severity.drafts[k],
+                  `var(--${SEV_VIZ[k]})`,
+                ),
+              )
+              .join('')}</div></div>
+            <div class="def-div"></div>
+            <div class="def-sec"><div class="csub">By confidence score</div><div class="def-rows">${cs.bands
+              .map((bd) => row(esc(bd.label), bd.verified, bd.drafts, CONF_TONE[bd.key]))
+              .join('')}</div></div>
+            <div class="def-foot" title="Verified = approved into qa/bugs/verified/; Awaiting Finalize = drafts in qa/bugs/drafts/; Avg Confidence = mean score of all scored bugs">
+              <span><b>${cs.verified}</b> Verified</span><i></i>
+              <span><b>${cs.drafts}</b> Awaiting Finalize</span><i></i>
+              <span>Avg Confidence <b>${cs.avgConfidence != null ? `${cs.avgConfidence}%` : '—'}</b></span>${unscored ? `<i></i><span class="muted">${unscored} unscored</span>` : ''}
+            </div></div>`;
+      }
+
+      // Hover / focus tooltip for module bars (one fixed element, so scroll containers never clip it).
+      const chartTip = Object.assign(document.createElement('div'), {
+        className: 'chart-tip',
+        hidden: true,
+      });
+      document.body.append(chartTip);
+      function showTip(row, x, y) {
+        chartTip.innerHTML = row.dataset.tip;
+        chartTip.hidden = false;
+        const r = chartTip.getBoundingClientRect();
+        chartTip.style.left = `${Math.max(8, Math.min(x + 14, innerWidth - r.width - 8))}px`;
+        chartTip.style.top = `${Math.max(8, Math.min(y + 14, innerHeight - r.height - 8))}px`;
+      }
+      document.addEventListener('mousemove', (ev) => {
+        const row = ev.target.closest?.('.crow.mod[data-tip]');
+        if (row) showTip(row, ev.clientX, ev.clientY);
+        else chartTip.hidden = true;
+      });
+      document.addEventListener('focusin', (ev) => {
+        const row = ev.target.closest?.('.crow.mod[data-tip]');
+        if (!row) return (chartTip.hidden = true);
+        const b = row.getBoundingClientRect();
+        showTip(row, b.left + b.width / 2, b.top);
+      });
+      document.addEventListener('focusout', () => (chartTip.hidden = true));
+
       // ------------------------------------------------------------------ wiring
       function renderAll() {
         renderHeader();
         renderPipeline();
-        renderStatus();
         renderMetrics();
+        renderLiveFocus();
+        renderCharts();
+        $('actBtn').textContent = `Activity Log (${(state.events || []).length})`;
         renderFeed();
         if (selected) {
           renderDrawer();
@@ -2152,6 +3010,8 @@
           return;
         }
         if (!ev.target.closest('.m-pop')) closeMetricPop();
+        const act = ev.target.closest('[data-activity]');
+        if (act) return openActivity(act.dataset.activity);
         const step = ev.target.closest('.step[data-id], [data-inspect]');
         if (step) return openDrawer(step.dataset.id || step.dataset.inspect);
         const chip = ev.target.closest('.chip[data-f]');
@@ -2177,10 +3037,11 @@
       });
       document.addEventListener('keydown', (ev) => {
         if (ev.key !== 'Escape') return;
-        if (selected) closeDrawer();
+        if (selected || activityOpen) closeDrawer();
         closeMetricPop();
       });
-      $('stageFilter').addEventListener('change', (ev) => {
+      document.addEventListener('change', (ev) => {
+        if (ev.target.id !== 'stageFilter') return;
         filterStage = ev.target.value;
         renderFeed();
       });
@@ -2209,6 +3070,8 @@
           try {
             metrics = JSON.parse(e.data);
             renderMetrics();
+            renderLiveFocus();
+            renderCharts();
           } catch {
             /* ignore malformed frame */
           }
@@ -2220,6 +3083,7 @@
       }
 
       renderMetrics();
+      renderCharts();
       fetch('/api/meta')
         .then((r) => r.json())
         .then((m) => {
@@ -2235,9 +3099,10 @@
         if (++tick % 30 === 0) {
           paintFeedCount(); // keep "updated Xm ago" / "Xm ago" honest while idle
           renderMetrics();
+          renderLiveFocus();
         }
-        const m = focusStage();
-        if (m && ACTIVE.includes(stageState(m.id).status)) renderStatus();
+        const lt = $('lfTimer');
+        if (lt && lfStart) lt.textContent = clock((Date.now() - lfStart) / 1000);
         if (selected && ACTIVE.includes(stageState(selected).status)) {
           const el = $('drDur');
           if (el) el.textContent = fmtDur(stageDurSec(stageState(selected)));
