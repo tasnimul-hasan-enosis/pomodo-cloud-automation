@@ -1,0 +1,101 @@
+{
+  "runId": "RUN-20261221T091511",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "(01-CFG-PAG-02|01-CFG-PAG-04|01-CFG-PAG-05|01-CFG-PAG-06|01-CFG-PAG-07|01-CFG-PAG-08|01-CFG-PAG-10|02-CFG-COM-02|02-CFG-COM-04|02-CFG-COM-05|02-CFG-COM-06|02-CFG-COM-07|02-CFG-COM-09|03-CFG-USR-01|03-CFG-USR-03|04-CFG-RRC-01|05-CFG-OSC-01|06-CFG-CCT-02|06-CFG-CCT-03|06-CFG-CCT-04|06-CFG-CCT-05|06-CFG-CCT-06|06-CFG-CCT-07|07-CFG-PIC-02|07-CFG-PIC-04|08-CFG-SDC-01|08-CFG-SDC-02|08-CFG-SDC-03|10-CFG-TEC-02|10-CFG-TEC-04|11-CFG-VIS-02|11-CFG-VIS-04|11-CFG-VIS-05|11-CFG-VIS-06|11-CFG-VIS-08|12-CFG-SAV-02|12-CFG-SAV-05|12-CFG-SAV-06):",
+  "status": "failed",
+  "startedAt": "2026-12-21T09:15:13.283Z",
+  "finishedAt": "2026-12-21T09:16:52.538Z",
+  "durationSec": 99.3,
+  "counts": {
+    "passed": 38,
+    "failed": 2,
+    "flaky": 0,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\configuration\\configuration-page.spec.ts › Group 01 - Configuration page and accordions › Tech User › 01-CFG-PAG-10: Sub-page titles and headings",
+      "file": "tests/features/configuration/configuration-page.spec.ts",
+      "line": 116,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cfg"
+      ],
+      "testCaseIds": [
+        "01-CFG-PAG-10"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Bumpbar, Delivery Bumpbar', level: 2 })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-configuration-con-c7581-ub-page-titles-and-headings-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-configuration-con-c7581-ub-page-titles-and-headings-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-configuration-con-c7581-ub-page-titles-and-headings-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-configuration-con-c7581-ub-page-titles-and-headings-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\configuration\\control-sections.spec.ts › Group 08 - Shipping & Delivery Control › Tech User (Cake & Wedding Cottage) › 08-CFG-SDC-02: Bumpbar Configuration heading at CWC",
+      "file": "tests/features/configuration/control-sections.spec.ts",
+      "line": 267,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cfg"
+      ],
+      "testCaseIds": [
+        "08-CFG-SDC-02"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Bumpbar, Delivery Bumpbar', level: 2 })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-configuration-con-ca3a0-onfiguration-heading-at-CWC-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-configuration-con-ca3a0-onfiguration-heading-at-CWC-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-configuration-con-ca3a0-onfiguration-heading-at-CWC-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-configuration-con-ca3a0-onfiguration-heading-at-CWC-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [],
+  "skippedTests": [],
+  "didNotRun": []
+}

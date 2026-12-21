@@ -1,0 +1,53 @@
+{
+  "runId": "RUN-20261221T091109",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "(01-HOME-SIN-03|01-HOME-SIN-05|01-HOME-SIN-06|01-HOME-SIN-07|01-HOME-SIN-08|01-HOME-SIN-09|01-HOME-SIN-10|01-HOME-SIN-11|01-HOME-SIN-12|01-HOME-SIN-13|01-HOME-SIN-14|01-HOME-SIN-15|01-HOME-SIN-16|01-HOME-SIN-17|01-HOME-SIN-18|01-HOME-SIN-19|02-HOME-NAV-07|02-HOME-NAV-10|02-HOME-NAV-11|02-HOME-NAV-12|02-HOME-NAV-14|02-HOME-NAV-15|02-HOME-NAV-16|02-HOME-NAV-17|02-HOME-NAV-18|02-HOME-NAV-21|03-HOME-TIL-01|03-HOME-TIL-02|03-HOME-TIL-08|03-HOME-TIL-09|04-HOME-LND-02|04-HOME-LND-03|06-HOME-SES-01|06-HOME-SES-02|06-HOME-SES-03|06-HOME-SES-04|06-HOME-SES-05|06-HOME-SES-06|06-HOME-SES-07):",
+  "status": "failed",
+  "startedAt": "2026-12-21T09:11:12.009Z",
+  "finishedAt": "2026-12-21T09:13:40.498Z",
+  "durationSec": 148.5,
+  "counts": {
+    "passed": 39,
+    "failed": 1,
+    "flaky": 0,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\home-navigation\\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out",
+      "file": "tests/features/home-navigation/session-cookies.spec.ts",
+      "line": 57,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@home",
+        "@security"
+      ],
+      "testCaseIds": [
+        "02-HOME-NAV-21"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/Account\\/Login\\?(.*&)?ReturnUrl=%2FCustomers%2FIndex(&|$)/\nReceived string:  \"https://qa.pomodocloud.com/Account/SelectRetailer\"\nTimeout: 30000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 30000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-home-navigation-s-4e778-not-accepted-after-sign-out-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-home-navigation-s-4e778-not-accepted-after-sign-out-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        }
+      ]
+    }
+  ],
+  "flaky": [],
+  "skippedTests": [],
+  "didNotRun": []
+}

@@ -438,7 +438,7 @@ New / reworked specs (QA decisions A–D):
 
 **Failures** (pending triage):
 
-- [ ] `tests/features/home-navigation/session-cookies.spec.ts:57` — chromium › features\home-navigation\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out (chromium) [02-HOME-NAV-21]
+- [x] `tests/features/home-navigation/session-cookies.spec.ts:57` — chromium › features\home-navigation\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out (chromium) [02-HOME-NAV-21]
 
 ## RUN-20261211T061153 — PASSED
 
@@ -502,7 +502,7 @@ New / reworked specs (QA decisions A–D):
 
 **Failures** (pending triage):
 
-- [ ] `tests/features/home-navigation/session-cookies.spec.ts:57` — chromium › features\home-navigation\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out (chromium) [02-HOME-NAV-21]
+- [x] `tests/features/home-navigation/session-cookies.spec.ts:57` — chromium › features\home-navigation\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out (chromium) [02-HOME-NAV-21]
 
 ### Triage — BUG-DRAFT-005 draft verification (2026-12-11)
 
@@ -1668,3 +1668,68 @@ Flaky (no action, passed on retry; not re-investigated): 07-SU-SET-02, 10-INV-DP
 
 - [x] `tests/features/reports/execution.spec.ts:19` — chromium › features\reports\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-08: Server error or network drop while generating a report (chromium) [03-RPT-EXE-08]
 - [x] `tests/features/reports/execution.spec.ts:58` — chromium › features\reports\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-12: Special characters in free-text report parameters (chromium) [03-RPT-EXE-12]
+
+## RUN-20261221T091109 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-21T09:11:12.009Z |
+| Duration | 224.8s |
+| Suite / grep | `(01-HOME-SIN-03|01-HOME-SIN-05|01-HOME-SIN-06|01-HOME-SIN-07|01-HOME-SIN-08|01-HOME-SIN-09|01-HOME-SIN-10|01-HOME-SIN-11|01-HOME-SIN-12|01-HOME-SIN-13|01-HOME-SIN-14|01-HOME-SIN-15|01-HOME-SIN-16|01-HOME-SIN-17|01-HOME-SIN-18|01-HOME-SIN-19|02-HOME-NAV-07|02-HOME-NAV-10|02-HOME-NAV-11|02-HOME-NAV-12|02-HOME-NAV-14|02-HOME-NAV-15|02-HOME-NAV-16|02-HOME-NAV-17|02-HOME-NAV-18|02-HOME-NAV-21|03-HOME-TIL-01|03-HOME-TIL-02|03-HOME-TIL-08|03-HOME-TIL-09|04-HOME-LND-02|04-HOME-LND-03|06-HOME-SES-01|06-HOME-SES-02|06-HOME-SES-03|06-HOME-SES-04|06-HOME-SES-05|06-HOME-SES-06|06-HOME-SES-07):` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 41 / 1 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 39 / 1 / 0 / 0 / 0 |
+| serial | passed | 2 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/home-navigation/session-cookies.spec.ts:57` — chromium › features\home-navigation\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out (chromium) [02-HOME-NAV-21]
+
+## RUN-20261221T091511 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-21T09:15:13.283Z |
+| Duration | 172s |
+| Suite / grep | `(01-CFG-PAG-02|01-CFG-PAG-04|01-CFG-PAG-05|01-CFG-PAG-06|01-CFG-PAG-07|01-CFG-PAG-08|01-CFG-PAG-10|02-CFG-COM-02|02-CFG-COM-04|02-CFG-COM-05|02-CFG-COM-06|02-CFG-COM-07|02-CFG-COM-09|03-CFG-USR-01|03-CFG-USR-03|04-CFG-RRC-01|05-CFG-OSC-01|06-CFG-CCT-02|06-CFG-CCT-03|06-CFG-CCT-04|06-CFG-CCT-05|06-CFG-CCT-06|06-CFG-CCT-07|07-CFG-PIC-02|07-CFG-PIC-04|08-CFG-SDC-01|08-CFG-SDC-02|08-CFG-SDC-03|10-CFG-TEC-02|10-CFG-TEC-04|11-CFG-VIS-02|11-CFG-VIS-04|11-CFG-VIS-05|11-CFG-VIS-06|11-CFG-VIS-08|12-CFG-SAV-02|12-CFG-SAV-05|12-CFG-SAV-06):` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 39 / 2 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 38 / 2 / 0 / 0 / 0 |
+| serial | passed | 1 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/configuration/configuration-page.spec.ts:116` — chromium › features\configuration\configuration-page.spec.ts › Group 01 - Configuration page and accordions › Tech User › 01-CFG-PAG-10: Sub-page titles and headings (chromium) [01-CFG-PAG-10]
+- [x] `tests/features/configuration/control-sections.spec.ts:267` — chromium › features\configuration\control-sections.spec.ts › Group 08 - Shipping & Delivery Control › Tech User (Cake & Wedding Cottage) › 08-CFG-SDC-02: Bumpbar Configuration heading at CWC (chromium) [08-CFG-SDC-02]
+
+## RUN-20261221T091808 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-21T09:18:10.765Z |
+| Duration | 475.6s |
+| Suite / grep | `(01-SU-NAV-03|02-SU-LST-02|02-SU-LST-03|02-SU-LST-06|02-SU-LST-07|02-SU-LST-08|02-SU-LST-09|02-SU-LST-10|02-SU-LST-12|02-SU-LST-13|02-SU-LST-14|02-SU-LST-15|02-SU-LST-18|02-SU-LST-21|03-SU-DET-02|03-SU-DET-04|03-SU-DET-07|03-SU-DET-09|04-SU-MOD-02|04-SU-MOD-03|04-SU-MOD-05|04-SU-MOD-06|04-SU-MOD-07|05-SU-OPT-02|05-SU-OPT-05|05-SU-OPT-06|06-SU-ACC-04):` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 25 / 3 / 2 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 22 / 1 / 2 / 0 / 0 |
+| serial | failed | 3 / 2 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/super-user/modules-tab.spec.ts:52` — chromium › features\super-user\modules-tab.spec.ts › Group 04 - Modules tab › Distribu-HQ (read only) › 04-SU-MOD-06: Module items are keyboard operable and expose their checked state (chromium) [04-SU-MOD-06]
+- [x] `tests/features/super-user/modules-tab.spec.ts:141` — serial-state › features\super-user\modules-tab.spec.ts › Group 04 - Modules tab › Cake & Wedding Cottage (QA-safe, state-changing) › Save Modules persistence › 04-SU-MOD-05: Double-click on Save Modules saves once (serial-state) [04-SU-MOD-05]
+- [x] `tests/features/super-user/options-global-settings.spec.ts:108` — serial-state › features\super-user\options-global-settings.spec.ts › Group 05 - Options and Global Settings › 05-SU-OPT-06: Retailer Groups search with no match shows an informational message (serial-state) [05-SU-OPT-06]
+
+**Flaky** (passed on retry):
+
+- `tests/features/super-user/company-details.spec.ts:70` — chromium › features\super-user\company-details.spec.ts › Group 03 - Company details › Distribu-HQ (read only) › 03-SU-DET-04: Details tab shows General Information fields
+- `tests/features/super-user/company-details.spec.ts:109` — chromium › features\super-user\company-details.spec.ts › Group 03 - Company details › 03-SU-DET-09: Company Users grid columns sort and toggle
