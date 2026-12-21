@@ -7,7 +7,7 @@ import { ROUTES } from './reports.data';
  * Read-only: Product Sales By Date (`/MyHub/ProductSalesByDate`) stands in for "a date report" / "a report with a
  * free-text parameter"; reports are only viewed, nothing is exported or e-mailed.
  * 03-RPT-EXE-08 and -12 assert the stated requirement and fail while suspected defects RPT-D1 / RPT-D2 exist
- * (see qa/bugs/drafts/*BUG-DRAFT-019* and *BUG-DRAFT-020*).
+ * (see qa/bugs/verified/*BUG-020* and *BUG-021*).
  */
 const GENERATE = /\/Report\/ProductSalesByDateReport/;
 const reportPage = (page: ConstructorParameters<typeof ReportParametersPage>[0]) =>

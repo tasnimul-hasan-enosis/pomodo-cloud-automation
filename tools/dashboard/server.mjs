@@ -373,6 +373,7 @@ function buildModules(tcs, annotated) {
         passing: 0,
         failing: 0,
         untested: 0,
+        skipped: 0,
         notAutomated: 0,
         blocked: 0,
         automated: 0,
@@ -390,6 +391,7 @@ function buildModules(tcs, annotated) {
     const r = results[t.id]?.result;
     if (r === 'passed' || r === 'flaky') m.passing += 1;
     else if (r === 'failed' || r === 'timedOut') m.failing += 1;
+    else if (r === 'skipped' && auto) m.skipped += 1;
     else if (auto) m.untested += 1;
     else m.notAutomated += 1;
   }

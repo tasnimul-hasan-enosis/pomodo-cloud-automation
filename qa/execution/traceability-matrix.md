@@ -11,8 +11,8 @@
 | Requirements traced | 215 |
 | Automated (spec found) | 325 |
 | Manual only / needs clarification / deprecated | 181 |
-| Last result: Passed | 287 |
-| Last result: Failed | 31 |
+| Last result: Passed | 285 |
+| Last result: Failed | 33 |
 | Last result: Flaky | 6 |
 | Last result: Skipped | 1 |
 | Last result: Not run | 167 |
@@ -33,7 +33,7 @@
 | RBAC | 42 | 22 | 21 | 1 | 0 | 0 | 20 | 0 |
 | RPT | 32 | 15 | 13 | 2 | 0 | 0 | 17 | 2 |
 | RTL | 40 | 29 | 26 | 2 | 1 | 0 | 11 | 2 |
-| SU | 51 | 39 | 33 | 4 | 2 | 0 | 12 | 3 |
+| SU | 51 | 39 | 31 | 6 | 2 | 0 | 12 | 3 |
 
 ## Test cases
 
@@ -89,7 +89,7 @@
 | 07-CFG-PIC-04 | R2R Copy Products page as Master Retailer | REQ-CFG-022 | CFG | [features/configuration/control-sections.spec.ts:235](../../tests/features/configuration/control-sections.spec.ts#L235) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
 | 08-CFG-SDC-01 | Shipping & Delivery Control links | REQ-CFG-010 | CFG | [features/configuration/control-sections.spec.ts:258](../../tests/features/configuration/control-sections.spec.ts#L258) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
 | 08-CFG-SDC-02 | Bumpbar Configuration heading at CWC | REQ-CFG-025 | CFG | [features/configuration/control-sections.spec.ts:268](../../tests/features/configuration/control-sections.spec.ts#L268) | Failed | 2026-12-21 (RUN-20261221T091511) | — |
-| 08-CFG-SDC-03 | Bumpbar Configuration is not valid for HQ | REQ-CFG-015 | CFG | [features/configuration/control-sections.spec.ts:283](../../tests/features/configuration/control-sections.spec.ts#L283) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
+| 08-CFG-SDC-03 | Bumpbar Configuration is not valid for HQ | REQ-CFG-015 | CFG | [features/configuration/control-sections.spec.ts:285](../../tests/features/configuration/control-sections.spec.ts#L285) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
 | 09-CFG-POS-01 | Pomodo POS Control links | REQ-CFG-011 | CFG | — | Not run | — | — |
 | 10-CFG-TEC-01 | Tech Control links at CWC | REQ-CFG-012 | CFG | [features/configuration/tech-control.spec.ts:13](../../tests/features/configuration/tech-control.spec.ts#L13) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 10-CFG-TEC-02 | Tech Control is present at Distribu-HQ | REQ-CFG-012, REQ-CFG-016 | CFG | [features/configuration/tech-control.spec.ts:43](../../tests/features/configuration/tech-control.spec.ts#L43) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
@@ -528,6 +528,6 @@
 | 06-SU-ACC-02 | Non-Tech User cannot open the System Administration portal | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-03 | Tech User cannot open other portal routes | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-04 | Unauthenticated user cannot open the portal | REQ-SU-003 | SU | [features/super-user/portal-access.spec.ts:13](../../tests/features/super-user/portal-access.spec.ts#L13) | Passed | 2026-12-21 (RUN-20261221T091808) | — |
-| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-21 (RUN-20261221T091808) | — |
-| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-21 (RUN-20261221T091808) | — |
-| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T091808) | — |
+| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Failed | 2026-12-21 (RUN-20261221T094402) | — |
+| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Failed | 2026-12-21 (RUN-20261221T094402) | — |
+| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T094402) | — |

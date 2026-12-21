@@ -123,11 +123,11 @@ test.describe(
           usersPage,
           accountDetailsPage,
         }) => {
-          // Bumpbar Configuration → heading "Bumpbar, Delivery Bumpbar".
+          // Bumpbar Configuration → h1 "Bumpbar Configuration" with the settings form (module on since OBS-040).
           await configurationPage.goto();
           await configurationPage.openLink(SECTIONS.shipping, LINKS.bumpbar);
           await expect(page).toHaveTitle(BumpbarConfigurationPage.TITLE);
-          await expect(bumpbarConfigurationPage.heading).toBeVisible();
+          await bumpbarConfigurationPage.expectModuleOn();
 
           // Users.
           await bumpbarConfigurationPage.sidebar.open(SECTIONS.user, LINKS.users);

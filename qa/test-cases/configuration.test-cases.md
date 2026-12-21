@@ -174,7 +174,7 @@ Source: `qa/requirements/configuration.md`, §1. Group precondition: User is sig
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open **Bumpbar Configuration**, **Users** and **Your Pomodo Account Details** in turn. | Each page has a meaningful title/heading; **Bumpbar Configuration** shows the heading **Bumpbar, Delivery Bumpbar**. |
+| 1 | Open **Bumpbar Configuration**, **Users** and **Your Pomodo Account Details** in turn. | Each page has a meaningful title/heading; **Bumpbar Configuration** shows the heading **Bumpbar Configuration** (level 1) and its settings form (Bumpbar module on for Cake & Wedding Cottage, OBS-040). |
 
 ## Group 02 - Company Control
 
@@ -658,7 +658,7 @@ Source: `qa/requirements/configuration.md`, §1.7, §2.2 and §3.9. Group precon
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open **Bumpbar Configuration**. | The heading **Bumpbar, Delivery Bumpbar** is shown. |
+| 1 | Open **Bumpbar Configuration**. | The heading **Bumpbar Configuration** (level 1) and the settings form are shown (Bumpbar module on for Cake & Wedding Cottage, OBS-040). |
 
 ### 08-CFG-SDC-03 - Bumpbar Configuration is not valid for HQ
 

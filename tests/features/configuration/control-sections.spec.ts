@@ -271,7 +271,9 @@ test.describe('Group 08 - Shipping & Delivery Control', { tag: ['@regression', '
         await configurationPage.goto();
         await configurationPage.openLink(SECTIONS.shipping, LINKS.bumpbar);
         await bumpbarConfigurationPage.expectLoaded();
-        await expect(bumpbarConfigurationPage.heading).toBeVisible();
+        // OBS-040: the Bumpbar module is on at CWC → h1 "Bumpbar Configuration" with the settings form.
+        await expect(bumpbarConfigurationPage.moduleOnHeading).toBeVisible();
+        await bumpbarConfigurationPage.expectModuleOn();
       },
     );
   });
