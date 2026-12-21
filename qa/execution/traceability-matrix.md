@@ -16,8 +16,8 @@
 | Last result: Flaky | 4 |
 | Last result: Skipped | 1 |
 | Last result: Not run | 271 |
-| Verified bugs | 18 |
-| Draft bugs | 3 |
+| Verified bugs | 21 |
+| Draft bugs | 0 |
 | Test cases with a linked bug | 28 |
 
 ## By area
@@ -254,7 +254,7 @@
 | 02-INV-PRD-15 | Add product with an existing Item Code is rejected | REQ-INV-017, REQ-INV-020 | INV | — | Not run | — | — |
 | 02-INV-PRD-16 | Special characters in filters are escaped | REQ-INV-009 | INV | [features/inventory/products.spec.ts:157](../../tests/features/inventory/products.spec.ts#L157) | Passed | 2026-12-21 (RUN-20261221T061845) | — |
 | 02-INV-PRD-17 | Script text in a new product description is stored escaped | REQ-INV-017 | INV | — | Not run | — | — |
-| 02-INV-PRD-18 | Network failure during Search shows a recoverable error | REQ-INV-009 | INV | [features/inventory/products.spec.ts:183](../../tests/features/inventory/products.spec.ts#L183) | Failed | 2026-12-21 (RUN-20261221T064535) | [BUG-DRAFT-018 (draft)](../bugs/drafts/02-INV-PRD-18__BUG-DRAFT-018-inv-search-network-failure/BUG-DRAFT-018.md) |
+| 02-INV-PRD-18 | Network failure during Search shows a recoverable error | REQ-INV-009 | INV | [features/inventory/products.spec.ts:183](../../tests/features/inventory/products.spec.ts#L183) | Failed | 2026-12-21 (RUN-20261221T085938) | [BUG-019](../bugs/verified/02-INV-PRD-18__BUG-019-inv-search-network-failure/BUG-019.md), [BUG-021](../bugs/verified/03-RPT-EXE-08__BUG-021-rpt-network-abort-stuck/BUG-021.md) |
 | 02-INV-PRD-19 | Item Code whitespace and letter case in Search | REQ-INV-009 | INV | — | Not run | — | — |
 | 02-INV-PRD-20 | Search without any filter | REQ-INV-009 | INV | — | Not run | — | — |
 | 02-INV-PRD-21 | Grid pagination on a large result set | REQ-INV-009, REQ-INV-012 | INV | — | Not run | — | — |
@@ -472,11 +472,11 @@
 | 03-RPT-EXE-05 | Date report with start date after end date | REQ-RPT-015 | RPT | — | Not run | — | — |
 | 03-RPT-EXE-06 | Report with a required parameter blank or invalid | REQ-RPT-015 | RPT | — | Not run | — | — |
 | 03-RPT-EXE-07 | Em@il Reports without a recipient | REQ-RPT-006 | RPT | — | Not run | — | — |
-| 03-RPT-EXE-08 | Server error or network drop while generating a report | REQ-RPT-015 | RPT | [features/reports/execution.spec.ts:20](../../tests/features/reports/execution.spec.ts#L20) | Failed | 2026-12-21 (RUN-20261221T084808) | [BUG-DRAFT-020 (draft)](../bugs/drafts/03-RPT-EXE-08__BUG-DRAFT-020-rpt-network-abort-stuck/BUG-DRAFT-020.md) |
+| 03-RPT-EXE-08 | Server error or network drop while generating a report | REQ-RPT-015 | RPT | [features/reports/execution.spec.ts:20](../../tests/features/reports/execution.spec.ts#L20) | Failed | 2026-12-21 (RUN-20261221T084808) | [BUG-019](../bugs/verified/02-INV-PRD-18__BUG-019-inv-search-network-failure/BUG-019.md), [BUG-021](../bugs/verified/03-RPT-EXE-08__BUG-021-rpt-network-abort-stuck/BUG-021.md) |
 | 03-RPT-EXE-09 | Report over a date range with no data | REQ-RPT-015 | RPT | — | Not run | — | — |
 | 03-RPT-EXE-10 | Report over a very large date range | REQ-RPT-015 | RPT | — | Not run | — | — |
 | 03-RPT-EXE-11 | Report over a single day and same start/end date | REQ-RPT-015 | RPT | [features/reports/execution.spec.ts:41](../../tests/features/reports/execution.spec.ts#L41) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
-| 03-RPT-EXE-12 | Special characters in free-text report parameters | REQ-RPT-015 | RPT | [features/reports/execution.spec.ts:59](../../tests/features/reports/execution.spec.ts#L59) | Failed | 2026-12-21 (RUN-20261221T084808) | [BUG-DRAFT-019 (draft)](../bugs/drafts/03-RPT-EXE-12__BUG-DRAFT-019-rpt-markup-param-error/BUG-DRAFT-019.md) |
+| 03-RPT-EXE-12 | Special characters in free-text report parameters | REQ-RPT-015 | RPT | [features/reports/execution.spec.ts:59](../../tests/features/reports/execution.spec.ts#L59) | Failed | 2026-12-21 (RUN-20261221T084808) | [BUG-020](../bugs/verified/03-RPT-EXE-12__BUG-020-rpt-markup-param-error/BUG-020.md) |
 | 03-RPT-EXE-13 | Export a report containing Unicode names | REQ-RPT-015 | RPT | — | Not run | — | — |
 | 03-RPT-EXE-14 | Double-click on Run or Export yields one result | REQ-RPT-015 | RPT | [features/reports/execution.spec.ts:78](../../tests/features/reports/execution.spec.ts#L78) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
 | 03-RPT-EXE-15 | Report date bucketing follows the company time zone | REQ-RPT-015 | RPT | — | Not run | — | — |
@@ -528,6 +528,6 @@
 | 06-SU-ACC-02 | Non-Tech User cannot open the System Administration portal | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-03 | Tech User cannot open other portal routes | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-04 | Unauthenticated user cannot open the portal | REQ-SU-003 | SU | [features/super-user/portal-access.spec.ts:13](../../tests/features/super-user/portal-access.spec.ts#L13) | Not run | — | — |
-| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
-| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
-| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
+| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-21 (RUN-20261221T085938) | — |
+| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-21 (RUN-20261221T085938) | — |
+| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T085938) | — |

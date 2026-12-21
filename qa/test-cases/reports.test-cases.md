@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/reports.analysis.md` · Last synced with live app: 2026-12-09 (discovery) · Owner: QA
+Source analysis: `qa/analysis/reports.analysis.md` · Last synced with live app: 2026-12-21 · Owner: QA
 
 ## Group 01 - Reports hub navigation
 
@@ -123,7 +123,7 @@ Source: `qa/requirements/reports.md`, §1.1, §1.3, §1.4. Group precondition: R
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Read the navbar. | **Reports** is present. |
-| 2 | Click **Reports**. | `/MyHub/Index` opens with the title **Pomodo Reports** and report categories [category set TBD — verify in exploration]; no HTTP 500 or stack trace. |
+| 2 | Click **Reports**. | `/MyHub/Index` opens with the title **Pomodo Reports** and the nine report categories **Sales Reports**, **Customer Reports**, **Inventory Reports**, **E-mail Reports**, **POS Reports**, **User Reports**, **Accounting Reports**, **Delivery Bumpbar**, **Custom Reports** (**Accounting Reports** and **Custom Reports** are empty for Evolve); no HTTP 500 or stack trace. |
 
 ## Group 02 - Report catalogue
 
@@ -143,7 +143,7 @@ Source: `qa/requirements/reports.md`, §1.2. Group precondition: Open **Reports*
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Select **Sales Reports**. | The category opens. |
-| 2 | Read the report names. | 8 reports: **Detailed Sales By Invoices**, **Detailed Product Sales**, **Product Sales By Date**, **Customer Product Sales By Date**, **Sales Tax**, **Product Qty Sold Current Year & Last 2 Years**, **Department Sales Report**, **Category Sales Report**. |
+| 2 | Read the report names. | Cake & Wedding Cottage lists 10 reports (live 2026-12-21): **Detailed Sales By Invoices**, **Detailed Product Sales**, **Product Sales By Date**, **Customer Product Sales By Date**, **Sales Tax**, **Product Qty Sold Current Year & Last 2 Years**, **Product Buy Down/Price Change Sales Report**, **Department Sales Report**, **Category Sales Report**, **Cloud Credit Card Transaction Report**. A company without those features (Evolve) lists the original 8 (without Product Buy Down/Price Change Sales Report and Cloud Credit Card Transaction Report). |
 
 ### 02-RPT-CAT-02 - Customer Reports lists three reports
 
@@ -175,7 +175,7 @@ Source: `qa/requirements/reports.md`, §1.2. Group precondition: Open **Reports*
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Select **Inventory Reports**. | The category opens. |
-| 2 | Read the report names. | 9 reports: **Product List**, **Inventory Value Report**, **Product Reorder Report**, **Vendor Reorder Report**, **Detailed Transfers Report**, **Detailed Purchase Orders Report**, **Vendor List**, **Barcode Report**, **Package Family Report**. |
+| 2 | Read the report names. | Cake & Wedding Cottage lists 10 reports (live 2026-12-21): **Product List**, **Inventory Value Report**, **Product Reorder Report**, **Vendor Reorder Report**, **Detailed Transfers Report**, **Detailed Purchase Orders Report**, **Vendor List**, **Barcode Report**, **Package Family Report**, **Kit & Assembly List**. A company without kits (Evolve) lists the original 9. |
 
 ### 02-RPT-CAT-04 - E-mail Reports lists Em@il Reports
 
@@ -207,7 +207,7 @@ Source: `qa/requirements/reports.md`, §1.2. Group precondition: Open **Reports*
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Select **POS Reports**. | The category opens. |
-| 2 | Read the report names. | **Transactions**, **No Sale Report**, **X Reports**, **Z Reports** are listed. |
+| 2 | Read the report names. | Cake & Wedding Cottage lists 7 reports (live 2026-12-21): **Payout Receipts**, **Payout Report**, **Transactions**, **No Sale Report**, **X Reports**, **Z Reports**, **Batch Tender Summary**. A company without those features (Evolve) lists the original 4: **Transactions**, **No Sale Report**, **X Reports**, **Z Reports**. |
 
 ### 02-RPT-CAT-06 - User Reports lists Time Clock
 
@@ -223,7 +223,7 @@ Source: `qa/requirements/reports.md`, §1.2. Group precondition: Open **Reports*
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Select **User Reports**. | The category opens. |
-| 2 | Read the report names. | **Time Clock** is listed. |
+| 2 | Read the report names. | **Time Clock** is listed; Cake & Wedding Cottage also lists **Edit Time Clock** (live 2026-12-21; Evolve lists only **Time Clock**). |
 
 ### 02-RPT-CAT-07 - Accounting Reports lists two reports
 
@@ -239,7 +239,7 @@ Source: `qa/requirements/reports.md`, §1.2. Group precondition: Open **Reports*
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Select **Accounting Reports**. | The category opens. |
-| 2 | Read the report names. | **Cloud Invoice Batch** and **POS Batch** are listed. |
+| 2 | Read the report names. | Cake & Wedding Cottage lists **Cloud Invoice Batch** and **POS Batch**. For Evolve the category is empty (no reports, live 2026-12-21). |
 
 ### 02-RPT-CAT-08 - Delivery Bumpbar lists three reports
 

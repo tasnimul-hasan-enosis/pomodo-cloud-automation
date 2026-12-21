@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/orders.analysis.md` · Last synced with live app: 2026-12-09 (discovery) · Owner: QA
+Source analysis: `qa/analysis/orders.analysis.md` · Last synced with live app: 2026-12-21 · Owner: QA
 
 ## Group 01 - Orders access and New Order
 
@@ -198,7 +198,7 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Read the filter panel. | The filters **Customer** (with **Use Customer Selection Pop Up**), **Order Number**, **Ref**, **Order Source**, **Order Date**, **Date Created**, **Last Updated**, **Shipping Carrier**, **Shipping Method**, **Total**, **Quantity of Items**, **Quantity Back Ordered**, **Customer Note**, **Item Code**, **Item Description** are present. |
+| 1 | The page renders about 12 s after load and then hides the saved-hidden columns and filters; wait for that, then click **Grid Options → Show All Columns** (do not **Save**) and read the filter panel. | The filters **Customer** (with the **Use Customer Selection Pop Up** button), **Order Number**, **Ref**, **Order Source**, **Order Date**, **Date Created**, **Date Last Updated**, **Shipping Carrier**, **Shipping Method**, **Total Order Price**, **QTY of Items**, **QTY Back Ordered**, **Customer Note**, **Item Code**, **Item Description** are present. |
 | 2 | Read the defaults. | **Order Source** = **All**, **Shipping Carrier** = **All Carriers**, **Shipping Method** = **All Methods**. |
 
 ### 02-ORD-FLT-02 - Customer Selection Pop Up opens
@@ -216,7 +216,7 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Tick **Use Customer Selection Pop Up** and open the customer picker. | A customer selection pop-up opens. |
+| 1 | Click the **Use Customer Selection Pop Up** button (a button, not a checkbox) to open the customer picker. | A customer selection pop-up opens. |
 | 2 | Close it without choosing. | The pop-up closes and focus returns to the page. |
 
 ### 02-ORD-FLT-03 - Date period options
@@ -234,7 +234,7 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open the period selector of **Order Date**, then of **Date Created** and **Last Updated**. | Each lists **Today**, **Yesterday**, **This Week**, **Last Week**, **This Month**, **Last Month**, **This Year**, **Last Year**, **Custom**. |
+| 1 | Open the period selector of **Order Date**, then of **Date Created** and **Date Last Updated** (after **Grid Options → Show All Columns**, unsaved). | Each lists **Today**, **Yesterday**, **This Week**, **Last Week**, **This Month**, **Last Month**, **This Year**, **Last Year**, **Custom**. |
 
 ### 02-ORD-FLT-04 - Comparison operators for amounts
 
@@ -249,7 +249,7 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open the comparison selector of **Total**, **Quantity of Items** and **Quantity Back Ordered**. | Each offers `=`, `<`, `>`, `>=`, `<=`. |
+| 1 | Wait for the page to finish loading (about 12 s), click **Grid Options → Show All Columns** (do not **Save**), then open the comparison selector of **Total Order Price**, **QTY of Items** and **QTY Back Ordered**. | Each offers `=`, `<`, `>`, `>=`, `<=`. |
 
 ### 02-ORD-FLT-05 - Search on each tab with default filters
 
@@ -594,7 +594,7 @@ Source: `qa/requirements/orders.md`, §2.4 and §2.5. Group precondition: Signed
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Read the grid header. | The columns **Type**, **Order Source**, **Order Date**, **Date Created**, **Date Last Updated**, **Order #**, **Ref**, **Customer**, **Quantity of Items**, **Total Order Price**, **Quantity Back Ordered**, **Customer Note**, **Shipping Carrier**, **Shipping Method**, **Open Order** are shown. |
+| 1 | Wait for the page to finish loading (about 12 s), click **Grid Options → Show All Columns** (do not **Save**) and read the grid header. | The columns **Type**, **Order Source**, **Order Date**, **Date Created**, **Date Last Updated**, **Order #**, **Ref**, **Customer**, **Quantity of Items**, **Total Order Price**, **Quantity Back Ordered**, **Customer Note**, **Shipping Carrier**, **Shipping Method**, **Open Order** are shown; the live grid also shows an extra **Lots** column and a blank one (not asserted). Without **Show All Columns** the saved view hides Date Created, Date Last Updated, Quantity of Items, Quantity Back Ordered, Customer Note, Shipping Carrier, Shipping Method and Open Order. |
 
 ### 04-ORD-BAT-02 - Select All and Uncheck Selected Items
 
