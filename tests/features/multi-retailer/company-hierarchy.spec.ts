@@ -7,7 +7,9 @@ const { distribuHq, distribuHouston, evolve } = COMPANIES;
 /**
  * qa/test-cases/multi-retailer.test-cases.md — Group 02 - Company hierarchy and state in Super User portal.
  * 02-RTL-HIE-01 deactivates Distribu-Houston through its own Status → Active + Enabled (Q-RTL-016).
- * Not automated (callout "Clarification needed"): 02-RTL-HIE-02 (Q-RTL-005), 02-RTL-HIE-03 (Q-RTL-007).
+ * Not automated: 02-RTL-HIE-02 (callout "Clarification needed", Q-RTL-005); 02-RTL-HIE-03 (precondition
+ * "Distribu-Houston inactive" contradicts the active baseline and would need a Status write outside the
+ * approved sandbox companies — awaiting a QA decision, 2026-12-21).
  */
 test.describe(
   'Group 02 - Company hierarchy and state in Super User portal',

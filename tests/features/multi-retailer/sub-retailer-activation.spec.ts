@@ -1,3 +1,4 @@
+import type { Page } from '@playwright/test';
 import { test, expect, useAnonymous, useRole } from '../../../src/fixtures/test';
 import { env } from '../../../src/config/env';
 import { getRole } from '../../../src/config/roles';
@@ -7,6 +8,8 @@ import { CompanyDetailPage } from '../../../src/pages/company-detail.page';
 import { CompanyListingPage } from '../../../src/pages/company-listing.page';
 import { ConfigurationPage } from '../../../src/pages/configuration.page';
 import { HomePage } from '../../../src/pages/home.page';
+import { LoginPage } from '../../../src/pages/login.page';
+import { RestrictedRoutePage } from '../../../src/pages/restricted-route.page';
 import { RetailerCompanyDetailsPage } from '../../../src/pages/retailer-company-details.page';
 import {
   houstonStatus,
@@ -24,14 +27,13 @@ import {
   techSupportLabel,
 } from './multi-retailer.data';
 
-const { distribuHq, distribuHouston, evolve } = COMPANIES;
+const { distribuHq, distribuHouston, evolve, cakeAndWeddingCottage } = COMPANIES;
 
 /**
  * qa/test-cases/multi-retailer.test-cases.md — Group 01 - Sub-retailer activation.
  * QA decision Q-RTL-016 (2026-12-10): activation = Distribu-Houston's own Status → Active + Enabled
  * (`/Admin/Details/283`); linking = Distribu-HQ's Sub Retailers toggle (`/Admin/Details/282`).
- * Not automated (callout "Clarification needed"): 01-RTL-ENA-03 (Q-RTL-008), 01-RTL-ENA-08 (Q-RTL-006),
- * 01-RTL-ENA-10 (Q-RTL-007).
+ * Not automated (callout "Clarification needed"): 01-RTL-ENA-03 (Q-RTL-008), 01-RTL-ENA-08 (Q-RTL-006).
  */
 test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl'] }, () => {
   test.describe('Distribu-Houston temporarily deactivated (serial-state)', () => {
@@ -428,6 +430,53 @@ test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl
         for (const tab of RetailerCompanyDetailsPage.TABS) {
           await retailerCompanyDetailsPage.openTab(tab);
           await expect(retailerCompanyDetailsPage.statusControls(), tab).toHaveCount(0);
+        }
+      },
+    );
+  });
+
+  test.describe('Other retailer roles (read only)', () => {
+    test.use(useRole('sub_retailer_1'));
+
+    test(
+      '01-RTL-ENA-10: Sub-Retailer cannot enable companies',
+      { annotation: { type: 'tc', description: '01-RTL-ENA-10' } },
+      async ({ page, asRole }) => {
+        // Sub-Retailer 1 (Evolve) on the fixture page, then the CWC Tech User in its own session.
+        // Locators: configuration.locators.md (re-check 2026-12-21), super-user-company-detail.locators.md.
+        const roles: ReadonlyArray<[Page, string]> = [
+          [page, evolve.name],
+          [await asRole('tech_user'), cakeAndWeddingCottage.name],
+        ];
+        for (const [rolePage, ownCompany] of roles) {
+          // Step 1: Update Company of the own company — address/contact fields only, no status control.
+          const accountDetails = new AccountDetailsPage(rolePage);
+          await accountDetails.goto();
+          const dialog = await accountDetails.openCompany(ownCompany);
+          for (const field of AccountDetailsPage.UPDATE_COMPANY_TEXTBOXES) {
+            await expect(accountDetails.updateCompanyField(field), field).toBeVisible();
+          }
+          await expect(dialog.button('Close', true)).toBeVisible();
+          await expect(accountDetails.updateCompanyStatusControls(), ownCompany).toHaveCount(0);
+          await accountDetails.closeCompanyDialog();
+
+          // Step 2: /Admin/Details/283 and /282 — portal not rendered (login redirect or denial).
+          for (const { id } of [distribuHouston, distribuHq]) {
+            const portal = new CompanyDetailPage(rolePage, id);
+            const denial = new RestrictedRoutePage(rolePage, portal.path);
+            await portal.visit();
+            // Anchor on the settled outcome before checking absences: login form or a denial page.
+            await expect(
+              new LoginPage(rolePage).passwordInput
+                .or(denial.notValidForUser)
+                .or(denial.resourceNotFoundHeading),
+              `${ownCompany} ${portal.path}`,
+            ).toBeVisible({ timeout: 30_000 });
+            await expect(portal.tablist, portal.path).toBeHidden();
+            await expect(portal.enabledButton, portal.path).toBeHidden();
+            await expect(portal.activeButton, portal.path).toBeHidden();
+            await expect(portal.subRetailers.heading, portal.path).toBeHidden();
+          }
         }
       },
     );

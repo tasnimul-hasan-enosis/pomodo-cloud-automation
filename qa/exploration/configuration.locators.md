@@ -221,6 +221,13 @@ opened by URL: HTTP 200, no error page, no "not valid" heading, no JSON `Success
 `/Images/Uploads/<guid>/<guid>.png` image during the link smoke (missing uploaded image; not investigated further).
 Locators identical to the tech_user tables above.
 
+### Re-check 2026-12-21 ~13:30 UTC (automation stage, 01-RTL-ENA-10, sub_retailer_1 Evolve, read-only)
+| Element | Locator | Snapshot | Notes |
+| --- | --- | --- | --- |
+| Account Details grid | grid.getByRole('row') | one row: cells "diswh", "Evolve", "330 Rayford Road", … ; "Showing 1 - 1 of 1" | only Evolve's own row |
+| Update Company dialog | getByRole('dialog') + heading "Update Company" (h4) | Company Code "diswh" / Company Name "Evolve" (paragraphs), textboxes Billing Address Attention … Notes, buttons "Close" / "Save" | **no** Enabled / Active / status / sub-retailer control — same fields as tech_user CWC and Distribu-HQ |
+| `/Admin/Details/283`, `/Admin/Details/282` | URL | redirect to `/Account/Login?ReturnUrl=%2FAdmin%2FDetails%2F283` (resp. `…282`), page "Log in" | Super User portal not rendered; afterwards `/` still opens "My Pomodo Dashboard" (session kept), as in 03-RBAC-DEN-05 |
+
 ## Reusable components seen
 - Configuration side list (accordion) on every Configuration page; the section of the current page opens automatically;
   several sections can be open at once; on reload all sections start collapsed (Q-CFG-004). No `aria-current` on the

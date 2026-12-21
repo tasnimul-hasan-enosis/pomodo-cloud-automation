@@ -9,13 +9,13 @@
 |---|---|
 | Test cases | 491 |
 | Requirements traced | 215 |
-| Automated (spec found) | 325 |
-| Manual only / needs clarification / deprecated | 163 |
-| Last result: Passed | 289 |
+| Automated (spec found) | 326 |
+| Manual only / needs clarification / deprecated | 166 |
+| Last result: Passed | 290 |
 | Last result: Failed | 29 |
 | Last result: Flaky | 6 |
 | Last result: Skipped | 1 |
-| Last result: Not run | 166 |
+| Last result: Not run | 165 |
 | Verified bugs | 21 |
 | Draft bugs | 0 |
 | Test cases with a linked bug | 28 |
@@ -32,7 +32,7 @@
 | ORD | 42 | 11 | 10 | 1 | 0 | 0 | 31 | 1 |
 | RBAC | 42 | 22 | 21 | 1 | 0 | 0 | 20 | 0 |
 | RPT | 32 | 15 | 13 | 2 | 0 | 0 | 17 | 2 |
-| RTL | 40 | 29 | 26 | 2 | 1 | 0 | 11 | 2 |
+| RTL | 40 | 30 | 27 | 2 | 1 | 0 | 10 | 2 |
 | SU | 51 | 39 | 33 | 4 | 2 | 0 | 12 | 3 |
 
 ## Test cases
@@ -323,20 +323,20 @@
 | 13-INV-PHY-02 | Physical Inventory date range with Open later than Close | REQ-INV-039 | INV | — | Not run | — | — |
 | 13-INV-PHY-03 | Physical Inventory grid columns sort and toggle | REQ-INV-039, REQ-GRID-001 | INV | [features/inventory/location-quantities-physical.spec.ts:79](../../tests/features/inventory/location-quantities-physical.spec.ts#L79) | Skipped | 2026-12-21 (RUN-20261221T064125) | — |
 | 13-INV-PHY-04 | Physical Inventory grid without data shows an informational message | REQ-INV-039, REQ-GRID-002 | INV | [features/inventory/location-quantities-physical.spec.ts:99](../../tests/features/inventory/location-quantities-physical.spec.ts#L99) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
-| 01-RTL-ENA-01 | Super User activates Sub-Retailer, Sub-Retailer logs in | REQ-RTL-001, REQ-RTL-002 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:43](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L43) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
-| 01-RTL-ENA-02 | Inactive Sub-Retailer user cannot sign in | REQ-RTL-002, REQ-RTL-003 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:117](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L117) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
+| 01-RTL-ENA-01 | Super User activates Sub-Retailer, Sub-Retailer logs in | REQ-RTL-001, REQ-RTL-002 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:45](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L45) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
+| 01-RTL-ENA-02 | Inactive Sub-Retailer user cannot sign in | REQ-RTL-002, REQ-RTL-003 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:119](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L119) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
 | 01-RTL-ENA-03 | Inactive-account message does not appear for a wrong password | REQ-RTL-002 | RTL | — | Not run | — | — |
-| 01-RTL-ENA-04 | Refused inactive login leaves no session | REQ-RTL-002 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:138](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L138) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
-| 01-RTL-ENA-05 | Disabling Distribu-Houston again blocks login | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:169](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L169) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
-| 01-RTL-ENA-06 | Enabling an already enabled Sub-Retailer is harmless | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:290](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L290) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
-| 01-RTL-ENA-07 | Enabling is reflected in the Super User Company Listing | REQ-RTL-001, REQ-RTL-003, REQ-RTL-004 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:200](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L200) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
+| 01-RTL-ENA-04 | Refused inactive login leaves no session | REQ-RTL-002 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:140](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L140) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
+| 01-RTL-ENA-05 | Disabling Distribu-Houston again blocks login | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:171](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L171) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
+| 01-RTL-ENA-06 | Enabling an already enabled Sub-Retailer is harmless | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:292](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L292) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
+| 01-RTL-ENA-07 | Enabling is reflected in the Super User Company Listing | REQ-RTL-001, REQ-RTL-003, REQ-RTL-004 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:202](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L202) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
 | 01-RTL-ENA-08 | Disabling a Sub-Retailer while its user has an open session | REQ-RTL-001, REQ-RTL-002 | RTL | — | Not run | — | — |
-| 01-RTL-ENA-09 | Sub-Retailer 2 session is created after activation | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:238](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L238) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
-| 01-RTL-ENA-10 | Sub-Retailer cannot enable companies | REQ-RTL-001 | RTL | — | Not run | — | — |
-| 01-RTL-ENA-11 | Distribu-HQ offers no sub-retailer enable or disable control | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:399](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L399) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
-| 01-RTL-ENA-12 | Distribu-Houston state probe (pre-check for the group) | REQ-RTL-001, REQ-RTL-003, REQ-RTL-004 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:440](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L440) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
-| 01-RTL-ENA-13 | Unlinking a Sub-Retailer only removes it from the Master Retailer's Select a Company | REQ-RTL-017, REQ-RTL-008 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:346](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L346) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
-| 02-RTL-HIE-01 | Listing shows inactive Sub-Retailer only with Inactive or Both | REQ-RTL-003, REQ-RTL-004 | RTL | [features/multi-retailer/company-hierarchy.spec.ts:22](../../tests/features/multi-retailer/company-hierarchy.spec.ts#L22) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
+| 01-RTL-ENA-09 | Sub-Retailer 2 session is created after activation | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:240](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L240) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
+| 01-RTL-ENA-10 | Sub-Retailer cannot enable companies | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:442](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L442) | Passed | 2026-12-21 (RUN-20261221T133213) | — |
+| 01-RTL-ENA-11 | Distribu-HQ offers no sub-retailer enable or disable control | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:401](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L401) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
+| 01-RTL-ENA-12 | Distribu-Houston state probe (pre-check for the group) | REQ-RTL-001, REQ-RTL-003, REQ-RTL-004 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:489](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L489) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
+| 01-RTL-ENA-13 | Unlinking a Sub-Retailer only removes it from the Master Retailer's Select a Company | REQ-RTL-017, REQ-RTL-008 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:348](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L348) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
+| 02-RTL-HIE-01 | Listing shows inactive Sub-Retailer only with Inactive or Both | REQ-RTL-003, REQ-RTL-004 | RTL | [features/multi-retailer/company-hierarchy.spec.ts:24](../../tests/features/multi-retailer/company-hierarchy.spec.ts#L24) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
 | 02-RTL-HIE-02 | Hierarchy types and codes match the QA baseline | REQ-RTL-015 | RTL | — | Not run | — | — |
 | 02-RTL-HIE-03 | Enabled and Active toggles of an active and an inactive Sub-Retailer | REQ-RTL-003, REQ-RTL-001 | RTL | — | Not run | — | — |
 | 03-RTL-SEL-01 | Sub-Retailer goes straight to the dashboard after login | REQ-RTL-005 | RTL | [features/multi-retailer/company-selection.spec.ts:42](../../tests/features/multi-retailer/company-selection.spec.ts#L42) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
@@ -362,7 +362,7 @@
 | 05-RTL-ISO-01 | Sub-Retailer 2 cannot see a Sub-Retailer 1 record in lists and search | REQ-RTL-012 | RTL | — | Not run | — | — |
 | 05-RTL-ISO-02 | Sub-Retailer 2 cannot open a Sub-Retailer 1 record by URL | REQ-RTL-012 | RTL | — | Not run | — | — |
 | 05-RTL-ISO-03 | Sub-Retailer 1 cannot find a Sub-Retailer 2 record | REQ-RTL-012 | RTL | — | Not run | — | — |
-| 05-RTL-ISO-05 | Evolve Inventory page does not return a server error | REQ-RTL-014 | RTL | [features/multi-retailer/sub-retailer-isolation.spec.ts:15](../../tests/features/multi-retailer/sub-retailer-isolation.spec.ts#L15) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
+| 05-RTL-ISO-05 | Evolve Inventory page does not return a server error | REQ-RTL-014 | RTL | [features/multi-retailer/sub-retailer-isolation.spec.ts:16](../../tests/features/multi-retailer/sub-retailer-isolation.spec.ts#L16) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
 | 01-ORD-ADD-01 | Orders item and New Order tile are available | REQ-ORD-001 | ORD | [features/orders/availability.spec.ts:19](../../tests/features/orders/availability.spec.ts#L19) | Passed | 2026-12-21 (RUN-20261221T074805) | — |
 | 01-ORD-ADD-02 | Orders link opens the Orders list | REQ-ORD-001, REQ-ORD-003 | ORD | — | Not run | — | — |
 | 01-ORD-ADD-03 | Orders is absent for CWC users | REQ-ORD-002 | ORD | [features/orders/availability.spec.ts:108](../../tests/features/orders/availability.spec.ts#L108) | Passed | 2026-12-21 (RUN-20261221T074945) | — |
@@ -527,6 +527,6 @@
 | 06-SU-ACC-02 | Non-Tech User cannot open the System Administration portal | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-03 | Tech User cannot open other portal routes | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-04 | Unauthenticated user cannot open the portal | REQ-SU-003 | SU | [features/super-user/portal-access.spec.ts:13](../../tests/features/super-user/portal-access.spec.ts#L13) | Passed | 2026-12-21 (RUN-20261221T091808) | — |
-| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-21 (RUN-20261221T103046) | — |
-| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-21 (RUN-20261221T103046) | — |
-| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T103046) | — |
+| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-21 (RUN-20261221T133213) | — |
+| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-21 (RUN-20261221T133213) | — |
+| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T133213) | — |

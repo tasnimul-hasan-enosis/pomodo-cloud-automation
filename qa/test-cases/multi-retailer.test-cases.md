@@ -334,6 +334,8 @@ Source: `qa/requirements/multi-retailer.md`, §1, §2.5, §6.5. Group preconditi
 
 ### 02-RTL-HIE-03 - Enabled and Active toggles of an active and an inactive Sub-Retailer
 
+> Clarification needed: Distribu-Houston is off-limits for status changes (outside the approved sandbox companies CWC / Distribu-HQ / Evolve, and it is active since 2026-12-10) — the precondition needs an inactive Sub-Retailer. Needs approval to toggle Distribu-Houston's Status temporarily, or a rewrite of the TC to an approved company.
+>
 > Revised 2026-12-21 per review: Q-RTL-007 is closed (Answered 2026-12-10); a company is inactive when its own Active and Enabled toggles are off.
 
 | Field | Value |
@@ -751,6 +753,8 @@ Source: `qa/requirements/multi-retailer.md`, §4.4, §5.1. Group precondition: I
 
 ### 05-RTL-ISO-02 - Sub-Retailer 2 cannot open a Sub-Retailer 1 record by URL
 
+> Clarification needed: blocked on 05-RTL-ISO-01 — the Sub-Retailer 1 record is created there, and 05-RTL-ISO-01 waits on Q-RTL-010 (which entities are shared between master and sub-retailers and which are isolated).
+>
 > Revised 2026-12-21 per review: Q-RTL-001 and Q-RTL-014 are closed (Answered 2026-12-10); precondition: Distribu-Houston is enabled (Super User Sub Retailers toggle on Distribu-HQ).
 >
 > Revised 2026-12-09 per review: Q-RTL-004 answered — SETUP-02 gives Evolve its modules; the record is the `QA-AUTO-` record from `05-RTL-ISO-01`.
@@ -770,6 +774,8 @@ Source: `qa/requirements/multi-retailer.md`, §4.4, §5.1. Group precondition: I
 
 ### 05-RTL-ISO-03 - Sub-Retailer 1 cannot find a Sub-Retailer 2 record
 
+> Clarification needed: no existing Sub-Retailer 2 record (Distribu-Houston) has been identified yet; it is needed read-only (see qa/analysis/qa-self-serve-checklist.proposed.md, item 14).
+>
 > Revised 2026-12-21 per review: Q-RTL-001 and Q-RTL-014 are closed (Answered 2026-12-10); precondition: Distribu-Houston is enabled (Super User Sub Retailers toggle on Distribu-HQ).
 >
 > Revised 2026-12-09 per review: Q-RTL-004 answered. Distribu-Houston is not a QA-safe company for new data, so an existing Sub-Retailer 2 record identified in Stage 3 is used read-only.

@@ -3,7 +3,8 @@ import { RestrictedRoutePage } from '../../../src/pages/restricted-route.page';
 
 /**
  * qa/test-cases/multi-retailer.test-cases.md — Group 05 - Sub-retailer isolation and Evolve baseline.
- * Not automated: 05-RTL-ISO-01..03 ("Clarification needed", record / module [TBD]).
+ * Not automated: 05-RTL-ISO-01 ("Clarification needed", Q-RTL-010); 05-RTL-ISO-02 (needs the ISO-01
+ * record, module/form [TBD]); 05-RTL-ISO-03 (Sub-Retailer 2 record [TBD — verify in exploration]).
  */
 test.describe(
   'Group 05 - Sub-retailer isolation and Evolve baseline',

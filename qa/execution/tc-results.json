@@ -437,6 +437,12 @@
     "kind": "run",
     "at": "2026-12-15T12:27:40.484Z"
   },
+  "01-RTL-ENA-10": {
+    "result": "passed",
+    "runId": "RUN-20261221T133213",
+    "kind": "verify",
+    "at": "2026-12-21T13:33:14.887Z"
+  },
   "01-RTL-ENA-11": {
     "result": "passed",
     "runId": "RUN-20261215T121442",
@@ -1753,21 +1759,21 @@
   },
   "07-SU-SET-01": {
     "result": "passed",
-    "runId": "RUN-20261221T103046",
-    "kind": "run",
-    "at": "2026-12-21T10:32:23.059Z"
+    "runId": "RUN-20261221T133213",
+    "kind": "verify",
+    "at": "2026-12-21T13:33:14.887Z"
   },
   "07-SU-SET-02": {
     "result": "passed",
-    "runId": "RUN-20261221T103046",
-    "kind": "run",
-    "at": "2026-12-21T10:32:23.059Z"
+    "runId": "RUN-20261221T133213",
+    "kind": "verify",
+    "at": "2026-12-21T13:33:14.887Z"
   },
   "07-SU-SET-03": {
     "result": "passed",
-    "runId": "RUN-20261221T103046",
-    "kind": "run",
-    "at": "2026-12-21T10:32:23.059Z"
+    "runId": "RUN-20261221T133213",
+    "kind": "verify",
+    "at": "2026-12-21T13:33:14.887Z"
   },
   "08-CFG-SDC-01": {
     "result": "passed",
