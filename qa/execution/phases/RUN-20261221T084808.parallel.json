@@ -1,0 +1,101 @@
+{
+  "runId": "RUN-20261221T084808",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "@rpt",
+  "status": "failed",
+  "startedAt": "2026-12-21T08:48:10.538Z",
+  "finishedAt": "2026-12-21T08:49:58.221Z",
+  "durationSec": 107.7,
+  "counts": {
+    "passed": 16,
+    "failed": 2,
+    "flaky": 0,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\reports\\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-08: Server error or network drop while generating a report",
+      "file": "tests/features/reports/execution.spec.ts",
+      "line": 19,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rpt"
+      ],
+      "testCaseIds": [
+        "03-RPT-EXE-08"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: friendly error after the aborted request\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('alert').filter({ hasText: /error|fail|unable|could not|try again/i })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-reports-execution-923b6-p-while-generating-a-report-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-reports-execution-923b6-p-while-generating-a-report-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-reports-execution-923b6-p-while-generating-a-report-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-reports-execution-923b6-p-while-generating-a-report-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\reports\\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-12: Special characters in free-text report parameters",
+      "file": "tests/features/reports/execution.spec.ts",
+      "line": 58,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rpt"
+      ],
+      "testCaseIds": [
+        "03-RPT-EXE-12"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: no error for markup text\n\nexpect(locator).toBeHidden() failed\n\nLocator:  getByRole('alert').filter({ hasText: /error|fail|unable|could not|try again/i })\nExpected: hidden\nReceived: visible\nTimeout:  10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-reports-execution-3b085-free-text-report-parameters-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-reports-execution-3b085-free-text-report-parameters-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-reports-execution-3b085-free-text-report-parameters-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-reports-execution-3b085-free-text-report-parameters-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [],
+  "skippedTests": [],
+  "didNotRun": []
+}
