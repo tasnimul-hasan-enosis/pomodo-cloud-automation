@@ -1733,3 +1733,23 @@ Flaky (no action, passed on retry; not re-investigated): 07-SU-SET-02, 10-INV-DP
 
 - `tests/features/super-user/company-details.spec.ts:70` — chromium › features\super-user\company-details.spec.ts › Group 03 - Company details › Distribu-HQ (read only) › 03-SU-DET-04: Details tab shows General Information fields
 - `tests/features/super-user/company-details.spec.ts:109` — chromium › features\super-user\company-details.spec.ts › Group 03 - Company details › 03-SU-DET-09: Company Users grid columns sort and toggle
+
+## RUN-20261221T102948 — PASSED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-21T10:29:48.573Z |
+| Duration | 8.4s |
+| Suite / grep | `tech_user` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 2 / 0 / 0 / 0 / 0 |
+
+## RUN-20261221T103046 — PASSED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-21T10:30:46.926Z |
+| Duration | 96.1s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 11 / 0 / 0 / 0 / 0 |
