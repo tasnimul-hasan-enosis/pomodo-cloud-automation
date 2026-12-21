@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { SidebarMenuComponent } from '../components/sidebar-menu.component';
+import { SidebarMenuComponent, glyphName } from '../components/sidebar-menu.component';
 import { BasePage } from './base.page';
 
 /**
@@ -26,5 +26,16 @@ export class ReportsPage extends BasePage {
 
   async categoryNames(): Promise<string[]> {
     return this.categories.sectionNames();
+  }
+
+  /** Opens a route of the Reports area by URL without asserting that it rendered (anonymous redirects). */
+  async visitPath(path: string): Promise<void> {
+    await this.page.goto(path);
+  }
+
+  /** Expands one category and asserts its report links (names without glyphs, in order). */
+  async expectCategoryReports(category: string, reports: readonly string[]): Promise<void> {
+    await this.categories.expand(category);
+    await expect(this.categories.links, `${category} reports`).toHaveText(reports.map(glyphName));
   }
 }

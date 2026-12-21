@@ -48,3 +48,4 @@ export { CustomerPaymentsPage } from './customer-payments.page';
 export { AccountsReceivableSummaryPage } from './accounts-receivable-summary.page';
 export { AdditionalContactCustomRolesPage } from './additional-contact-custom-roles.page';
 export { CustomCustomerFieldsPage } from './custom-customer-fields.page';
+export { ReportParametersPage } from './report-parameters.page';

@@ -9,16 +9,16 @@
 |---|---|
 | Test cases | 492 |
 | Requirements traced | 215 |
-| Automated (spec found) | 310 |
+| Automated (spec found) | 325 |
 | Manual only / needs clarification / deprecated | 181 |
-| Last result: Passed | 178 |
-| Last result: Failed | 23 |
+| Last result: Passed | 191 |
+| Last result: Failed | 25 |
 | Last result: Flaky | 4 |
 | Last result: Skipped | 1 |
-| Last result: Not run | 286 |
+| Last result: Not run | 271 |
 | Verified bugs | 18 |
-| Draft bugs | 1 |
-| Test cases with a linked bug | 26 |
+| Draft bugs | 3 |
+| Test cases with a linked bug | 28 |
 
 ## By area
 
@@ -31,7 +31,7 @@
 | INV | 98 | 48 | 37 | 7 | 3 | 1 | 50 | 8 |
 | ORD | 43 | 11 | 10 | 1 | 0 | 0 | 32 | 1 |
 | RBAC | 42 | 22 | 21 | 1 | 0 | 0 | 20 | 0 |
-| RPT | 32 | 0 | 0 | 0 | 0 | 0 | 32 | 0 |
+| RPT | 32 | 15 | 13 | 2 | 0 | 0 | 17 | 2 |
 | RTL | 40 | 29 | 26 | 2 | 1 | 0 | 11 | 2 |
 | SU | 51 | 39 | 11 | 1 | 0 | 0 | 39 | 3 |
 
@@ -448,20 +448,20 @@
 | 06-RBAC-SES-04 | Inactivity Warning Log Out ends the session | REQ-RBAC-023 | RBAC | — | Not run | — | — |
 | 06-RBAC-SES-05 | Inactivity Warning dialog is keyboard accessible | REQ-RBAC-023 | RBAC | — | Not run | — | — |
 | 06-RBAC-SES-06 | Connection Issue dialog offers Wait and Log Out | REQ-RBAC-024 | RBAC | — | Not run | — | — |
-| 01-RPT-HUB-01 | Reports in the navbar opens the Pomodo Reports hub | REQ-RPT-001 | RPT | — | Not run | — | — |
+| 01-RPT-HUB-01 | Reports in the navbar opens the Pomodo Reports hub | REQ-RPT-001 | RPT | [features/reports/hub.spec.ts:16](../../tests/features/reports/hub.spec.ts#L16) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
 | 01-RPT-HUB-02 | CWC roles see the same nine report categories | REQ-RPT-002 | RPT | — | Not run | — | — |
 | 01-RPT-HUB-03 | Switch between all report categories | REQ-RPT-019 | RPT | — | Not run | — | — |
 | 01-RPT-HUB-04 | Home tile POS Z Reports opens the Z Report page | REQ-RPT-013 | RPT | — | Not run | — | — |
-| 01-RPT-HUB-06 | Anonymous access to the Reports pages redirects to login | REQ-RPT-018 | RPT | — | Not run | — | — |
-| 01-RPT-HUB-07 | Refresh and Back/Forward on the Reports hub | REQ-RPT-001, REQ-RPT-019 | RPT | — | Not run | — | — |
-| 01-RPT-HUB-08 | sub_retailer_1 opens the Reports hub after SETUP-02 | REQ-RPT-017 | RPT | — | Not run | — | — |
-| 02-RPT-CAT-01 | Sales Reports lists eight reports | REQ-RPT-003 | RPT | — | Not run | — | — |
-| 02-RPT-CAT-02 | Customer Reports lists three reports | REQ-RPT-004 | RPT | — | Not run | — | — |
-| 02-RPT-CAT-03 | Inventory Reports lists nine reports | REQ-RPT-005 | RPT | — | Not run | — | — |
-| 02-RPT-CAT-04 | E-mail Reports lists Em@il Reports | REQ-RPT-006 | RPT | — | Not run | — | — |
-| 02-RPT-CAT-05 | POS Reports lists four reports | REQ-RPT-007 | RPT | — | Not run | — | — |
-| 02-RPT-CAT-06 | User Reports lists Time Clock | REQ-RPT-008 | RPT | — | Not run | — | — |
-| 02-RPT-CAT-07 | Accounting Reports lists two reports | REQ-RPT-009 | RPT | — | Not run | — | — |
+| 01-RPT-HUB-06 | Anonymous access to the Reports pages redirects to login | REQ-RPT-018 | RPT | [features/reports/hub.spec.ts:73](../../tests/features/reports/hub.spec.ts#L73) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
+| 01-RPT-HUB-07 | Refresh and Back/Forward on the Reports hub | REQ-RPT-001, REQ-RPT-019 | RPT | [features/reports/hub.spec.ts:42](../../tests/features/reports/hub.spec.ts#L42) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
+| 01-RPT-HUB-08 | sub_retailer_1 opens the Reports hub after SETUP-02 | REQ-RPT-017 | RPT | [features/reports/hub.spec.ts:97](../../tests/features/reports/hub.spec.ts#L97) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
+| 02-RPT-CAT-01 | Sales Reports lists eight reports | REQ-RPT-003 | RPT | [features/reports/catalogue.spec.ts:50](../../tests/features/reports/catalogue.spec.ts#L50) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
+| 02-RPT-CAT-02 | Customer Reports lists three reports | REQ-RPT-004 | RPT | [features/reports/catalogue.spec.ts:63](../../tests/features/reports/catalogue.spec.ts#L63) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
+| 02-RPT-CAT-03 | Inventory Reports lists nine reports | REQ-RPT-005 | RPT | [features/reports/catalogue.spec.ts:76](../../tests/features/reports/catalogue.spec.ts#L76) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
+| 02-RPT-CAT-04 | E-mail Reports lists Em@il Reports | REQ-RPT-006 | RPT | [features/reports/catalogue.spec.ts:89](../../tests/features/reports/catalogue.spec.ts#L89) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
+| 02-RPT-CAT-05 | POS Reports lists four reports | REQ-RPT-007 | RPT | [features/reports/catalogue.spec.ts:102](../../tests/features/reports/catalogue.spec.ts#L102) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
+| 02-RPT-CAT-06 | User Reports lists Time Clock | REQ-RPT-008 | RPT | [features/reports/catalogue.spec.ts:112](../../tests/features/reports/catalogue.spec.ts#L112) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
+| 02-RPT-CAT-07 | Accounting Reports lists two reports | REQ-RPT-009 | RPT | [features/reports/catalogue.spec.ts:125](../../tests/features/reports/catalogue.spec.ts#L125) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
 | 02-RPT-CAT-08 | Delivery Bumpbar lists three reports | REQ-RPT-010 | RPT | — | Not run | — | — |
 | 02-RPT-CAT-09 | HQ Custom Reports lists six reports | REQ-RPT-011 | RPT | — | Not run | — | — |
 | 02-RPT-CAT-10 | The HQ catalogue contains 37 reports in total | REQ-RPT-012 | RPT | — | Not run | — | — |
@@ -472,13 +472,13 @@
 | 03-RPT-EXE-05 | Date report with start date after end date | REQ-RPT-015 | RPT | — | Not run | — | — |
 | 03-RPT-EXE-06 | Report with a required parameter blank or invalid | REQ-RPT-015 | RPT | — | Not run | — | — |
 | 03-RPT-EXE-07 | Em@il Reports without a recipient | REQ-RPT-006 | RPT | — | Not run | — | — |
-| 03-RPT-EXE-08 | Server error or network drop while generating a report | REQ-RPT-015 | RPT | — | Not run | — | — |
+| 03-RPT-EXE-08 | Server error or network drop while generating a report | REQ-RPT-015 | RPT | [features/reports/execution.spec.ts:20](../../tests/features/reports/execution.spec.ts#L20) | Failed | 2026-12-21 (RUN-20261221T084808) | [BUG-DRAFT-020 (draft)](../bugs/drafts/03-RPT-EXE-08__BUG-DRAFT-020-rpt-network-abort-stuck/BUG-DRAFT-020.md) |
 | 03-RPT-EXE-09 | Report over a date range with no data | REQ-RPT-015 | RPT | — | Not run | — | — |
 | 03-RPT-EXE-10 | Report over a very large date range | REQ-RPT-015 | RPT | — | Not run | — | — |
-| 03-RPT-EXE-11 | Report over a single day and same start/end date | REQ-RPT-015 | RPT | — | Not run | — | — |
-| 03-RPT-EXE-12 | Special characters in free-text report parameters | REQ-RPT-015 | RPT | — | Not run | — | — |
+| 03-RPT-EXE-11 | Report over a single day and same start/end date | REQ-RPT-015 | RPT | [features/reports/execution.spec.ts:41](../../tests/features/reports/execution.spec.ts#L41) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
+| 03-RPT-EXE-12 | Special characters in free-text report parameters | REQ-RPT-015 | RPT | [features/reports/execution.spec.ts:59](../../tests/features/reports/execution.spec.ts#L59) | Failed | 2026-12-21 (RUN-20261221T084808) | [BUG-DRAFT-019 (draft)](../bugs/drafts/03-RPT-EXE-12__BUG-DRAFT-019-rpt-markup-param-error/BUG-DRAFT-019.md) |
 | 03-RPT-EXE-13 | Export a report containing Unicode names | REQ-RPT-015 | RPT | — | Not run | — | — |
-| 03-RPT-EXE-14 | Double-click on Run or Export yields one result | REQ-RPT-015 | RPT | — | Not run | — | — |
+| 03-RPT-EXE-14 | Double-click on Run or Export yields one result | REQ-RPT-015 | RPT | [features/reports/execution.spec.ts:78](../../tests/features/reports/execution.spec.ts#L78) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
 | 03-RPT-EXE-15 | Report date bucketing follows the company time zone | REQ-RPT-015 | RPT | — | Not run | — | — |
 | 01-SU-NAV-01 | Super User lands on System Administration after login | REQ-SU-001 | SU | [features/super-user/portal-navigation.spec.ts:15](../../tests/features/super-user/portal-navigation.spec.ts#L15) | Failed | 2026-12-15 (RUN-20261215T110938) | — |
 | 01-SU-NAV-02 | Portal navbar links open their pages | REQ-SU-002 | SU | [features/super-user/portal-navigation.spec.ts:35](../../tests/features/super-user/portal-navigation.spec.ts#L35) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
@@ -528,6 +528,6 @@
 | 06-SU-ACC-02 | Non-Tech User cannot open the System Administration portal | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-03 | Tech User cannot open other portal routes | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-04 | Unauthenticated user cannot open the portal | REQ-SU-003 | SU | [features/super-user/portal-access.spec.ts:13](../../tests/features/super-user/portal-access.spec.ts#L13) | Not run | — | — |
-| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-21 (RUN-20261221T075910) | — |
-| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-21 (RUN-20261221T075910) | — |
-| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T075910) | — |
+| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
+| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-21 (RUN-20261221T084808) | — |
+| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T084808) | — |

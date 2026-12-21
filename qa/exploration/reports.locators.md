@@ -1,0 +1,51 @@
+# Locators — Reports (`/MyHub/Index` hub, catalogue, report parameter pages) · verified 2026-12-21 via Playwright MCP · roles: tech_user (CWC), sub_retailer_1 (Evolve), anonymous
+
+Reuses `retailer-module-pages.locators.md` → "Accordion sidebar" (`SidebarMenuComponent`) and `ReportsPage`. New in this file: live catalogue per company, anonymous redirects and the report **parameter page** (`/MyHub/ProductSalesByDate` used as the representative date report).
+
+## Hub
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Heading | getByRole('heading', { name: 'Pomodo Reports', level: 3 }) | heading "Pomodo Reports" [level=3] | title "Pomodo Reports" |
+| Category | sidebar.section(name) = tablist → heading[level=4] → button /^\W*Name\W*$/ | button " Sales Reports " | `aria-expanded` toggles; several can stay open |
+| Report links | sidebar.getByRole('tabpanel').getByRole('link') | link "Product Sales By Date " | names carry icon glyphs → `glyphName()` |
+| Navbar Reports | navbar link "Reports" → `/MyHub/Index` | | tech_user, master_retailer, sub_retailer_1 (after SETUP-02) |
+
+## Anonymous access (01-RPT-HUB-06)
+`/MyHub/Index` and `/MyHub/ZReports` without a session → `/Account/Login?ReturnUrl=%2FMyHub%2FIndex` (title "Pomodo", heading "Welcome back"). Verified for `/MyHub/Index`; `ZReports` covered by the automated run.
+
+## Catalogue per company (link name → route) — **differs by company**
+| Category | tech_user · Cake & Wedding Cottage (live) | sub_retailer_1 · Evolve (live) | TC / requirement |
+|---|---|---|---|
+| Sales Reports | **10**: Detailed Sales By Invoices, Detailed Product Sales, Product Sales By Date, Customer Product Sales By Date, Sales Tax, Product Qty Sold Current Year & Last 2 Years, **Product Buy Down/Price Change Sales Report**, Department Sales Report, Category Sales Report, **Cloud Credit Card Transaction Report** | 8 (= TC) | 8 |
+| Customer Reports | 3 (= TC) | 3 | 3 |
+| Inventory Reports | **10**: the 9 of the TC + **Kit & Assembly List** | 9 (= TC) | 9 |
+| E-mail Reports | Em@il Reports | same | Em@il Reports |
+| POS Reports | **7**: **Payout Receipts**, **Payout Report**, Transactions, No Sale Report, X Reports, Z Reports, **Batch Tender Summary** | 4 (= TC) | 4 listed |
+| User Reports | Time Clock, **Edit Time Clock** | Time Clock | Time Clock |
+| Accounting Reports | Cloud Invoice Batch, POS Batch | **empty** (no links) | Cloud Invoice Batch, POS Batch |
+| Delivery Bumpbar | My Trips, Activity Log, Status Report | same | 3 |
+| Custom Reports | empty | empty | (HQ only: 6) |
+
+Extra CWC entries are company-feature driven (Buy Down, Cloud credit cards, Kits, Payouts, Batch Tender, Edit Time Clock) → requirement/TC drift, not an app defect (Evolve matches the 8/9/4 sets exactly). Routes: Buy Down `/MyHub/BuyDownProductSales`, Kit & Assembly `/MyHub/KitAndAssemblyList`, Payout Receipts `/MyHub/Payouts`, Payout Report `/MyHub/PayoutReport`, Batch Tender Summary `/MyHub/BatchTenderSummary`, Edit Time Clock `/MyHub/EditTimeClock`.
+
+## Report parameter page — Product Sales By Date (`/MyHub/ProductSalesByDate`, tech_user)
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Heading | getByRole('heading', { name: 'Product Sales By Date', level: 3 }) | heading [level=3] | |
+| Filter Options toggle | getByRole('button', { name: /Filter Options/ }) | button " Product Sales By Date Report - Filter Options " | panel is **collapsed on load**; click to expand |
+| Time Period Type | getByRole('combobox').filter({ has: page.getByRole('option', { name: 'Custom' }) }) | combobox (no accessible name; label is plain text) → Today … Custom | selecting Custom shows From/To |
+| From / To | getByRole('textbox', { name: 'From' }) / { name: 'To' } | textbox "From": 12/21/2026 12:00AM · textbox "To": 12/21/2026 11:59PM | default Custom range = today |
+| Item Description | getByRole('textbox', { name: 'Item Description' }) | textbox "Item Description" | free-text parameter (03-RPT-EXE-12) |
+| Show Report | getByRole('button', { name: 'Show Report' }) | button "Show Report" | `data-bind="disable: activelyFetching"` — disabled while a request is in flight |
+| Progress toast | getByRole('alert') | alert "Generating report..." | disappears after the response |
+| Error toast | getByRole('alert') | alert "Unexpected error occurred while generating report." | |
+| Viewer | iframe `/MyHub/DevExpressReportViewer` → `frameLocator('iframe')`; getByText('Document is ready') | text "Document is ready", toolbar Print/Export To/Search | ready in ~5–9 s |
+
+Flow: click Show Report → `POST /Report/ProductSalesByDateReport` (JSON `{Success,Message,…}`) → `GET /MyHub/DevExpressReportViewer` into the iframe.
+
+## Behaviour captured (feeds the automated assertions)
+- **Double-click on Show Report:** exactly one `POST /Report/ProductSalesByDateReport`, one viewer iframe, button re-enabled (03-RPT-EXE-14 passes).
+- **Same start/end day (default Custom range = today):** viewer shows "Document is ready"; no error (03-RPT-EXE-11 passes).
+- **`<script>alert(1)</script>` / `<b>x</b>` in Item Description → suspected defect:** HTTP 200 with `{"Success":false,"Message":"Unexpected error occurred while generating Product Sales by Date Report."}`, toast "Unexpected error occurred while generating report.", no viewer. No dialog fires (no XSS). Plain text and `O'Brien & Sons` work. TC 03-RPT-EXE-12 expects "escaped, no error" → draft **BUG-DRAFT-019**.
+- **Request aborted (network failure) → suspected defect:** after `route.abort` on the POST the "Generating report..." toast vanishes after a few seconds, **no error message is shown and Show Report stays disabled** (`activelyFetching` never cleared) for 15 s+; only a reload recovers. TC 03-RPT-EXE-08 expects a friendly error and a recoverable UI → draft **BUG-DRAFT-020**.
+- **Back/Forward:** exercised by the automated 01-RPT-HUB-07.
