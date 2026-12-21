@@ -42,7 +42,7 @@ const walk = (dir, out = []) => {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
     const full = path.join(dir, e.name);
     if (e.isDirectory()) walk(full, out);
-    else if (/\.spec\.ts$/.test(e.name)) out.push(full);
+    else if (/\.(spec|setup)\.ts$/.test(e.name)) out.push(full);
   }
   return out;
 };

@@ -199,7 +199,7 @@ function metrics() {
   const automatable = tcs.filter((t) => !t.deprecated && !t.manual && !t.clarification);
 
   // Automation
-  const specs = walk(p('tests'), /\.spec\.ts$/);
+  const specs = walk(p('tests'), /\.(spec|setup)\.ts$/);
   const featureSpecs = specs.filter((f) => rel(f).startsWith('tests/features/'));
   const annotated = new Set();
   for (const f of specs) {
