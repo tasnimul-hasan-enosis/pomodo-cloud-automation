@@ -9,16 +9,16 @@
 |---|---|
 | Test cases | 492 |
 | Requirements traced | 215 |
-| Automated (spec found) | 299 |
+| Automated (spec found) | 310 |
 | Manual only / needs clarification / deprecated | 181 |
-| Last result: Passed | 168 |
-| Last result: Failed | 22 |
+| Last result: Passed | 178 |
+| Last result: Failed | 23 |
 | Last result: Flaky | 4 |
 | Last result: Skipped | 1 |
-| Last result: Not run | 297 |
-| Verified bugs | 17 |
+| Last result: Not run | 286 |
+| Verified bugs | 18 |
 | Draft bugs | 1 |
-| Test cases with a linked bug | 25 |
+| Test cases with a linked bug | 26 |
 
 ## By area
 
@@ -29,7 +29,7 @@
 | CUS | 65 | 61 | 54 | 7 | 0 | 0 | 4 | 11 |
 | HOME | 49 | 48 | 6 | 3 | 0 | 0 | 40 | 1 |
 | INV | 98 | 48 | 37 | 7 | 3 | 1 | 50 | 8 |
-| ORD | 43 | 0 | 0 | 0 | 0 | 0 | 43 | 0 |
+| ORD | 43 | 11 | 10 | 1 | 0 | 0 | 32 | 1 |
 | RBAC | 42 | 22 | 21 | 1 | 0 | 0 | 20 | 0 |
 | RPT | 32 | 0 | 0 | 0 | 0 | 0 | 32 | 0 |
 | RTL | 40 | 29 | 26 | 2 | 1 | 0 | 11 | 2 |
@@ -363,20 +363,20 @@
 | 05-RTL-ISO-02 | Sub-Retailer 2 cannot open a Sub-Retailer 1 record by URL | REQ-RTL-012 | RTL | — | Not run | — | — |
 | 05-RTL-ISO-03 | Sub-Retailer 1 cannot find a Sub-Retailer 2 record | REQ-RTL-012 | RTL | — | Not run | — | — |
 | 05-RTL-ISO-05 | Evolve Inventory page does not return a server error | REQ-RTL-014 | RTL | [features/multi-retailer/sub-retailer-isolation.spec.ts:15](../../tests/features/multi-retailer/sub-retailer-isolation.spec.ts#L15) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
-| 01-ORD-ADD-01 | Orders item and New Order tile are available | REQ-ORD-001 | ORD | — | Not run | — | — |
+| 01-ORD-ADD-01 | Orders item and New Order tile are available | REQ-ORD-001 | ORD | [features/orders/availability.spec.ts:19](../../tests/features/orders/availability.spec.ts#L19) | Passed | 2026-12-21 (RUN-20261221T074805) | — |
 | 01-ORD-ADD-02 | Orders link opens the Orders list | REQ-ORD-001, REQ-ORD-003 | ORD | — | Not run | — | — |
-| 01-ORD-ADD-03 | Orders is absent for CWC users | REQ-ORD-002 | ORD | — | Not run | — | — |
+| 01-ORD-ADD-03 | Orders is absent for CWC users | REQ-ORD-002 | ORD | [features/orders/availability.spec.ts:108](../../tests/features/orders/availability.spec.ts#L108) | Passed | 2026-12-21 (RUN-20261221T074945) | — |
 | 01-ORD-ADD-05 | Direct URL to Orders without the module | REQ-ORD-002 | ORD | — | Not run | — | — |
-| 01-ORD-ADD-06 | Unauthenticated direct URL redirects to sign-in | REQ-ORD-002 | ORD | — | Not run | — | — |
+| 01-ORD-ADD-06 | Unauthenticated direct URL redirects to sign-in | REQ-ORD-002 | ORD | [features/orders/availability.spec.ts:35](../../tests/features/orders/availability.spec.ts#L35) | Passed | 2026-12-21 (RUN-20261221T074805) | — |
 | 01-ORD-ADD-07 | New Order tile opens a new order | REQ-ORD-014 | ORD | — | Not run | — | — |
 | 01-ORD-ADD-08 | Create an order and see it under Open Orders | REQ-ORD-014, REQ-ORD-015, REQ-ORD-016 | ORD | — | Not run | — | — |
 | 01-ORD-ADD-09 | Delete a test order moves it to Deleted | REQ-ORD-015 | ORD | — | Not run | — | — |
-| 01-ORD-ADD-10 | Orders is available for the CWC Tech User after SETUP-01 | REQ-ORD-018 | ORD | — | Not run | — | — |
-| 01-ORD-ADD-11 | Orders is available for Sub Retailer 1 after SETUP-02 | REQ-ORD-018 | ORD | — | Not run | — | — |
-| 02-ORD-FLT-01 | Filter panel and default values | REQ-ORD-005 | ORD | — | Not run | — | — |
+| 01-ORD-ADD-10 | Orders is available for the CWC Tech User after SETUP-01 | REQ-ORD-018 | ORD | [features/orders/availability.spec.ts:51](../../tests/features/orders/availability.spec.ts#L51) | Passed | 2026-12-21 (RUN-20261221T074805) | — |
+| 01-ORD-ADD-11 | Orders is available for Sub Retailer 1 after SETUP-02 | REQ-ORD-018 | ORD | [features/orders/availability.spec.ts:73](../../tests/features/orders/availability.spec.ts#L73) | Passed | 2026-12-21 (RUN-20261221T074805) | — |
+| 02-ORD-FLT-01 | Filter panel and default values | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:22](../../tests/features/orders/filters.spec.ts#L22) | Passed | 2026-12-21 (RUN-20261221T075233) | — |
 | 02-ORD-FLT-02 | Customer Selection Pop Up opens | REQ-ORD-005 | ORD | — | Not run | — | — |
 | 02-ORD-FLT-03 | Date period options | REQ-ORD-006 | ORD | — | Not run | — | — |
-| 02-ORD-FLT-04 | Comparison operators for amounts | REQ-ORD-007 | ORD | — | Not run | — | — |
+| 02-ORD-FLT-04 | Comparison operators for amounts | REQ-ORD-007 | ORD | [features/orders/filters.spec.ts:48](../../tests/features/orders/filters.spec.ts#L48) | Passed | 2026-12-21 (RUN-20261221T075233) | — |
 | 02-ORD-FLT-05 | Search on each tab with default filters | REQ-ORD-008 | ORD | — | Not run | — | — |
 | 02-ORD-FLT-06 | Clear resets the filters | REQ-ORD-008 | ORD | — | Not run | — | — |
 | 02-ORD-FLT-07 | Search All Tabs | REQ-ORD-008 | ORD | — | Not run | — | — |
@@ -384,19 +384,19 @@
 | 02-ORD-FLT-09 | Search for a non-existing order | REQ-ORD-008, REQ-ORD-017 | ORD | — | Not run | — | — |
 | 02-ORD-FLT-10 | Non-numeric text in Total | REQ-ORD-007, REQ-ORD-017 | ORD | — | Not run | — | — |
 | 02-ORD-FLT-11 | Amount boundaries | REQ-ORD-007 | ORD | — | Not run | — | — |
-| 02-ORD-FLT-12 | Script text in text filters | REQ-ORD-005 | ORD | — | Not run | — | — |
+| 02-ORD-FLT-12 | Script text in text filters | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:65](../../tests/features/orders/filters.spec.ts#L65) | Passed | 2026-12-21 (RUN-20261221T075233) | — |
 | 02-ORD-FLT-13 | Custom period with end before start | REQ-ORD-006 | ORD | — | Not run | — | — |
 | 02-ORD-FLT-14 | Combined filters then Clear | REQ-ORD-008 | ORD | — | Not run | — | — |
 | 02-ORD-FLT-15 | Whitespace in Order Number and Ref | REQ-ORD-008 | ORD | — | Not run | — | — |
-| 02-ORD-FLT-16 | Double-click Search and Search All Tabs | REQ-ORD-008, REQ-ORD-017 | ORD | — | Not run | — | — |
+| 02-ORD-FLT-16 | Double-click Search and Search All Tabs | REQ-ORD-008, REQ-ORD-017 | ORD | [features/orders/filters.spec.ts:87](../../tests/features/orders/filters.spec.ts#L87) | Failed | 2026-12-21 (RUN-20261221T075910) | [BUG-018](../bugs/verified/02-ORD-FLT-16__BUG-018-ord-search-double-request/BUG-018.md) |
 | 02-ORD-FLT-17 | Filters and tabs are keyboard-operable and labelled | REQ-ORD-005, REQ-ORD-008 | ORD | — | Not run | — | — |
-| 03-ORD-QUE-01 | Queue tabs show counts | REQ-ORD-003 | ORD | — | Not run | — | — |
+| 03-ORD-QUE-01 | Queue tabs show counts | REQ-ORD-003 | ORD | [features/orders/queues-grid.spec.ts:12](../../tests/features/orders/queues-grid.spec.ts#L12) | Passed | 2026-12-21 (RUN-20261221T075233) | — |
 | 03-ORD-QUE-02 | Switch between queue tabs | REQ-ORD-004 | ORD | — | Not run | — | — |
 | 03-ORD-QUE-03 | Tab counts match the rows | REQ-ORD-003, REQ-ORD-016 | ORD | — | Not run | — | — |
 | 03-ORD-QUE-04 | Refresh and Back/Forward after switching tabs | REQ-ORD-004 | ORD | — | Not run | — | — |
 | 03-ORD-QUE-05 | Counts after a change in another session | REQ-ORD-016 | ORD | — | Not run | — | — |
 | 03-ORD-QUE-06 | Orders page at narrow viewports | REQ-ORD-003 | ORD | — | Not run | — | — |
-| 04-ORD-BAT-01 | Grid column headers | REQ-ORD-009 | ORD | — | Not run | — | — |
+| 04-ORD-BAT-01 | Grid column headers | REQ-ORD-009 | ORD | [features/orders/queues-grid.spec.ts:26](../../tests/features/orders/queues-grid.spec.ts#L26) | Passed | 2026-12-21 (RUN-20261221T075233) | — |
 | 04-ORD-BAT-02 | Select All and Uncheck Selected Items | REQ-ORD-010 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-03 | Export actions download files | REQ-ORD-011 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-04 | Print actions open their output | REQ-ORD-012 | ORD | — | Not run | — | — |
@@ -528,6 +528,6 @@
 | 06-SU-ACC-02 | Non-Tech User cannot open the System Administration portal | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-03 | Tech User cannot open other portal routes | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-04 | Unauthenticated user cannot open the portal | REQ-SU-003 | SU | [features/super-user/portal-access.spec.ts:13](../../tests/features/super-user/portal-access.spec.ts#L13) | Not run | — | — |
-| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-21 (RUN-20261221T064535) | — |
-| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-21 (RUN-20261221T064535) | — |
-| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T064535) | — |
+| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-21 (RUN-20261221T075910) | — |
+| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-21 (RUN-20261221T075910) | — |
+| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T075910) | — |
