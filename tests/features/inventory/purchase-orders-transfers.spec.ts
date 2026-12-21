@@ -1,12 +1,17 @@
 import { test, expect, useRole } from '../../../src/fixtures/test';
 import { InventoryTransfersPage } from '../../../src/pages/inventory-transfers.page';
 import { PurchaseOrdersPage } from '../../../src/pages/purchase-orders.page';
-import { NO_MATCH, PURCHASE_ORDERS_SORT_COLUMNS, TRANSFERS_SORT_COLUMNS } from './inventory.data';
+import {
+  NO_MATCH,
+  PURCHASE_ORDERS_SORT_COLUMNS,
+  SPECIAL_INPUT,
+  TRANSFERS_SORT_COLUMNS,
+} from './inventory.data';
 
 /**
  * qa/test-cases/inventory.test-cases.md — Group 05 - Purchase Orders and Group 06 - Inventory Transfers
  * (read-only: no PO or transfer is created, copied or exported).
- * Automated here: 05-INV-PO-06, -07 and 06-INV-TRF-05, -06.
+ * Automated here: 05-INV-PO-05, -06, -07 and 06-INV-TRF-05, -06.
  * Not automated (callout "Clarification needed"): 05-INV-PO-01, -03, -04 (Q-INV-007/-011/-027),
  * 06-INV-TRF-01 (Q-INV-007).
  */
@@ -49,6 +54,20 @@ test.describe('Group 05 - Purchase Orders', { tag: ['@regression', '@inv'] }, ()
       await expect(purchaseOrdersPage.grid.rows.first()).toBeVisible();
       await purchaseOrdersPage.searchByPoNumber(NO_MATCH.poNumber);
       await purchaseOrdersPage.grid.expectEmptyMessage(PurchaseOrdersPage.NO_MATCH);
+    },
+  );
+
+  test(
+    '05-INV-PO-05: Special characters in the PO Reference filter',
+    { annotation: { type: 'tc', description: '05-INV-PO-05' } },
+    async ({ purchaseOrdersPage, dialogs, serverErrors }) => {
+      // Step 1: a script tag in Reference + Search → no script executes, no error page.
+      await purchaseOrdersPage.gotoAndWaitForGrid();
+      await purchaseOrdersPage.searchByReference(SPECIAL_INPUT.script);
+      await purchaseOrdersPage.expectLoaded();
+      await expect(purchaseOrdersPage.serverErrorPage).toHaveCount(0);
+      expect(dialogs, 'native dialogs').toEqual([]);
+      expect(serverErrors).toEqual([]);
     },
   );
 });

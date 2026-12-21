@@ -12,7 +12,7 @@ import {
 /**
  * qa/test-cases/inventory.test-cases.md — Group 07 - Buy Down and Price Changes, Group 08 - Vendors and
  * Group 09 - Manufacturers (read-only: no buy down, vendor or manufacturer is created or removed).
- * Automated here: 07-INV-BDN-04, -05; 08-INV-VND-03, -04; 09-INV-MFR-02, -03.
+ * Automated here: 07-INV-BDN-04, -05; 08-INV-VND-03, -04; 09-INV-MFR-01, -02, -03.
  * Not automated (callout "Clarification needed"): 07-INV-BDN-01 (Q-INV-013), 07-INV-BDN-03 (Q-INV-013).
  */
 test.describe('Group 07 - Buy Down and Price Changes', { tag: ['@regression', '@inv'] }, () => {
@@ -89,6 +89,58 @@ test.describe('Group 08 - Vendors', { tag: ['@regression', '@inv'] }, () => {
 
 test.describe('Group 09 - Manufacturers', { tag: ['@regression', '@inv'] }, () => {
   test.use(useRole('master_retailer'));
+
+  test(
+    '09-INV-MFR-01: Manufacturers filters, Search and Reset',
+    { tag: ['@smoke'], annotation: { type: 'tc', description: '09-INV-MFR-01' } },
+    async ({ manufacturersPage: page }) => {
+      test.setTimeout(300_000);
+
+      // Step 1: filters Name, Code, Active? and buttons Add, Search, Reset.
+      await page.gotoAndWaitForGrid();
+      await expect(page.grid.rows.first()).toBeVisible();
+      for (const control of [page.nameInput, page.codeInput, page.activeSelect, page.addLink]) {
+        await expect(control).toBeVisible();
+      }
+      await expect(page.searchButton).toBeVisible();
+      await expect(page.resetButton).toBeVisible();
+      const defaultTotal = await page.grid.total();
+      const [firstName] = await page.grid.columnValues('Name');
+      const [firstCode] = await page.grid.columnValues('Code');
+      expect(firstName, 'a manufacturer name to filter by').toBeTruthy();
+      expect(firstCode, 'a manufacturer code to filter by').toBeTruthy();
+
+      // Step 2: Name, Code and Active? one at a time (Reset between them).
+      await page.searchByName(firstName);
+      await expect(page.grid.rows.first()).toBeVisible();
+      for (const name of await page.grid.columnValues('Name')) {
+        expect(name.toLowerCase()).toContain(firstName.toLowerCase());
+      }
+      await page.nameInput.clear();
+
+      await page.searchByCode(firstCode);
+      await expect(page.grid.rows.first()).toBeVisible();
+      for (const code of await page.grid.columnValues('Code')) {
+        expect(code.toLowerCase()).toContain(firstCode.toLowerCase());
+      }
+      await page.codeInput.clear();
+
+      await page.searchByActive('Both');
+      await expect(page.grid.rows.first()).toBeVisible();
+      expect(
+        await page.grid.total(),
+        'Both includes every Active manufacturer',
+      ).toBeGreaterThanOrEqual(defaultTotal);
+
+      // Step 3: Reset clears the filters.
+      await page.nameInput.fill(firstName);
+      await page.codeInput.fill(firstCode);
+      await page.reset();
+      await expect(page.nameInput).toHaveValue('');
+      await expect(page.codeInput).toHaveValue('');
+      expect(await page.selectedActive()).toBe('Active');
+    },
+  );
 
   test(
     '09-INV-MFR-02: Manufacturers grid columns sort and toggle',

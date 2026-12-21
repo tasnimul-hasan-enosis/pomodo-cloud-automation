@@ -16,6 +16,7 @@ export class PurchaseOrdersPage extends InventoryModulePage {
   readonly path = '/Inventory/PurchaseOrders';
 
   readonly poNumberInput: Locator;
+  readonly referenceInput: Locator;
   readonly grid: DataGridComponent;
 
   constructor(page: Page) {
@@ -25,6 +26,8 @@ export class PurchaseOrdersPage extends InventoryModulePage {
       gridRequest: '/Inventory/PurchaseOrdersData',
     });
     this.poNumberInput = page.getByRole('textbox', { name: 'PO #', exact: true });
+    // inventory.locators.md → "Automation-stage verification (2026-12-21)".
+    this.referenceInput = page.getByRole('textbox', { name: 'Reference', exact: true });
     this.grid = new DataGridComponent(
       page,
       page
@@ -36,6 +39,11 @@ export class PurchaseOrdersPage extends InventoryModulePage {
 
   async searchByPoNumber(poNumber: string): Promise<void> {
     await this.poNumberInput.fill(poNumber);
+    await this.search();
+  }
+
+  async searchByReference(reference: string): Promise<void> {
+    await this.referenceInput.fill(reference);
     await this.search();
   }
 }

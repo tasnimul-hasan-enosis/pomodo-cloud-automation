@@ -1,20 +1,60 @@
 {
-  "runId": "RUN-20261215T142718",
+  "runId": "RUN-20261221T062822",
   "kind": "run",
-  "suite": "@bmp",
-  "status": "passed",
-  "startedAt": "2026-12-15T14:27:18.211Z",
-  "finishedAt": "2026-12-15T14:28:33.121Z",
-  "durationSec": 74.9,
+  "suite": "/.*/",
+  "status": "failed",
+  "startedAt": "2026-12-21T06:28:22.368Z",
+  "finishedAt": "2026-12-21T06:30:32.301Z",
+  "durationSec": 129.9,
   "counts": {
-    "passed": 10,
-    "failed": 0,
+    "passed": 6,
+    "failed": 1,
     "flaky": 0,
     "skipped": 0,
     "timedOut": 0,
     "didNotRun": 0
   },
-  "failures": [],
+  "failures": [
+    {
+      "title": "chromium › features\\inventory\\price-check.spec.ts › Group 04 - Price Check/Change › Tech User (Cake & Wedding Cottage) › 04-INV-PRC-08: Price Check search with no match shows an informational message",
+      "file": "tests/features/inventory/price-check.spec.ts",
+      "line": 118,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@inv"
+      ],
+      "testCaseIds": [
+        "04-INV-PRC-08"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText(/Showing\\s+\\d+\\s+-\\s+\\d+\\s+of\\s+\\d+/).visible().or(getByRole('table').filter({ has: getByRole('columnheader', { name: /^Base Price/ }) }).getByRole('cell', { name: 'There are no products matching your search.' }))\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-inventory-price-c-ef493-ws-an-informational-message-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-inventory-price-c-ef493-ws-an-informational-message-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-inventory-price-c-ef493-ws-an-informational-message-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-inventory-price-c-ef493-ws-an-informational-message-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
   "flaky": [],
   "skippedTests": [],
   "didNotRun": []

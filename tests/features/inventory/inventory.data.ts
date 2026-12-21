@@ -21,6 +21,29 @@ export const CWC_SUB_MODULES = [
   'Physical Inventory',
 ] as const;
 
+/** master_retailer (Distribu-HQ) side list (inventory.locators.md → "Sub-module list per role", 01-INV-NAV-03). */
+export const HQ_SUB_MODULES = [
+  'Products',
+  'Product Quick Add',
+  'Price Check/Change',
+  'Purchase Orders',
+  'Inventory Transfer In/Out',
+  'Buy Down/Price Changes',
+  'Manufacturers',
+  'Departments & Categories',
+  'Inventory Snapshot',
+  'Location Quantities',
+] as const;
+
+/** Sub-modules that are not part of the Distribu-HQ menu. */
+export const HQ_ABSENT_SUB_MODULES = ['Vendors', 'Physical Inventory'] as const;
+
+/** Filter inputs with special characters (02-INV-PRD-16, 05-INV-PO-05). */
+export const SPECIAL_INPUT = {
+  script: '<script>alert(1)</script>',
+  sqlLike: "' OR 1=1",
+} as const;
+
 /** Sub-modules that are not part of the CWC menu. */
 export const CWC_ABSENT_SUB_MODULES = ['Manufacturers', 'Location Quantities'] as const;
 
@@ -192,6 +215,16 @@ export const VENDORS_SORT_COLUMNS: SortableColumn[] = [
   { name: 'Phone Number' },
   { name: 'City' },
   { name: 'State' },
+];
+
+/** GRID-INV-11 (Physical Inventory); dates and Report are icon-only when the visible values are identical. */
+export const PHYSICAL_INVENTORY_SORT_COLUMNS: SortableColumn[] = [
+  { name: 'Physical Inventory #' },
+  { name: 'Description' },
+  { name: 'Status' },
+  { name: 'Open Date', kind: 'date' },
+  { name: 'Close Date', kind: 'date' },
+  { name: 'Report' },
 ];
 
 /** GRID-INV-12 (Distribu-HQ). */

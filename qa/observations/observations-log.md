@@ -874,3 +874,4 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 **Why it matters:** Users fill in names they do not have, or think a company-only customer cannot be saved.
 
 **Suggestion:** Remove the asterisks from First Name and Last Name and add a hint "Company Name or First/Last Name is required", or ask the PO to confirm that the markers are authoritative (then it becomes a bug).
+- 2026-12-21: BUG-DRAFT-018 drafted for 02-INV-PRD-18 (aborted ProductsData: no toast, Search stays disabled).

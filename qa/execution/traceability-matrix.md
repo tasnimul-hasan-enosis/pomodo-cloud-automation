@@ -9,16 +9,16 @@
 |---|---|
 | Test cases | 492 |
 | Requirements traced | 215 |
-| Automated (spec found) | 288 |
+| Automated (spec found) | 299 |
 | Manual only / needs clarification / deprecated | 181 |
-| Last result: Passed | 159 |
-| Last result: Failed | 21 |
+| Last result: Passed | 168 |
+| Last result: Failed | 22 |
 | Last result: Flaky | 4 |
-| Last result: Skipped | 0 |
-| Last result: Not run | 308 |
+| Last result: Skipped | 1 |
+| Last result: Not run | 297 |
 | Verified bugs | 17 |
-| Draft bugs | 0 |
-| Test cases with a linked bug | 24 |
+| Draft bugs | 1 |
+| Test cases with a linked bug | 25 |
 
 ## By area
 
@@ -28,7 +28,7 @@
 | CFG | 59 | 45 | 6 | 1 | 0 | 0 | 52 | 0 |
 | CUS | 65 | 61 | 54 | 7 | 0 | 0 | 4 | 11 |
 | HOME | 49 | 48 | 6 | 3 | 0 | 0 | 40 | 1 |
-| INV | 98 | 37 | 28 | 6 | 3 | 0 | 61 | 7 |
+| INV | 98 | 48 | 37 | 7 | 3 | 1 | 50 | 8 |
 | ORD | 43 | 0 | 0 | 0 | 0 | 0 | 43 | 0 |
 | RBAC | 42 | 22 | 21 | 1 | 0 | 0 | 20 | 0 |
 | RPT | 32 | 0 | 0 | 0 | 0 | 0 | 32 | 0 |
@@ -226,41 +226,41 @@
 | 06-HOME-SES-06 | Request Taking Too Long overlay offers Wait and keeps the session | REQ-HOME-021, REQ-HOME-024 | HOME | [features/home-navigation/session.spec.ts:125](../../tests/features/home-navigation/session.spec.ts#L125) | Not run | — | — |
 | 06-HOME-SES-07 | Connection Problem overlay explains recovery and closes | REQ-HOME-021, REQ-HOME-024 | HOME | [features/home-navigation/session.spec.ts:153](../../tests/features/home-navigation/session.spec.ts#L153) | Not run | — | — |
 | 01-INV-NAV-01 | tech_user sees the CWC Inventory sub-modules | REQ-INV-001 | INV | — | Not run | — | — |
-| 01-INV-NAV-02 | non_tech_user sees the CWC sub-modules plus Inventory Snapshot | REQ-INV-002 | INV | [features/inventory/landing-access.spec.ts:25](../../tests/features/inventory/landing-access.spec.ts#L25) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
-| 01-INV-NAV-03 | master_retailer sees the HQ Inventory sub-modules | REQ-INV-003 | INV | — | Not run | — | — |
-| 01-INV-NAV-04 | tech_user opens Inventory Snapshot from the menu and by direct URL | REQ-INV-005 | INV | [features/inventory/landing-access.spec.ts:52](../../tests/features/inventory/landing-access.spec.ts#L52) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
-| 01-INV-NAV-05 | sub_retailer_1 requesting Inventory gets no server error | REQ-INV-006 | INV | [features/inventory/landing-access.spec.ts:126](../../tests/features/inventory/landing-access.spec.ts#L126) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
-| 01-INV-NAV-06 | Anonymous access to Inventory redirects to login | REQ-INV-041 | INV | [features/inventory/landing-access.spec.ts:149](../../tests/features/inventory/landing-access.spec.ts#L149) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
-| 01-INV-NAV-07 | tech_user opens a sub-module not enabled for CWC by URL | REQ-INV-001 | INV | [features/inventory/landing-access.spec.ts:67](../../tests/features/inventory/landing-access.spec.ts#L67) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
-| 01-INV-NAV-08 | master_retailer opens a sub-module not enabled for HQ by URL | REQ-INV-003 | INV | [features/inventory/landing-access.spec.ts:97](../../tests/features/inventory/landing-access.spec.ts#L97) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 01-INV-NAV-02 | non_tech_user sees the CWC sub-modules plus Inventory Snapshot | REQ-INV-002 | INV | [features/inventory/landing-access.spec.ts:27](../../tests/features/inventory/landing-access.spec.ts#L27) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 01-INV-NAV-03 | master_retailer sees the HQ Inventory sub-modules | REQ-INV-003 | INV | [features/inventory/landing-access.spec.ts:99](../../tests/features/inventory/landing-access.spec.ts#L99) | Passed | 2026-12-21 (RUN-20261221T061845) | — |
+| 01-INV-NAV-04 | tech_user opens Inventory Snapshot from the menu and by direct URL | REQ-INV-005 | INV | [features/inventory/landing-access.spec.ts:54](../../tests/features/inventory/landing-access.spec.ts#L54) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 01-INV-NAV-05 | sub_retailer_1 requesting Inventory gets no server error | REQ-INV-006 | INV | [features/inventory/landing-access.spec.ts:150](../../tests/features/inventory/landing-access.spec.ts#L150) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 01-INV-NAV-06 | Anonymous access to Inventory redirects to login | REQ-INV-041 | INV | [features/inventory/landing-access.spec.ts:173](../../tests/features/inventory/landing-access.spec.ts#L173) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 01-INV-NAV-07 | tech_user opens a sub-module not enabled for CWC by URL | REQ-INV-001 | INV | [features/inventory/landing-access.spec.ts:69](../../tests/features/inventory/landing-access.spec.ts#L69) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 01-INV-NAV-08 | master_retailer opens a sub-module not enabled for HQ by URL | REQ-INV-003 | INV | [features/inventory/landing-access.spec.ts:121](../../tests/features/inventory/landing-access.spec.ts#L121) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 01-INV-NAV-09 | master_retailer sees only Distribu-HQ inventory data | REQ-INV-040 | INV | — | Not run | — | — |
 | 01-INV-NAV-10 | tech_user sees only Cake & Wedding Cottage inventory data | REQ-INV-040 | INV | — | Not run | — | — |
 | 01-INV-NAV-11 | master_retailer cannot read another company record by editing an ID in the URL | REQ-INV-040 | INV | — | Not run | — | — |
 | 01-INV-NAV-12 | master_retailer opens Buy Down/Price Changes from the HQ menu | REQ-INV-003, REQ-INV-031 | INV | — | Not run | — | — |
-| 02-INV-PRD-01 | Products page shows all filters and buttons | REQ-INV-007 | INV | [features/inventory/products.spec.ts:25](../../tests/features/inventory/products.spec.ts#L25) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
-| 02-INV-PRD-02 | Products grid is empty until Search is clicked | REQ-INV-008 | INV | — | Not run | — | — |
+| 02-INV-PRD-01 | Products page shows all filters and buttons | REQ-INV-007 | INV | [features/inventory/products.spec.ts:26](../../tests/features/inventory/products.spec.ts#L26) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 02-INV-PRD-02 | Products grid is empty until Search is clicked | REQ-INV-008 | INV | [features/inventory/products.spec.ts:105](../../tests/features/inventory/products.spec.ts#L105) | Passed | 2026-12-21 (RUN-20261221T061845) | — |
 | 02-INV-PRD-03 | Search by Item Code returns only the matching product | REQ-INV-009 | INV | — | Not run | — | — |
 | 02-INV-PRD-04 | Search with combined Description and Department filters | REQ-INV-009 | INV | — | Not run | — | — |
-| 02-INV-PRD-05 | Active? filter restricts results | REQ-INV-010 | INV | — | Not run | — | — |
+| 02-INV-PRD-05 | Active? filter restricts results | REQ-INV-010 | INV | [features/inventory/products.spec.ts:123](../../tests/features/inventory/products.spec.ts#L123) | Passed | 2026-12-21 (RUN-20261221T061845) | — |
 | 02-INV-PRD-06 | Clear Filter resets all filter inputs | REQ-INV-011 | INV | — | Not run | — | — |
-| 02-INV-PRD-07 | Products grid shows the specified columns | REQ-INV-012 | INV | [features/inventory/products.spec.ts:104](../../tests/features/inventory/products.spec.ts#L104) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 02-INV-PRD-07 | Products grid shows the specified columns | REQ-INV-012 | INV | [features/inventory/products.spec.ts:240](../../tests/features/inventory/products.spec.ts#L240) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 02-INV-PRD-08 | Hide a column through Product Search Grid Options | REQ-INV-013 | INV | — | Not run | — | — |
 | 02-INV-PRD-09 | Export Grid starts a download | REQ-INV-014 | INV | — | Not run | — | — |
-| 02-INV-PRD-10 | Select Categories and Multi-Category choose several categories | REQ-INV-015 | INV | [features/inventory/products.spec.ts:138](../../tests/features/inventory/products.spec.ts#L138) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 02-INV-PRD-10 | Select Categories and Multi-Category choose several categories | REQ-INV-015 | INV | [features/inventory/products.spec.ts:274](../../tests/features/inventory/products.spec.ts#L274) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 02-INV-PRD-11 | Filter controls expose their visible label as accessible name | REQ-INV-016 | INV | — | Not run | — | — |
 | 02-INV-PRD-12 | Add opens the new product form | REQ-INV-017 | INV | — | Not run | — | — |
-| 02-INV-PRD-13 | Search with an Item Code that matches nothing | REQ-INV-009, REQ-GRID-002 | INV | [features/inventory/products.spec.ts:174](../../tests/features/inventory/products.spec.ts#L174) | Failed | 2026-12-15 (RUN-20261215T114341) | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
+| 02-INV-PRD-13 | Search with an Item Code that matches nothing | REQ-INV-009, REQ-GRID-002 | INV | [features/inventory/products.spec.ts:310](../../tests/features/inventory/products.spec.ts#L310) | Failed | 2026-12-15 (RUN-20261215T114341) | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
 | 02-INV-PRD-14 | Add product with required fields empty is rejected | REQ-INV-017 | INV | — | Not run | — | — |
 | 02-INV-PRD-15 | Add product with an existing Item Code is rejected | REQ-INV-017, REQ-INV-020 | INV | — | Not run | — | — |
-| 02-INV-PRD-16 | Special characters in filters are escaped | REQ-INV-009 | INV | — | Not run | — | — |
+| 02-INV-PRD-16 | Special characters in filters are escaped | REQ-INV-009 | INV | [features/inventory/products.spec.ts:157](../../tests/features/inventory/products.spec.ts#L157) | Passed | 2026-12-21 (RUN-20261221T061845) | — |
 | 02-INV-PRD-17 | Script text in a new product description is stored escaped | REQ-INV-017 | INV | — | Not run | — | — |
-| 02-INV-PRD-18 | Network failure during Search shows a recoverable error | REQ-INV-009 | INV | — | Not run | — | — |
+| 02-INV-PRD-18 | Network failure during Search shows a recoverable error | REQ-INV-009 | INV | [features/inventory/products.spec.ts:183](../../tests/features/inventory/products.spec.ts#L183) | Failed | 2026-12-21 (RUN-20261221T064535) | [BUG-DRAFT-018 (draft)](../bugs/drafts/02-INV-PRD-18__BUG-DRAFT-018-inv-search-network-failure/BUG-DRAFT-018.md) |
 | 02-INV-PRD-19 | Item Code whitespace and letter case in Search | REQ-INV-009 | INV | — | Not run | — | — |
 | 02-INV-PRD-20 | Search without any filter | REQ-INV-009 | INV | — | Not run | — | — |
 | 02-INV-PRD-21 | Grid pagination on a large result set | REQ-INV-009, REQ-INV-012 | INV | — | Not run | — | — |
-| 02-INV-PRD-22 | Refresh and Back after a Search | REQ-INV-009 | INV | — | Not run | — | — |
+| 02-INV-PRD-22 | Refresh and Back after a Search | REQ-INV-009 | INV | [features/inventory/products.spec.ts:212](../../tests/features/inventory/products.spec.ts#L212) | Passed | 2026-12-21 (RUN-20261221T061845) | — |
 | 02-INV-PRD-23 | Very long Description in the grid | REQ-INV-012 | INV | — | Not run | — | — |
-| 02-INV-PRD-24 | Products grid columns sort and toggle | REQ-INV-012, REQ-GRID-001 | INV | [features/inventory/products.spec.ts:189](../../tests/features/inventory/products.spec.ts#L189) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 02-INV-PRD-24 | Products grid columns sort and toggle | REQ-INV-012, REQ-GRID-001 | INV | [features/inventory/products.spec.ts:325](../../tests/features/inventory/products.spec.ts#L325) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 03-INV-QAD-01 | Quick Add page shows the entry controls | REQ-INV-018 | INV | [features/inventory/product-quick-add.spec.ts:16](../../tests/features/inventory/product-quick-add.spec.ts#L16) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 03-INV-QAD-02 | Entering an Item Code runs a lookup; Pick Product Style and Next open the entry form | REQ-INV-019 | INV | — | Not run | — | — |
 | 03-INV-QAD-03 | Clear resets the Quick Add entry | REQ-INV-019 | INV | — | Not run | — | — |
@@ -271,27 +271,27 @@
 | 03-INV-QAD-08 | Length limits and Unicode in the product form | REQ-INV-020 | INV | — | Not run | — | — |
 | 03-INV-QAD-09 | Quick Add Search Results columns sort and toggle | REQ-INV-018, REQ-GRID-001 | INV | [features/inventory/product-quick-add.spec.ts:40](../../tests/features/inventory/product-quick-add.spec.ts#L40) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 03-INV-QAD-10 | Quick Add lookup with an unknown Item Code shows an informational message | REQ-INV-019, REQ-GRID-002 | INV | [features/inventory/product-quick-add.spec.ts:60](../../tests/features/inventory/product-quick-add.spec.ts#L60) | Failed | 2026-12-15 (RUN-20261215T114341) | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
-| 04-INV-PRC-01 | Price Check/Change is not valid for HQ | REQ-INV-004 | INV | — | Not run | — | — |
-| 04-INV-PRC-02 | Full Product Search filters and Reset in Price Check | REQ-INV-023 | INV | [features/inventory/price-check.spec.ts:15](../../tests/features/inventory/price-check.spec.ts#L15) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 04-INV-PRC-01 | Price Check/Change is not valid for HQ | REQ-INV-004 | INV | [features/inventory/price-check.spec.ts:17](../../tests/features/inventory/price-check.spec.ts#L17) | Passed | 2026-12-21 (RUN-20261221T062822) | — |
+| 04-INV-PRC-02 | Full Product Search filters and Reset in Price Check | REQ-INV-023 | INV | [features/inventory/price-check.spec.ts:42](../../tests/features/inventory/price-check.spec.ts#L42) | Passed | 2026-12-21 (RUN-20261221T062822) | — |
 | 04-INV-PRC-03 | Cancel on price edit does not change the price | REQ-INV-024 | INV | — | Not run | — | — |
 | 04-INV-PRC-04 | Save a changed Cloud price | REQ-INV-024 | INV | — | Not run | — | — |
 | 04-INV-PRC-05 | Invalid price values are rejected | REQ-INV-024 | INV | — | Not run | — | — |
 | 04-INV-PRC-06 | Two tabs edit the same product price | REQ-INV-024 | INV | — | Not run | — | — |
-| 04-INV-PRC-07 | Price Check Search Results columns sort and toggle | REQ-INV-023, REQ-GRID-001 | INV | [features/inventory/price-check.spec.ts:70](../../tests/features/inventory/price-check.spec.ts#L70) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
-| 04-INV-PRC-08 | Price Check search with no match shows an informational message | REQ-INV-023, REQ-GRID-002 | INV | [features/inventory/price-check.spec.ts:92](../../tests/features/inventory/price-check.spec.ts#L92) | Failed | 2026-12-15 (RUN-20261215T114341) | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
+| 04-INV-PRC-07 | Price Check Search Results columns sort and toggle | REQ-INV-023, REQ-GRID-001 | INV | [features/inventory/price-check.spec.ts:97](../../tests/features/inventory/price-check.spec.ts#L97) | Passed | 2026-12-21 (RUN-20261221T062822) | — |
+| 04-INV-PRC-08 | Price Check search with no match shows an informational message | REQ-INV-023, REQ-GRID-002 | INV | [features/inventory/price-check.spec.ts:119](../../tests/features/inventory/price-check.spec.ts#L119) | Failed | 2026-12-21 (RUN-20261221T064253) | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
 | 05-INV-PO-01 | Purchase Orders filters, Search and Reset | REQ-INV-025 | INV | — | Not run | — | — |
 | 05-INV-PO-02 | Copy PO creates a copy | REQ-INV-026 | INV | — | Not run | — | — |
 | 05-INV-PO-03 | Start a purchase order with Add | REQ-INV-027 | INV | — | Not run | — | — |
 | 05-INV-PO-04 | Inverted Order Date range in the PO filter | REQ-INV-025 | INV | — | Not run | — | — |
-| 05-INV-PO-05 | Special characters in the PO Reference filter | REQ-INV-025 | INV | — | Not run | — | — |
-| 05-INV-PO-06 | Purchase Orders grid columns sort and toggle | REQ-INV-025, REQ-GRID-001 | INV | [features/inventory/purchase-orders-transfers.spec.ts:17](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L17) | Failed | 2026-12-15 (RUN-20261215T114606) | [BUG-008](../bugs/verified/05-INV-PO-06__BUG-008-inv-po-number-sort/BUG-008.md) |
-| 05-INV-PO-07 | Purchase Orders search with no match shows an informational message | REQ-INV-025, REQ-GRID-002 | INV | [features/inventory/purchase-orders-transfers.spec.ts:44](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L44) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 05-INV-PO-05 | Special characters in the PO Reference filter | REQ-INV-025 | INV | [features/inventory/purchase-orders-transfers.spec.ts:61](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L61) | Passed | 2026-12-21 (RUN-20261221T061845) | — |
+| 05-INV-PO-06 | Purchase Orders grid columns sort and toggle | REQ-INV-025, REQ-GRID-001 | INV | [features/inventory/purchase-orders-transfers.spec.ts:22](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L22) | Failed | 2026-12-15 (RUN-20261215T114606) | [BUG-008](../bugs/verified/05-INV-PO-06__BUG-008-inv-po-number-sort/BUG-008.md) |
+| 05-INV-PO-07 | Purchase Orders search with no match shows an informational message | REQ-INV-025, REQ-GRID-002 | INV | [features/inventory/purchase-orders-transfers.spec.ts:49](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L49) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 06-INV-TRF-01 | Transfers filters, Search and Reset | REQ-INV-028 | INV | — | Not run | — | — |
 | 06-INV-TRF-02 | Export Grid on Transfers starts a download | REQ-INV-029 | INV | — | Not run | — | — |
 | 06-INV-TRF-03 | Copy Transfer creates a copy | REQ-INV-030 | INV | — | Not run | — | — |
 | 06-INV-TRF-04 | Date Created range with From later than To | REQ-INV-028 | INV | — | Not run | — | — |
-| 06-INV-TRF-05 | Transfers grid columns sort and toggle | REQ-INV-028, REQ-GRID-001 | INV | [features/inventory/purchase-orders-transfers.spec.ts:61](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L61) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
-| 06-INV-TRF-06 | Transfers grid without transfers shows an informational message | REQ-INV-028, REQ-GRID-002 | INV | [features/inventory/purchase-orders-transfers.spec.ts:80](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L80) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 06-INV-TRF-05 | Transfers grid columns sort and toggle | REQ-INV-028, REQ-GRID-001 | INV | [features/inventory/purchase-orders-transfers.spec.ts:80](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L80) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 06-INV-TRF-06 | Transfers grid without transfers shows an informational message | REQ-INV-028, REQ-GRID-002 | INV | [features/inventory/purchase-orders-transfers.spec.ts:99](../../tests/features/inventory/purchase-orders-transfers.spec.ts#L99) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 07-INV-BDN-01 | Buy Down filters, Search, current-only toggle and Reset | REQ-INV-031 | INV | — | Not run | — | — |
 | 07-INV-BDN-02 | Create and remove a buy down | REQ-INV-032 | INV | — | Not run | — | — |
 | 07-INV-BDN-03 | Bulk-action controls are available (not applied) | REQ-INV-033 | INV | — | Not run | — | — |
@@ -301,9 +301,9 @@
 | 08-INV-VND-02 | Add and remove a vendor | REQ-INV-034 | INV | — | Not run | — | — |
 | 08-INV-VND-03 | Vendors grid columns sort and toggle | REQ-INV-034, REQ-GRID-001 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:60](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L60) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 08-INV-VND-04 | Vendors search with no match shows an informational message | REQ-INV-034, REQ-GRID-002 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:76](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L76) | Passed | 2026-12-15 (RUN-20261215T120608) | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
-| 09-INV-MFR-01 | Manufacturers filters, Search and Reset | REQ-INV-035 | INV | — | Not run | — | — |
-| 09-INV-MFR-02 | Manufacturers grid columns sort and toggle | REQ-INV-035, REQ-GRID-001 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:94](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L94) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
-| 09-INV-MFR-03 | Manufacturers search with no match shows an informational message | REQ-INV-035, REQ-GRID-002 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:109](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L109) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 09-INV-MFR-01 | Manufacturers filters, Search and Reset | REQ-INV-035 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:94](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L94) | Passed | 2026-12-21 (RUN-20261221T063715) | — |
+| 09-INV-MFR-02 | Manufacturers grid columns sort and toggle | REQ-INV-035, REQ-GRID-001 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:146](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L146) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 09-INV-MFR-03 | Manufacturers search with no match shows an informational message | REQ-INV-035, REQ-GRID-002 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:161](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L161) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 10-INV-DPT-01 | Departments and Sub Category tabs, search and export | REQ-INV-036 | INV | — | Not run | — | — |
 | 10-INV-DPT-02 | Add a department and associate it with a category | REQ-INV-036 | INV | — | Not run | — | — |
 | 10-INV-DPT-03 | Departments grid columns sort and toggle | REQ-INV-036, REQ-GRID-001 | INV | [features/inventory/departments.spec.ts:14](../../tests/features/inventory/departments.spec.ts#L14) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
@@ -318,11 +318,11 @@
 | 11-INV-SNP-06 | Inventory Snapshot search with no match shows an informational message | REQ-INV-037, REQ-GRID-002 | INV | [features/inventory/inventory-snapshot.spec.ts:131](../../tests/features/inventory/inventory-snapshot.spec.ts#L131) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 11-INV-SNP-07 | master_retailer sees Inventory Snapshot values of its sub-retailers | REQ-INV-037, REQ-INV-040 | INV | [features/inventory/inventory-snapshot.spec.ts:147](../../tests/features/inventory/inventory-snapshot.spec.ts#L147) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 12-INV-LQT-01 | Location Quantities is empty until Search, then shows per-location quantities | REQ-INV-038, REQ-INV-040 | INV | [features/inventory/location-quantities-physical.spec.ts:25](../../tests/features/inventory/location-quantities-physical.spec.ts#L25) | Failed | 2026-12-15 (RUN-20261215T120736) | [BUG-017](../bugs/verified/12-INV-LQT-01__BUG-017-inv-location-qty-error/BUG-017.md) |
-| 12-INV-LQT-02 | Refresh after Search restores the default empty prompt | REQ-INV-038 | INV | — | Not run | — | — |
+| 12-INV-LQT-02 | Refresh after Search restores the default empty prompt | REQ-INV-038 | INV | [features/inventory/location-quantities-physical.spec.ts:60](../../tests/features/inventory/location-quantities-physical.spec.ts#L60) | Passed | 2026-12-21 (RUN-20261221T063813) | — |
 | 13-INV-PHY-01 | Physical Inventory filters, Search, Reset and Export Grid | REQ-INV-039 | INV | — | Not run | — | — |
 | 13-INV-PHY-02 | Physical Inventory date range with Open later than Close | REQ-INV-039 | INV | — | Not run | — | — |
-| 13-INV-PHY-03 | Physical Inventory grid columns sort and toggle | REQ-INV-039, REQ-GRID-001 | INV | — | Not run | — | — |
-| 13-INV-PHY-04 | Physical Inventory grid without data shows an informational message | REQ-INV-039, REQ-GRID-002 | INV | [features/inventory/location-quantities-physical.spec.ts:64](../../tests/features/inventory/location-quantities-physical.spec.ts#L64) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
+| 13-INV-PHY-03 | Physical Inventory grid columns sort and toggle | REQ-INV-039, REQ-GRID-001 | INV | [features/inventory/location-quantities-physical.spec.ts:79](../../tests/features/inventory/location-quantities-physical.spec.ts#L79) | Skipped | 2026-12-21 (RUN-20261221T064125) | — |
+| 13-INV-PHY-04 | Physical Inventory grid without data shows an informational message | REQ-INV-039, REQ-GRID-002 | INV | [features/inventory/location-quantities-physical.spec.ts:99](../../tests/features/inventory/location-quantities-physical.spec.ts#L99) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 01-RTL-ENA-01 | Super User activates Sub-Retailer, Sub-Retailer logs in | REQ-RTL-001, REQ-RTL-002 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:43](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L43) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
 | 01-RTL-ENA-02 | Inactive Sub-Retailer user cannot sign in | REQ-RTL-002, REQ-RTL-003 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:117](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L117) | Passed | 2026-12-15 (RUN-20261215T121442) | — |
 | 01-RTL-ENA-03 | Inactive-account message does not appear for a wrong password | REQ-RTL-002 | RTL | — | Not run | — | — |
@@ -528,6 +528,6 @@
 | 06-SU-ACC-02 | Non-Tech User cannot open the System Administration portal | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-03 | Tech User cannot open other portal routes | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-04 | Unauthenticated user cannot open the portal | REQ-SU-003 | SU | [features/super-user/portal-access.spec.ts:13](../../tests/features/super-user/portal-access.spec.ts#L13) | Not run | — | — |
-| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-15 (RUN-20261215T145737) | — |
-| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-15 (RUN-20261215T145737) | — |
-| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-15 (RUN-20261215T145737) | — |
+| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-21 (RUN-20261221T064535) | — |
+| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-21 (RUN-20261221T064535) | — |
+| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T064535) | — |

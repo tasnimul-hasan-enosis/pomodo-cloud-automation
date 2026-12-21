@@ -5,12 +5,14 @@ import {
   CWC_ABSENT_SUB_MODULES,
   CWC_SUB_MODULES,
   EVOLVE_SUB_MODULES,
+  HQ_ABSENT_SUB_MODULES,
+  HQ_SUB_MODULES,
   ROUTES,
 } from './inventory.data';
 
 /**
  * qa/test-cases/inventory.test-cases.md — Group 01 - Inventory landing page and access (read-only).
- * Automated here: the revised TCs 01-INV-NAV-02, -04, -05, -06, -07, -08.
+ * Automated here: the revised TCs 01-INV-NAV-02, -03, -04, -05, -06, -07, -08.
  * Not automated (callout "Clarification needed"): 01-INV-NAV-01 (Q-INV-022), 01-INV-NAV-09 (Q-INV-016/-018,
  * blocked by INV-D1), 01-INV-NAV-12 (Q-INV-023).
  */
@@ -92,6 +94,28 @@ test.describe(
 
     test.describe('Master Retailer (Distribu-HQ selected)', () => {
       test.use(useRole('master_retailer'));
+
+      test(
+        '01-INV-NAV-03: master_retailer sees the HQ Inventory sub-modules',
+        { tag: ['@smoke'], annotation: { type: 'tc', description: '01-INV-NAV-03' } },
+        async ({ page, homePage, inventoryPage }) => {
+          // Step 1: Inventory in the navbar → /Inventory/Index.
+          await homePage.goto();
+          await homePage.navbar.goTo('Inventory');
+          await expect(page).toHaveURL((url) => url.pathname === inventoryPage.path);
+          await inventoryPage.expectLoaded();
+
+          // Step 2: the 10 Distribu-HQ sub-modules are listed.
+          for (const name of HQ_SUB_MODULES) {
+            await expect(inventoryPage.sidebarLink(name), name).toBeVisible();
+          }
+
+          // Step 3: Vendors and Physical Inventory are not listed.
+          for (const name of HQ_ABSENT_SUB_MODULES) {
+            await expect(inventoryPage.sidebarLink(name), name).toHaveCount(0);
+          }
+        },
+      );
 
       test(
         '01-INV-NAV-08: master_retailer opens a sub-module not enabled for HQ by URL',

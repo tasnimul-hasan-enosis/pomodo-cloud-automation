@@ -1614,3 +1614,17 @@ Flaky (no action, passed on retry; not re-investigated): 07-SU-SET-02, 10-INV-DP
 | Suite / grep | `@bmp` |
 | Environment | qa |
 | Passed / Failed / Flaky / Skipped / Did not run | 10 / 0 / 0 / 0 / 0 |
+
+## RUN-20261221T062822 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-21T06:28:22.368Z |
+| Duration | 129.9s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 6 / 1 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/inventory/price-check.spec.ts:118` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › Tech User (Cake & Wedding Cottage) › 04-INV-PRC-08: Price Check search with no match shows an informational message (chromium) [04-INV-PRC-08]

@@ -8,13 +8,14 @@ import {
   PRODUCTS_COLUMNS_HQ,
   PRODUCTS_CORE_COLUMNS_CWC,
   PRODUCTS_SORT_COLUMNS,
+  SPECIAL_INPUT,
 } from './inventory.data';
 
 /**
  * qa/test-cases/inventory.test-cases.md — Group 02 - Products search and grid (read-only).
  * Signed in as Tech User (CWC); the Distribu-HQ steps use a second, already signed-in Master Retailer page.
  * Every Products search / sort is a `POST /Inventory/ProductsData` of ≈11 s at CWC.
- * Automated here: the revised / new TCs 02-INV-PRD-01, -07, -10, -13, -24.
+ * Automated here: 02-INV-PRD-01, -02, -05, -07, -10, -13, -16, -18, -22, -24.
  * Not automated (callout "Clarification needed"): 02-INV-PRD-08 (Q-INV-017), 02-INV-PRD-11 (Q-INV-005),
  * 02-INV-PRD-21 (Q-INV-007).
  */
@@ -97,6 +98,141 @@ test.describe('Group 02 - Products search and grid', { tag: ['@regression', '@in
         0,
       );
       await expect(hq.vendorReorderInput, 'HQ has no Vendor Reorder # filter').toHaveCount(0);
+    },
+  );
+
+  test(
+    '02-INV-PRD-02: Products grid is empty until Search is clicked',
+    { annotation: { type: 'tc', description: '02-INV-PRD-02' } },
+    async ({ productsPage }) => {
+      test.setTimeout(180_000);
+
+      // Step 1: opened without input → no product rows, only the before-search message.
+      await productsPage.goto();
+      await productsPage.grid.expectEmptyMessage(ProductsPage.BEFORE_SEARCH);
+      await expect(productsPage.grid.rows).toHaveCount(0);
+
+      // Step 2: Search → product rows are displayed.
+      await productsPage.search();
+      await expect(productsPage.grid.rows.first()).toBeVisible();
+      await expect(productsPage.grid.rangeLabel).toBeVisible();
+    },
+  );
+
+  test(
+    '02-INV-PRD-05: Active? filter restricts results',
+    { annotation: { type: 'tc', description: '02-INV-PRD-05' } },
+    async ({ productsPage }) => {
+      test.setTimeout(300_000);
+      await productsPage.goto();
+
+      // Step 1: Active? = Active → every listed row shows Active.
+      await productsPage.searchByActive('Active');
+      await expect(productsPage.grid.rows.first()).toBeVisible();
+      const active = await productsPage.grid.columnValues('Active');
+      expect(active.length).toBeGreaterThan(0);
+      expect(new Set(active), 'Active column with Active? = Active').toEqual(new Set(['Active']));
+      const activeTotal = await productsPage.grid.total();
+
+      // Step 2: Active? = Inactive → every listed row shows Inactive.
+      await productsPage.searchByActive('Inactive');
+      await expect(productsPage.grid.rows.first()).toBeVisible();
+      const inactive = await productsPage.grid.columnValues('Active');
+      expect(inactive.length).toBeGreaterThan(0);
+      expect(new Set(inactive), 'Active column with Active? = Inactive').toEqual(
+        new Set(['Inactive']),
+      );
+      const inactiveTotal = await productsPage.grid.total();
+
+      // Step 3: Active? = Both → the union of both results.
+      await productsPage.searchByActive('Both');
+      await expect(productsPage.grid.rows.first()).toBeVisible();
+      expect(await productsPage.grid.total(), 'Both = Active + Inactive').toBe(
+        activeTotal + inactiveTotal,
+      );
+    },
+  );
+
+  test(
+    '02-INV-PRD-16: Special characters in filters are escaped',
+    { annotation: { type: 'tc', description: '02-INV-PRD-16' } },
+    async ({ productsPage, dialogs, serverErrors }) => {
+      test.setTimeout(240_000);
+
+      // Step 1: a script tag in Description → no script, no dialog, no error page.
+      await productsPage.goto();
+      await productsPage.searchByDescription(SPECIAL_INPUT.script);
+      await productsPage.expectLoaded();
+      await expect(productsPage.serverErrorPage).toHaveCount(0);
+      expect(dialogs, 'native dialogs').toEqual([]);
+
+      // Step 2: a SQL-like value → no error and no unrelated rows.
+      await productsPage.goto();
+      await productsPage.searchByDescription(SPECIAL_INPUT.sqlLike);
+      await expect(productsPage.searchErrorText).toBeHidden();
+      for (const description of await productsPage.grid.columnValues('Description')) {
+        expect(description, 'only legitimate matches').toContain(SPECIAL_INPUT.sqlLike);
+      }
+      await expect(productsPage.serverErrorPage).toHaveCount(0);
+      expect(serverErrors).toEqual([]);
+      expect(dialogs, 'native dialogs').toEqual([]);
+    },
+  );
+
+  test(
+    '02-INV-PRD-18: Network failure during Search shows a recoverable error',
+    { annotation: { type: 'tc', description: '02-INV-PRD-18' } },
+    async ({ productsPage }) => {
+      test.setTimeout(240_000);
+      await productsPage.goto();
+
+      // Step 1: the Search request is aborted → a friendly error, no half-rendered grid.
+      await productsPage.abortSearchRequests();
+      try {
+        await productsPage.clickSearch();
+        await expect(
+          productsPage.searchErrorText,
+          'friendly error after a network failure',
+        ).toBeVisible({ timeout: 30_000 });
+        await expect(productsPage.grid.rows).toHaveCount(0);
+      } finally {
+        await productsPage.restoreSearchRequests();
+      }
+
+      // Step 2: network restored, Search again → the grid loads and the controls are enabled.
+      await expect(productsPage.searchButton).toBeEnabled({ timeout: 30_000 });
+      await productsPage.search();
+      await expect(productsPage.grid.rows.first()).toBeVisible();
+      await expect(productsPage.searchButton).toBeEnabled();
+      await expect(productsPage.clearFilterButton).toBeEnabled();
+    },
+  );
+
+  test(
+    '02-INV-PRD-22: Refresh and Back after a Search',
+    { annotation: { type: 'tc', description: '02-INV-PRD-22' } },
+    async ({ page, productsPage, purchaseOrdersPage, serverErrors }) => {
+      test.setTimeout(180_000);
+
+      // Step 1: Search, then refresh → the page loads without error; the grid shows either rows or its
+      // empty-state message (the post-refresh state follows app behaviour).
+      await productsPage.goto();
+      await productsPage.search();
+      await expect(productsPage.grid.rows.first()).toBeVisible();
+      await productsPage.reload();
+      await productsPage.expectLoaded();
+      await expect(productsPage.grid.rows.first().or(productsPage.grid.emptyState)).toBeVisible();
+      await expect(productsPage.serverErrorPage).toHaveCount(0);
+
+      // Step 2: another module, then Back → the Products page loads without error.
+      await productsPage.sidebarLink('Purchase Orders').click();
+      await expect(page).toHaveURL((url) => url.pathname === purchaseOrdersPage.path);
+      await purchaseOrdersPage.expectLoaded();
+      await purchaseOrdersPage.goBack();
+      await expect(page).toHaveURL((url) => url.pathname === productsPage.path);
+      await productsPage.expectLoaded();
+      await expect(productsPage.serverErrorPage).toHaveCount(0);
+      expect(serverErrors).toEqual([]);
     },
   );
 

@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page, type Route } from '@playwright/test';
 import { DataGridComponent } from '../components/data-grid.component';
 import { SelectCategoriesDialogComponent } from '../components/select-categories-dialog.component';
 import { glyphName } from '../components/sidebar-menu.component';
@@ -151,6 +151,35 @@ export class ProductsPage extends InventoryModulePage {
   async searchByItemCode(itemCode: string): Promise<void> {
     await this.itemCodeInput.fill(itemCode);
     await this.search();
+  }
+
+  /** Enters a Description and clicks Search. */
+  async searchByDescription(description: string): Promise<void> {
+    await this.descriptionInput.fill(description);
+    await this.search();
+  }
+
+  /** Selects an Active? option (Active / Inactive / Both) and clicks Search. */
+  async searchByActive(label: 'Active' | 'Inactive' | 'Both'): Promise<void> {
+    await this.activeSelect.selectOption({ label });
+    await this.search();
+  }
+
+  /** Clicks Search without waiting for the grid request (e.g. while the request is aborted). */
+  async clickSearch(): Promise<void> {
+    await this.searchButton.click({ timeout: this.requestTimeout });
+  }
+
+  private readonly abortGridRequest = (route: Route): Promise<void> => route.abort('failed');
+
+  /** Simulates a network failure: every `ProductsData` request is aborted until `restoreSearchRequests()`. */
+  async abortSearchRequests(): Promise<void> {
+    await this.page.route(`**${ProductsPage.GRID_REQUEST}`, this.abortGridRequest);
+  }
+
+  /** Removes the route installed by `abortSearchRequests()` (call it in a `finally`). */
+  async restoreSearchRequests(): Promise<void> {
+    await this.page.unroute(`**${ProductsPage.GRID_REQUEST}`, this.abortGridRequest);
   }
 
   async selectDepartment(label: string): Promise<void> {
