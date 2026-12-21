@@ -60,6 +60,16 @@ export async function findAuthCookie(context: BrowserContext): Promise<Cookie | 
   return (await context.cookies()).find((cookie) => cookie.name === AUTH_COOKIE_NAME);
 }
 
+/** Names of the cookies script on the page can read (`document.cookie`); HttpOnly cookies are absent (02-HOME-NAV-27). */
+export async function documentCookieNames(page: Page): Promise<string[]> {
+  return page.evaluate(() =>
+    document.cookie
+      .split(';')
+      .map((pair) => pair.split('=')[0].trim())
+      .filter((name) => name !== ''),
+  );
+}
+
 /**
  * Puts a previously saved sign-in cookie back into the context (security check that sign-out
  * invalidates it, 02-HOME-NAV-21). The value is never logged.

@@ -1,0 +1,123 @@
+{
+  "runId": "RUN-20261221T140927",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "/.*/",
+  "status": "failed",
+  "startedAt": "2026-12-21T14:09:29.254Z",
+  "finishedAt": "2026-12-21T14:12:58.749Z",
+  "durationSec": 209.5,
+  "counts": {
+    "passed": 53,
+    "failed": 3,
+    "flaky": 0,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\home-navigation\\route-edge-cases.spec.ts › Group 02 - Navbar and user menu › Tech User (stored session) › 02-HOME-NAV-22: Invalid record ID shows a friendly error, not a server exception",
+      "file": "tests/features/home-navigation/route-edge-cases.spec.ts",
+      "line": 65,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@home",
+        "@security"
+      ],
+      "testCaseIds": [
+        "02-HOME-NAV-22"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: HTTP status of /Customers/Edit/abc\n\nexpect(received).toContain(expected) // indexOf\n\nExpected value: 500\nReceived array: [400, 404]",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-home-navigation-r-2ce8f-rror-not-a-server-exception-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-home-navigation-r-2ce8f-rror-not-a-server-exception-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-home-navigation-r-2ce8f-rror-not-a-server-exception-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\home-navigation\\route-edge-cases.spec.ts › Group 02 - Navbar and user menu › Tech User (stored session) › 02-HOME-NAV-23: Markup in the page address does not cause a server error",
+      "file": "tests/features/home-navigation/route-edge-cases.spec.ts",
+      "line": 91,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@home",
+        "@security"
+      ],
+      "testCaseIds": [
+        "02-HOME-NAV-23"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: signed in: HTTP status\n\nexpect(received).not.toBe(expected) // Object.is equality\n\nExpected: not 500",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-home-navigation-r-2f5dc-es-not-cause-a-server-error-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-home-navigation-r-2f5dc-es-not-cause-a-server-error-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-home-navigation-r-2f5dc-es-not-cause-a-server-error-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\home-navigation\\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out",
+      "file": "tests/features/home-navigation/session-cookies.spec.ts",
+      "line": 57,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@home",
+        "@security"
+      ],
+      "testCaseIds": [
+        "02-HOME-NAV-21"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/Account\\/Login\\?(.*&)?ReturnUrl=%2FCustomers%2FIndex(&|$)/\nReceived string:  \"https://qa.pomodocloud.com/Account/SelectRetailer\"\nTimeout: 30000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 30000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-home-navigation-s-4e778-not-accepted-after-sign-out-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-home-navigation-s-4e778-not-accepted-after-sign-out-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        }
+      ]
+    }
+  ],
+  "flaky": [],
+  "skippedTests": [],
+  "didNotRun": []
+}

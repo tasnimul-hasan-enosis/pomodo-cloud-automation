@@ -48,6 +48,18 @@ export class HomePage extends BasePage {
     return (await this.tile(name).count()) > 0;
   }
 
+  /**
+   * Same-site link targets on the page (navbar, user menu, tiles), de-duplicated. Links without a path
+   * (`javascript:` Sign out, `#`) and external links are left out (02-HOME-NAV-26).
+   */
+  async sameSiteLinkTargets(): Promise<string[]> {
+    await expect(this.dateTimeHeading).toBeVisible({ timeout: 30_000 });
+    const hrefs = await this.page
+      .getByRole('link')
+      .evaluateAll((links) => links.map((link) => link.getAttribute('href') ?? ''));
+    return [...new Set(hrefs.filter((href) => href.startsWith('/') && !href.startsWith('//')))];
+  }
+
   /** Opens a tile (never use for "New Order": it creates a real order, OBS-019). */
   async openTile(name: string): Promise<void> {
     if (/new order/i.test(name)) throw new Error('"New Order" must never be clicked (Q-HOME-021)');

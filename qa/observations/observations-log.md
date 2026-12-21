@@ -875,3 +875,65 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 
 **Suggestion:** Remove the asterisks from First Name and Last Name and add a hint "Company Name or First/Last Name is required", or ask the PO to confirm that the markers are authoritative (then it becomes a bug).
 - 2026-12-21: BUG-DRAFT-018 drafted for 02-INV-PRD-18 (promoted 2026-12-21 → BUG-019) (aborted ProductsData: no toast, Search stays disabled).
+
+### OBS-042: Sign-in page opens for a user who is already signed in
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-21 |
+| Page / URL | /Account/Login (signed in) |
+| Category | UX |
+| Impact | Low |
+| Role | master_retailer (Distribu-HQ) |
+| Related REQ / TC | REQ-HOME-002 / 01-HOME-SIN-02 |
+| Status | New |
+| Evidence | Request check 2026-12-21: `GET /Account/Login` with a valid session returns the sign-in form (HTTP 200), no redirect to Home |
+
+**What we observed:** A signed-in user who opens the sign-in address (for example from a bookmark or the Back button) sees the sign-in form again instead of being sent to My Pomodo Dashboard. Signing in again works.
+
+**Why it matters:** The user is unsure whether the session is still valid; a second sign-in starts another session (concurrent sessions are allowed, REQ-HOME-022).
+
+**Suggestion:** Redirect an authenticated user from the sign-in page to Home, or ask the PO to confirm the current behaviour is intended.
+
+---
+
+### OBS-043: Default ASP.NET error pages show the framework version and the server stack headers
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-21 |
+| Page / URL | /DoesNotExist, /Customers/Edit/abc, every response (headers) |
+| Category | Security-hygiene |
+| Impact | Low |
+| Role | master_retailer, unauthenticated |
+| Related REQ / TC | REQ-HOME-012 / 02-HOME-NAV-16, 02-HOME-NAV-22, 02-HOME-NAV-23 |
+| Status | New |
+| Evidence | Request check 2026-12-21 (see BUG-DRAFT-022, BUG-DRAFT-023); response headers of `/Account/Login` |
+
+**What we observed:** The 404 page prints "Microsoft .NET Framework Version:4.0.30319; ASP.NET Version:4.8.9282.0" (OBS-002). Every response carries `X-AspNet-Version`, `X-Powered-By: ASP.NET` and `Server: Microsoft-IIS/10.0`. No `X-Frame-Options`, `Content-Security-Policy`, `Strict-Transport-Security`, `X-Content-Type-Options` or `Referrer-Policy` header is sent. Static probes (`/web.config`, `/bin/`, `/elmah.axd`, `/trace.axd`) are blocked (404/500 "Trace is not enabled"); a very long path and `%zz` return the plain IIS "Bad Request".
+
+**Why it matters:** Version banners and missing hardening headers make fingerprinting easier and allow the pages to be framed.
+
+**Suggestion:** Remove the version headers, add the standard security headers and a custom error page (`customErrors` on).
+
+---
+
+### OBS-044: Select a Company page shows the full navbar before a company is chosen, and the Select link needs a scripted click
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-21 |
+| Page / URL | /Account/SelectRetailer (master_retailer) |
+| Category | UX |
+| Impact | Low |
+| Role | master_retailer |
+| Related REQ / TC | REQ-HOME-002 / 01-HOME-SIN-04 |
+| Status | New |
+| Evidence | Live 2026-12-21; D5 in qa/automation-plan.md §4.6 |
+
+**What we observed:** After sign-in the Master Retailer lands on "Select a Company" with the navbar entries Home, Reports, Inventory, Orders, Configuration and Support already shown, although no company is selected. The **Select** control is an `<a>` without `href` (D5); clicking its table cell does nothing and the MiniProfiler panel intercepts a real click.
+
+**Why it matters:** Navbar links shown before a company is chosen open pages without a company context (see BUG-002: "An unexpected error occurred."); keyboard users cannot reach **Select**.
+
+**Suggestion:** Hide module links until a company is selected and make **Select** a button or link with an `href`.
+- 2026-12-21: BUG-DRAFT-022 (markup in query string → HTTP 500, 02-HOME-NAV-23) and BUG-DRAFT-023 (non-numeric record ID → HTTP 500 with stack trace, 02-HOME-NAV-22) drafted during HOME corner-case exploration.

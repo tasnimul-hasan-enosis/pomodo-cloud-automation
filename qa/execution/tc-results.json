@@ -181,117 +181,123 @@
   },
   "01-HOME-SIN-01": {
     "result": "passed",
-    "runId": "RUN-20261215T110938",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-15T11:13:47.222Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-02": {
-    "result": "failed",
-    "runId": "RUN-20261215T110938",
+    "result": "passed",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-15T11:13:47.222Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-03": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-04": {
-    "result": "failed",
-    "runId": "RUN-20261215T110938",
+    "result": "passed",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-15T11:13:47.222Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-05": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-06": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-07": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-08": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-09": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-10": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-11": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-12": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:14:58.826Z"
+    "at": "2026-12-21T14:14:35.379Z"
   },
   "01-HOME-SIN-13": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:14:58.826Z"
+    "at": "2026-12-21T14:14:35.379Z"
   },
   "01-HOME-SIN-14": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-15": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-16": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-17": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-18": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-HOME-SIN-19": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
+  },
+  "01-HOME-SIN-20": {
+    "result": "passed",
+    "runId": "RUN-20261221T140927",
+    "kind": "run",
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "01-INV-NAV-02": {
     "result": "passed",
@@ -661,81 +667,117 @@
   },
   "02-HOME-NAV-06": {
     "result": "passed",
-    "runId": "RUN-20261215T110938",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-15T11:13:47.222Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "02-HOME-NAV-07": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "02-HOME-NAV-09": {
     "result": "passed",
-    "runId": "RUN-20261215T110938",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-15T11:13:47.222Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "02-HOME-NAV-10": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "02-HOME-NAV-11": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "02-HOME-NAV-12": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "02-HOME-NAV-13": {
-    "result": "failed",
-    "runId": "RUN-20261215T110938",
+    "result": "passed",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-15T11:13:47.222Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "02-HOME-NAV-14": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "02-HOME-NAV-15": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "02-HOME-NAV-16": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "02-HOME-NAV-17": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "02-HOME-NAV-18": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "02-HOME-NAV-21": {
     "result": "failed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
+  },
+  "02-HOME-NAV-22": {
+    "result": "failed",
+    "runId": "RUN-20261221T141714",
+    "kind": "verify",
+    "at": "2026-12-21T14:18:10.286Z"
+  },
+  "02-HOME-NAV-23": {
+    "result": "failed",
+    "runId": "RUN-20261221T141811",
+    "kind": "verify",
+    "at": "2026-12-21T14:19:05.383Z"
+  },
+  "02-HOME-NAV-24": {
+    "result": "passed",
+    "runId": "RUN-20261221T140927",
+    "kind": "run",
+    "at": "2026-12-21T14:12:58.749Z"
+  },
+  "02-HOME-NAV-25": {
+    "result": "passed",
+    "runId": "RUN-20261221T140927",
+    "kind": "run",
+    "at": "2026-12-21T14:12:58.749Z"
+  },
+  "02-HOME-NAV-26": {
+    "result": "passed",
+    "runId": "RUN-20261221T140927",
+    "kind": "run",
+    "at": "2026-12-21T14:12:58.749Z"
+  },
+  "02-HOME-NAV-27": {
+    "result": "passed",
+    "runId": "RUN-20261221T140927",
+    "kind": "run",
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "02-INV-PRD-01": {
     "result": "passed",
@@ -1039,33 +1081,33 @@
   },
   "03-HOME-TIL-01": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "03-HOME-TIL-02": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "03-HOME-TIL-07": {
     "result": "passed",
-    "runId": "RUN-20261215T110938",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-15T11:13:47.222Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "03-HOME-TIL-08": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "03-HOME-TIL-09": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "03-INV-QAD-01": {
     "result": "passed",
@@ -1315,21 +1357,21 @@
   },
   "04-HOME-LND-01": {
     "result": "passed",
-    "runId": "RUN-20261215T110938",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-15T11:13:47.222Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "04-HOME-LND-02": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "04-HOME-LND-03": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "04-INV-PRC-01": {
     "result": "passed",
@@ -1531,9 +1573,9 @@
   },
   "05-HOME-VTM-01": {
     "result": "passed",
-    "runId": "RUN-20261215T133927",
-    "kind": "verify",
-    "at": "2026-12-15T13:40:18.647Z"
+    "runId": "RUN-20261221T140927",
+    "kind": "run",
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "05-INV-PO-05": {
     "result": "passed",
@@ -1651,45 +1693,45 @@
   },
   "06-HOME-SES-01": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "06-HOME-SES-02": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "06-HOME-SES-03": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "06-HOME-SES-04": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "06-HOME-SES-05": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "06-HOME-SES-06": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "06-HOME-SES-07": {
     "result": "passed",
-    "runId": "RUN-20261221T091109",
+    "runId": "RUN-20261221T140927",
     "kind": "run",
-    "at": "2026-12-21T09:13:40.498Z"
+    "at": "2026-12-21T14:12:58.749Z"
   },
   "06-INV-TRF-05": {
     "result": "passed",
@@ -1759,21 +1801,21 @@
   },
   "07-SU-SET-01": {
     "result": "passed",
-    "runId": "RUN-20261221T133213",
+    "runId": "RUN-20261221T141811",
     "kind": "verify",
-    "at": "2026-12-21T13:33:14.887Z"
+    "at": "2026-12-21T14:19:05.383Z"
   },
   "07-SU-SET-02": {
     "result": "passed",
-    "runId": "RUN-20261221T133213",
+    "runId": "RUN-20261221T141811",
     "kind": "verify",
-    "at": "2026-12-21T13:33:14.887Z"
+    "at": "2026-12-21T14:19:05.383Z"
   },
   "07-SU-SET-03": {
     "result": "passed",
-    "runId": "RUN-20261221T133213",
+    "runId": "RUN-20261221T141811",
     "kind": "verify",
-    "at": "2026-12-21T13:33:14.887Z"
+    "at": "2026-12-21T14:19:05.383Z"
   },
   "08-CFG-SDC-01": {
     "result": "passed",

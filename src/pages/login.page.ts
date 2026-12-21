@@ -71,6 +71,12 @@ export class LoginPage extends BasePage {
     await expect(this.passwordInput).toBeVisible();
   }
 
+  /** Opens the sign-in form with a raw query string, e.g. `?ReturnUrl=%2F%2Fevil.example%2Fx` (02-HOME-NAV-23, 01-HOME-SIN-20). */
+  async gotoWithQuery(query: string): Promise<void> {
+    await this.page.goto(`${this.path}${query}`);
+    await this.expectLoaded();
+  }
+
   /**
    * Asserts the sign-in form shown after a protected route redirected here:
    * `LOGIN_PATH?ReturnUrl=<encoded returnPath>` (e.g. `%2FInventory%2FIndex`).

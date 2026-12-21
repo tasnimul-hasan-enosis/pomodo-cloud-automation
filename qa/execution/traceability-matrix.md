@@ -7,18 +7,18 @@
 
 | KPI | Count |
 |---|---|
-| Test cases | 491 |
+| Test cases | 498 |
 | Requirements traced | 215 |
-| Automated (spec found) | 326 |
+| Automated (spec found) | 333 |
 | Manual only / needs clarification / deprecated | 166 |
-| Last result: Passed | 290 |
-| Last result: Failed | 29 |
+| Last result: Passed | 298 |
+| Last result: Failed | 28 |
 | Last result: Flaky | 6 |
 | Last result: Skipped | 1 |
 | Last result: Not run | 165 |
-| Verified bugs | 21 |
+| Verified bugs | 23 |
 | Draft bugs | 0 |
-| Test cases with a linked bug | 28 |
+| Test cases with a linked bug | 31 |
 
 ## By area
 
@@ -27,7 +27,7 @@
 | BMP | 13 | 7 | 7 | 0 | 0 | 0 | 6 | 0 |
 | CFG | 59 | 45 | 44 | 1 | 0 | 0 | 14 | 0 |
 | CUS | 65 | 61 | 54 | 7 | 0 | 0 | 4 | 11 |
-| HOME | 49 | 48 | 44 | 4 | 0 | 0 | 1 | 1 |
+| HOME | 56 | 55 | 52 | 3 | 0 | 0 | 1 | 4 |
 | INV | 98 | 48 | 37 | 7 | 3 | 1 | 50 | 8 |
 | ORD | 42 | 11 | 10 | 1 | 0 | 0 | 31 | 1 |
 | RBAC | 42 | 22 | 21 | 1 | 0 | 0 | 20 | 0 |
@@ -176,55 +176,62 @@
 | 07-CUS-PAY-01 | Customer Payments empty state | REQ-CUS-001, REQ-GRID-002 | CUS | [features/customers/payments-ar-summary.spec.ts:22](../../tests/features/customers/payments-ar-summary.spec.ts#L22) | Failed | 2026-12-15 (RUN-20261215T063552) | [BUG-016](../bugs/verified/07-CUS-PAY-01__BUG-016-cus-payment-letters-filter/BUG-016.md), [BUG-012](../bugs/verified/08-CUS-ARS-01__BUG-012-cus-empty-before-search/BUG-012.md) |
 | 07-CUS-PAY-02 | Customer Payments columns sort | REQ-CUS-001, REQ-GRID-001 | CUS | [features/customers/payments-ar-summary.spec.ts:59](../../tests/features/customers/payments-ar-summary.spec.ts#L59) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
 | 08-CUS-ARS-01 | Accounts Receivable Summary columns sort | REQ-CUS-001, REQ-GRID-001 | CUS | [features/customers/payments-ar-summary.spec.ts:89](../../tests/features/customers/payments-ar-summary.spec.ts#L89) | Passed | 2026-12-15 (RUN-20261215T063552) | [BUG-012](../bugs/verified/08-CUS-ARS-01__BUG-012-cus-empty-before-search/BUG-012.md) |
-| 01-HOME-SIN-01 | Sign-in page shows all elements | REQ-HOME-001 | HOME | [features/home-navigation/sign-in.spec.ts:31](../../tests/features/home-navigation/sign-in.spec.ts#L31) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
-| 01-HOME-SIN-02 | Sign in as Tech User lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:51](../../tests/features/home-navigation/sign-in.spec.ts#L51) | Failed | 2026-12-15 (RUN-20261215T110938) | — |
-| 01-HOME-SIN-03 | Sign in as Non-Tech User lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:70](../../tests/features/home-navigation/sign-in.spec.ts#L70) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 01-HOME-SIN-04 | Sign in as Master Retailer lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:83](../../tests/features/home-navigation/sign-in.spec.ts#L83) | Failed | 2026-12-15 (RUN-20261215T110938) | — |
-| 01-HOME-SIN-05 | Sub Retailer signs in directly to the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:107](../../tests/features/home-navigation/sign-in.spec.ts#L107) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 01-HOME-SIN-06 | Super User lands on System Administration | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:124](../../tests/features/home-navigation/sign-in.spec.ts#L124) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 01-HOME-SIN-07 | Forgot password link opens the reset page | REQ-HOME-005 | HOME | [features/home-navigation/sign-in.spec.ts:137](../../tests/features/home-navigation/sign-in.spec.ts#L137) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 01-HOME-SIN-08 | Contact support link targets an external site | REQ-HOME-006 | HOME | [features/home-navigation/sign-in.spec.ts:152](../../tests/features/home-navigation/sign-in.spec.ts#L152) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 01-HOME-SIN-09 | Show-password button is available next to Password | REQ-HOME-007 | HOME | [features/home-navigation/sign-in.spec.ts:169](../../tests/features/home-navigation/sign-in.spec.ts#L169) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 01-HOME-SIN-10 | Keep me logged in checkbox can be toggled | REQ-HOME-008 | HOME | [features/home-navigation/sign-in.spec.ts:190](../../tests/features/home-navigation/sign-in.spec.ts#L190) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 01-HOME-SIN-11 | Keep me logged in changes session lifetime | REQ-HOME-008 | HOME | [features/home-navigation/session-cookies.spec.ts:24](../../tests/features/home-navigation/session-cookies.spec.ts#L24) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 01-HOME-SIN-12 | Inactive company user cannot sign in | REQ-HOME-003 | HOME | [features/home-navigation/sign-in.spec.ts:332](../../tests/features/home-navigation/sign-in.spec.ts#L332) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 01-HOME-SIN-13 | Wrong password does not sign in | REQ-HOME-004 | HOME | [features/home-navigation/sign-in.spec.ts:379](../../tests/features/home-navigation/sign-in.spec.ts#L379) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 01-HOME-SIN-14 | Unknown e-mail does not sign in | REQ-HOME-004 | HOME | [features/home-navigation/sign-in.spec.ts:205](../../tests/features/home-navigation/sign-in.spec.ts#L205) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 01-HOME-SIN-15 | Empty or partial form does not sign in | REQ-HOME-004 | HOME | [features/home-navigation/sign-in.spec.ts:222](../../tests/features/home-navigation/sign-in.spec.ts#L222) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 01-HOME-SIN-16 | Script payload in e-mail is not executed | REQ-HOME-004 | HOME | [features/home-navigation/sign-in.spec.ts:248](../../tests/features/home-navigation/sign-in.spec.ts#L248) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 01-HOME-SIN-17 | Double-click on Log in signs in once | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:265](../../tests/features/home-navigation/sign-in.spec.ts#L265) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 01-HOME-SIN-18 | E-mail with spaces and different case | REQ-HOME-004 | HOME | [features/home-navigation/sign-in.spec.ts:284](../../tests/features/home-navigation/sign-in.spec.ts#L284) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 01-HOME-SIN-19 | Invalid e-mail format shows a validation message | REQ-HOME-004 | HOME | [features/home-navigation/sign-in.spec.ts:301](../../tests/features/home-navigation/sign-in.spec.ts#L301) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 02-HOME-NAV-06 | Navbar links open the mapped routes | REQ-HOME-012 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:28](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L28) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
-| 02-HOME-NAV-07 | Orders link opens the Orders list | REQ-HOME-012 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:178](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L178) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 02-HOME-NAV-09 | User menu for Tech User | REQ-HOME-014 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:47](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L47) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
-| 02-HOME-NAV-10 | User menu for Non-Tech User | REQ-HOME-014 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:159](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L159) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 02-HOME-NAV-11 | User menu for Master Retailer | REQ-HOME-014 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:193](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L193) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 02-HOME-NAV-12 | Profile opens My Profile | REQ-HOME-023 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:62](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L62) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 02-HOME-NAV-13 | Sign out ends the session | REQ-HOME-015 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:215](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L215) | Failed | 2026-12-15 (RUN-20261215T110938) | — |
-| 02-HOME-NAV-14 | Protected pages are not reachable after sign out | REQ-HOME-015 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:239](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L239) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 02-HOME-NAV-15 | Unauthenticated direct URL redirects to sign-in | REQ-HOME-012 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:273](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L273) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 02-HOME-NAV-16 | Unknown route shows a non-working-page response | REQ-HOME-012 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:87](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L87) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 02-HOME-NAV-17 | Refresh and Back/Forward keep the session | REQ-HOME-012 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:100](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L100) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 02-HOME-NAV-18 | Navbar and sign-in operable by keyboard | REQ-HOME-001, REQ-HOME-009 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:295](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L295) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
+| 01-HOME-SIN-01 | Sign-in page shows all elements | REQ-HOME-001 | HOME | [features/home-navigation/sign-in.spec.ts:31](../../tests/features/home-navigation/sign-in.spec.ts#L31) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-02 | Sign in as Tech User lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:51](../../tests/features/home-navigation/sign-in.spec.ts#L51) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-03 | Sign in as Non-Tech User lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:70](../../tests/features/home-navigation/sign-in.spec.ts#L70) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-04 | Sign in as Master Retailer lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:83](../../tests/features/home-navigation/sign-in.spec.ts#L83) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-05 | Sub Retailer signs in directly to the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:107](../../tests/features/home-navigation/sign-in.spec.ts#L107) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-06 | Super User lands on System Administration | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:124](../../tests/features/home-navigation/sign-in.spec.ts#L124) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-07 | Forgot password link opens the reset page | REQ-HOME-005 | HOME | [features/home-navigation/sign-in.spec.ts:137](../../tests/features/home-navigation/sign-in.spec.ts#L137) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-08 | Contact support link targets an external site | REQ-HOME-006 | HOME | [features/home-navigation/sign-in.spec.ts:152](../../tests/features/home-navigation/sign-in.spec.ts#L152) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-09 | Show-password button is available next to Password | REQ-HOME-007 | HOME | [features/home-navigation/sign-in.spec.ts:169](../../tests/features/home-navigation/sign-in.spec.ts#L169) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-10 | Keep me logged in checkbox can be toggled | REQ-HOME-008 | HOME | [features/home-navigation/sign-in.spec.ts:190](../../tests/features/home-navigation/sign-in.spec.ts#L190) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-11 | Keep me logged in changes session lifetime | REQ-HOME-008 | HOME | [features/home-navigation/session-cookies.spec.ts:24](../../tests/features/home-navigation/session-cookies.spec.ts#L24) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-12 | Inactive company user cannot sign in | REQ-HOME-003 | HOME | [features/home-navigation/sign-in.spec.ts:332](../../tests/features/home-navigation/sign-in.spec.ts#L332) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-13 | Wrong password does not sign in | REQ-HOME-004 | HOME | [features/home-navigation/sign-in.spec.ts:379](../../tests/features/home-navigation/sign-in.spec.ts#L379) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-14 | Unknown e-mail does not sign in | REQ-HOME-004 | HOME | [features/home-navigation/sign-in.spec.ts:205](../../tests/features/home-navigation/sign-in.spec.ts#L205) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-15 | Empty or partial form does not sign in | REQ-HOME-004 | HOME | [features/home-navigation/sign-in.spec.ts:222](../../tests/features/home-navigation/sign-in.spec.ts#L222) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-16 | Script payload in e-mail is not executed | REQ-HOME-004 | HOME | [features/home-navigation/sign-in.spec.ts:248](../../tests/features/home-navigation/sign-in.spec.ts#L248) | Passed | 2026-12-21 (RUN-20261221T140927) | [BUG-023](../bugs/verified/02-HOME-NAV-23__BUG-023-home-querystring-500/BUG-023.md) |
+| 01-HOME-SIN-17 | Double-click on Log in signs in once | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:265](../../tests/features/home-navigation/sign-in.spec.ts#L265) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-18 | E-mail with spaces and different case | REQ-HOME-004 | HOME | [features/home-navigation/sign-in.spec.ts:284](../../tests/features/home-navigation/sign-in.spec.ts#L284) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-19 | Invalid e-mail format shows a validation message | REQ-HOME-004 | HOME | [features/home-navigation/sign-in.spec.ts:301](../../tests/features/home-navigation/sign-in.spec.ts#L301) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 01-HOME-SIN-20 | External sign-in return address is ignored | REQ-HOME-002 | HOME | [features/home-navigation/route-edge-cases.spec.ts:36](../../tests/features/home-navigation/route-edge-cases.spec.ts#L36) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 02-HOME-NAV-06 | Navbar links open the mapped routes | REQ-HOME-012 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:28](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L28) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 02-HOME-NAV-07 | Orders link opens the Orders list | REQ-HOME-012 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:178](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L178) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 02-HOME-NAV-09 | User menu for Tech User | REQ-HOME-014 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:47](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L47) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 02-HOME-NAV-10 | User menu for Non-Tech User | REQ-HOME-014 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:159](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L159) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 02-HOME-NAV-11 | User menu for Master Retailer | REQ-HOME-014 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:193](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L193) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 02-HOME-NAV-12 | Profile opens My Profile | REQ-HOME-023 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:62](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L62) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 02-HOME-NAV-13 | Sign out ends the session | REQ-HOME-015 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:215](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L215) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 02-HOME-NAV-14 | Protected pages are not reachable after sign out | REQ-HOME-015 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:239](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L239) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 02-HOME-NAV-15 | Unauthenticated direct URL redirects to sign-in | REQ-HOME-012 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:273](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L273) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 02-HOME-NAV-16 | Unknown route shows a non-working-page response | REQ-HOME-012 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:87](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L87) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 02-HOME-NAV-17 | Refresh and Back/Forward keep the session | REQ-HOME-012 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:100](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L100) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 02-HOME-NAV-18 | Navbar and sign-in operable by keyboard | REQ-HOME-001, REQ-HOME-009 | HOME | [features/home-navigation/navbar-user-menu.spec.ts:295](../../tests/features/home-navigation/navbar-user-menu.spec.ts#L295) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
 | 02-HOME-NAV-20 | Long user or company name in the user menu | REQ-HOME-014 | HOME | — | Not run | — | — |
-| 02-HOME-NAV-21 | Sign-in cookie is not accepted after sign out | REQ-HOME-015 | HOME | [features/home-navigation/session-cookies.spec.ts:58](../../tests/features/home-navigation/session-cookies.spec.ts#L58) | Failed | 2026-12-21 (RUN-20261221T091109) | [BUG-002](../bugs/verified/02-HOME-NAV-21__BUG-002-home-signout-cookie/BUG-002.md) |
-| 03-HOME-TIL-01 | Home shows date/time heading and user name | REQ-HOME-016 | HOME | [features/home-navigation/home-tiles.spec.ts:17](../../tests/features/home-navigation/home-tiles.spec.ts#L17) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 03-HOME-TIL-02 | Home date/time heading keeps updating | REQ-HOME-016 | HOME | [features/home-navigation/home-tiles.spec.ts:34](../../tests/features/home-navigation/home-tiles.spec.ts#L34) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 03-HOME-TIL-07 | Home tiles open their target pages | REQ-HOME-018 | HOME | [features/home-navigation/home-tiles.spec.ts:47](../../tests/features/home-navigation/home-tiles.spec.ts#L47) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
-| 03-HOME-TIL-08 | New Order tile is shown without being clicked | REQ-HOME-018 | HOME | [features/home-navigation/home-tiles.spec.ts:64](../../tests/features/home-navigation/home-tiles.spec.ts#L64) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 03-HOME-TIL-09 | Dashboard tile opens the widget dashboard | REQ-HOME-018, REQ-HOME-016 | HOME | [features/home-navigation/home-tiles.spec.ts:77](../../tests/features/home-navigation/home-tiles.spec.ts#L77) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 04-HOME-LND-01 | Landing pages open for Tech User | REQ-HOME-019 | HOME | [features/home-navigation/landing-pages.spec.ts:23](../../tests/features/home-navigation/landing-pages.spec.ts#L23) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
-| 04-HOME-LND-02 | Landing pages open for Master Retailer | REQ-HOME-019 | HOME | [features/home-navigation/landing-pages.spec.ts:77](../../tests/features/home-navigation/landing-pages.spec.ts#L77) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 04-HOME-LND-03 | Sub Retailer direct URL to Inventory | REQ-HOME-011, REQ-HOME-019 | HOME | [features/home-navigation/landing-pages.spec.ts:94](../../tests/features/home-navigation/landing-pages.spec.ts#L94) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 05-HOME-VTM-01 | Virtual Terminal page shows fields and buttons | REQ-HOME-020 | HOME | [features/home-navigation/virtual-terminal.spec.ts:14](../../tests/features/home-navigation/virtual-terminal.spec.ts#L14) | Passed | 2026-12-15 (RUN-20261215T133927) | — |
-| 06-HOME-SES-01 | Resume on the Inactivity Warning keeps the session | REQ-HOME-021 | HOME | [features/home-navigation/session.spec.ts:29](../../tests/features/home-navigation/session.spec.ts#L29) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 06-HOME-SES-02 | Log Out on the Inactivity Warning signs out | REQ-HOME-021 | HOME | [features/home-navigation/session.spec.ts:50](../../tests/features/home-navigation/session.spec.ts#L50) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 06-HOME-SES-03 | Automatic logout after the countdown ends | REQ-HOME-021 | HOME | [features/home-navigation/session.spec.ts:65](../../tests/features/home-navigation/session.spec.ts#L65) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 06-HOME-SES-04 | Concurrent sessions are allowed | REQ-HOME-022 | HOME | [features/home-navigation/session.spec.ts:82](../../tests/features/home-navigation/session.spec.ts#L82) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 06-HOME-SES-05 | Slow sign-in shows no duplicate submission | REQ-HOME-002 | HOME | [features/home-navigation/session.spec.ts:104](../../tests/features/home-navigation/session.spec.ts#L104) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 06-HOME-SES-06 | Request Taking Too Long overlay offers Wait and keeps the session | REQ-HOME-021, REQ-HOME-024 | HOME | [features/home-navigation/session.spec.ts:125](../../tests/features/home-navigation/session.spec.ts#L125) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
-| 06-HOME-SES-07 | Connection Problem overlay explains recovery and closes | REQ-HOME-021, REQ-HOME-024 | HOME | [features/home-navigation/session.spec.ts:153](../../tests/features/home-navigation/session.spec.ts#L153) | Passed | 2026-12-21 (RUN-20261221T091109) | — |
+| 02-HOME-NAV-21 | Sign-in cookie is not accepted after sign out | REQ-HOME-015 | HOME | [features/home-navigation/session-cookies.spec.ts:58](../../tests/features/home-navigation/session-cookies.spec.ts#L58) | Failed | 2026-12-21 (RUN-20261221T140927) | [BUG-002](../bugs/verified/02-HOME-NAV-21__BUG-002-home-signout-cookie/BUG-002.md) |
+| 02-HOME-NAV-22 | Invalid record ID shows a friendly error, not a server exception | REQ-HOME-012 | HOME | [features/home-navigation/route-edge-cases.spec.ts:66](../../tests/features/home-navigation/route-edge-cases.spec.ts#L66) | Failed | 2026-12-21 (RUN-20261221T141714) | [BUG-022](../bugs/verified/02-HOME-NAV-22__BUG-022-home-bad-id-error/BUG-022.md) |
+| 02-HOME-NAV-23 | Markup in the page address does not cause a server error | REQ-HOME-004, REQ-HOME-012 | HOME | [features/home-navigation/route-edge-cases.spec.ts:92](../../tests/features/home-navigation/route-edge-cases.spec.ts#L92) | Failed | 2026-12-21 (RUN-20261221T141811) | [BUG-023](../bugs/verified/02-HOME-NAV-23__BUG-023-home-querystring-500/BUG-023.md) |
+| 02-HOME-NAV-24 | A stale tab is sent to sign-in after sign out in another tab | REQ-HOME-015 | HOME | [features/home-navigation/route-edge-cases.spec.ts:162](../../tests/features/home-navigation/route-edge-cases.spec.ts#L162) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 02-HOME-NAV-25 | Route case, trailing slash and double slash open the same page | REQ-HOME-012 | HOME | [features/home-navigation/route-edge-cases.spec.ts:126](../../tests/features/home-navigation/route-edge-cases.spec.ts#L126) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 02-HOME-NAV-26 | Every link on Home returns a working page | REQ-HOME-012, REQ-HOME-018, REQ-HOME-019 | HOME | [features/home-navigation/route-edge-cases.spec.ts:141](../../tests/features/home-navigation/route-edge-cases.spec.ts#L141) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 02-HOME-NAV-27 | Sign-in cookie is HttpOnly and Secure | REQ-HOME-002 | HOME | [features/home-navigation/route-edge-cases.spec.ts:183](../../tests/features/home-navigation/route-edge-cases.spec.ts#L183) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 03-HOME-TIL-01 | Home shows date/time heading and user name | REQ-HOME-016 | HOME | [features/home-navigation/home-tiles.spec.ts:17](../../tests/features/home-navigation/home-tiles.spec.ts#L17) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 03-HOME-TIL-02 | Home date/time heading keeps updating | REQ-HOME-016 | HOME | [features/home-navigation/home-tiles.spec.ts:34](../../tests/features/home-navigation/home-tiles.spec.ts#L34) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 03-HOME-TIL-07 | Home tiles open their target pages | REQ-HOME-018 | HOME | [features/home-navigation/home-tiles.spec.ts:47](../../tests/features/home-navigation/home-tiles.spec.ts#L47) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 03-HOME-TIL-08 | New Order tile is shown without being clicked | REQ-HOME-018 | HOME | [features/home-navigation/home-tiles.spec.ts:64](../../tests/features/home-navigation/home-tiles.spec.ts#L64) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 03-HOME-TIL-09 | Dashboard tile opens the widget dashboard | REQ-HOME-018, REQ-HOME-016 | HOME | [features/home-navigation/home-tiles.spec.ts:77](../../tests/features/home-navigation/home-tiles.spec.ts#L77) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 04-HOME-LND-01 | Landing pages open for Tech User | REQ-HOME-019 | HOME | [features/home-navigation/landing-pages.spec.ts:23](../../tests/features/home-navigation/landing-pages.spec.ts#L23) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 04-HOME-LND-02 | Landing pages open for Master Retailer | REQ-HOME-019 | HOME | [features/home-navigation/landing-pages.spec.ts:77](../../tests/features/home-navigation/landing-pages.spec.ts#L77) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 04-HOME-LND-03 | Sub Retailer direct URL to Inventory | REQ-HOME-011, REQ-HOME-019 | HOME | [features/home-navigation/landing-pages.spec.ts:94](../../tests/features/home-navigation/landing-pages.spec.ts#L94) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 05-HOME-VTM-01 | Virtual Terminal page shows fields and buttons | REQ-HOME-020 | HOME | [features/home-navigation/virtual-terminal.spec.ts:14](../../tests/features/home-navigation/virtual-terminal.spec.ts#L14) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 06-HOME-SES-01 | Resume on the Inactivity Warning keeps the session | REQ-HOME-021 | HOME | [features/home-navigation/session.spec.ts:29](../../tests/features/home-navigation/session.spec.ts#L29) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 06-HOME-SES-02 | Log Out on the Inactivity Warning signs out | REQ-HOME-021 | HOME | [features/home-navigation/session.spec.ts:50](../../tests/features/home-navigation/session.spec.ts#L50) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 06-HOME-SES-03 | Automatic logout after the countdown ends | REQ-HOME-021 | HOME | [features/home-navigation/session.spec.ts:65](../../tests/features/home-navigation/session.spec.ts#L65) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 06-HOME-SES-04 | Concurrent sessions are allowed | REQ-HOME-022 | HOME | [features/home-navigation/session.spec.ts:82](../../tests/features/home-navigation/session.spec.ts#L82) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 06-HOME-SES-05 | Slow sign-in shows no duplicate submission | REQ-HOME-002 | HOME | [features/home-navigation/session.spec.ts:104](../../tests/features/home-navigation/session.spec.ts#L104) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 06-HOME-SES-06 | Request Taking Too Long overlay offers Wait and keeps the session | REQ-HOME-021, REQ-HOME-024 | HOME | [features/home-navigation/session.spec.ts:125](../../tests/features/home-navigation/session.spec.ts#L125) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
+| 06-HOME-SES-07 | Connection Problem overlay explains recovery and closes | REQ-HOME-021, REQ-HOME-024 | HOME | [features/home-navigation/session.spec.ts:153](../../tests/features/home-navigation/session.spec.ts#L153) | Passed | 2026-12-21 (RUN-20261221T140927) | — |
 | 01-INV-NAV-01 | tech_user sees the CWC Inventory sub-modules | REQ-INV-001 | INV | — | Not run | — | — |
 | 01-INV-NAV-02 | non_tech_user sees the CWC sub-modules plus Inventory Snapshot | REQ-INV-002 | INV | [features/inventory/landing-access.spec.ts:27](../../tests/features/inventory/landing-access.spec.ts#L27) | Passed | 2026-12-15 (RUN-20261215T112625) | — |
 | 01-INV-NAV-03 | master_retailer sees the HQ Inventory sub-modules | REQ-INV-003 | INV | [features/inventory/landing-access.spec.ts:99](../../tests/features/inventory/landing-access.spec.ts#L99) | Passed | 2026-12-21 (RUN-20261221T061845) | — |
@@ -527,6 +534,6 @@
 | 06-SU-ACC-02 | Non-Tech User cannot open the System Administration portal | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-03 | Tech User cannot open other portal routes | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-04 | Unauthenticated user cannot open the portal | REQ-SU-003 | SU | [features/super-user/portal-access.spec.ts:13](../../tests/features/super-user/portal-access.spec.ts#L13) | Passed | 2026-12-21 (RUN-20261221T091808) | — |
-| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-21 (RUN-20261221T133213) | — |
-| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-21 (RUN-20261221T133213) | — |
-| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T133213) | — |
+| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-21 (RUN-20261221T141811) | — |
+| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-21 (RUN-20261221T141811) | — |
+| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T141811) | — |

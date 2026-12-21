@@ -1753,3 +1753,24 @@ Flaky (no action, passed on retry; not re-investigated): 07-SU-SET-02, 10-INV-DP
 | Suite / grep | `/.*/` |
 | Environment | qa |
 | Passed / Failed / Flaky / Skipped / Did not run | 11 / 0 / 0 / 0 / 0 |
+
+## RUN-20261221T140927 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-21T14:09:29.254Z |
+| Duration | 304.7s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 55 / 3 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 53 / 3 / 0 / 0 / 0 |
+| serial | passed | 2 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/home-navigation/route-edge-cases.spec.ts:65` — chromium › features\home-navigation\route-edge-cases.spec.ts › Group 02 - Navbar and user menu › Tech User (stored session) › 02-HOME-NAV-22: Invalid record ID shows a friendly error, not a server exception (chromium) [02-HOME-NAV-22]
+- [ ] `tests/features/home-navigation/route-edge-cases.spec.ts:91` — chromium › features\home-navigation\route-edge-cases.spec.ts › Group 02 - Navbar and user menu › Tech User (stored session) › 02-HOME-NAV-23: Markup in the page address does not cause a server error (chromium) [02-HOME-NAV-23]
+- [ ] `tests/features/home-navigation/session-cookies.spec.ts:57` — chromium › features\home-navigation\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out (chromium) [02-HOME-NAV-21]

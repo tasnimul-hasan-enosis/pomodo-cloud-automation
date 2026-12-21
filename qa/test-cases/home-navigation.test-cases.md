@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/home-navigation.analysis.md` · Last synced with live app: 2026-12-10 · Owner: QA
+Source analysis: `qa/analysis/home-navigation.analysis.md` · Last synced with live app: 2026-12-21 · Owner: QA
 
 ## Group 01 - Sign-in page
 
@@ -343,6 +343,24 @@ Source: `qa/requirements/home-navigation.md`, §1. Group precondition: Browser h
 | --- | --- | --- |
 | 1 | Enter `qa-not-an-email` in **Email Address** and `QA-Pass-123` in **Password**; click **Log in**. | Not authenticated; stays on `LOGIN_PATH`; **The Email field is not a valid e-mail address.** is shown and **Email Address** is marked invalid; no `POST /Account/Login` is sent. |
 
+### 01-HOME-SIN-20 - External sign-in return address is ignored
+
+> Added 2026-12-21 per exploration (corner case, open-redirect guard): `ReturnUrl=https://…` and `ReturnUrl=//…` on the sign-in page are not followed after sign-in (live 2026-12-21, Distribu-HQ Master Retailer).
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `LOGIN_PATH?ReturnUrl=<external address>` |
+| Precondition | No session. Read-only. The external address is never contacted (the test fails if the browser leaves `BASE_URL`). |
+| Requirements | REQ-HOME-002 |
+| Priority | P1 |
+| Tags | @regression @home @security |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open `LOGIN_PATH?ReturnUrl=https%3A%2F%2Fevil.example%2F`, sign in as `tech_user`. | The browser stays on the application host and lands on a page of the application (**My Pomodo Dashboard**); it is not sent to `evil.example`. |
+| 2 | In a fresh signed-out context open `LOGIN_PATH?ReturnUrl=%2F%2Fevil.example%2Fx`, sign in as `tech_user`. | The browser stays on the application host and lands on **My Pomodo Dashboard**. |
+
 ## Group 02 - Navbar and user menu
 
 Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is signed in and on the Home page `/`. Read-only.
@@ -600,6 +618,114 @@ Source: `qa/requirements/home-navigation.md`, §2. Group precondition: User is s
 | --- | --- | --- |
 | 1 | Save the `.AspNet.ApplicationCookie` from the context, open the user menu and click **Sign out**. | The Welcome page is shown and the cookie is gone from the context. |
 | 2 | Add the saved cookie back to the context and open `/Customers/Index`. | The user is redirected to `LOGIN_PATH` with a `ReturnUrl`; no application page (Select a Company, module page) is served. |
+
+### 02-HOME-NAV-22 - Invalid record ID shows a friendly error, not a server exception
+
+> Added 2026-12-21 per exploration (corner case, direct URL / ID access): `/Customers/Edit/abc` returns HTTP 500 with the internal controller and method names and a stack trace (suspected defect, `BUG-DRAFT-023`). Asserts the requirement; fails while the defect exists.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Customers/Edit/abc` and `/Customers/Edit/99999999999999999999` |
+| Precondition | Signed in. Read-only (nothing is saved). |
+| Requirements | REQ-HOME-012 |
+| Priority | P2 |
+| Tags | @regression @home @security |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open `/Customers/Edit/abc`. | The response status is 400 or 404 (not 500); the page shows no "Stack Trace" text and no internal class or method names (`Pomodo.Controllers`). |
+| 2 | Open `/Customers/Edit/99999999999999999999`. | Same as step 1. |
+
+### 02-HOME-NAV-23 - Markup in the page address does not cause a server error
+
+> Added 2026-12-21 per exploration (corner case, query-string tampering): any address with HTML tags in its query text returns HTTP 500 with exception details, signed in and signed out (suspected defect, `BUG-DRAFT-022`). Asserts the requirement; fails while the defect exists.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`) for step 1; unauthenticated visitor for step 2 |
+| Environment | `BASE_URL` + `/Customers/Index?search=<b>x</b>` and `LOGIN_PATH?ReturnUrl=<script>alert(1)</script>` |
+| Precondition | Step 1 signed in, step 2 no session. Read-only. |
+| Requirements | REQ-HOME-004, REQ-HOME-012 |
+| Priority | P3 |
+| Tags | @regression @home @security |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open `/Customers/Index?search=<b>x</b>`. | The response status is not 500; no exception details ("HttpRequestValidationException", "Stack Trace") are shown; no dialog opens. |
+| 2 | Signed out, open `LOGIN_PATH?ReturnUrl=<script>alert(1)</script>`. | The response status is not 500 and the sign-in page (**Welcome back**) is shown; no dialog opens. |
+
+### 02-HOME-NAV-24 - A stale tab is sent to sign-in after sign out in another tab
+
+> Added 2026-12-21 per exploration (corner case, cross-tab session): after **Sign out** in tab B, a reload and a background request in tab A redirect to `LOGIN_PATH?ReturnUrl=…` (matches, live 2026-12-21).
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Fresh isolated context signed in as `tech_user` with two tabs on the application. Read-only. |
+| Requirements | REQ-HOME-015 |
+| Priority | P2 |
+| Tags | @regression @home @security |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | In tab A open `/Customers/Index`. In tab B open Home, open the user menu and click **Sign out**. | Tab B shows the Welcome page. |
+| 2 | In tab A press F5. | `LOGIN_PATH?ReturnUrl=%2FCustomers%2FIndex` is shown; no application page is served. |
+
+### 02-HOME-NAV-25 - Route case, trailing slash and double slash open the same page
+
+> Added 2026-12-21 per exploration (corner case, URL variants): `/customers/index`, `/Customers/Index/` and `//Customers/Index` all open **My Customers** (live 2026-12-21).
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + the variants below |
+| Precondition | Signed in. Read-only. |
+| Requirements | REQ-HOME-012 |
+| Priority | P3 |
+| Tags | @regression @home |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open `/customers/index`. | The response status is 200 and the page title is **My Customers**. |
+| 2 | Open `/Customers/Index/`. | Same as step 1. |
+| 3 | Open `//Customers/Index`. | Same as step 1. |
+
+### 02-HOME-NAV-26 - Every link on Home returns a working page
+
+> Added 2026-12-21 per exploration (corner case, broken links): all 13 same-site links on Home (navbar, user menu, tiles) answered 200 (live 2026-12-21, Distribu-HQ). External links are not requested.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Signed in. Read-only (GET requests only; the **New Order** tile is never requested, it has no link target of its own). |
+| Requirements | REQ-HOME-012, REQ-HOME-018, REQ-HOME-019 |
+| Priority | P2 |
+| Tags | @regression @home |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | On Home collect every same-site link of the navbar, the user menu and the tiles and request each address with the signed-in session. | Each response status is below 400 and no response is an ASP.NET error page. |
+
+### 02-HOME-NAV-27 - Sign-in cookie is HttpOnly and Secure
+
+> Added 2026-12-21 per exploration (corner case, cookie flags): `.AspNet.ApplicationCookie`, `ASP.NET_SessionId` and `__RequestVerificationToken` are HttpOnly and Secure; `document.cookie` lists none of them (live 2026-12-21).
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Fresh isolated context signed in as `tech_user`. Read-only. The cookie value is never read, logged or attached. |
+| Requirements | REQ-HOME-002 |
+| Priority | P2 |
+| Tags | @regression @home @security |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | After sign-in read the flags of `.AspNet.ApplicationCookie`. | `httpOnly` and `secure` are both true. |
+| 2 | On Home read `document.cookie`. | It does not contain `.AspNet.ApplicationCookie`. |
 
 ## Group 03 - Home page and tiles
 

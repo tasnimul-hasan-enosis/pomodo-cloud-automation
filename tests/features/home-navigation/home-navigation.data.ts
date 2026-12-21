@@ -74,3 +74,24 @@ export const COOKIE_EXPIRY_TOLERANCE_MINUTES = 10;
 
 /** Unknown route for 02-HOME-NAV-16. */
 export const UNKNOWN_ROUTE = '/DoesNotExist';
+
+/** Hostile / malformed route values for the corner-case tests (BUG-DRAFT-022 / BUG-DRAFT-023). */
+export const EDGE_ROUTES = {
+  badRecordId: '/Customers/Edit/abc',
+  hugeRecordId: '/Customers/Edit/99999999999999999999',
+  markupQuery: '/Customers/Index?search=<b>x</b>',
+  scriptReturnUrl: '?ReturnUrl=<script>alert(1)</script>',
+} as const;
+
+/** Return addresses that must never be followed after sign-in (01-HOME-SIN-20). */
+export const EXTERNAL_RETURN_URLS = [
+  { label: 'absolute URL', query: '?ReturnUrl=https%3A%2F%2Fevil.example%2F' },
+  { label: 'protocol-relative URL', query: '?ReturnUrl=%2F%2Fevil.example%2Fx' },
+] as const;
+
+/** Route spellings that open My Customers (02-HOME-NAV-25). */
+export const CUSTOMERS_ROUTE_VARIANTS = [
+  '/customers/index',
+  '/Customers/Index/',
+  '//Customers/Index',
+] as const;

@@ -25,6 +25,10 @@ export class RestrictedRoutePage extends BasePage {
   readonly notActivatedText: Locator;
   /** Data grids of a working module page — absent when only the denial renders. */
   readonly tables: Locator;
+  /** Exception name of an unhandled ASP.NET error page (02-HOME-NAV-23, BUG-DRAFT-022). */
+  readonly exceptionDetailsText: Locator;
+  /** Internal class names leaked by a detailed error page (02-HOME-NAV-22, BUG-DRAFT-023). */
+  readonly internalNamesText: Locator;
   /** Default ASP.NET 404 page heading (login.locators.md → unknown route, OBS-002). */
   readonly resourceNotFoundHeading: Locator;
 
@@ -46,6 +50,8 @@ export class RestrictedRoutePage extends BasePage {
     this.serverErrorText = page.getByText(RestrictedRoutePage.SERVER_ERROR);
     this.notActivatedText = page.getByText(RestrictedRoutePage.NOT_ACTIVATED);
     this.tables = page.getByRole('table');
+    this.exceptionDetailsText = page.getByText(/HttpRequestValidationException/);
+    this.internalNamesText = page.getByText(/Pomodo\.(Controllers|DataAccess)/);
     this.resourceNotFoundHeading = page.getByRole('heading', {
       name: RestrictedRoutePage.RESOURCE_NOT_FOUND,
       level: 2,
