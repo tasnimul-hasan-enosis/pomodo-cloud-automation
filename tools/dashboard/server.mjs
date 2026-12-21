@@ -249,7 +249,13 @@ function metrics() {
     ),
   ).size;
 
-  if (run) run.breakdown = failureBreakdown(rawFailures, draftFiles, verifiedFiles);
+  if (run) {
+    run.breakdown = failureBreakdown(rawFailures, draftFiles, verifiedFiles);
+    run.suiteRate = buildSuiteRate(tcs);
+    // The latest run covered fewer tests than the ready suite → partial (e.g. a verify run); the
+    // recorded grep string (`/.*/`) cannot tell full from partial.
+    run.partial = run.executed < run.suiteRate.tcs;
+  }
   const bugItems = [
     ...draftFiles.map((f) => bugItem(f, false)),
     ...verifiedFiles.map((f) => bugItem(f, true)),
@@ -335,9 +341,32 @@ function buildTcBreakdown(tcs, openQs, totalQs) {
 const blockedState = (t) =>
   t.deprecated ? 'deprecated' : t.clarification ? 'clarification' : t.manual ? 'manual' : 'ready';
 
+// Suite-wide result over the SAME ready TC set as Module Coverage & Health (tc-results.json also holds
+// smoke/setup ids and results for TCs that are now blocked — those are excluded).
+// Strict rule everywhere: flaky is in the denominator only — passRate = passed ÷ (passed + failed + flaky).
+function buildSuiteRate(tcs) {
+  const results = readTcResults();
+  const out = { tcs: 0, passed: 0, failed: 0, flaky: 0, skipped: 0, notRun: 0 };
+  for (const t of tcs) {
+    if ((t.state || blockedState(t)) !== 'ready') continue;
+    out.tcs += 1;
+    const r = results[t.id]?.result;
+    if (r === 'passed') out.passed += 1;
+    else if (r === 'flaky') out.flaky += 1;
+    else if (r === 'failed' || r === 'timedOut') out.failed += 1;
+    else if (r === 'skipped') out.skipped += 1;
+    else out.notRun += 1;
+  }
+  const executed = out.passed + out.failed + out.flaky;
+  out.executed = executed;
+  out.passRate = executed ? Math.round((out.passed / executed) * 1000) / 10 : null;
+  return out;
+}
+
 // Per module (area code in the TC id, e.g. CUS in 04-CUS-ADD-10): exclusive buckets that sum to total.
 //   blocked   → Deprecated / Manual only / Clarification needed
-//   passing   → ready, last result passed (or flaky = passed on retry)
+//   passing   → ready, last result passed
+//   flaky     → ready, last result flaky (failed then passed on retry; counts as automated)
 //   failing   → ready, last result failed / timed out
 //   untested  → ready + automated, no recorded result yet
 //   manualGap → ready but not automated yet (the gap)
@@ -371,6 +400,7 @@ function buildModules(tcs, annotated) {
         firstGroup: 999,
         total: 0,
         passing: 0,
+        flaky: 0,
         failing: 0,
         untested: 0,
         skipped: 0,
@@ -389,7 +419,8 @@ function buildModules(tcs, annotated) {
     }
     if (auto) m.automated += 1;
     const r = results[t.id]?.result;
-    if (r === 'passed' || r === 'flaky') m.passing += 1;
+    if (r === 'passed') m.passing += 1;
+    else if (r === 'flaky') m.flaky += 1;
     else if (r === 'failed' || r === 'timedOut') m.failing += 1;
     else if (r === 'skipped' && auto) m.skipped += 1;
     else if (auto) m.untested += 1;
@@ -544,7 +575,10 @@ function buildLiveFocus(modules, run) {
   }
 
   const st = stageId ? stages[stageId] || {} : {};
-  const events = (prog.events || []).filter((e) => e.stage === stageId).slice(-6);
+  // Only an active/interrupted stage may mine its recent events; a finished or skipped stage would
+  // otherwise inherit module/TC/agent context from an earlier cycle.
+  const useEvents = ACTIVE_STATUS.has(st.status) || st.status === 'interrupted';
+  const events = useEvents ? (prog.events || []).filter((e) => e.stage === stageId).slice(-6) : [];
   const text = [task?.detail, st.detail, ...events.map((e) => e.detail).reverse()]
     .filter(Boolean)
     .join(' \n ');

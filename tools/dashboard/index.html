@@ -2343,15 +2343,19 @@
         const a = k.automation;
         const e = k.execution;
         const b = k.bugs;
+        // Headline = whole-suite rate (latest result per ready TC); the latest run is secondary because
+        // it can be a small verify run. One strict rule: flaky is in the denominator only.
+        const sr = e?.suiteRate && e.suiteRate.executed ? e.suiteRate : null;
+        const headRate = sr ? sr.passRate : (e?.passRate ?? null);
         const rateColor =
-          e?.passRate == null
+          headRate == null
             ? ''
-            : e.passRate >= 95
+            : headRate >= 95
               ? 'var(--ok)'
-              : e.passRate >= 80
+              : headRate >= 80
                 ? 'var(--wait)'
                 : 'var(--fail)';
-        const bugsTip = `${b.verified} bug reports have been re-verified (test re-run + verbatim UI walk-through) and approved into qa/bugs/verified/. ${b.drafts} more are still unverified drafts in qa/bugs/drafts/, awaiting /finalize-bug-report. ${b.observations} separate non-bug UX observations were logged. Severity: S1 Critical, S2 High, S3 Medium, S4 Low (docs/WORKFLOW_GUIDE.md → "Bug severity scale"). The S1/S2/S3/S4 badges below count verified bugs only (qa/bugs/verified/) — draft bugs are excluded from the severity breakdown until approved.`;
+        const bugsTip = `${b.verified} bug reports have been re-verified (test re-run + verbatim UI walk-through) and approved into qa/bugs/verified/. ${b.drafts} more are still unverified drafts in qa/bugs/drafts/, awaiting /finalize-bug-report (drafts come from exploration, triage or a manual report). ${b.observations} separate non-bug UX observations were logged. Severity: S1 Critical, S2 High, S3 Medium, S4 Low (docs/WORKFLOW_GUIDE.md → "Bug severity scale"). The S1/S2/S3/S4 badges below count verified bugs only (qa/bugs/verified/) — draft bugs are excluded from the severity breakdown until approved.`;
         const tb = k.tcBreakdown || {
           total: t.total,
           ready: a.automatable,
@@ -2420,22 +2424,33 @@
             metric(
               'pass',
               'Pass Rate',
-              e?.passRate != null ? `<span style="color:${rateColor}">${e.passRate}%</span>` : '—',
+              headRate != null ? `<span style="color:${rateColor}">${headRate}%</span>` : '—',
               e
-                ? `${ce.passed || 0} passed · ${ce.failed || 0} failed · ${ce.flaky || 0} flaky (of ${e.executed} run)${e.notExecuted ? ` · ${e.notExecuted} not run` : ''}`
+                ? sr
+                  ? `Suite: ${sr.passed} passed · ${sr.failed} failed · ${sr.flaky} flaky (of ${sr.executed}) · latest run ${e.passRate ?? '—'}%${e.partial ? ' (partial)' : ''}`
+                  : `${ce.passed || 0} passed · ${ce.failed || 0} failed · ${ce.flaky || 0} flaky (of ${e.executed} run)${e.notExecuted ? ` · ${e.notExecuted} not run` : ''}`
                 : 'No run yet',
               e
-                ? `${e.runId}${e.suite && e.suite !== '/.*/' ? ` (${e.suite} only — not the full suite)` : ''}, ${esc(ago(e.startedAt))}. Pass Rate = passed ÷ executed × 100 = ${ce.passed || 0} ÷ ${e.executed} × 100 = ${e.passRate}%. Flaky tests (${ce.flaky || 0}) failed at least once before succeeding on retry — they're shown separately and do NOT count toward Pass Rate. This is NOT out of the ${t.active} active test cases — it only counts the ${e.executed} Playwright tests that actually ran this time (including auth setup/smoke)${e.notExecuted ? `; ${e.notExecuted} more did not run (skipped/timed out) and are excluded from both sides of the ratio` : ''}.`
+                ? `${sr ? `Suite Pass Rate (headline) = latest result per ready test case: passed ÷ (passed + failed + flaky) = ${sr.passed} ÷ ${sr.executed} = ${sr.passRate}%, over the ${sr.tcs} ready TCs (${sr.skipped} skipped, ${sr.notRun} not run are excluded). ` : ''}Latest run: ${e.runId}${e.partial ? ` — PARTIAL, only ${e.executed} tests ran` : e.suite && e.suite !== '/.*/' ? ` (${e.suite} only)` : ''}, ${esc(ago(e.startedAt))}: ${ce.passed || 0} ÷ ${e.executed} = ${e.passRate}%. Strict rule: flaky tests (failed at least once, then passed on retry) are in the denominator only, never in the numerator — in the card, the suite rate and the module chart alike. Run counts include auth setup/smoke tests${e.notExecuted ? `; ${e.notExecuted} did not run (skipped/timed out) and are excluded from both sides` : ''}.`
                 : '',
               e
-                ? miniBar(
-                    [
-                      { n: ce.passed || 0, color: 'var(--v-pass)', label: 'passed' },
-                      { n: ce.failed || 0, color: 'var(--v-fail)', label: 'failed' },
-                      { n: ce.flaky || 0, color: 'var(--v-ready)', label: 'flaky' },
-                    ],
-                    e.executed,
-                  )
+                ? sr
+                  ? miniBar(
+                      [
+                        { n: sr.passed, color: 'var(--v-pass)', label: 'passed' },
+                        { n: sr.failed, color: 'var(--v-fail)', label: 'failed' },
+                        { n: sr.flaky, color: 'var(--v-high)', label: 'flaky' },
+                      ],
+                      sr.executed,
+                    )
+                  : miniBar(
+                      [
+                        { n: ce.passed || 0, color: 'var(--v-pass)', label: 'passed' },
+                        { n: ce.failed || 0, color: 'var(--v-fail)', label: 'failed' },
+                        { n: ce.flaky || 0, color: 'var(--v-high)', label: 'flaky' },
+                      ],
+                      e.executed,
+                    )
                 : '',
             ),
             `<div class="metric"><div class="m-label">Verified Bugs</div><div class="m-val">${b.verified}</div>
@@ -2644,7 +2659,7 @@
         const m = meta.stages.find((x) => x.id === selected);
         if (!m) return;
         const s = stageState(m.id);
-        const sec = stageDurSec(s);
+        const sec = s.status === 'skipped' ? null : stageDurSec(s);
         const caps = (m.badges || [])
           .map((b) => {
             const [cls, ico, txt, hint] = BADGE[b];
@@ -2684,8 +2699,12 @@
             <dt>Status</dt><dd>${STATUS_TEXT[s.status] || s.status}</dd>
             ${s.status === 'waiting' && GATE_NEXT[m.id] ? `<dt>Next step</dt><dd>${esc(GATE_NEXT[m.id].replace(/^Action needed:\s*/, ''))}</dd>` : ''}
             <dt>Detail</dt><dd>${esc(s.detail) || '<span class="muted">—</span>'}</dd>
-            <dt>Started</dt><dd>${s.startedAt ? esc(new Date(s.startedAt).toLocaleString()) : '<span class="muted">—</span>'}</dd>
-            <dt>Finished</dt><dd>${s.finishedAt ? esc(new Date(s.finishedAt).toLocaleString()) : '<span class="muted">—</span>'}</dd>
+            ${
+              s.status === 'skipped'
+                ? `<dt>Skipped</dt><dd>${s.finishedAt || s.updatedAt ? esc(new Date(s.finishedAt || s.updatedAt).toLocaleString()) : '<span class="muted">—</span>'}</dd>`
+                : `<dt>Started</dt><dd>${s.startedAt ? esc(new Date(s.startedAt).toLocaleString()) : '<span class="muted">—</span>'}</dd>
+            <dt>Finished</dt><dd>${s.finishedAt ? esc(new Date(s.finishedAt).toLocaleString()) : '<span class="muted">—</span>'}</dd>`
+            }
             <dt>Duration</dt><dd>${sec != null ? fmtDur(sec) : '<span class="muted">—</span>'}</dd></dl>
             ${m.num === meta.stages.length && s.status === 'done' ? `<div class="note">${svg('loop')}Start a new cycle: <code>/qa-workflow reset</code></div>` : ''}</section>
           ${m.id === 'execution' || m.id === 'triage' ? renderExecutionSection() : ''}
@@ -2751,7 +2770,7 @@
         const run = lf?.lastRun || metrics?.execution || null;
         const runChip = (hide) =>
           run && !hide
-            ? `<div class="run-chip" title="${esc(`${run.runId}${run.suite && run.suite !== '/.*/' ? ' · ' + run.suite : ''} · ${run.status} · ${ago(run.startedAt)}`)}"><span class="k">Latest Run</span><span class="v"><b class="mono">${esc(run.runId)}</b>${run.suite && run.suite !== '/.*/' ? ` · <span class="mono">${esc(run.suite.includes('|') && run.suite.length > 40 ? run.suite.split('|').length + ' TCs' : run.suite.length > 45 ? run.suite.slice(0, 42) + '…' : run.suite)}</span>` : ''} · <span class="rc-p">${run.counts?.passed || 0} passed</span> / <span class="rc-f">${run.counts?.failed || 0} failed</span> / <span class="rc-w">${run.counts?.flaky || 0} flaky</span>${run.durationSec != null ? ` · ${fmtDur(run.durationSec)}` : ''}</span></div>`
+            ? `<div class="run-chip" title="${esc(`${run.runId}${run.suite && run.suite !== '/.*/' ? ' · ' + run.suite : ''} · ${run.status} · ${ago(run.startedAt)}`)}"><span class="k">Latest Run</span><span class="v"><b class="mono">${esc(run.runId)}</b>${run.suite && run.suite !== '/.*/' ? ` · <span class="mono">${esc(run.suite.includes('|') && run.suite.length > 40 ? run.suite.split('|').length + ' TCs' : run.suite.length > 45 ? run.suite.slice(0, 42) + '…' : run.suite)}</span>` : ''} · <span class="rc-p">${run.counts?.passed || 0} passed</span> / <span class="rc-f">${run.counts?.failed || 0} failed</span> / <span class="rc-w">${run.counts?.flaky || 0} flaky</span>${run.durationSec != null ? ` · ${fmtDur(run.durationSec)}` : ''}${metrics?.execution?.partial && metrics.execution.runId === run.runId ? ' · <span class="muted">partial run</span>' : ''}</span></div>`
             : '';
         lfStart = null;
         if (!m) {
@@ -2830,7 +2849,7 @@
           );
         } else {
           const when = st.finishedAt || st.updatedAt;
-          const sec = stageDurSec(st);
+          const sec = st.status === 'skipped' ? null : stageDurSec(st);
           const parts = [sec != null ? fmtDur(sec) : null, when ? esc(ago(when)) : null].filter(
             Boolean,
           );
@@ -2859,6 +2878,7 @@
       // ------------------------------------------------------------------ charts (CSS only)
       const MOD_SEGS = [
         ['passing', 'Passing', 'var(--v-pass)'],
+        ['flaky', 'Flaky', 'var(--v-high)'],
         ['failing', 'Failing', 'var(--v-fail)'],
         ['untested', 'Automated · Not Run', 'var(--v-auto)'],
         ['skipped', 'Skipped', 'var(--skip)'],
@@ -2870,14 +2890,14 @@
       const pct = (n, d) => (d ? `${Math.round((n / d) * 1000) / 10}%` : '—');
       function modTip(x) {
         const ready = x.total - x.blocked;
-        const auto = x.passing + x.failing + x.untested + (x.skipped || 0);
+        const auto = x.passing + (x.flaky || 0) + x.failing + x.untested + (x.skipped || 0);
         return (
           `<div class="tt-h"><div><b>${esc(x.code)}</b> · ${esc(x.name)}</div><span>${x.total} test cases</span></div>` +
           MOD_SEGS.map(
             ([k, l, c]) =>
-              `<div class="tt-r"><i class="swatch" style="background:${c}"></i>${esc(l)}<b>${x[k]}</b></div>`,
+              `<div class="tt-r"><i class="swatch" style="background:${c}"></i>${esc(l)}<b>${x[k] || 0}</b></div>`,
           ).join('') +
-          `<div class="tt-f"><span>Automation coverage <b>${pct(auto, ready)}</b></span><span>Pass rate <b>${pct(x.passing, x.passing + x.failing)}</b></span></div>`
+          `<div class="tt-f"><span>Automation coverage <b>${pct(auto, ready)}</b></span><span>Pass rate <b>${pct(x.passing, x.passing + (x.flaky || 0) + x.failing)}</b></span></div>`
         );
       }
       function renderCharts() {
@@ -2890,7 +2910,7 @@
         }
         const max = Math.max(1, ...mods.map((x) => x.total));
         const tot = mods.reduce((a, x) => a + x.total, 0);
-        const sum = (k) => mods.reduce((a, x) => a + x[k], 0);
+        const sum = (k) => mods.reduce((a, x) => a + (x[k] || 0), 0);
         $('modMeta').textContent =
           `${mods.length} modules · ${tot} test cases · ${sum('failing')} failing`;
         $('modChart').innerHTML =
@@ -2900,10 +2920,12 @@
               const ready = x.total - x.blocked;
               const cov = ready
                 ? Math.round(
-                    ((x.passing + x.failing + x.untested + (x.skipped || 0)) / ready) * 100,
+                    ((x.passing + (x.flaky || 0) + x.failing + x.untested + (x.skipped || 0)) /
+                      ready) *
+                      100,
                   )
                 : null;
-              return `<div class="crow mod" tabindex="0" data-tip="${esc(modTip(x))}" aria-label="${esc(`${x.code} ${x.name}: ${MOD_SEGS.map(([k, l]) => `${x[k]} ${l}`).join(', ')}`)}"><div class="lbl" title="${esc(`${x.code} · ${x.name}`)}">${esc(x.name)}${x.failing ? ` <span class="bad">${x.failing}✕</span>` : ''}</div>
+              return `<div class="crow mod" tabindex="0" data-tip="${esc(modTip(x))}" aria-label="${esc(`${x.code} ${x.name}: ${MOD_SEGS.map(([k, l]) => `${x[k] || 0} ${l}`).join(', ')}`)}"><div class="lbl" title="${esc(`${x.code} · ${x.name}`)}">${esc(x.name)}${x.failing ? ` <span class="bad">${x.failing}✕</span>` : ''}</div>
                 <div class="ctrack"><div class="cbar" style="width:${((x.total / max) * 100).toFixed(1)}%">${MOD_SEGS.filter(
                   ([k]) => x[k] > 0,
                 )
@@ -2962,7 +2984,7 @@
             <div class="def-sec"><div class="csub">By confidence score</div><div class="def-rows">${cs.bands
               .map((bd) => row(esc(bd.label), bd.verified, bd.drafts, CONF_TONE[bd.key]))
               .join('')}</div></div>
-            <div class="def-foot" title="Verified = approved into qa/bugs/verified/; Awaiting Finalize = drafts in qa/bugs/drafts/; Avg Confidence = mean score of all scored bugs">
+            <div class="def-foot" title="Verified = approved into qa/bugs/verified/; Awaiting Finalize = drafts in qa/bugs/drafts/ (from exploration, triage or manual); Avg Confidence = mean score of all scored bugs">
               <span><b>${cs.verified}</b> Verified</span><i></i>
               <span><b>${cs.drafts}</b> Awaiting Finalize</span><i></i>
               <span>Avg Confidence <b>${cs.avgConfidence != null ? `${cs.avgConfidence}%` : '—'}</b></span>${unscored ? `<i></i><span class="muted">${unscored} unscored</span>` : ''}

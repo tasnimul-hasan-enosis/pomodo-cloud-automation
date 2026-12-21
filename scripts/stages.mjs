@@ -56,14 +56,21 @@ export const STAGES = [
     skills: [{ name: 'explore-live-app' }],
     badges: ['mcp', 'fork'],
     description:
-      'Drives the deployed app in a real Chrome via Playwright MCP, records verified accessibility-tree locators per page, writes a drift report and proposed test-case updates, and logs UX observations.',
+      'Drives the deployed app in a real Chrome via Playwright MCP, records verified accessibility-tree locators per page, writes a drift report and proposed test-case updates, logs UX observations, and drafts clear functional / validation / security defects as bug drafts immediately (60–94% confidence).',
     inputs: ['qa/test-cases/', 'qa/analysis/', 'BASE_URL (live app)'],
-    outputs: ['qa/exploration/', 'qa/observations/', 'qa/test-cases/*.proposed.md'],
+    outputs: [
+      'qa/exploration/',
+      'qa/observations/',
+      'qa/test-cases/*.proposed.md',
+      'qa/bugs/drafts/',
+    ],
     artifacts: [
       ['qa/exploration', /\.md$/],
       ['qa/exploration/screenshots', /\.(png|jpe?g)$/],
       ['qa/test-cases', /\.proposed\.md$/],
       ['qa/observations', /\.md$/],
+      // early bug drafts from exploration (basename match inside each co-located bug folder)
+      ['qa/bugs/drafts/*', /^BUG-DRAFT-\d+\.md$/],
     ],
   },
   {
@@ -148,7 +155,7 @@ export const STAGES = [
     skills: [{ name: 'draft-bug-report' }, { name: 'finalize-bug-report', gate: true }],
     badges: ['gate', 'mcp'],
     description:
-      'Drafts JIRA-ready bug reports with screenshot + MP4 evidence, verifies each draft (test re-run + verbatim UI walk-through via the qa-triager agent) and moves it to verified only after QA approval.',
+      'Drafts JIRA-ready bug reports with screenshot + MP4 evidence (or completes drafts already created by exploration / triage), verifies each draft (test re-run + verbatim UI walk-through via the qa-triager agent) and moves it to verified only after QA approval.',
     inputs: ['qa/bugs/drafts/'],
     outputs: ['qa/bugs/verified/', 'qa/execution/traceability-matrix.md'],
     artifacts: [
