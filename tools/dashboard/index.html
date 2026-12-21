@@ -2751,7 +2751,7 @@
         const run = lf?.lastRun || metrics?.execution || null;
         const runChip = (hide) =>
           run && !hide
-            ? `<div class="run-chip" title="${esc(`${run.runId}${run.suite&&run.suite!=='/.*/'?' · '+run.suite:''} · ${run.status} · ${ago(run.startedAt)}`)}"><span class="k">Latest Run</span><span class="v"><b class="mono">${esc(run.runId)}</b>${run.suite && run.suite !== '/.*/' ? ` · <span class="mono">${esc(run.suite.includes('|')&&run.suite.length>40?run.suite.split('|').length+' TCs':run.suite.length>45?run.suite.slice(0,42)+'…':run.suite)}</span>` : ''} · <span class="rc-p">${run.counts?.passed || 0} passed</span> / <span class="rc-f">${run.counts?.failed || 0} failed</span> / <span class="rc-w">${run.counts?.flaky || 0} flaky</span>${run.durationSec != null ? ` · ${fmtDur(run.durationSec)}` : ''}</span></div>`
+            ? `<div class="run-chip" title="${esc(`${run.runId}${run.suite && run.suite !== '/.*/' ? ' · ' + run.suite : ''} · ${run.status} · ${ago(run.startedAt)}`)}"><span class="k">Latest Run</span><span class="v"><b class="mono">${esc(run.runId)}</b>${run.suite && run.suite !== '/.*/' ? ` · <span class="mono">${esc(run.suite.includes('|') && run.suite.length > 40 ? run.suite.split('|').length + ' TCs' : run.suite.length > 45 ? run.suite.slice(0, 42) + '…' : run.suite)}</span>` : ''} · <span class="rc-p">${run.counts?.passed || 0} passed</span> / <span class="rc-f">${run.counts?.failed || 0} failed</span> / <span class="rc-w">${run.counts?.flaky || 0} flaky</span>${run.durationSec != null ? ` · ${fmtDur(run.durationSec)}` : ''}</span></div>`
             : '';
         lfStart = null;
         if (!m) {
@@ -2899,7 +2899,9 @@
             .map((x) => {
               const ready = x.total - x.blocked;
               const cov = ready
-                ? Math.round(((x.passing + x.failing + x.untested + (x.skipped || 0)) / ready) * 100)
+                ? Math.round(
+                    ((x.passing + x.failing + x.untested + (x.skipped || 0)) / ready) * 100,
+                  )
                 : null;
               return `<div class="crow mod" tabindex="0" data-tip="${esc(modTip(x))}" aria-label="${esc(`${x.code} ${x.name}: ${MOD_SEGS.map(([k, l]) => `${x[k]} ${l}`).join(', ')}`)}"><div class="lbl" title="${esc(`${x.code} · ${x.name}`)}">${esc(x.name)}${x.failing ? ` <span class="bad">${x.failing}✕</span>` : ''}</div>
                 <div class="ctrack"><div class="cbar" style="width:${((x.total / max) * 100).toFixed(1)}%">${MOD_SEGS.filter(
