@@ -1628,3 +1628,43 @@ Flaky (no action, passed on retry; not re-investigated): 07-SU-SET-02, 10-INV-DP
 **Failures** (pending triage):
 
 - [x] `tests/features/inventory/price-check.spec.ts:118` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › Tech User (Cake & Wedding Cottage) › 04-INV-PRC-08: Price Check search with no match shows an informational message (chromium) [04-INV-PRC-08]
+
+## RUN-20261221T084115 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-21T08:41:18.191Z |
+| Duration | 110s |
+| Suite / grep | `@rpt` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 16 / 2 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 16 / 2 / 0 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/reports/execution.spec.ts:19` — chromium › features\reports\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-08: Server error or network drop while generating a report (chromium) [03-RPT-EXE-08]
+- [x] `tests/features/reports/execution.spec.ts:58` — chromium › features\reports\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-12: Special characters in free-text report parameters (chromium) [03-RPT-EXE-12]
+
+## RUN-20261221T084808 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-21T08:48:10.538Z |
+| Duration | 107.7s |
+| Suite / grep | `@rpt` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 16 / 2 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 16 / 2 / 0 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/reports/execution.spec.ts:19` — chromium › features\reports\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-08: Server error or network drop while generating a report (chromium) [03-RPT-EXE-08]
+- [x] `tests/features/reports/execution.spec.ts:58` — chromium › features\reports\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-12: Special characters in free-text report parameters (chromium) [03-RPT-EXE-12]

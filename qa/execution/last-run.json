@@ -1,14 +1,14 @@
 {
-  "runId": "RUN-20261221T062822",
+  "runId": "RUN-20261221T084808",
   "kind": "run",
-  "suite": "/.*/",
+  "suite": "@rpt",
   "status": "failed",
-  "startedAt": "2026-12-21T06:28:22.368Z",
-  "finishedAt": "2026-12-21T06:30:32.301Z",
-  "durationSec": 129.9,
+  "startedAt": "2026-12-21T08:48:10.538Z",
+  "finishedAt": "2026-12-21T08:50:00.373Z",
+  "durationSec": 107.7,
   "counts": {
-    "passed": 6,
-    "failed": 1,
+    "passed": 16,
+    "failed": 2,
     "flaky": 0,
     "skipped": 0,
     "timedOut": 0,
@@ -16,40 +16,79 @@
   },
   "failures": [
     {
-      "title": "chromium › features\\inventory\\price-check.spec.ts › Group 04 - Price Check/Change › Tech User (Cake & Wedding Cottage) › 04-INV-PRC-08: Price Check search with no match shows an informational message",
-      "file": "tests/features/inventory/price-check.spec.ts",
-      "line": 118,
+      "title": "chromium › features\\reports\\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-08: Server error or network drop while generating a report",
+      "file": "tests/features/reports/execution.spec.ts",
+      "line": 19,
       "project": "chromium",
       "tags": [
         "@regression",
-        "@inv"
+        "@rpt"
       ],
       "testCaseIds": [
-        "04-INV-PRC-08"
+        "03-RPT-EXE-08"
       ],
       "status": "failed",
       "retries": 1,
       "flaky": false,
-      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText(/Showing\\s+\\d+\\s+-\\s+\\d+\\s+of\\s+\\d+/).visible().or(getByRole('table').filter({ has: getByRole('columnheader', { name: /^Base Price/ }) }).getByRole('cell', { name: 'There are no products matching your search.' }))\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:",
+      "error": "Error: friendly error after the aborted request\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('alert').filter({ hasText: /error|fail|unable|could not|try again/i })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found",
       "attachments": [
         {
           "name": "screenshot",
-          "path": "test-results/features-inventory-price-c-ef493-ws-an-informational-message-chromium-retry1/test-failed-1.png",
+          "path": "test-results/features-reports-execution-923b6-p-while-generating-a-report-chromium-retry1/test-failed-1.png",
           "contentType": "image/png"
         },
         {
           "name": "video",
-          "path": "test-results/features-inventory-price-c-ef493-ws-an-informational-message-chromium-retry1/video.webm",
+          "path": "test-results/features-reports-execution-923b6-p-while-generating-a-report-chromium-retry1/video.webm",
           "contentType": "video/webm"
         },
         {
           "name": "error-context",
-          "path": "test-results/features-inventory-price-c-ef493-ws-an-informational-message-chromium-retry1/error-context.md",
+          "path": "test-results/features-reports-execution-923b6-p-while-generating-a-report-chromium-retry1/error-context.md",
           "contentType": "text/markdown"
         },
         {
           "name": "trace",
-          "path": "test-results/features-inventory-price-c-ef493-ws-an-informational-message-chromium-retry1/trace.zip",
+          "path": "test-results/features-reports-execution-923b6-p-while-generating-a-report-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\reports\\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-12: Special characters in free-text report parameters",
+      "file": "tests/features/reports/execution.spec.ts",
+      "line": 58,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rpt"
+      ],
+      "testCaseIds": [
+        "03-RPT-EXE-12"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: no error for markup text\n\nexpect(locator).toBeHidden() failed\n\nLocator:  getByRole('alert').filter({ hasText: /error|fail|unable|could not|try again/i })\nExpected: hidden\nReceived: visible\nTimeout:  10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-reports-execution-3b085-free-text-report-parameters-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-reports-execution-3b085-free-text-report-parameters-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-reports-execution-3b085-free-text-report-parameters-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-reports-execution-3b085-free-text-report-parameters-chromium-retry1/trace.zip",
           "contentType": "application/zip"
         }
       ]
@@ -57,5 +96,35 @@
   ],
   "flaky": [],
   "skippedTests": [],
-  "didNotRun": []
+  "didNotRun": [],
+  "phases": [
+    {
+      "phase": "parallel",
+      "status": "failed",
+      "startedAt": "2026-12-21T08:48:10.538Z",
+      "durationSec": 107.7,
+      "counts": {
+        "passed": 16,
+        "failed": 2,
+        "flaky": 0,
+        "skipped": 0,
+        "timedOut": 0,
+        "didNotRun": 0
+      }
+    },
+    {
+      "phase": "serial",
+      "status": "passed",
+      "startedAt": "2026-12-21T08:50:00.352Z",
+      "durationSec": 0,
+      "counts": {
+        "passed": 0,
+        "failed": 0,
+        "flaky": 0,
+        "skipped": 0,
+        "timedOut": 0,
+        "didNotRun": 0
+      }
+    }
+  ]
 }
