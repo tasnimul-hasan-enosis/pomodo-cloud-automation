@@ -7,15 +7,15 @@
 
 | KPI | Count |
 |---|---|
-| Test cases | 492 |
+| Test cases | 491 |
 | Requirements traced | 215 |
 | Automated (spec found) | 325 |
-| Manual only / needs clarification / deprecated | 181 |
-| Last result: Passed | 285 |
-| Last result: Failed | 33 |
+| Manual only / needs clarification / deprecated | 163 |
+| Last result: Passed | 289 |
+| Last result: Failed | 29 |
 | Last result: Flaky | 6 |
 | Last result: Skipped | 1 |
-| Last result: Not run | 167 |
+| Last result: Not run | 166 |
 | Verified bugs | 21 |
 | Draft bugs | 0 |
 | Test cases with a linked bug | 28 |
@@ -25,15 +25,15 @@
 | Area | Test cases | Automated | Passed | Failed | Flaky | Skipped | Not run | With linked bug |
 |---|---|---|---|---|---|---|---|---|
 | BMP | 13 | 7 | 7 | 0 | 0 | 0 | 6 | 0 |
-| CFG | 59 | 45 | 42 | 3 | 0 | 0 | 14 | 0 |
+| CFG | 59 | 45 | 44 | 1 | 0 | 0 | 14 | 0 |
 | CUS | 65 | 61 | 54 | 7 | 0 | 0 | 4 | 11 |
 | HOME | 49 | 48 | 44 | 4 | 0 | 0 | 1 | 1 |
 | INV | 98 | 48 | 37 | 7 | 3 | 1 | 50 | 8 |
-| ORD | 43 | 11 | 10 | 1 | 0 | 0 | 32 | 1 |
+| ORD | 42 | 11 | 10 | 1 | 0 | 0 | 31 | 1 |
 | RBAC | 42 | 22 | 21 | 1 | 0 | 0 | 20 | 0 |
 | RPT | 32 | 15 | 13 | 2 | 0 | 0 | 17 | 2 |
 | RTL | 40 | 29 | 26 | 2 | 1 | 0 | 11 | 2 |
-| SU | 51 | 39 | 31 | 6 | 2 | 0 | 12 | 3 |
+| SU | 51 | 39 | 33 | 4 | 2 | 0 | 12 | 3 |
 
 ## Test cases
 
@@ -61,7 +61,7 @@
 | 01-CFG-PAG-07 | Refresh and Back/Forward after expanding a section | REQ-CFG-002 | CFG | [features/configuration/configuration-page.spec.ts:63](../../tests/features/configuration/configuration-page.spec.ts#L63) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
 | 01-CFG-PAG-08 | Accordions operable by keyboard | REQ-CFG-002 | CFG | [features/configuration/configuration-page.spec.ts:94](../../tests/features/configuration/configuration-page.spec.ts#L94) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
 | 01-CFG-PAG-09 | Every configuration link opens without an error page | REQ-CFG-004, REQ-CFG-005, REQ-CFG-006, REQ-CFG-007, REQ-CFG-008, REQ-CFG-009, REQ-CFG-010, REQ-CFG-011, REQ-CFG-012 | CFG | — | Not run | — | — |
-| 01-CFG-PAG-10 | Sub-page titles and headings | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:117](../../tests/features/configuration/configuration-page.spec.ts#L117) | Failed | 2026-12-21 (RUN-20261221T091511) | — |
+| 01-CFG-PAG-10 | Sub-page titles and headings | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:117](../../tests/features/configuration/configuration-page.spec.ts#L117) | Passed | 2026-12-21 (RUN-20261221T103046) | — |
 | 02-CFG-COM-01 | Company Control links | REQ-CFG-004 | CFG | [features/configuration/company-control.spec.ts:27](../../tests/features/configuration/company-control.spec.ts#L27) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 02-CFG-COM-02 | Your Pomodo Account Details page structure | REQ-CFG-017 | CFG | [features/configuration/company-control.spec.ts:46](../../tests/features/configuration/company-control.spec.ts#L46) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
 | 02-CFG-COM-03 | Account Details search and Reset | REQ-CFG-017 | CFG | — | Not run | — | — |
@@ -88,7 +88,7 @@
 | 07-CFG-PIC-03 | R2R Copy Products page as Tech User | REQ-CFG-022 | CFG | — | Not run | — | — |
 | 07-CFG-PIC-04 | R2R Copy Products page as Master Retailer | REQ-CFG-022 | CFG | [features/configuration/control-sections.spec.ts:235](../../tests/features/configuration/control-sections.spec.ts#L235) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
 | 08-CFG-SDC-01 | Shipping & Delivery Control links | REQ-CFG-010 | CFG | [features/configuration/control-sections.spec.ts:258](../../tests/features/configuration/control-sections.spec.ts#L258) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 08-CFG-SDC-02 | Bumpbar Configuration heading at CWC | REQ-CFG-025 | CFG | [features/configuration/control-sections.spec.ts:268](../../tests/features/configuration/control-sections.spec.ts#L268) | Failed | 2026-12-21 (RUN-20261221T091511) | — |
+| 08-CFG-SDC-02 | Bumpbar Configuration heading at CWC | REQ-CFG-025 | CFG | [features/configuration/control-sections.spec.ts:268](../../tests/features/configuration/control-sections.spec.ts#L268) | Passed | 2026-12-21 (RUN-20261221T103046) | — |
 | 08-CFG-SDC-03 | Bumpbar Configuration is not valid for HQ | REQ-CFG-015 | CFG | [features/configuration/control-sections.spec.ts:285](../../tests/features/configuration/control-sections.spec.ts#L285) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
 | 09-CFG-POS-01 | Pomodo POS Control links | REQ-CFG-011 | CFG | — | Not run | — | — |
 | 10-CFG-TEC-01 | Tech Control links at CWC | REQ-CFG-012 | CFG | [features/configuration/tech-control.spec.ts:13](../../tests/features/configuration/tech-control.spec.ts#L13) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
@@ -395,7 +395,6 @@
 | 03-ORD-QUE-03 | Tab counts match the rows | REQ-ORD-003, REQ-ORD-016 | ORD | — | Not run | — | — |
 | 03-ORD-QUE-04 | Refresh and Back/Forward after switching tabs | REQ-ORD-004 | ORD | — | Not run | — | — |
 | 03-ORD-QUE-05 | Counts after a change in another session | REQ-ORD-016 | ORD | — | Not run | — | — |
-| 03-ORD-QUE-06 | Orders page at narrow viewports | REQ-ORD-003 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-01 | Grid column headers | REQ-ORD-009 | ORD | [features/orders/queues-grid.spec.ts:26](../../tests/features/orders/queues-grid.spec.ts#L26) | Passed | 2026-12-21 (RUN-20261221T075233) | — |
 | 04-ORD-BAT-02 | Select All and Uncheck Selected Items | REQ-ORD-010 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-03 | Export actions download files | REQ-ORD-011 | ORD | — | Not run | — | — |
@@ -528,6 +527,6 @@
 | 06-SU-ACC-02 | Non-Tech User cannot open the System Administration portal | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-03 | Tech User cannot open other portal routes | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-04 | Unauthenticated user cannot open the portal | REQ-SU-003 | SU | [features/super-user/portal-access.spec.ts:13](../../tests/features/super-user/portal-access.spec.ts#L13) | Passed | 2026-12-21 (RUN-20261221T091808) | — |
-| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Failed | 2026-12-21 (RUN-20261221T094402) | — |
-| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Failed | 2026-12-21 (RUN-20261221T094402) | — |
-| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T094402) | — |
+| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-21 (RUN-20261221T103046) | — |
+| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-21 (RUN-20261221T103046) | — |
+| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T103046) | — |

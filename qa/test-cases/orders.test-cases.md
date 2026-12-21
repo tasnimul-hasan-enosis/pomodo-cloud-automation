@@ -560,23 +560,6 @@ Source: `qa/requirements/orders.md`, §2.1. Group precondition: Signed in as `ma
 | --- | --- | --- |
 | 1 | Keep the list open in session A, delete the order in session B, then click **Search** in A. | Counts update after Search/refresh; behaviour before that per Q-ORD-005. |
 
-### 03-ORD-QUE-06 - Orders page at narrow viewports
-
-> Clarification needed: Q-ORD-015 — is mobile/tablet in scope? Run only if confirmed.
-
-| Field | Value |
-| --- | --- |
-| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
-| Environment | `BASE_URL` + `/Orders/Index` |
-| Precondition | Signed in. Read-only. |
-| Requirements | REQ-ORD-003 |
-| Priority | P3 |
-| Tags | @regression @ord |
-
-| # | Steps | Expected result |
-| --- | --- | --- |
-| 1 | Resize the viewport to 768 px, then 375 px. | The tabs and filters remain usable. |
-
 ## Group 04 - Grid and batch actions
 
 Source: `qa/requirements/orders.md`, §2.4 and §2.5. Group precondition: Signed in as `master_retailer` on `/Orders/Index`. Most TCs are data-dependent: they create their own `QA-AUTO-` seed orders and delete them in teardown (Q-ORD-004 answered 2026-12-09), once the New Order form is explored (Q-ORD-001). Print actions are intercepted only; never print to a device.

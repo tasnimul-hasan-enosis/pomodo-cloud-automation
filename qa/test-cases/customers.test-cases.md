@@ -221,7 +221,7 @@ Source: `qa/requirements/customers.md`, §1 and §2. Group precondition: User is
 
 ### 01-CUS-LST-14 - Account # opens the customer record in a new tab
 
-> Clarification needed: Q-CUS-003 — edit/delete options on the record are not explored; only the navigation is asserted.
+> Revised 2026-12-21 per review: Q-CUS-003 is closed (Answered 2026-12-14); edit/delete options on the record are out of scope, only the navigation is asserted.
 
 | Field | Value |
 | --- | --- |
@@ -352,7 +352,7 @@ Source: `qa/requirements/customers.md`, §2.1 and §2.4. Group precondition: Use
 
 ### 02-CUS-FLT-06 - Filter by Status and Price Level
 
-> Clarification needed: Q-CUS-009 — allowed values of the Status and Price Level dropdowns; the TC picks values available in the dropdowns at run time.
+> Revised 2026-12-21 per review: Q-CUS-009 is closed (Answered 2026-12-14); the TC picks the Status and Price Level values available in the dropdowns at run time.
 >
 > Revised 2026-12-14 per review: the State step was removed — CWC has no State filter (Q-CUS-016; State is covered at Distribu-HQ by 02-CUS-FLT-20). Status counts are additive (Active + Inactive = Both).
 
@@ -570,7 +570,7 @@ Source: `qa/requirements/customers.md`, §2.1 and §2.4. Group precondition: Use
 
 ### 02-CUS-FLT-18 - Name Search Options switch the matched name fields
 
-> Clarification needed: Q-CUS-017 — default (Company + Last Name on, First Name off) assumed intended.
+> Revised 2026-12-21 per review: Q-CUS-017 is closed (Accepted default 2026-12-14); the default Company + Last Name on, First Name off is the baseline.
 
 | Field | Value |
 | --- | --- |
@@ -590,7 +590,7 @@ Source: `qa/requirements/customers.md`, §2.1 and §2.4. Group precondition: Use
 
 ### 02-CUS-FLT-19 - Filter panel at Evolve
 
-> Clarification needed: Q-CUS-016 — company-specific filter sets assumed intended.
+> Revised 2026-12-21 per review: Q-CUS-016 is closed (Accepted default 2026-12-14); the filter set differs per company and the observed set per company is asserted.
 
 | Field | Value |
 | --- | --- |
@@ -607,7 +607,7 @@ Source: `qa/requirements/customers.md`, §2.1 and §2.4. Group precondition: Use
 
 ### 02-CUS-FLT-20 - Filter by State at Distribu-HQ
 
-> Clarification needed: suspected defect CUS-D2 — the State select has no accessible name and shares its id with Price Level; the locator uses the State options.
+> Known defect: BUG-011 (CUS-D2, verified) — the State select has no accessible name and shares its id with Price Level; the locator uses the State options.
 
 | Field | Value |
 | --- | --- |
@@ -795,7 +795,7 @@ Source: `qa/requirements/customers.md`, §2.2 and §2.3. Group precondition: Use
 
 ### 03-CUS-GRD-09 - Export Grid downloads a file
 
-> Clarification needed: Q-CUS-022 — observed format accepted as baseline by default.
+> Revised 2026-12-21 per review: Q-CUS-022 is closed (Accepted default 2026-12-14); the observed export format is the baseline.
 >
 > Revised 2026-12-14 per review: Q-CUS-007 answered by exploration — CSV named `Customers-MM_DD_YYYY.csv`, header row = visible grid columns, all rows of the current filter (not only the visible page).
 
@@ -1082,7 +1082,7 @@ Source: live exploration 2026-12-14 (`qa/exploration/customers.locators.md`, "Ot
 
 ### 05-CUS-PRS-01 - Prospect List opens
 
-> Clarification needed: Q-CUS-015 — Prospect List assumed in scope (same read-only component as Customer List).
+> Revised 2026-12-21 per review: Q-CUS-015 is closed (Accepted default 2026-12-14); Prospect List is in scope (same read-only component as Customer List).
 
 | Field | Value |
 | --- | --- |
@@ -1100,7 +1100,7 @@ Source: live exploration 2026-12-14 (`qa/exploration/customers.locators.md`, "Ot
 
 ### 05-CUS-PRS-02 - Prospects columns sort and toggle
 
-> Clarification needed: Q-CUS-015 — scope; the toggle was not swept live (headers are sort links).
+> Revised 2026-12-21 per review: Q-CUS-015 is closed (Accepted default 2026-12-14); scope confirmed. The toggle was not swept live (headers are sort links).
 
 | Field | Value |
 | --- | --- |
@@ -1117,7 +1117,7 @@ Source: live exploration 2026-12-14 (`qa/exploration/customers.locators.md`, "Ot
 
 ### 05-CUS-PRS-03 - Prospects search with no match
 
-> Clarification needed: Q-CUS-015 — scope. The no-match text says "customers" on the Prospects page (registered wording).
+> Revised 2026-12-21 per review: Q-CUS-015 is closed (Accepted default 2026-12-14); scope confirmed. The no-match text says "customers" on the Prospects page (registered wording; related bug BUG-010).
 
 | Field | Value |
 | --- | --- |
@@ -1139,7 +1139,7 @@ Source: `qa/requirements/configuration.md` (Customer Control links) and grid reg
 
 ### 06-CUS-CFG-01 - Additional Contact Custom Roles empty state
 
-> Clarification needed: Q-CUS-021 — ownership by Slice 7 assumed; sort stays blocked until a role exists.
+> Revised 2026-12-21 per review: Q-CUS-021 is closed (Accepted default 2026-12-14); owned by Slice 7. Only the empty state is covered here; sorting needs at least one role and is not covered.
 
 | Field | Value |
 | --- | --- |
@@ -1156,7 +1156,7 @@ Source: `qa/requirements/configuration.md` (Customer Control links) and grid reg
 
 ### 06-CUS-CFG-02 - Custom Fields for Customer empty state
 
-> Clarification needed: Q-CUS-021 — ownership by Slice 7 assumed; sort stays blocked until a field exists.
+> Revised 2026-12-21 per review: Q-CUS-021 is closed (Accepted default 2026-12-14); owned by Slice 7. Only the empty state is covered here; sorting needs at least one field and is not covered.
 
 | Field | Value |
 | --- | --- |
@@ -1177,7 +1177,7 @@ Source: live exploration 2026-12-14 (`qa/exploration/customers.locators.md`, "Ot
 
 ### 07-CUS-PAY-01 - Customer Payments empty state
 
-> Clarification needed: Q-CUS-015 — sub-module scope (page-opens level only). Sort stays blocked until a payment exists (creating one changes AR data).
+> Revised 2026-12-21 per review: Q-CUS-015 is closed (Accepted default 2026-12-14); scope is page-opens level only. Related bugs: BUG-016, BUG-012.
 >
 > Revised 2026-12-14 per review (triage RUN-20261214T072956, approved): the precondition "no customer payment exists" is false. **Search** at Evolve returns 231 payments (Evolve 212, Distribu-Houston 19, dated 2022–2023), so the empty state is reached with a no-match filter instead; the on-open text "There are no payments in the system yet." is a suspected defect (BUG-DRAFT-013) and is no longer asserted here. Because payments exist, the GRID-CUS-03 sort TC 07-CUS-PAY-02 was added.
 
@@ -1220,7 +1220,9 @@ Source: live exploration 2026-12-14 (grid register row GRID-CUS-04). Group preco
 
 ### 08-CUS-ARS-01 - Accounts Receivable Summary columns sort
 
-> Clarification needed: Q-CUS-015 — sub-module scope (page-opens level only). The empty state is blocked by suspected defect CUS-D4 (wrong text before the first search).
+> Revised 2026-12-21 per review: Q-CUS-015 is closed (Accepted default 2026-12-14); scope is page-opens level only.
+>
+> Known defect: BUG-012 (CUS-D4, verified) — before the first Search the grid shows "There are no customers in the system yet." although the company has customers; the pre-search text is not asserted here.
 
 | Field | Value |
 | --- | --- |

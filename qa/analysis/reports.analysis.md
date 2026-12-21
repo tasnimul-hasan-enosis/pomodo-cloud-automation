@@ -129,11 +129,11 @@ Company scope: **CWC** = Cake & Wedding Cottage (`tech_user`, `non_tech_user`); 
 | Q-RPT-006 | REQ-RPT-013 | `/MyHub/ZReports` "same category navigation": is POS Reports/Z Reports preselected? Does it show the same 37 reports? | Expected state of the page | Only title and category navigation asserted | PO | Open |
 | Q-RPT-007 | REQ-RPT-014 | Do reports open in the same tab, new tab or a popup/iframe? | Test must handle the right page/context | Detect in exploration | QA lead | Open |
 | Q-RPT-008 | REQ-RPT-006 | What do Em@il Reports do (schedule/send)? Can a test send mail safely? | Real emails sent to real recipients | Not executed; open-page check only | PO | Open |
-| Q-RPT-009 | REQ-RPT-017 | Expected behaviour when sub_retailer_1 (or any user without Reporting menu role) opens `/MyHub/Index` directly | C2 scenarios have no expected outcome | Answered for Evolve: Reports is enabled by SETUP-02. Still open for users without the Reporting menu role. | PO | Partly answered 2026-12-09 |
+| Q-RPT-009 | REQ-RPT-017 | Expected behaviour when sub_retailer_1 (or any user without Reporting menu role) opens `/MyHub/Index` directly | C2 scenarios have no expected outcome | Answered for Evolve: Reports is enabled by SETUP-02. Still open for users without the Reporting menu role. | PO | Closed 2026-12-21: out of scope — answered for Evolve (01-RPT-HUB-08, SETUP-02); a user without the Reporting menu role is not tested and follows Q-RBAC-017 |
 | Q-RPT-010 | REQ-RPT-002 | Is Reports visibility driven by the user's Menu Role "Reporting" (user record) and could non_tech_user differ from tech_user? Observed: identical | RBAC matrix baseline | Observed identical; per-user data-driven | PO | Open |
 | Q-RPT-011 | REQ-RPT-015 | Empty-result wording for reports with no data; are there test companies with sales data (HQ has 0 orders)? | Report content tests need data; HQ reports may all be empty | None | QA lead | Open |
 | Q-RPT-012 | REQ-RPT-016 | How is company scoping verified for master_retailer: do reports include sub-retailer data (e.g. Detailed Sales)? (plan §5 Q4 still open) | Data isolation expectation | Own company only | PO | Open |
-| Q-RPT-013 | all | Is Reports used on tablet/mobile (`mobile` project, plan Q7)? | Responsive scenarios scope | Desktop only | PO | Open |
+| Q-RPT-013 | all | Is Reports used on tablet/mobile (`mobile` project, plan Q7)? | Responsive scenarios scope | Desktop only | PO | Closed 2026-12-21: duplicate of Q-HOME-015 (desktop web application; mobile/tablet not tested) |
 
 ## 6. Out of Scope / Not Testable
 - Numerical correctness of report content (sales totals, tax, tender) — no source of truth or seed data; see Q-RPT-001, Q-RPT-011.

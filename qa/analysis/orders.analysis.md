@@ -95,7 +95,6 @@ Stage 3 has explored the New Order form (Q-ORD-001).
 | SC-ORD-060 | REQ-ORD-016 | Order changed in another session (e.g. deleted) while the list is open (C8). | Counts are stale until refresh/Search; reaction per Q-ORD-005. |
 | SC-ORD-061 | REQ-ORD-005, REQ-ORD-008 | Keyboard-only operation and label association of filters and tabs (F1, F2). | Every filter has a programmatic label; tabs and actions are keyboard-operable (role/state of tabs: Q-ORD-014). |
 | SC-ORD-062 | REQ-ORD-009 | Very long Customer Note / customer name in the grid (B4). | Wraps or truncates without breaking the layout. Needs seed data. |
-| SC-ORD-063 | REQ-ORD-003 | Orders page at 768 px / 375 px (E1, E2). | Only if mobile is in scope (Q-ORD-015). |
 | SC-ORD-064 | REQ-ORD-018 | As `tech_user` (CWC) after SETUP-01, click Orders in the navbar and read the tabs. | URL `/Orders/Index`, title "Orders", four queue tabs with counts. |
 
 ## 4. Coverage Checklist Cross-Check
@@ -124,7 +123,7 @@ Stage 3 has explored the New Order form (Q-ORD-001).
 | D1/D2 Back/forward, refresh | Yes | No | SC-ORD-056 |
 | D4 Active tab / nav item | Yes | Partially (REQ-ORD-004) | SC-ORD-004 |
 | D5 External/new-tab behaviour (print) | Yes | No | SC-ORD-059 |
-| E1/E2 Responsive | Unknown | No | SC-ORD-063; Q-ORD-015 |
+| E1/E2 Responsive | No (desktop web application; out of scope, Q-HOME-015) | — | Not scheduled |
 | F1 Keyboard | Yes | No | SC-ORD-061 |
 | F2 Labels | Yes (many filters) | No | SC-ORD-061 |
 | F5 Dialogs (customer pop-up) | Yes | No | SC-ORD-006 plus focus checks |
@@ -144,7 +143,7 @@ Stage 3 has explored the New Order form (Q-ORD-001).
 |---|---|---|---|---|---|---|
 | Q-ORD-001 | REQ-ORD-014 | What are the New Order form fields, required fields, validation messages, save flow and resulting status (Open Order)? | The core create-order flow cannot be specified or tested; A-series, B6 and G1 are blocked. | None; only "page opens" is asserted. | PO | Open |
 | Q-ORD-002 | REQ-ORD-015 | May tests create, copy and delete orders in Distribu-HQ? Are dedicated test products and customers available? Does deleting restore inventory quantities? | Orders change shared data and inventory quantities and may affect reports. | Answered: Distribu-HQ, CWC and Evolve are safe; create/copy/delete `QA-AUTO-` orders with cleanup. | PO / DevOps | Answered 2026-12-09 |
-| Q-ORD-003 | REQ-ORD-002 | Are Quotes, Returns and Shipments (Add Quote / Return / Shipment) expected to be enabled for a test company? (Only the New Order tile was found.) | Add Quote/Return/Shipment stay out of scope. | Out of scope: not enabled for test companies (QA 2026-12-09). | PO | Open |
+| Q-ORD-003 | REQ-ORD-002 | Are Quotes, Returns and Shipments (Add Quote / Return / Shipment) expected to be enabled for a test company? (Only the New Order tile was found.) | Add Quote/Return/Shipment stay out of scope. | Out of scope: not enabled for test companies (QA 2026-12-09). | PO | Closed 2026-12-21: out of scope — Add Quote / Return / Shipment are not enabled for test companies (QA 2026-12-09) |
 | Q-ORD-004 | REQ-ORD-010..013 | Can seed orders (non-sensitive, deletable) be provided in Distribu-HQ? All four tabs are 0 today. | Grid, batch action, search and paging checks cannot run without data. | Answered: tests create their own `QA-AUTO-` seed orders and delete them; blocked only by Q-ORD-001 (New Order form, Stage 3). | PO / DevOps | Answered 2026-12-09 |
 | Q-ORD-005 | REQ-ORD-004, REQ-ORD-008 | What does each queue contain (Open Orders, Complete, Quotes, Deleted), what does "Search" apply to, how does "Search All Tabs" present results, and does the selected tab persist? | Expected results for tab and search tests. | None. | PO | Open |
 | Q-ORD-006 | REQ-ORD-008 | What exactly does "Clear" reset (filters only, or also the grid), and what are the default filter values (e.g. date period)? | Reset expectations. | Defaults from the observed labels. | PO | Open |
@@ -156,7 +155,7 @@ Stage 3 has explored the New Order form (Q-ORD-001).
 | Q-ORD-012 | REQ-ORD-010..013 | What happens when a batch action is used with no selection, or Copy Order with several orders selected (disabled, message, error)? | Negative scenarios cannot be asserted. | None. | PO | Open |
 | Q-ORD-013 | REQ-ORD-006 | How does the "Custom" period work (date pickers, from/to rules), and which time zone defines "Today" (company vs browser)? | Boundary scenarios and flakiness around midnight. | None. | PO | Open |
 | Q-ORD-014 | REQ-ORD-004 | Do the tabs expose accessible roles/states (tablist, aria-selected)? | F1/F2 and locator strategy (`getByRole('tab')` may not work; plan lists a `tabs` component). | None; decided during exploration. | Dev | Open |
-| Q-ORD-015 | all | Is mobile/tablet use in scope? | E-series coverage. | Desktop only. | PO | Open |
+| Q-ORD-015 | all | Is mobile/tablet use in scope? | E-series coverage. | Desktop only. | PO | Closed 2026-12-21: duplicate of Q-HOME-015 (desktop web application; mobile/tablet not tested) |
 | Q-ORD-016 | REQ-ORD-003 | Is a master retailer expected to see orders of its sub-retailers (roll-up) or only its own? What is the order detail URL pattern? | Data-isolation checks (C3) with RTL. Plan §4.5: master sees its own data only. | Own data only (as observed). | PO | Open |
 | Q-ORD-017 | REQ-ORD-001 | Is "Orders" visibility on the user record (Special Permissions: Orders) separate from company enablement? Does `master_retailer` have it by user or by company? | Per-user baseline; tests may break when RBAC TCs change users. | Baseline per named user. | PO | Open |
 

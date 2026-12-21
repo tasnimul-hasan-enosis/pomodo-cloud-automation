@@ -83,8 +83,8 @@ Company scope: **CWC** = Cake & Wedding Cottage (`tech_user`, `non_tech_user`); 
 | Q-BMP-002 | REQ-BMP-001, 003 | Relationship between "Bumpbar Configuration" (heading "Bumpbar, Delivery Bumpbar") and Reports → Delivery Bumpbar, and the Super User list entries "Bumpbar Activity Log*"/"Bumpbar Status Report*" (not yet available) versus the live Delivery Bumpbar reports | Naming/ownership of modules is inconsistent; hard to tell which are in scope | Treat live Configuration page + three reports as the scope | PO | Open |
 | Q-BMP-003 | REQ-BMP-001, 003 | Is access per user (user record Menu Roles/Specific Roles) so non_tech_user could lack Bumpbar Configuration? Observed: Configuration identical to tech except Tech Control and R2R Copy Products | RBAC baseline for non_tech | Same access as tech_user | PO | Open |
 | Q-BMP-004 | REQ-BMP-007, 008 | Expected behaviour for direct URL to Bumpbar Configuration for sub_retailer_1 and anonymous users (sub_retailer_1 Inventory returns HTTP 500, D1) | C2 expectations undefined; possible repeat of unhandled error | Assert only no 500/stack trace and no data | PO | Open |
-| Q-BMP-005 | all | Mobile/tablet usage in scope? (plan Q7); a delivery bumpbar suggests kitchen/dispatch screens | Responsive coverage | Desktop only | PO | Open |
-| Q-BMP-006 | out-of-scope | Should a Bumpbar queue screen be enabled for a test company? (brief Q2) | Whole operating flow (queue, bump, status) is untested | Out of scope (QA 2026-12-09) | PO | Open |
+| Q-BMP-005 | all | Mobile/tablet usage in scope? (plan Q7); a delivery bumpbar suggests kitchen/dispatch screens | Responsive coverage | Desktop only | PO | Closed 2026-12-21: duplicate of Q-HOME-015 (desktop web application; mobile/tablet not tested) |
+| Q-BMP-006 | out-of-scope | Should a Bumpbar queue screen be enabled for a test company? (brief Q2) | Whole operating flow (queue, bump, status) is untested | Out of scope (QA 2026-12-09) | PO | Closed 2026-12-21: out of scope — Bumpbar queue screen is not enabled for test companies (QA 2026-12-09) |
 
 ## 6. Out of Scope / Not Testable
 - Bumpbar operating (queue) screen — not enabled for test companies (QA 2026-12-09).
