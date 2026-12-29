@@ -287,7 +287,10 @@ test.describe('Group 02 - Products search and grid', { tag: ['@regression', '@in
       // Step 2: the Select Categories modal opens with a category grid.
       const dialog = await productsPage.openSelectCategories();
       await expect(dialog.heading).toBeVisible();
-      await expect(dialog.rangeLabel).toHaveText(/Showing\s+1\s+-\s+10\s+of\s+\d+/);
+      // The dialog's category grid can take over 10 s to load (triage RUN-20261229T134030).
+      await expect(dialog.rangeLabel).toHaveText(/Showing\s+1\s+-\s+10\s+of\s+\d+/, {
+        timeout: 30_000,
+      });
 
       // Step 3: select two rows and add them → the modal closes, the filter shows both selections.
       await dialog.select(...MULTI_CATEGORY.categories);

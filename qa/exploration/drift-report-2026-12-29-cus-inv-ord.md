@@ -66,3 +66,16 @@
 - Price level pricing: only "Base Price" exists in HQ; creating one is shared configuration.
 - Location-level stock: the product page shows a single Qty On Hand; no per-location order stock was checked.
 - Cleanup VERIFIED: orders 189154-189156 under Deleted (3); 2BK 5/0, 612509LCO 2/0; customer 134865 inactive, Credit Limit 0.00.
+
+## Self-serve checklist pass (read-only, 2026-12-29)
+
+Full results: `qa/analysis/qa-self-serve-checklist.proposed.md` ("Live findings"). No data was written.
+
+| TC/REQ | Expected (doc) | Actual (live) | Classification | Evidence | Proposed action |
+|---|---|---|---|---|---|
+| REQ-ORD-008 | "Search All Tabs" button searches across all tabs | On/off toggle; no request on click; the next Search then queries the queues (7 `/Orders/SearchOrders` requests) | Requirement drift | DOM `data-bind="toggle: searchAllTabs"`, class toggle-inactive/active | QA/PO to confirm, then revise the related TCs |
+| REQ-CUS-010 / Q-RTL-010 | Sharing between locations not specified | HQ customers are listed for `sub_retailer_1` (Evolve) | Requirement drift (PO question, row 47) | list search totals | PO decision |
+| Q-INV-007 | Filter semantics not specified | Products and BatchId trim spaces; PO # and Transfer filters do not; Snapshot Start after End gives an empty result with no message | Observation | live searches | none until Q-INV-007 is closed |
+| Q-INV-008 / Q-ORD-008 | Export format not specified | CSV, generated in the browser, all rows of the current result | Match | downloads (deleted) | update the analysis on sync |
+
+Suspected defects: none new confirmed.

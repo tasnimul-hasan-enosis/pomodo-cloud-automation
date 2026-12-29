@@ -1893,3 +1893,88 @@ Flaky (no action, passed on retry; not re-investigated): 07-SU-SET-02, 10-INV-DP
 
 **Self-heal changes:** `src/pages/order-edit.page.ts` (quick-add Enter press uses the request timeout); `src/pages/products.page.ts` `readStock` (waits for idle, row check uses the request timeout). No assertion changed. 01-ORD-ADD-12/13/14 failed in the run at SaveCustomer "An unexpected error occurred" (not seen in the verify run).
 **Follow-ups:** /finalize-bug-report for BUG-DRAFT-029 to 033 (needs approval). QA-AUTO order/customer cleanup and stock restore not checked live.
+
+## RUN-20261229T134030 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-29T13:40:33.091Z |
+| Duration | 4541.8s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 316 / 39 / 4 / 1 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 281 / 29 / 4 / 1 / 0 |
+| serial | failed | 35 / 10 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [ ] `tests/features/configuration/control-sections.spec.ts:259` — chromium › features\configuration\control-sections.spec.ts › Group 07 - Product & Inventory Control › Non-Tech User (Cake & Wedding Cottage) › 07-CFG-PIC-05: A package type of another company cannot be opened by changing the address (chromium) [07-CFG-PIC-05]
+- [ ] `tests/features/configuration/control-sections.spec.ts:62` — chromium › features\configuration\control-sections.spec.ts › Group 06 - Customer Control › Tech User (Cake & Wedding Cottage) › 06-CFG-CCT-01: Customer Control links at CWC (chromium) [06-CFG-CCT-01]
+- [ ] `tests/features/configuration/control-sections.spec.ts:311` — chromium › features\configuration\control-sections.spec.ts › Group 08 - Shipping & Delivery Control › Tech User (Cake & Wedding Cottage) › 08-CFG-SDC-04: Shipping Carriers search with markup is handled cleanly (chromium) [08-CFG-SDC-04]
+- [ ] `tests/features/configuration/tech-visibility.spec.ts:129` — chromium › features\configuration\tech-visibility.spec.ts › Group 11 - Tech versus Non-Tech visibility › 11-CFG-VIS-09: Non-Tech User cannot read Tech User Config Options data (chromium) [11-CFG-VIS-09]
+- [ ] `tests/features/configuration/company-control.spec.ts:118` — chromium › features\configuration\company-control.spec.ts › Group 02 - Company Control › Tech User › 02-CFG-COM-10: Payment Types grid columns sort and toggle (chromium) [02-CFG-COM-10]
+- [ ] `tests/features/configuration/control-sections.spec.ts:356` — chromium › features\configuration\control-sections.spec.ts › Group 09 - Pomodo POS Control › 09-CFG-POS-02: POS Registers grid columns sort and toggle (chromium) [09-CFG-POS-02]
+- [ ] `tests/features/customers/filters.spec.ts:278` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-10: Search with no match (chromium) [02-CUS-FLT-10]
+- [ ] `tests/features/customers/payments-ar-summary.spec.ts:21` — chromium › features\customers\payments-ar-summary.spec.ts › Group 07 - Customer Payments grid › 07-CUS-PAY-01: Customer Payments empty state (chromium) [07-CUS-PAY-01]
+- [ ] `tests/features/customers/prospects.spec.ts:54` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-03: Prospects search with no match (chromium) [05-CUS-PRS-03]
+- [x] `tests/features/home-navigation/landing-pages.spec.ts:93` — chromium › features\home-navigation\landing-pages.spec.ts › Group 04 - Module landing pages › Sub Retailer 1 - Evolve (stored session) › 04-HOME-LND-03: Sub Retailer direct URL to Inventory (chromium) [04-HOME-LND-03]
+- [ ] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:40` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 07 - Buy Down and Price Changes › 07-INV-BDN-05: Buy Down search with no match shows an informational message (chromium) [07-INV-BDN-05]
+- [ ] `tests/features/inventory/location-quantities-physical.spec.ts:24` — chromium › features\inventory\location-quantities-physical.spec.ts › Group 12 - Location Quantities › 12-INV-LQT-01: Location Quantities is empty until Search, then shows per-location quantities (chromium) [12-INV-LQT-01]
+- [ ] `tests/features/inventory/price-check.spec.ts:118` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › Tech User (Cake & Wedding Cottage) › 04-INV-PRC-08: Price Check search with no match shows an informational message (chromium) [04-INV-PRC-08]
+- [x] `tests/features/inventory/inventory-snapshot.spec.ts:111` — chromium › features\inventory\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Tech User (Cake & Wedding Cottage) › 11-INV-SNP-05: Inventory Snapshot grid columns sort and toggle (chromium) [11-INV-SNP-05]
+- [ ] `tests/features/inventory/product-quick-add.spec.ts:59` — chromium › features\inventory\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-10: Quick Add lookup with an unknown Item Code shows an informational message (chromium) [03-INV-QAD-10]
+- [ ] `tests/features/inventory/products.spec.ts:183` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-18: Network failure during Search shows a recoverable error (chromium) [02-INV-PRD-18]
+- [ ] `tests/features/inventory/products.spec.ts:310` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-13: Search with an Item Code that matches nothing (chromium) [02-INV-PRD-13]
+- [ ] `tests/features/inventory/products.spec.ts:345` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-25: A "<" character in a filter does not cause a server error (chromium) [02-INV-PRD-25]
+- [ ] `tests/features/multi-retailer/company-selection.spec.ts:172` — chromium › features\multi-retailer\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer (chromium) [03-RTL-SEL-13]
+- [ ] `tests/features/inventory/purchase-orders-transfers.spec.ts:21` — chromium › features\inventory\purchase-orders-transfers.spec.ts › Group 05 - Purchase Orders › 05-INV-PO-06: Purchase Orders grid columns sort and toggle (chromium) [05-INV-PO-06]
+- [ ] `tests/features/orders/filters.spec.ts:88` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › 02-ORD-FLT-16: Double-click Search and Search All Tabs (chromium) [02-ORD-FLT-16]
+- [ ] `tests/features/orders/filters.spec.ts:116` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › Cake & Wedding Cottage › 02-ORD-FLT-18: A "<" character in a filter does not cause a server error (chromium) [02-ORD-FLT-18]
+- [ ] `tests/features/reports/execution.spec.ts:19` — chromium › features\reports\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-08: Server error or network drop while generating a report (chromium) [03-RPT-EXE-08]
+- [ ] `tests/features/reports/execution.spec.ts:58` — chromium › features\reports\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-12: Special characters in free-text report parameters (chromium) [03-RPT-EXE-12]
+- [ ] `tests/features/home-navigation/route-edge-cases.spec.ts:65` — chromium › features\home-navigation\route-edge-cases.spec.ts › Group 02 - Navbar and user menu › Tech User (stored session) › 02-HOME-NAV-22: Invalid record ID shows a friendly error, not a server exception (chromium) [02-HOME-NAV-22]
+- [ ] `tests/features/home-navigation/route-edge-cases.spec.ts:91` — chromium › features\home-navigation\route-edge-cases.spec.ts › Group 02 - Navbar and user menu › Tech User (stored session) › 02-HOME-NAV-23: Markup in the page address does not cause a server error (chromium) [02-HOME-NAV-23]
+- [x] `tests/features/multi-retailer/master-retailer-scope.spec.ts:74` — chromium › features\multi-retailer\master-retailer-scope.spec.ts › Group 04 - Master Retailer data scope › 04-RTL-MST-08: Location Quantities columns sort and toggle (chromium) [04-RTL-MST-08]
+- [ ] `tests/features/super-user/modules-tab.spec.ts:52` — chromium › features\super-user\modules-tab.spec.ts › Group 04 - Modules tab › Distribu-HQ (read only) › 04-SU-MOD-06: Module items are keyboard operable and expose their checked state (chromium) [04-SU-MOD-06]
+- [ ] `tests/features/home-navigation/session-cookies.spec.ts:57` — chromium › features\home-navigation\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out (chromium) [02-HOME-NAV-21]
+- [ ] `tests/features/customers/add-customer.spec.ts:430` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-10: Invalid e-mail is rejected (serial-state) [04-CUS-ADD-10]
+- [ ] `tests/features/customers/add-customer.spec.ts:475` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-11: Letters in Phone are rejected (serial-state) [04-CUS-ADD-11]
+- [ ] `tests/features/customers/landing-list.spec.ts:162` — serial-state › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › Creates one QA-AUTO customer (deactivated afterwards) › 01-CUS-LST-12: Long names in the grid do not break the layout (serial-state) [01-CUS-LST-12]
+- [ ] `tests/features/customers/landing-list.spec.ts:224` — serial-state › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › Creates one QA-AUTO customer (deactivated afterwards) › 01-CUS-LST-15: Long company name does not clip the Edit page heading (serial-state) [01-CUS-LST-15]
+- [ ] `tests/features/orders/order-editor.spec.ts:69` — serial-state › features\orders\order-editor.spec.ts › Group 01 - Order editor › Creates an order (state-changing) › 01-ORD-ADD-12: A decimal quantity in quick add is not silently changed (serial-state) [01-ORD-ADD-12]
+- [ ] `tests/features/orders/order-editor.spec.ts:89` — serial-state › features\orders\order-editor.spec.ts › Group 01 - Order editor › Creates an order (state-changing) › 01-ORD-ADD-13: A negative shipping charge is rejected (serial-state) [01-ORD-ADD-13]
+- [ ] `tests/features/orders/order-editor.spec.ts:113` — serial-state › features\orders\order-editor.spec.ts › Group 01 - Order editor › Creates an order (state-changing) › 01-ORD-ADD-14: An inactive customer cannot be selected on an order (serial-state) [01-ORD-ADD-14]
+- [ ] `tests/features/orders/order-editor.spec.ts:197` — serial-state › features\orders\order-editor.spec.ts › Group 01 - Order editor › Creates an order (state-changing) › 01-ORD-ADD-19: Qty Available on an order line reflects stock on hand (serial-state) [01-ORD-ADD-19]
+- [ ] `tests/features/super-user/modules-tab.spec.ts:141` — serial-state › features\super-user\modules-tab.spec.ts › Group 04 - Modules tab › Cake & Wedding Cottage (QA-safe, state-changing) › Save Modules persistence › 04-SU-MOD-05: Double-click on Save Modules saves once (serial-state) [04-SU-MOD-05]
+- [ ] `tests/features/super-user/options-global-settings.spec.ts:108` — serial-state › features\super-user\options-global-settings.spec.ts › Group 05 - Options and Global Settings › 05-SU-OPT-06: Retailer Groups search with no match shows an informational message (serial-state) [05-SU-OPT-06]
+
+**Flaky** (passed on retry):
+
+- `tests/features/home-navigation/navbar-user-menu.spec.ts:238` — chromium › features\home-navigation\navbar-user-menu.spec.ts › Group 02 - Navbar and user menu › Own fresh session (signs out) › 02-HOME-NAV-14: Protected pages are not reachable after sign out
+- `tests/features/inventory/products.spec.ts:123` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-05: Active? filter restricts results
+- `tests/features/inventory/products.spec.ts:274` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-10: Select Categories and Multi-Category choose several categories
+- `tests/features/rbac/sessions.spec.ts:10` — chromium › features\rbac\sessions.spec.ts › Group 06 - Sessions and dialogs › 06-RBAC-SES-01: Concurrent Super User sessions both stay valid
+
+**Skipped** (reason):
+
+- `tests/features/inventory/location-quantities-physical.spec.ts:78` — chromium › features\inventory\location-quantities-physical.spec.ts › Group 13 - Physical Inventory › 13-INV-PHY-03: Physical Inventory grid columns sort and toggle [13-INV-PHY-03]: Blocked: 0 physical inventories at CWC; sorting needs at least 2.
+
+### Triage — RUN-20261229T134030 (2026-12-29)
+
+Targeted pass: 7 specs only; every other failure (including `06-CFG-CCT-01`) is left unticked.
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/home-navigation/landing-pages.spec.ts:93` | 04-HOME-LND-03 | FLAKY_TIMING | Run error: `locator.click` 10 s timeout on navbar "Configuration" (link visible, enabled, stable). Loader-covers-navbar cause taken from the interrupted triage and the earlier identical finding (RUN-20261215T121442); the run's screenshot was not re-inspected (test-results cleared by verify runs) | `waitForIdle()` before the navbar click in `navigation-helpers.ts` | passes 3/3 (spec only, `--no-deps`; 3/3 also with setup projects) |
+| `tests/features/inventory/inventory-snapshot.spec.ts:111` | 11-INV-SNP-05 | FLAKY_TIMING | Run error: "grid request still running" past the 30 s poll on the second click of "Total Weighted Average Cost Value". Unchanged spec passed 3/3 in isolation (33 s total), so the slowness is load-related | Sort budget 90 s for this test only (`SORT_WAIT`); assertions unchanged | passes 3/3 |
+| `tests/features/multi-retailer/master-retailer-scope.spec.ts:74` | 04-RTL-MST-08 | PRODUCT_DEFECT | Verify 0/3: 2 repeats "icon asc but rows are unsorted" on "Item Code" (BUG-005); 1 repeat search error toast with no rows (BUG-017). Run failure ("no range label") matches the BUG-017 symptom (inferred; run artifacts gone). Live MCP search 3/3 `Success:true` in 21.5-25.5 s, close to the ~30 s limit. No distinct defect | BUG-005 and BUG-017 (both existing): run ref added, scores unchanged. No new draft | open defects |
+| `tests/features/inventory/products.spec.ts:274` | 02-INV-PRD-10 (flaky) | FLAKY_TIMING | Reproduced 1 of 3: Select Categories grid still loading (spinner) past the 10 s wait | Range-label wait raised to 30 s; expected text unchanged | passes 3/3 after the change |
+| `tests/features/inventory/products.spec.ts:123` | 02-INV-PRD-05 (flaky) | FLAKY_TIMING (suspected) | 3/3 passed. First-attempt error not available. Likely cause from code (not reproduced): `search()` waits for the response, not the re-render, so `rows.first()` can match the previous result's rows | No change | monitor |
+| `tests/features/home-navigation/navbar-user-menu.spec.ts:238` | 02-HOME-NAV-14 (flaky) | FLAKY_TIMING (suspected, load) | 3/3 passed. First-attempt error not available; cause not established | No change | monitor |
+| `tests/features/rbac/sessions.spec.ts:10` | 06-RBAC-SES-01 (flaky) | FLAKY_TIMING (suspected, load) | 3/3 passed. First-attempt error not available; cause not established | No change | monitor |
+
+**Self-heal changes:** `tests/features/home-navigation/navigation-helpers.ts` (idle wait before navbar click); `tests/features/inventory/inventory-snapshot.spec.ts` (90 s sort budget, 11-INV-SNP-05); `tests/features/inventory/products.spec.ts` (30 s wait, 02-INV-PRD-10 dialog grid). No assertion weakened, no skips.
+**Follow-ups:** if 02-INV-PRD-05 flakes again, wait for the grid to re-render after `search()`. BUG-005 and BUG-017 stay open.

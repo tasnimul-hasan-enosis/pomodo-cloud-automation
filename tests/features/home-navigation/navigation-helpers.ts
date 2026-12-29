@@ -68,6 +68,8 @@ export async function openNavbarRoute(
     await openVirtualTerminalIfShown(base);
     return;
   }
+  // The previous landing page's AJAX loader covers the navbar while its data loads (triage RUN-20261229T134030).
+  await base.waitForIdle();
   await base.navbar.goTo(route.entry);
   await expect(base.page, route.entry).toHaveURL(pathIs(route.path), { timeout: 30_000 });
   if (options.withTitle) {

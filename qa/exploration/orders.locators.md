@@ -102,3 +102,9 @@ Snapshots taken on own order 189157 (customer `QA-AUTO-900001`), deleted afterwa
 | Ref filter | getByRole('textbox', { name: 'Ref' }) | textbox | visible without Show All Columns at CWC |
 | Search error (Ref `a<b`) | getByRole('alert').getByText(/Unexpected error/i) | alert "Unexpected error occurred while searching for orders" | `SearchOrders` 200 `Success:false`; BUG-DRAFT-032. The empty text "There are no orders in this queue." is shown before and after |
 | Distribu-HQ order 189155 | as "Unknown ID" above | blank fields, alert "Unexpected error occurred while fetching order products" | no HQ data |
+
+## Behaviour update 2026-12-29 (role: master_retailer, Distribu-HQ; DOM probes, no new locators)
+- **Search All Tabs** is an on/off toggle (`toggle-inactive` / `toggle-active`), not a search trigger. Turn it on, then click Search.
+- **Use Customer Selection Pop Up** is a toggle that swaps the Customer text box for a **Select Customer** button, which opens a "Select Customer" modal (Cancel closes it). Snapshot the modal before adding locators for it.
+- Export Order Bill to Address / Ship to Address are toggles that add columns to Export Grid.
+- The selected tab does not survive reload; Clear keeps the active tab.

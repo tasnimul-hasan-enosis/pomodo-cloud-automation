@@ -10,6 +10,7 @@ import {
 } from './inventory.data';
 
 const { distribuHq, distribuHouston, evolve } = COMPANIES;
+const SORT_WAIT = { timeout: 90_000 };
 
 /**
  * qa/test-cases/inventory.test-cases.md — Group 11 - Inventory Snapshot (read-only: Create Snapshot, Save PDF
@@ -117,13 +118,17 @@ test.describe('Group 11 - Inventory Snapshot', { tag: ['@regression', '@inv'] },
         // Steps 1-2 at CWC: each column flips (Status icon-only; no sort icon before the first click).
         await inventorySnapshotPage.gotoAndWaitForGrid();
         await expect(inventorySnapshotPage.grid.rows.first()).toBeVisible();
-        await inventorySnapshotPage.grid.expectColumnsSortable(SNAPSHOT_SORT_COLUMNS);
+        // A sort request can exceed the 30 s default under full-suite load (triage RUN-20261229T134030).
+        await inventorySnapshotPage.grid.expectColumnsSortable(SNAPSHOT_SORT_COLUMNS, SORT_WAIT);
 
         // Repeat for master_retailer including Location (text).
         const hq = new InventorySnapshotPage(await asRole('master_retailer'));
         await hq.gotoAndWaitForGrid();
         await expect(hq.grid.rows.first()).toBeVisible();
-        await hq.grid.expectColumnsSortable([...SNAPSHOT_SORT_COLUMNS, { name: 'Location' }]);
+        await hq.grid.expectColumnsSortable(
+          [...SNAPSHOT_SORT_COLUMNS, { name: 'Location' }],
+          SORT_WAIT,
+        );
       },
     );
 

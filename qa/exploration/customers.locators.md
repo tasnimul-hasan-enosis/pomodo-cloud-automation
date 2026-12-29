@@ -359,3 +359,7 @@ Sort sweep GRID-CUS-03 (231 payments, each click = one `GetAllCustomerPayments`,
 | Page horizontal overflow | `document.documentElement.scrollWidth` vs `clientWidth` | |
 | Last Name squeezed | number of rendered lines of the Last Name cell text (distinct `Range.getClientRects()` tops) vs its number of words | exploration: one word per line |
 | Edit heading clipped | getByRole('heading', { name: /^Customer: /, level: 2 }) → `scrollWidth` vs `clientWidth` | exploration: 1578 vs 1046 |
+
+## Behaviour update 2026-12-29 (DOM probes, no new locators)
+- `sub_retailer_1` (Evolve) and `master_retailer` (HQ) see a "Created At Location" select (dishq / dismn / diswh); HQ customers are listed for Evolve.
+- The Evolve filter panel has no Account #, Customer Since or State field.
