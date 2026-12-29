@@ -7,25 +7,25 @@
 
 | KPI | Count |
 |---|---|
-| Test cases | 498 |
+| Test cases | 504 |
 | Requirements traced | 215 |
-| Automated (spec found) | 333 |
+| Automated (spec found) | 339 |
 | Manual only / needs clarification / deprecated | 166 |
-| Last result: Passed | 298 |
-| Last result: Failed | 28 |
+| Last result: Passed | 299 |
+| Last result: Failed | 33 |
 | Last result: Flaky | 6 |
 | Last result: Skipped | 1 |
 | Last result: Not run | 165 |
-| Verified bugs | 23 |
+| Verified bugs | 28 |
 | Draft bugs | 0 |
-| Test cases with a linked bug | 31 |
+| Test cases with a linked bug | 36 |
 
 ## By area
 
 | Area | Test cases | Automated | Passed | Failed | Flaky | Skipped | Not run | With linked bug |
 |---|---|---|---|---|---|---|---|---|
 | BMP | 13 | 7 | 7 | 0 | 0 | 0 | 6 | 0 |
-| CFG | 59 | 45 | 44 | 1 | 0 | 0 | 14 | 0 |
+| CFG | 65 | 51 | 45 | 6 | 0 | 0 | 14 | 5 |
 | CUS | 65 | 61 | 54 | 7 | 0 | 0 | 4 | 11 |
 | HOME | 56 | 55 | 52 | 3 | 0 | 0 | 1 | 4 |
 | INV | 98 | 48 | 37 | 7 | 3 | 1 | 50 | 8 |
@@ -52,64 +52,70 @@
 | 02-BMP-DLV-02 | Each Delivery Bumpbar report opens without error | REQ-BMP-003 | BMP | — | Not run | — | — |
 | 03-BMP-NAV-01 | Bumpbar navbar entry is shown only for roles with Bumpbar access | REQ-BMP-004 | BMP | [features/bumpbar/entry-points.spec.ts:18](../../tests/features/bumpbar/entry-points.spec.ts#L18) | Passed | 2026-12-15 (RUN-20261215T145737) | — |
 | 03-BMP-NAV-02 | Super User Modules tab lists the Bumpbar items | REQ-BMP-005 | BMP | — | Not run | — | — |
-| 01-CFG-PAG-01 | Open Configuration as Tech User | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:20](../../tests/features/configuration/configuration-page.spec.ts#L20) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
-| 01-CFG-PAG-02 | Open Configuration as Master Retailer | REQ-CFG-001, REQ-CFG-016 | CFG | [features/configuration/configuration-page.spec.ts:152](../../tests/features/configuration/configuration-page.spec.ts#L152) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
+| 01-CFG-PAG-01 | Open Configuration as Tech User | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:20](../../tests/features/configuration/configuration-page.spec.ts#L20) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 01-CFG-PAG-02 | Open Configuration as Master Retailer | REQ-CFG-001, REQ-CFG-016 | CFG | [features/configuration/configuration-page.spec.ts:152](../../tests/features/configuration/configuration-page.spec.ts#L152) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
 | 01-CFG-PAG-03 | Expand and collapse each section | REQ-CFG-002 | CFG | — | Not run | — | — |
-| 01-CFG-PAG-04 | Side section list on a sub-page | REQ-CFG-003 | CFG | [features/configuration/configuration-page.spec.ts:44](../../tests/features/configuration/configuration-page.spec.ts#L44) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 01-CFG-PAG-05 | Unauthenticated direct URL redirects to sign-in | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:194](../../tests/features/configuration/configuration-page.spec.ts#L194) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 01-CFG-PAG-06 | Direct URL as Sub Retailer 1 (Evolve) | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:173](../../tests/features/configuration/configuration-page.spec.ts#L173) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 01-CFG-PAG-07 | Refresh and Back/Forward after expanding a section | REQ-CFG-002 | CFG | [features/configuration/configuration-page.spec.ts:63](../../tests/features/configuration/configuration-page.spec.ts#L63) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 01-CFG-PAG-08 | Accordions operable by keyboard | REQ-CFG-002 | CFG | [features/configuration/configuration-page.spec.ts:94](../../tests/features/configuration/configuration-page.spec.ts#L94) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
+| 01-CFG-PAG-04 | Side section list on a sub-page | REQ-CFG-003 | CFG | [features/configuration/configuration-page.spec.ts:44](../../tests/features/configuration/configuration-page.spec.ts#L44) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 01-CFG-PAG-05 | Unauthenticated direct URL redirects to sign-in | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:194](../../tests/features/configuration/configuration-page.spec.ts#L194) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 01-CFG-PAG-06 | Direct URL as Sub Retailer 1 (Evolve) | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:173](../../tests/features/configuration/configuration-page.spec.ts#L173) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 01-CFG-PAG-07 | Refresh and Back/Forward after expanding a section | REQ-CFG-002 | CFG | [features/configuration/configuration-page.spec.ts:63](../../tests/features/configuration/configuration-page.spec.ts#L63) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 01-CFG-PAG-08 | Accordions operable by keyboard | REQ-CFG-002 | CFG | [features/configuration/configuration-page.spec.ts:94](../../tests/features/configuration/configuration-page.spec.ts#L94) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
 | 01-CFG-PAG-09 | Every configuration link opens without an error page | REQ-CFG-004, REQ-CFG-005, REQ-CFG-006, REQ-CFG-007, REQ-CFG-008, REQ-CFG-009, REQ-CFG-010, REQ-CFG-011, REQ-CFG-012 | CFG | — | Not run | — | — |
-| 01-CFG-PAG-10 | Sub-page titles and headings | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:117](../../tests/features/configuration/configuration-page.spec.ts#L117) | Passed | 2026-12-21 (RUN-20261221T103046) | — |
-| 02-CFG-COM-01 | Company Control links | REQ-CFG-004 | CFG | [features/configuration/company-control.spec.ts:27](../../tests/features/configuration/company-control.spec.ts#L27) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
-| 02-CFG-COM-02 | Your Pomodo Account Details page structure | REQ-CFG-017 | CFG | [features/configuration/company-control.spec.ts:46](../../tests/features/configuration/company-control.spec.ts#L46) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
+| 01-CFG-PAG-10 | Sub-page titles and headings | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:117](../../tests/features/configuration/configuration-page.spec.ts#L117) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 02-CFG-COM-01 | Company Control links | REQ-CFG-004 | CFG | [features/configuration/company-control.spec.ts:30](../../tests/features/configuration/company-control.spec.ts#L30) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 02-CFG-COM-02 | Your Pomodo Account Details page structure | REQ-CFG-017 | CFG | [features/configuration/company-control.spec.ts:49](../../tests/features/configuration/company-control.spec.ts#L49) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
 | 02-CFG-COM-03 | Account Details search and Reset | REQ-CFG-017 | CFG | — | Not run | — | — |
-| 02-CFG-COM-04 | Update Company dialog opens and cancels | REQ-CFG-017 | CFG | [features/configuration/company-control.spec.ts:67](../../tests/features/configuration/company-control.spec.ts#L67) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 02-CFG-COM-05 | Account Details search for a non-existing company | REQ-CFG-017, REQ-GRID-002 | CFG | [features/configuration/company-control.spec.ts:84](../../tests/features/configuration/company-control.spec.ts#L84) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 02-CFG-COM-06 | Account Details filter with special characters | REQ-CFG-017 | CFG | [features/configuration/company-control.spec.ts:96](../../tests/features/configuration/company-control.spec.ts#L96) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 02-CFG-COM-07 | Account Details lists only the Master Retailer's company | REQ-CFG-017 | CFG | [features/configuration/company-control.spec.ts:139](../../tests/features/configuration/company-control.spec.ts#L139) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
+| 02-CFG-COM-04 | Update Company dialog opens and cancels | REQ-CFG-017 | CFG | [features/configuration/company-control.spec.ts:70](../../tests/features/configuration/company-control.spec.ts#L70) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 02-CFG-COM-05 | Account Details search for a non-existing company | REQ-CFG-017, REQ-GRID-002 | CFG | [features/configuration/company-control.spec.ts:87](../../tests/features/configuration/company-control.spec.ts#L87) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 02-CFG-COM-06 | Account Details filter with special characters | REQ-CFG-017 | CFG | [features/configuration/company-control.spec.ts:99](../../tests/features/configuration/company-control.spec.ts#L99) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 02-CFG-COM-07 | Account Details lists only the Master Retailer's company | REQ-CFG-017 | CFG | [features/configuration/company-control.spec.ts:181](../../tests/features/configuration/company-control.spec.ts#L181) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
 | 02-CFG-COM-08 | Company Details tabs | REQ-CFG-018 | CFG | — | Not run | — | — |
-| 02-CFG-COM-09 | Account Details grid columns sort and toggle | REQ-CFG-017, REQ-GRID-001 | CFG | [features/configuration/company-control.spec.ts:120](../../tests/features/configuration/company-control.spec.ts#L120) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 03-CFG-USR-01 | User Control links | REQ-CFG-005 | CFG | [features/configuration/user-control.spec.ts:21](../../tests/features/configuration/user-control.spec.ts#L21) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 03-CFG-USR-02 | Users link and User Configuration tile agree | REQ-CFG-019 | CFG | [features/configuration/user-control.spec.ts:33](../../tests/features/configuration/user-control.spec.ts#L33) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
-| 03-CFG-USR-03 | Non-Tech User opens Users | REQ-CFG-019 | CFG | [features/configuration/user-control.spec.ts:58](../../tests/features/configuration/user-control.spec.ts#L58) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 04-CFG-RRC-01 | Report & Receipt Control links | REQ-CFG-006 | CFG | [features/configuration/control-sections.spec.ts:26](../../tests/features/configuration/control-sections.spec.ts#L26) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 05-CFG-OSC-01 | Order/Sales Control links | REQ-CFG-007 | CFG | [features/configuration/control-sections.spec.ts:42](../../tests/features/configuration/control-sections.spec.ts#L42) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 06-CFG-CCT-01 | Customer Control links at CWC | REQ-CFG-008, REQ-CFG-016 | CFG | [features/configuration/control-sections.spec.ts:59](../../tests/features/configuration/control-sections.spec.ts#L59) | Failed | 2026-12-15 (RUN-20261215T110938) | — |
-| 06-CFG-CCT-02 | Customer Control links at Distribu-HQ | REQ-CFG-016 | CFG | [features/configuration/control-sections.spec.ts:118](../../tests/features/configuration/control-sections.spec.ts#L118) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 06-CFG-CCT-03 | Customer Loyalty page structure | REQ-CFG-023 | CFG | [features/configuration/control-sections.spec.ts:92](../../tests/features/configuration/control-sections.spec.ts#L92) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 06-CFG-CCT-04 | Account Receivable Options page structure | REQ-CFG-024 | CFG | [features/configuration/control-sections.spec.ts:163](../../tests/features/configuration/control-sections.spec.ts#L163) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 06-CFG-CCT-05 | Customer Loyalty rewards grid columns sort and toggle | REQ-CFG-023, REQ-GRID-001 | CFG | [features/configuration/control-sections.spec.ts:75](../../tests/features/configuration/control-sections.spec.ts#L75) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 06-CFG-CCT-06 | Payment Terms grid columns sort and toggle | REQ-CFG-024, REQ-GRID-001 | CFG | [features/configuration/control-sections.spec.ts:134](../../tests/features/configuration/control-sections.spec.ts#L134) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 06-CFG-CCT-07 | Payment Terms search with no match shows an informational message | REQ-CFG-024, REQ-GRID-002 | CFG | [features/configuration/control-sections.spec.ts:151](../../tests/features/configuration/control-sections.spec.ts#L151) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 07-CFG-PIC-01 | Product & Inventory Control links at CWC | REQ-CFG-009, REQ-CFG-016 | CFG | [features/configuration/control-sections.spec.ts:203](../../tests/features/configuration/control-sections.spec.ts#L203) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
-| 07-CFG-PIC-02 | Physical Inventory is absent at Distribu-HQ | REQ-CFG-016 | CFG | [features/configuration/control-sections.spec.ts:219](../../tests/features/configuration/control-sections.spec.ts#L219) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
+| 02-CFG-COM-09 | Account Details grid columns sort and toggle | REQ-CFG-017, REQ-GRID-001 | CFG | [features/configuration/company-control.spec.ts:162](../../tests/features/configuration/company-control.spec.ts#L162) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 02-CFG-COM-10 | Payment Types grid columns sort and toggle | REQ-CFG-004, REQ-GRID-001 | CFG | [features/configuration/company-control.spec.ts:119](../../tests/features/configuration/company-control.spec.ts#L119) | Failed | 2026-12-29 (RUN-20261229T060018) | [BUG-027](../bugs/verified/02-CFG-COM-10__BUG-027-cfg-tender-sort/BUG-027.md) |
+| 02-CFG-COM-11 | Tax Group address with an unknown ID shows no data | REQ-CFG-014, REQ-CFG-027 | CFG | [features/configuration/company-control.spec.ts:141](../../tests/features/configuration/company-control.spec.ts#L141) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 03-CFG-USR-01 | User Control links | REQ-CFG-005 | CFG | [features/configuration/user-control.spec.ts:21](../../tests/features/configuration/user-control.spec.ts#L21) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 03-CFG-USR-02 | Users link and User Configuration tile agree | REQ-CFG-019 | CFG | [features/configuration/user-control.spec.ts:33](../../tests/features/configuration/user-control.spec.ts#L33) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 03-CFG-USR-03 | Non-Tech User opens Users | REQ-CFG-019 | CFG | [features/configuration/user-control.spec.ts:58](../../tests/features/configuration/user-control.spec.ts#L58) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 04-CFG-RRC-01 | Report & Receipt Control links | REQ-CFG-006 | CFG | [features/configuration/control-sections.spec.ts:30](../../tests/features/configuration/control-sections.spec.ts#L30) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 05-CFG-OSC-01 | Order/Sales Control links | REQ-CFG-007 | CFG | [features/configuration/control-sections.spec.ts:46](../../tests/features/configuration/control-sections.spec.ts#L46) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 06-CFG-CCT-01 | Customer Control links at CWC | REQ-CFG-008, REQ-CFG-016 | CFG | [features/configuration/control-sections.spec.ts:63](../../tests/features/configuration/control-sections.spec.ts#L63) | Failed | 2026-12-29 (RUN-20261229T054357) | — |
+| 06-CFG-CCT-02 | Customer Control links at Distribu-HQ | REQ-CFG-016 | CFG | [features/configuration/control-sections.spec.ts:122](../../tests/features/configuration/control-sections.spec.ts#L122) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 06-CFG-CCT-03 | Customer Loyalty page structure | REQ-CFG-023 | CFG | [features/configuration/control-sections.spec.ts:96](../../tests/features/configuration/control-sections.spec.ts#L96) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 06-CFG-CCT-04 | Account Receivable Options page structure | REQ-CFG-024 | CFG | [features/configuration/control-sections.spec.ts:167](../../tests/features/configuration/control-sections.spec.ts#L167) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 06-CFG-CCT-05 | Customer Loyalty rewards grid columns sort and toggle | REQ-CFG-023, REQ-GRID-001 | CFG | [features/configuration/control-sections.spec.ts:79](../../tests/features/configuration/control-sections.spec.ts#L79) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 06-CFG-CCT-06 | Payment Terms grid columns sort and toggle | REQ-CFG-024, REQ-GRID-001 | CFG | [features/configuration/control-sections.spec.ts:138](../../tests/features/configuration/control-sections.spec.ts#L138) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 06-CFG-CCT-07 | Payment Terms search with no match shows an informational message | REQ-CFG-024, REQ-GRID-002 | CFG | [features/configuration/control-sections.spec.ts:155](../../tests/features/configuration/control-sections.spec.ts#L155) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 07-CFG-PIC-01 | Product & Inventory Control links at CWC | REQ-CFG-009, REQ-CFG-016 | CFG | [features/configuration/control-sections.spec.ts:207](../../tests/features/configuration/control-sections.spec.ts#L207) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 07-CFG-PIC-02 | Physical Inventory is absent at Distribu-HQ | REQ-CFG-016 | CFG | [features/configuration/control-sections.spec.ts:223](../../tests/features/configuration/control-sections.spec.ts#L223) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
 | 07-CFG-PIC-03 | R2R Copy Products page as Tech User | REQ-CFG-022 | CFG | — | Not run | — | — |
-| 07-CFG-PIC-04 | R2R Copy Products page as Master Retailer | REQ-CFG-022 | CFG | [features/configuration/control-sections.spec.ts:235](../../tests/features/configuration/control-sections.spec.ts#L235) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 08-CFG-SDC-01 | Shipping & Delivery Control links | REQ-CFG-010 | CFG | [features/configuration/control-sections.spec.ts:258](../../tests/features/configuration/control-sections.spec.ts#L258) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 08-CFG-SDC-02 | Bumpbar Configuration heading at CWC | REQ-CFG-025 | CFG | [features/configuration/control-sections.spec.ts:268](../../tests/features/configuration/control-sections.spec.ts#L268) | Passed | 2026-12-21 (RUN-20261221T103046) | — |
-| 08-CFG-SDC-03 | Bumpbar Configuration is not valid for HQ | REQ-CFG-015 | CFG | [features/configuration/control-sections.spec.ts:285](../../tests/features/configuration/control-sections.spec.ts#L285) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
+| 07-CFG-PIC-04 | R2R Copy Products page as Master Retailer | REQ-CFG-022 | CFG | [features/configuration/control-sections.spec.ts:239](../../tests/features/configuration/control-sections.spec.ts#L239) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 07-CFG-PIC-05 | A package type of another company cannot be opened by changing the address | REQ-CFG-014 | CFG | [features/configuration/control-sections.spec.ts:260](../../tests/features/configuration/control-sections.spec.ts#L260) | Failed | 2026-12-29 (RUN-20261229T055203) | [BUG-024](../bugs/verified/07-CFG-PIC-05__BUG-024-cfg-packagetype-idor/BUG-024.md) |
+| 08-CFG-SDC-01 | Shipping & Delivery Control links | REQ-CFG-010 | CFG | [features/configuration/control-sections.spec.ts:289](../../tests/features/configuration/control-sections.spec.ts#L289) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 08-CFG-SDC-02 | Bumpbar Configuration heading at CWC | REQ-CFG-025 | CFG | [features/configuration/control-sections.spec.ts:299](../../tests/features/configuration/control-sections.spec.ts#L299) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 08-CFG-SDC-03 | Bumpbar Configuration is not valid for HQ | REQ-CFG-015 | CFG | [features/configuration/control-sections.spec.ts:340](../../tests/features/configuration/control-sections.spec.ts#L340) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 08-CFG-SDC-04 | Shipping Carriers search with markup is handled cleanly | REQ-CFG-027, REQ-GRID-002 | CFG | [features/configuration/control-sections.spec.ts:312](../../tests/features/configuration/control-sections.spec.ts#L312) | Failed | 2026-12-29 (RUN-20261229T055435) | [BUG-025](../bugs/verified/08-CFG-SDC-04__BUG-025-cfg-search-markup/BUG-025.md) |
 | 09-CFG-POS-01 | Pomodo POS Control links | REQ-CFG-011 | CFG | — | Not run | — | — |
-| 10-CFG-TEC-01 | Tech Control links at CWC | REQ-CFG-012 | CFG | [features/configuration/tech-control.spec.ts:13](../../tests/features/configuration/tech-control.spec.ts#L13) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
-| 10-CFG-TEC-02 | Tech Control is present at Distribu-HQ | REQ-CFG-012, REQ-CFG-016 | CFG | [features/configuration/tech-control.spec.ts:43](../../tests/features/configuration/tech-control.spec.ts#L43) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
+| 09-CFG-POS-02 | POS Registers grid columns sort and toggle | REQ-CFG-011, REQ-GRID-001 | CFG | [features/configuration/control-sections.spec.ts:357](../../tests/features/configuration/control-sections.spec.ts#L357) | Failed | 2026-12-29 (RUN-20261229T060425) | [BUG-028](../bugs/verified/09-CFG-POS-02__BUG-028-cfg-pos-sync-sort/BUG-028.md) |
+| 10-CFG-TEC-01 | Tech Control links at CWC | REQ-CFG-012 | CFG | [features/configuration/tech-control.spec.ts:13](../../tests/features/configuration/tech-control.spec.ts#L13) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 10-CFG-TEC-02 | Tech Control is present at Distribu-HQ | REQ-CFG-012, REQ-CFG-016 | CFG | [features/configuration/tech-control.spec.ts:43](../../tests/features/configuration/tech-control.spec.ts#L43) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
 | 10-CFG-TEC-03 | Tech User Config Options page structure | REQ-CFG-020 | CFG | — | Not run | — | — |
-| 10-CFG-TEC-04 | Product Import page structure | REQ-CFG-021 | CFG | [features/configuration/tech-control.spec.ts:23](../../tests/features/configuration/tech-control.spec.ts#L23) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
+| 10-CFG-TEC-04 | Product Import page structure | REQ-CFG-021 | CFG | [features/configuration/tech-control.spec.ts:23](../../tests/features/configuration/tech-control.spec.ts#L23) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
 | 10-CFG-TEC-05 | Run a product import | REQ-CFG-021, REQ-CFG-026 | CFG | — | Not run | — | — |
 | 11-CFG-VIS-01 | Non-Tech User sees no Tech Control section | REQ-CFG-013 | CFG | — | Not run | — | — |
-| 11-CFG-VIS-02 | Non-Tech User does not see R2R Copy Products | REQ-CFG-013 | CFG | [features/configuration/tech-visibility.spec.ts:37](../../tests/features/configuration/tech-visibility.spec.ts#L37) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 11-CFG-VIS-03 | Tech-only route TechUserOptions is denied | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:50](../../tests/features/configuration/tech-visibility.spec.ts#L50) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
-| 11-CFG-VIS-04 | Tech-only route ProductImport is denied | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:64](../../tests/features/configuration/tech-visibility.spec.ts#L64) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 11-CFG-VIS-05 | R2R Copy Products route is denied | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:78](../../tests/features/configuration/tech-visibility.spec.ts#L78) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 11-CFG-VIS-06 | Non-Tech User can still use Configuration navigation | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:92](../../tests/features/configuration/tech-visibility.spec.ts#L92) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
+| 11-CFG-VIS-02 | Non-Tech User does not see R2R Copy Products | REQ-CFG-013 | CFG | [features/configuration/tech-visibility.spec.ts:37](../../tests/features/configuration/tech-visibility.spec.ts#L37) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 11-CFG-VIS-03 | Tech-only route TechUserOptions is denied | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:50](../../tests/features/configuration/tech-visibility.spec.ts#L50) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 11-CFG-VIS-04 | Tech-only route ProductImport is denied | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:64](../../tests/features/configuration/tech-visibility.spec.ts#L64) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 11-CFG-VIS-05 | R2R Copy Products route is denied | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:78](../../tests/features/configuration/tech-visibility.spec.ts#L78) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 11-CFG-VIS-06 | Non-Tech User can still use Configuration navigation | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:92](../../tests/features/configuration/tech-visibility.spec.ts#L92) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
 | 11-CFG-VIS-07 | Permission change reflected for an open Non-Tech session | REQ-CFG-013 | CFG | — | Not run | — | — |
-| 11-CFG-VIS-08 | Other Tech Control import routes are denied | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:115](../../tests/features/configuration/tech-visibility.spec.ts#L115) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
+| 11-CFG-VIS-08 | Other Tech Control import routes are denied | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:115](../../tests/features/configuration/tech-visibility.spec.ts#L115) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 11-CFG-VIS-09 | Non-Tech User cannot read Tech User Config Options data | REQ-CFG-014 | CFG | [features/configuration/tech-visibility.spec.ts:130](../../tests/features/configuration/tech-visibility.spec.ts#L130) | Failed | 2026-12-29 (RUN-20261229T055736) | [BUG-026](../bugs/verified/11-CFG-VIS-09__BUG-026-cfg-techoptions-data-leak/BUG-026.md) |
 | 12-CFG-SAV-01 | Save Company Email persists and is restored | REQ-CFG-018, REQ-CFG-026 | CFG | — | Not run | — | — |
-| 12-CFG-SAV-02 | Cancel discards changes in Tech User Config Options | REQ-CFG-020, REQ-CFG-027 | CFG | [features/configuration/saving.spec.ts:21](../../tests/features/configuration/saving.spec.ts#L21) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
+| 12-CFG-SAV-02 | Cancel discards changes in Tech User Config Options | REQ-CFG-020, REQ-CFG-027 | CFG | [features/configuration/saving.spec.ts:21](../../tests/features/configuration/saving.spec.ts#L21) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
 | 12-CFG-SAV-03 | Empty Company Email is validated | REQ-CFG-027 | CFG | — | Not run | — | — |
 | 12-CFG-SAV-04 | Invalid Company Email format is validated | REQ-CFG-027 | CFG | — | Not run | — | — |
-| 12-CFG-SAV-05 | Double-click Save & Continue saves once | REQ-CFG-020, REQ-CFG-026 | CFG | [features/configuration/saving.spec.ts:84](../../tests/features/configuration/saving.spec.ts#L84) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
-| 12-CFG-SAV-06 | Unsaved changes when navigating away | REQ-CFG-020, REQ-CFG-027 | CFG | [features/configuration/saving.spec.ts:45](../../tests/features/configuration/saving.spec.ts#L45) | Passed | 2026-12-21 (RUN-20261221T091511) | — |
+| 12-CFG-SAV-05 | Double-click Save & Continue saves once | REQ-CFG-020, REQ-CFG-026 | CFG | [features/configuration/saving.spec.ts:84](../../tests/features/configuration/saving.spec.ts#L84) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
+| 12-CFG-SAV-06 | Unsaved changes when navigating away | REQ-CFG-020, REQ-CFG-027 | CFG | [features/configuration/saving.spec.ts:45](../../tests/features/configuration/saving.spec.ts#L45) | Passed | 2026-12-29 (RUN-20261229T053500) | — |
 | 12-CFG-SAV-07 | Concurrent edits of the same configuration | REQ-CFG-026 | CFG | — | Not run | — | — |
 | 01-CUS-LST-01 | Customers landing page as Tech User | REQ-CUS-001 | CUS | [features/customers/landing-list.spec.ts:36](../../tests/features/customers/landing-list.spec.ts#L36) | Passed | 2026-12-15 (RUN-20261215T110938) | — |
 | 01-CUS-LST-02 | Customers landing page as Non-Tech User | REQ-CUS-001 | CUS | [features/customers/landing-list.spec.ts:280](../../tests/features/customers/landing-list.spec.ts#L280) | Passed | 2026-12-15 (RUN-20261215T063552) | — |
@@ -534,6 +540,6 @@
 | 06-SU-ACC-02 | Non-Tech User cannot open the System Administration portal | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-03 | Tech User cannot open other portal routes | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-04 | Unauthenticated user cannot open the portal | REQ-SU-003 | SU | [features/super-user/portal-access.spec.ts:13](../../tests/features/super-user/portal-access.spec.ts#L13) | Passed | 2026-12-21 (RUN-20261221T091808) | — |
-| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-21 (RUN-20261221T141811) | — |
-| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-21 (RUN-20261221T141811) | — |
-| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-21 (RUN-20261221T141811) | — |
+| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-29 (RUN-20261229T060425) | — |
+| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-29 (RUN-20261229T060425) | — |
+| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-29 (RUN-20261229T060425) | — |

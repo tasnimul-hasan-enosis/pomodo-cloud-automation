@@ -1,14 +1,14 @@
 {
-  "runId": "RUN-20261221T140927",
+  "runId": "RUN-20261229T053500",
   "kind": "run",
-  "suite": "/.*/",
+  "suite": "@cfg",
   "status": "failed",
-  "startedAt": "2026-12-21T14:09:29.254Z",
-  "finishedAt": "2026-12-21T14:14:35.379Z",
-  "durationSec": 304.7,
+  "startedAt": "2026-12-29T05:35:03.405Z",
+  "finishedAt": "2026-12-29T05:43:17.330Z",
+  "durationSec": 491.8,
   "counts": {
-    "passed": 55,
-    "failed": 3,
+    "passed": 48,
+    "failed": 6,
     "flaky": 0,
     "skipped": 0,
     "timedOut": 0,
@@ -16,102 +16,237 @@
   },
   "failures": [
     {
-      "title": "chromium › features\\home-navigation\\route-edge-cases.spec.ts › Group 02 - Navbar and user menu › Tech User (stored session) › 02-HOME-NAV-22: Invalid record ID shows a friendly error, not a server exception",
-      "file": "tests/features/home-navigation/route-edge-cases.spec.ts",
-      "line": 65,
+      "title": "chromium › features\\configuration\\company-control.spec.ts › Group 02 - Company Control › Tech User › 02-CFG-COM-10: Payment Types grid columns sort and toggle",
+      "file": "tests/features/configuration/company-control.spec.ts",
+      "line": 118,
       "project": "chromium",
       "tags": [
         "@regression",
-        "@home",
-        "@security"
+        "@cfg"
       ],
       "testCaseIds": [
-        "02-HOME-NAV-22"
+        "02-CFG-COM-10"
       ],
       "status": "failed",
       "retries": 1,
       "flaky": false,
-      "error": "Error: HTTP status of /Customers/Edit/abc\n\nexpect(received).toContain(expected) // indexOf\n\nExpected value: 500\nReceived array: [400, 404]",
+      "error": "Error: REQ-GRID-001: first click on \"Type\" (text) should sort the column\n\nREQ-GRID-001: first click on \"Type\" (text) should sort the column\n\nexpect(received).toMatch(expected)\n\nExpected pattern: /^(asc|desc)$/\nReceived string:  \"icon asc but rows are unsorted\"",
       "attachments": [
         {
           "name": "screenshot",
-          "path": "test-results/features-home-navigation-r-2ce8f-rror-not-a-server-exception-chromium-retry1/test-failed-1.png",
+          "path": "test-results/features-configuration-com-6274c-rid-columns-sort-and-toggle-chromium-retry1/test-failed-1.png",
           "contentType": "image/png"
         },
         {
           "name": "video",
-          "path": "test-results/features-home-navigation-r-2ce8f-rror-not-a-server-exception-chromium-retry1/video.webm",
+          "path": "test-results/features-configuration-com-6274c-rid-columns-sort-and-toggle-chromium-retry1/video.webm",
           "contentType": "video/webm"
         },
         {
           "name": "error-context",
-          "path": "test-results/features-home-navigation-r-2ce8f-rror-not-a-server-exception-chromium-retry1/error-context.md",
+          "path": "test-results/features-configuration-com-6274c-rid-columns-sort-and-toggle-chromium-retry1/error-context.md",
           "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-configuration-com-6274c-rid-columns-sort-and-toggle-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
         }
       ]
     },
     {
-      "title": "chromium › features\\home-navigation\\route-edge-cases.spec.ts › Group 02 - Navbar and user menu › Tech User (stored session) › 02-HOME-NAV-23: Markup in the page address does not cause a server error",
-      "file": "tests/features/home-navigation/route-edge-cases.spec.ts",
-      "line": 91,
+      "title": "chromium › features\\configuration\\control-sections.spec.ts › Group 06 - Customer Control › Tech User (Cake & Wedding Cottage) › 06-CFG-CCT-01: Customer Control links at CWC",
+      "file": "tests/features/configuration/control-sections.spec.ts",
+      "line": 62,
       "project": "chromium",
       "tags": [
         "@regression",
-        "@home",
-        "@security"
+        "@cfg",
+        "@smoke"
       ],
       "testCaseIds": [
-        "02-HOME-NAV-23"
+        "06-CFG-CCT-01"
       ],
       "status": "failed",
       "retries": 1,
       "flaky": false,
-      "error": "Error: signed in: HTTP status\n\nexpect(received).not.toBe(expected) // Object.is equality\n\nExpected: not 500",
+      "error": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: getByRole('tablist').filter({ has: getByRole('heading', { level: 4 }) }).getByRole('tabpanel').getByRole('link')\nTimeout: 10000ms\n- Expected  - 2\n+ Received  + 3\n\n@@ -2,8 +2,9 @@",
       "attachments": [
         {
           "name": "screenshot",
-          "path": "test-results/features-home-navigation-r-2f5dc-es-not-cause-a-server-error-chromium-retry1/test-failed-1.png",
+          "path": "test-results/features-configuration-con-c7c50-stomer-Control-links-at-CWC-chromium-retry1/test-failed-1.png",
           "contentType": "image/png"
         },
         {
           "name": "video",
-          "path": "test-results/features-home-navigation-r-2f5dc-es-not-cause-a-server-error-chromium-retry1/video.webm",
+          "path": "test-results/features-configuration-con-c7c50-stomer-Control-links-at-CWC-chromium-retry1/video.webm",
           "contentType": "video/webm"
         },
         {
           "name": "error-context",
-          "path": "test-results/features-home-navigation-r-2f5dc-es-not-cause-a-server-error-chromium-retry1/error-context.md",
+          "path": "test-results/features-configuration-con-c7c50-stomer-Control-links-at-CWC-chromium-retry1/error-context.md",
           "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-configuration-con-c7c50-stomer-Control-links-at-CWC-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
         }
       ]
     },
     {
-      "title": "chromium › features\\home-navigation\\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out",
-      "file": "tests/features/home-navigation/session-cookies.spec.ts",
-      "line": 57,
+      "title": "chromium › features\\configuration\\control-sections.spec.ts › Group 07 - Product & Inventory Control › Non-Tech User (Cake & Wedding Cottage) › 07-CFG-PIC-05: A package type of another company cannot be opened by changing the address",
+      "file": "tests/features/configuration/control-sections.spec.ts",
+      "line": 259,
       "project": "chromium",
       "tags": [
         "@regression",
-        "@home",
-        "@security"
+        "@cfg"
       ],
       "testCaseIds": [
-        "02-HOME-NAV-21"
+        "07-CFG-PIC-05"
       ],
       "status": "failed",
       "retries": 1,
       "flaky": false,
-      "error": "Error: expect(page).toHaveURL(expected) failed\n\nExpected pattern: /\\/Account\\/Login\\?(.*&)?ReturnUrl=%2FCustomers%2FIndex(&|$)/\nReceived string:  \"https://qa.pomodocloud.com/Account/SelectRetailer\"\nTimeout: 30000ms\n\nCall log:\n  - Expect \"toHaveURL\" with timeout 30000ms",
+      "error": "Error: The data request must not return another company's record\n\nexpect(received).toBeNull()\n\nReceived: {\"Active\": true, \"CreationDate\": \"/Date(1513002873853)/\", \"DefaultPackageType\": false, \"EachCount\": 18, \"Id\": 100, \"IgnoreRequiredPkgTypeFields\": false, \"Name\": \"18-Pack-(3X6)\", \"PackageContentsCount\": 3, \"PackageContentsName\": null, \"PackageContentsPackageTypeId\": 96, \"Receivable\": false, \"RetailerId\": 57, \"Selected\": false, \"Sellable\": false, \"SyncedAt\": null, \"UpdatedAt\": \"/Date(1529653137387)/\"}",
       "attachments": [
         {
           "name": "screenshot",
-          "path": "test-results/features-home-navigation-s-4e778-not-accepted-after-sign-out-chromium-retry1/test-failed-1.png",
+          "path": "test-results/features-configuration-con-daff5-ned-by-changing-the-address-chromium-retry1/test-failed-1.png",
           "contentType": "image/png"
         },
         {
+          "name": "video",
+          "path": "test-results/features-configuration-con-daff5-ned-by-changing-the-address-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
           "name": "error-context",
-          "path": "test-results/features-home-navigation-s-4e778-not-accepted-after-sign-out-chromium-retry1/error-context.md",
+          "path": "test-results/features-configuration-con-daff5-ned-by-changing-the-address-chromium-retry1/error-context.md",
           "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-configuration-con-daff5-ned-by-changing-the-address-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\configuration\\control-sections.spec.ts › Group 08 - Shipping & Delivery Control › Tech User (Cake & Wedding Cottage) › 08-CFG-SDC-04: Shipping Carriers search with markup is handled cleanly",
+      "file": "tests/features/configuration/control-sections.spec.ts",
+      "line": 311,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cfg"
+      ],
+      "testCaseIds": [
+        "08-CFG-SDC-04"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: Search with markup must not fail\n\nexpect(received).not.toContain(expected) // indexOf\n\nExpected substring: not \"An unexpected error occurred\"\nReceived string:        \"An unexpected error occurred while fetching shipping carriers.\"",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-configuration-con-843b9-h-markup-is-handled-cleanly-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-configuration-con-843b9-h-markup-is-handled-cleanly-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-configuration-con-843b9-h-markup-is-handled-cleanly-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-configuration-con-843b9-h-markup-is-handled-cleanly-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\configuration\\control-sections.spec.ts › Group 09 - Pomodo POS Control › 09-CFG-POS-02: POS Registers grid columns sort and toggle",
+      "file": "tests/features/configuration/control-sections.spec.ts",
+      "line": 356,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cfg"
+      ],
+      "testCaseIds": [
+        "09-CFG-POS-02"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: REQ-GRID-001: second click (was asc) on \"Sync Active\" (text) should give desc\n\nREQ-GRID-001: second click (was asc) on \"Sync Active\" (text) should give desc\n\nexpect(received).toMatch(expected)\n\nExpected pattern: /^(asc|desc)$/\nReceived string:  \"icon desc but rows are asc\"",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-configuration-con-78031-rid-columns-sort-and-toggle-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-configuration-con-78031-rid-columns-sort-and-toggle-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-configuration-con-78031-rid-columns-sort-and-toggle-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-configuration-con-78031-rid-columns-sort-and-toggle-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\configuration\\tech-visibility.spec.ts › Group 11 - Tech versus Non-Tech visibility › 11-CFG-VIS-09: Non-Tech User cannot read Tech User Config Options data",
+      "file": "tests/features/configuration/tech-visibility.spec.ts",
+      "line": 129,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cfg"
+      ],
+      "testCaseIds": [
+        "11-CFG-VIS-09"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: The settings request must be refused\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-configuration-tec-5c457-ch-User-Config-Options-data-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-configuration-tec-5c457-ch-User-Config-Options-data-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-configuration-tec-5c457-ch-User-Config-Options-data-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-configuration-tec-5c457-ch-User-Config-Options-data-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
         }
       ]
     }
@@ -123,11 +258,11 @@
     {
       "phase": "parallel",
       "status": "failed",
-      "startedAt": "2026-12-21T14:09:29.254Z",
-      "durationSec": 209.5,
+      "startedAt": "2026-12-29T05:35:03.405Z",
+      "durationSec": 400.3,
       "counts": {
-        "passed": 53,
-        "failed": 3,
+        "passed": 47,
+        "failed": 6,
         "flaky": 0,
         "skipped": 0,
         "timedOut": 0,
@@ -137,10 +272,10 @@
     {
       "phase": "serial",
       "status": "passed",
-      "startedAt": "2026-12-21T14:13:00.176Z",
-      "durationSec": 95.2,
+      "startedAt": "2026-12-29T05:41:45.852Z",
+      "durationSec": 91.5,
       "counts": {
-        "passed": 2,
+        "passed": 1,
         "failed": 0,
         "flaky": 0,
         "skipped": 0,

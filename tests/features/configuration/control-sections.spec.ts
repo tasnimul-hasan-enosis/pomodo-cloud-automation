@@ -2,11 +2,15 @@ import { test, expect, useRole } from '../../../src/fixtures/test';
 import { AccountReceivablePage } from '../../../src/pages/account-receivable.page';
 import { CustomerLoyaltyPage } from '../../../src/pages/customer-loyalty.page';
 import { R2RCopyProductsPage } from '../../../src/pages/r2r-copy-products.page';
+import { PosStationsPage } from '../../../src/pages/pos-stations.page';
+import { ShippingCarriersPage } from '../../../src/pages/shipping-carriers.page';
 import {
   CUSTOMER_CONTROL_LINKS_CWC,
   LINKS,
   LOYALTY_OPTIONS,
+  MARKUP_FILTER,
   ORDER_SALES_CONTROL_LINKS,
+  OTHER_COMPANY_PACKAGE_TYPE_ID,
   PRODUCT_CONTROL_LINKS_CWC,
   REPORT_RECEIPT_CONTROL_LINKS,
   SECTIONS,
@@ -15,9 +19,9 @@ import {
 } from './configuration.data';
 
 /**
- * qa/test-cases/configuration.test-cases.md — Groups 04 to 08 (Report & Receipt, Order/Sales, Customer,
- * Product & Inventory, Shipping & Delivery Control). Read-only: nothing is saved or copied.
- * Not automated ("Clarification needed"): 07-CFG-PIC-03 (Q-CFG-018).
+ * qa/test-cases/configuration.test-cases.md — Groups 04 to 09 (Report & Receipt, Order/Sales, Customer,
+ * Product & Inventory, Shipping & Delivery, Pomodo POS Control). Read-only: nothing is saved or copied.
+ * Not automated ("Clarification needed"): 07-CFG-PIC-03 (Q-CFG-018), 09-CFG-POS-01 (Q-CFG-003).
  */
 test.describe('Group 04 - Report & Receipt Control', { tag: ['@regression', '@cfg'] }, () => {
   test.use(useRole('tech_user'));
@@ -248,6 +252,33 @@ test.describe('Group 07 - Product & Inventory Control', { tag: ['@regression', '
       },
     );
   });
+
+  test.describe('Non-Tech User (Cake & Wedding Cottage)', () => {
+    test.use(useRole('non_tech_user'));
+
+    test(
+      '07-CFG-PIC-05: A package type of another company cannot be opened by changing the address',
+      { annotation: { type: 'tc', description: '07-CFG-PIC-05' } },
+      async ({ configurationPage, packageTypePage }) => {
+        const data = await packageTypePage.openById(OTHER_COMPANY_PACKAGE_TYPE_ID);
+        // Soft, so a failing run reports both the leaked record and the filled-in form (BUG-DRAFT-024). The wording of
+        // the refusal is not specified (TC note), so only the absence of the other company's data is asserted.
+        expect
+          .soft(data?.entity ?? null, "The data request must not return another company's record")
+          .toBeNull();
+        expect
+          .soft(
+            (await packageTypePage.recordValues()).filter((value) => value !== ''),
+            'No package data may be filled in',
+          )
+          .toEqual([]);
+
+        // The refusal is not just an expired session: Configuration still opens.
+        await configurationPage.goto();
+        await expect(configurationPage.heading).toBeVisible();
+      },
+    );
+  });
 });
 
 test.describe('Group 08 - Shipping & Delivery Control', { tag: ['@regression', '@cfg'] }, () => {
@@ -276,6 +307,30 @@ test.describe('Group 08 - Shipping & Delivery Control', { tag: ['@regression', '
         await bumpbarConfigurationPage.expectModuleOn();
       },
     );
+
+    test(
+      '08-CFG-SDC-04: Shipping Carriers search with markup is handled cleanly',
+      { annotation: { type: 'tc', description: '08-CFG-SDC-04' } },
+      async ({ shippingCarriersPage, dialogs }) => {
+        await shippingCarriersPage.goto();
+
+        // Step 1: the markup is plain text → no error, empty-list message (known defect BUG-DRAFT-025).
+        const search = await shippingCarriersPage.searchCarrier(MARKUP_FILTER.value);
+        await expect(shippingCarriersPage.renderedText(MARKUP_FILTER.renderedText)).toHaveCount(0);
+        expect(dialogs).toEqual([]);
+        expect
+          .soft(search.message ?? '', 'Search with markup must not fail')
+          .not.toContain('An unexpected error occurred');
+        await expect.soft(shippingCarriersPage.unexpectedErrorToast).toHaveCount(0);
+        await shippingCarriersPage.grid.expectEmptyMessage(ShippingCarriersPage.EMPTY_STATE);
+
+        // Step 2: Reset → filter cleared, the grid loads normally again.
+        const reset = await shippingCarriersPage.reset();
+        await expect(shippingCarriersPage.carrierFilter).toHaveValue('');
+        expect(reset.success, 'Grid request after Reset').toBe(true);
+        await expect(shippingCarriersPage.searchButton).toBeEnabled();
+      },
+    );
   });
 
   test.describe('Master Retailer (Distribu-HQ selected)', () => {
@@ -293,4 +348,30 @@ test.describe('Group 08 - Shipping & Delivery Control', { tag: ['@regression', '
       },
     );
   });
+});
+
+test.describe('Group 09 - Pomodo POS Control', { tag: ['@regression', '@cfg'] }, () => {
+  test.use(useRole('tech_user'));
+
+  test(
+    '09-CFG-POS-02: POS Registers grid columns sort and toggle',
+    { annotation: { type: 'tc', description: '09-CFG-POS-02' } },
+    async ({ posStationsPage }) => {
+      test.setTimeout(240_000);
+      await posStationsPage.goto();
+      await expect(posStationsPage.grid.rows.nth(1)).toBeVisible();
+      // The helper stops at the first column that fails, so Sync Active (BUG-DRAFT-028) is checked last.
+      await posStationsPage.grid.expectColumnsSortable(
+        [
+          { name: 'Name' },
+          { name: 'Enabled' },
+          { name: 'Register Code' },
+          { name: 'Last Checked In', kind: 'date' },
+          { name: 'POS Version' },
+          { name: 'Sync Active' },
+        ],
+        { gridRequest: PosStationsPage.GRID_REQUEST },
+      );
+    },
+  );
 });

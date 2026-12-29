@@ -937,3 +937,47 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 
 **Suggestion:** Hide module links until a company is selected and make **Select** a button or link with an `href`.
 - 2026-12-21: BUG-DRAFT-022 (markup in query string → HTTP 500, 02-HOME-NAV-23) and BUG-DRAFT-023 (non-numeric record ID → HTTP 500 with stack trace, 02-HOME-NAV-22) drafted during HOME corner-case exploration.
+
+---
+
+### OBS-045: Empty or invalid input on Configuration detail forms gives no feedback
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-29 |
+| Page / URL | /Configuration/ShippingCarrier/0, TaxGroup/0, PurchaseOrderStage/0, TransferStage/0 |
+| Category | UX |
+| Impact | Medium |
+| Role | tech_user |
+| Related REQ / TC | REQ-CFG-027 / 07-CFG-PIC-06, 08-CFG-SDC-05 (proposed) |
+| Status | New |
+| Evidence | Live requests 2026-12-29 (save requests blocked in the browser; nothing saved) |
+
+**What we observed:** Save with an empty name does nothing and shows no message (Shipping Carrier, Tax Group) or sends the request without a name (Purchase Order Stage, Transfer Reference). Carrier name and custom field name have no length limit in the page.
+
+**Why it matters:** Users cannot tell why nothing happened; nameless records may be possible (server rule unverified).
+
+**Suggestion:** Mark required fields and show a validation message.
+
+---
+
+### OBS-046: Detail addresses with an unknown ID show a blank editable form
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-29 |
+| Page / URL | /Configuration/PackageType/abc, /PurchaseOrderStage/abc, /TransferStage/abc |
+| Category | UX |
+| Impact | Low |
+| Role | tech_user, non_tech_user |
+| Related REQ / TC | REQ-CFG-014 |
+| Status | New |
+| Evidence | Live 2026-12-29 |
+
+**What we observed:** The page opens with status 200 and empty, editable fields and no "not found" message. Shipping Carriers also shows "no shipping carriers in the system yet" after a search.
+
+**Why it matters:** The user may think they are creating or editing a record.
+
+**Suggestion:** Show a not-found message and hide the Save buttons.
+
+- 2026-12-29: BUG-DRAFT-024 (package type of another company, 07-CFG-PIC-05), BUG-DRAFT-025 (markup in list filter, 08-CFG-SDC-04), BUG-DRAFT-026 (settings readable by non-tech, 11-CFG-VIS-09), BUG-DRAFT-027 (Type sort, 02-CFG-COM-10), BUG-DRAFT-028 (Sync Active sort, 09-CFG-POS-02) drafted during CFG exploration.

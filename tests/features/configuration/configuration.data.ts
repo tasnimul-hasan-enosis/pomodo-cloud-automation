@@ -113,6 +113,14 @@ export const OTHER_TECH_IMPORT_ROUTES = [
 export const NON_EXISTING_COMPANY_CODE = 'QA-NOPE-99999';
 export const SCRIPT_FILTER_VALUE = '<script>alert(1)</script>';
 
+/** Markup typed into the Carrier filter and the text it would show if it were rendered (08-CFG-SDC-04). */
+export const MARKUP_FILTER = { value: '<b>x</b>', renderedText: 'x' } as const;
+
+/** Record ID that no company has (02-CFG-COM-11). */
+export const UNKNOWN_RECORD_ID = 999_999_999;
+/** Package type of another company, not in the CWC grid (07-CFG-PIC-05, verified 2026-12-29). */
+export const OTHER_COMPANY_PACKAGE_TYPE_ID = 100;
+
 /** Customer Loyalty options checked by 06-CFG-CCT-03. */
 export const LOYALTY_OPTIONS = [
   'Active at POS',

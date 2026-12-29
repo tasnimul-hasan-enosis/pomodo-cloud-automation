@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { SidebarMenuComponent } from '../components/sidebar-menu.component';
-import { BasePage } from './base.page';
+import { BasePage, readServiceResult, type ServiceResult } from './base.page';
 
 /**
  * Configuration → Tech Control → Tech User Config Options (`/Configuration/TechUserOptions`), tabbed
@@ -25,6 +25,8 @@ export class TechUserOptionsPage extends BasePage {
   static readonly SAVE_PO_IMPORT_PATH = '/Configuration/SavePOImportTechConfigOptions';
   /** Any save request of the page (`/Configuration/Save…`). */
   static readonly SAVE_PATH_PATTERN = /^\/Configuration\/Save/;
+  /** Request that loads the stored options of all tabs. */
+  static readonly OPTIONS_PATH = '/Configuration/GetTechUserConfigOptions';
   /** Harmless toggle used by the Save/Cancel test cases (PO Import tab). */
   static readonly GENERIC_UPLOAD = 'Enable Generic Upload';
 
@@ -76,11 +78,19 @@ export class TechUserOptionsPage extends BasePage {
   /** Opens the page and waits until the stored options have been loaded into the toggles. */
   async open(): Promise<void> {
     const loaded = this.page.waitForResponse((r) =>
-      r.url().includes('/Configuration/GetTechUserConfigOptions'),
+      r.url().includes(TechUserOptionsPage.OPTIONS_PATH),
     );
     await this.goto();
     await (await loaded).finished();
     await this.waitForIdle();
+  }
+
+  /** Sends the page's read-only settings request with the session of the signed-in user (access check). */
+  async requestOptions(): Promise<ServiceResult> {
+    const response = await this.page.request.post(TechUserOptionsPage.OPTIONS_PATH, {
+      headers: { 'X-Requested-With': 'XMLHttpRequest' },
+    });
+    return readServiceResult(response);
   }
 
   /**

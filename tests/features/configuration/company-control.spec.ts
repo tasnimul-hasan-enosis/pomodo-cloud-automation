@@ -1,5 +1,7 @@
 import { test, expect, useRole } from '../../../src/fixtures/test';
 import { AccountDetailsPage } from '../../../src/pages/account-details.page';
+import { TaxGroupPage } from '../../../src/pages/tax-group.page';
+import { TenderTypesPage } from '../../../src/pages/tender-types.page';
 import {
   COMPANIES,
   COMPANY_CONTROL_LINKS,
@@ -8,6 +10,7 @@ import {
   ROUTES,
   SCRIPT_FILTER_VALUE,
   SECTIONS,
+  UNKNOWN_RECORD_ID,
   hrefOf,
   linkTexts,
 } from './configuration.data';
@@ -109,6 +112,45 @@ test.describe('Group 02 - Company Control', { tag: ['@regression', '@cfg'] }, ()
         await expect(accountDetailsPage.companyNameFilter).toHaveValue('');
         expect(await accountDetailsPage.companyNames()).toEqual([cwc.name]);
         expect(dialogs).toEqual([]);
+      },
+    );
+
+    test(
+      '02-CFG-COM-10: Payment Types grid columns sort and toggle',
+      { annotation: { type: 'tc', description: '02-CFG-COM-10' } },
+      async ({ tenderTypesPage }) => {
+        test.setTimeout(240_000);
+        await tenderTypesPage.goto();
+        await expect(tenderTypesPage.grid.rows.nth(1)).toBeVisible();
+        // The helper stops at the first column that fails, so Type (BUG-DRAFT-027) is checked last.
+        await tenderTypesPage.grid.expectColumnsSortable(
+          [
+            { name: 'Name' },
+            { name: 'Description' },
+            { name: 'Display Order', kind: 'number' },
+            { name: 'Opens Drawer' },
+            { name: 'Show on Cloud' },
+            { name: 'Type' },
+          ],
+          { gridRequest: TenderTypesPage.GRID_REQUEST },
+        );
+      },
+    );
+
+    test(
+      '02-CFG-COM-11: Tax Group address with an unknown ID shows no data',
+      { annotation: { type: 'tc', description: '02-CFG-COM-11' } },
+      async ({ configurationPage, taxGroupPage, serverErrors }) => {
+        expect(await taxGroupPage.openById(UNKNOWN_RECORD_ID)).toBe(200);
+        // The toast appears once the data request is answered, so Name is read after the load.
+        await taxGroupPage.toast.expectMessage(TaxGroupPage.UNEXPECTED_ERROR);
+        await expect(taxGroupPage.nameField).toHaveValue('');
+        await expect(taxGroupPage.serverErrorPage).toHaveCount(0);
+        expect(serverErrors).toEqual([]);
+
+        // The session stays valid.
+        await configurationPage.goto();
+        await expect(configurationPage.heading).toBeVisible();
       },
     );
   });

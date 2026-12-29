@@ -46,6 +46,11 @@ import { CustomerPaymentsPage } from '../pages/customer-payments.page';
 import { AccountsReceivableSummaryPage } from '../pages/accounts-receivable-summary.page';
 import { AdditionalContactCustomRolesPage } from '../pages/additional-contact-custom-roles.page';
 import { CustomCustomerFieldsPage } from '../pages/custom-customer-fields.page';
+import { TenderTypesPage } from '../pages/tender-types.page';
+import { PosStationsPage } from '../pages/pos-stations.page';
+import { ShippingCarriersPage } from '../pages/shipping-carriers.page';
+import { TaxGroupPage } from '../pages/tax-group.page';
+import { PackageTypePage } from '../pages/package-type.page';
 import { blockMiniProfiler, trackDialogs, trackServerErrors } from './network';
 
 /**
@@ -113,6 +118,11 @@ type PageFixtures = {
   accountsReceivableSummaryPage: AccountsReceivableSummaryPage;
   additionalContactCustomRolesPage: AdditionalContactCustomRolesPage;
   customCustomerFieldsPage: CustomCustomerFieldsPage;
+  tenderTypesPage: TenderTypesPage;
+  posStationsPage: PosStationsPage;
+  shippingCarriersPage: ShippingCarriersPage;
+  taxGroupPage: TaxGroupPage;
+  packageTypePage: PackageTypePage;
 };
 
 type RoleFixtures = {
@@ -282,6 +292,21 @@ export const test = base.extend<PageFixtures & RoleFixtures & DiagnosticFixtures
   },
   customCustomerFieldsPage: async ({ page }, use) => {
     await use(new CustomCustomerFieldsPage(page));
+  },
+  tenderTypesPage: async ({ page }, use) => {
+    await use(new TenderTypesPage(page));
+  },
+  posStationsPage: async ({ page }, use) => {
+    await use(new PosStationsPage(page));
+  },
+  shippingCarriersPage: async ({ page }, use) => {
+    await use(new ShippingCarriersPage(page));
+  },
+  taxGroupPage: async ({ page }, use) => {
+    await use(new TaxGroupPage(page));
+  },
+  packageTypePage: async ({ page }, use) => {
+    await use(new PackageTypePage(page));
   },
 
   serverErrors: async ({ page }, use) => {

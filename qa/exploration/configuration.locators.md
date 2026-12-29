@@ -251,3 +251,56 @@ Locators identical to the tech_user tables above.
 - Unsaved toggle + side-list navigation (Users) → no warning, nothing saved (`afterNav` = `toggle-inactive`).
 - Script text in Company Name → toast "Input is not valid", stale grid
   (`screenshots/2026-12-11-cfg-locations-script-filter-toast-stale-grid.png`).
+
+# Locators — Configuration list and detail pages (corner-case pass)  · verified 2026-12-29 via Playwright MCP · role: tech_user CWC (non_tech_user where stated)
+
+All values come from accessibility snapshots of this run. The side list precedes the content on every page; scope link and button names (`Add` also matches "Additional ..." side links).
+
+| Page (route) | Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|---|
+| POS Registers (`/Configuration/PosStations`) | Heading | getByRole('heading', { name: 'POS Registers & Sync Options', level: 3 }) | heading text | |
+| Payment Types (`/Configuration/TenderTypes`) | Heading | getByRole('heading', { name: 'Payment Types & Credit Cards', level: 3 }) | heading text | never open or change a tender |
+| Shipping Carriers (`/Configuration/ShippingCarriers`) | Filters | getByRole('textbox', { name: 'Carrier' }); getByRole('combobox', { name: 'Active' }) | textbox "Carrier", combobox "Active" | |
+| Shipping Carriers | Buttons | getByRole('button', { name: 'Search' }) / 'Reset' / 'Add' (exact) | button " Search", " Reset", " Add" | Add opens `/Configuration/ShippingCarrier/0` |
+| Shipping Carriers | Markup error | getByRole('alert').getByText('An unexpected error occurred while fetching shipping carriers.') | alert | `POST /Configuration/GetShippingCarriers`, BUG-DRAFT-025 |
+| Shipping Carrier form (`/Configuration/ShippingCarrier/0`) | Buttons | getByRole('button', { name: 'Save & Continue' }) / { name: 'Save', exact: true } / 'Cancel' | buttons as named | text boxes are unnamed |
+| Shipping Configuration (`/Configuration/Shipping`) | Heading, selects | getByRole('heading', { name: 'Shipping Configuration', level: 1 }); getByRole('combobox', { name: 'Charge Type' }) / 'Surcharge Type' | as named | carrier/method selects unnamed |
+| Package Types (`/Configuration/PackageTypes`) | Filters | getByRole('textbox', { name: 'Package Type' }) / 'Package Contents Count' / 'Each Count'; getByRole('combobox', { name: 'Sellable' }) / 'Receivable' / 'Active' / 'Package Contents' | as named | |
+| Package Types | Add | getByRole('link', { name: 'Add', exact: true }) | link " Add" → `/Configuration/PackageType/0` | |
+| Package Type (`/Configuration/PackageType/{id}`) | Heading | getByRole('heading', { name: 'Package Type', level: 3 }) | heading | data: `POST/GET /Configuration/PackageTypeData/{id}` (BUG-DRAFT-024) |
+| Tech User Options, non_tech_user | Denial | getByRole('heading', { name: 'This option is not valid for current user.', level: 2 }) | heading level 2 | settings request still answers (BUG-DRAFT-026) |
+| Purchase Order Stage (`/Configuration/PurchaseOrderStage/0`) | Name | getByRole('textbox', { name: 'Purchase Order Stage Name' }) | textbox | maxlength 50; empty Save sends `SavePurchaseOrderStage` |
+| Custom Transfer Reference (`/Configuration/TransferStage/0`) | Name | getByRole('textbox', { name: 'Custom Transfer Reference Name' }) | textbox | maxlength 50 |
+| Tax Group (`/Configuration/TaxGroup/0`) | Fields | getByRole('textbox', { name: 'Name' }) / 'Description' / 'Code' | textboxes | maxlength Name 50, Code 3 |
+| Custom Product Field (`/Configuration/CustomProductField/0`) | Fields | getByRole('textbox', { name: 'Name' }); getByRole('combobox', { name: 'Type' }); getByRole('button', { name: 'Save & Close' }) | heading "Edit Product Custom Field" | |
+| Price Levels | Dialog | getByRole('dialog').filter({ has: page.getByRole('heading', { name: 'Update Price Level' }) }) | dialog, textbox "Name" [disabled], button "Save" | opened by clicking the Base Price row |
+| Auto Process (`/Configuration/AutoProcess`) | Heading | getByRole('heading', { name: 'Auto Process', level: 3 }) | heading | never click Run Auto Tender |
+| Cloud POS (`/Configuration/CloudPos`) | Not activated | getByText('This module is not activated. Please call for more details!') | text | CWC |
+| Receipt Control (`/Configuration/Receipts`) | Tabs | getByRole('tab', { name: 'Purchase Orders' }) / 'Transfers' / 'Orders' / 'Packing Slip' / 'Receipt Logo' / 'Receipt Footers' | tabs | |
+| Report Control (`/Configuration/Reports`) | Tabs | getByRole('tab', { name: 'Inventory Options' }) / 'Sales Options' / 'Customer Options' | tabs | |
+| Discount Pricing (`/Configuration/DiscountPricing`) | Tabs | getByRole('tab', { name: 'Automatic Discounts' }) / 'Volume Discounts' | tabs | |
+
+## Grid — POS Registers
+Columns (all sort links): Name, Status, Enabled, Sync Active, Sync Frequency, Register Code, Last Checked In, POS Version, triPOS Version, PIN Pad and Firmware Version. Default Name asc; 3 rows. `POST /Configuration/RegisterGridData`. Sync Active does not flip (BUG-DRAFT-028); Status and Sync Frequency identical, triPOS and PIN Pad blank (icon only).
+
+## Grid — Payment Types
+Columns (sort links): Name, Description, Type, Opens Drawer, Counted at POS, Print Receipt on Completed Order, Allow Overtendering, Display Order (number), Show on Cloud, Show at POS, Active; hidden: Liability Redemption. Default Name asc; 5 rows. `POST /Configuration/GetTenders`. Type does not sort (BUG-DRAFT-027).
+
+## Grid — Shipping Carriers
+Columns: Shipping Carrier, Description, Active, Method Count. Empty (also after a no-match search): "There are no shipping carriers in the system yet."
+
+## Grid — Package Types
+Columns: Package Contents Count, Package Contents, Package Type, Each Count, Sellable, Receivable, Active. 1 row at CWC (sort unverifiable). No match: "There are no PackageTypes matching your search."
+
+## Grid — other lists (single or no row at CWC, sort unverifiable)
+Tax Groups (1 row; "Taxes in Group" not sortable), Price Levels (1), Custom Product Fields (1), Unit of Measure ("There are no unit of measure in the system yet."), Purchase Order Stages ("There are no Purchase Order Stages in the system yet."), Custom Transfer References ("There are no Custom Transfer References in the system yet."), Physical Inventory ("There are no locations in the system yet."), POS Home Screen ("There are no records to show on POS Home Screen.").
+
+## Automation-stage verification 2026-12-29 (tech_user CWC, read-only)
+| Page (route) | Element | Locator | Snapshot | Notes |
+|---|---|---|---|---|
+| Payment Types (`/Configuration/TenderTypes`) | Grid | getByRole('table').filter({ has: getByRole('columnheader', { name: 'Opens Drawer' }) }) | one match, "Showing 1 - 5 of 5" | not `exact`: a sorted column's header name gains the sort-icon glyph; title "Payment Types & Credit Cards"; header click → `POST /Configuration/GetTenders` |
+| POS Registers (`/Configuration/PosStations`) | Grid | getByRole('table').filter({ has: getByRole('columnheader', { name: 'Register Code' }) }) | one match, "Showing 1 - 3 of 3" | title "POS Registers & Sync Options"; Last Checked In is a date (`03/25/2024 11:08:27 am`) |
+| Shipping Carriers (`/Configuration/ShippingCarriers`) | Heading | getByRole('heading', { name: 'Shipping Carriers and Methods', level: 3 }) | heading level 3 | same text as the title |
+| Shipping Carriers | Grid | getByRole('table').filter({ has: getByRole('columnheader', { name: 'Method Count' }) }) | one match, empty-message cell | Search and Reset → `POST /Configuration/GetShippingCarriers`; Reset clears Carrier |
+| Tax Group (`/Configuration/TaxGroup/999999999`) | Name, toast | getByRole('textbox', { name: 'Name', exact: true }); getByRole('alert') "An unexpected error occurred." | textbox "Name" empty, alert | title "Configure Tax Group"; `POST /Configuration/GetTaxGroup/{id}` |
+| Package Type (`/Configuration/PackageType/100`) | Record fields | getByRole('textbox') | exactly three, unnamed: "3", "18-Pack-(3X6)", "18" | Package Contents Count, Package Type Name, Total Each Count; `POST /Configuration/PackageTypeData/{id}`; an unknown ID answers `Success:false`, `Entity:null` |

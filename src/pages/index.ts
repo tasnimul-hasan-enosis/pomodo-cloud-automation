@@ -49,3 +49,8 @@ export { AccountsReceivableSummaryPage } from './accounts-receivable-summary.pag
 export { AdditionalContactCustomRolesPage } from './additional-contact-custom-roles.page';
 export { CustomCustomerFieldsPage } from './custom-customer-fields.page';
 export { ReportParametersPage } from './report-parameters.page';
+export { TenderTypesPage } from './tender-types.page';
+export { PosStationsPage } from './pos-stations.page';
+export { ShippingCarriersPage } from './shipping-carriers.page';
+export { TaxGroupPage } from './tax-group.page';
+export { PackageTypePage } from './package-type.page';

@@ -61,7 +61,7 @@ const writeAtomic = (file, content) => {
 
 /** Bug folders under `root`: <PRIMARY-TC-ID|NO-TC>__<BUG-ID>-<module>-<slug>. */
 const FOLDER_RE =
-  /^(NO-TC|\d{2}-[A-Z0-9]+-[A-Z0-9]+-\d{2})__(BUG-DRAFT-\d{3,}|BUG-\d{3,})(?:-([a-z0-9-]+))?$/;
+  /^(NO-TC|\d{2}-[A-Z0-9]+-[A-Z0-9]+-\d{2,})__(BUG-DRAFT-\d{3,}|BUG-\d{3,})(?:-([a-z0-9-]+))?$/;
 function bugFolders(root) {
   if (!fs.existsSync(root)) return [];
   return fs
@@ -184,8 +184,14 @@ function promotePrepare(draftId, by, name) {
   const previous = text.match(/^- Promoted from: .*→ (BUG-\d+)/m)?.[1];
   const bugId = previous || nextBugId();
 
+  // A NO-TC draft takes the first TC ID on its "Linked test case / run" line, so list the primary one first.
+  const linked = text
+    .match(/^- Linked test case \/ run:.*$/m)?.[0]
+    .match(/\b\d{2}-[A-Z0-9]+-[A-Z0-9]+-\d{2,}\b/)?.[0];
+  const tc = draft.tc === 'NO-TC' && linked ? linked : draft.tc;
+
   const existing = findBug(VERIFIED, bugId);
-  const newDir = existing?.dir ?? path.join(VERIFIED, `${draft.tc}__${bugId}-${name}`);
+  const newDir = existing?.dir ?? path.join(VERIFIED, `${tc}__${bugId}-${name}`);
   fs.mkdirSync(newDir, { recursive: true });
   for (const f of entries) {
     if (f === `${draftId}.md`) continue;

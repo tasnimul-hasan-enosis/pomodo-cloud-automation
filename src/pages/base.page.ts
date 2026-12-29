@@ -1,4 +1,4 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, type APIResponse, type Locator, type Page, type Response } from '@playwright/test';
 import { NavbarComponent } from '../components/navbar.component';
 import {
   ConnectionIssueComponent,
@@ -143,4 +143,28 @@ export abstract class BasePage {
 
 export function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/** Envelope of the app's JSON answers (`{ Entity, Message, Success, … }`), plus the HTTP status. */
+export interface ServiceResult {
+  status: number;
+  /** `Success` of the envelope; false when the answer is not JSON (error or login page). */
+  success: boolean;
+  /** Returned record or settings; null when nothing was returned. */
+  entity: unknown;
+  message: string | null;
+}
+
+export async function readServiceResult(response: Response | APIResponse): Promise<ServiceResult> {
+  const body = (await response.json().catch(() => null)) as {
+    Success?: boolean;
+    Entity?: unknown;
+    Message?: string | null;
+  } | null;
+  return {
+    status: response.status(),
+    success: body?.Success ?? false,
+    entity: body?.Entity ?? null,
+    message: body?.Message ?? null,
+  };
 }

@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/configuration.analysis.md` · Last synced with live app: 2026-12-11 (grid retrofit, REQ-GRID-001/002; applied by QA review 2026-12-11) · Owner: QA
+Source analysis: `qa/analysis/configuration.analysis.md` · Last synced with live app: 2026-12-29 (corner-case exploration, 6 new TCs; 07-CFG-PIC-06 and 08-CFG-SDC-05 held) · Owner: QA
 
 ## Group 01 - Configuration page and accordions
 
@@ -341,6 +341,41 @@ Source: `qa/requirements/configuration.md`, §1.1 and §3.1–§3.2. Group preco
 | 1 | For each of **Code**, **Name**, **Address**, **City**, **State** (text), **# of Registers** (number): read the current order, click the header and wait for the grid to refresh. | The column shows the opposite of its previous order (from an unsorted column either direction is accepted); its sort icon shows that direction; the rows are in that order wherever the visible page holds at least two distinct values; the "Showing X - Y of N" total is unchanged. **State** and **# of Registers** hold identical values, so only their sort icon is asserted. |
 | 2 | Click the same header again for each column. | The column flips to the opposite order again (asc → desc → asc, or desc → asc → desc). |
 
+### 02-CFG-COM-10 - Payment Types grid columns sort and toggle
+
+> Revised 2026-12-29 per review: new TC from corner-case exploration. Register row GRID-CFG-17. Known defect BUG-DRAFT-027 (**Type** column) makes this TC fail.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/TenderTypes` |
+| Precondition | Signed in; at least two tender types with different Types. Read-only: sorting only, never open or change a tender. |
+| Requirements | REQ-CFG-004, REQ-GRID-001 |
+| Priority | P2 |
+| Tags | @regression @cfg |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | For each of **Name**, **Description**, **Type**, **Display Order** (number), **Opens Drawer**, **Show on Cloud**: click the header and wait for the grid to refresh. | The column shows the opposite of its previous order, its sort icon shows that direction and the rows are in that order. |
+| 2 | Click the same header again. | The column flips to the opposite order. |
+
+### 02-CFG-COM-11 - Tax Group address with an unknown ID shows no data
+
+> Revised 2026-12-29 per review: new TC from corner-case exploration. Matches live behaviour 2026-12-29 (Tax Group records are scoped to the company).
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/TaxGroup/{id}` |
+| Precondition | Signed in. Read-only: never save. |
+| Requirements | REQ-CFG-014, REQ-CFG-027 |
+| Priority | P3 |
+| Tags | @regression @cfg |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open `/Configuration/TaxGroup/999999999` directly. | The error toast "An unexpected error occurred." is shown, **Name** is empty, no server error page appears and the session stays valid. |
+
 ## Group 03 - User Control
 
 Source: `qa/requirements/configuration.md`, §1.2 and §3.3. Group precondition: User is signed in. Read-only.
@@ -626,6 +661,23 @@ Source: `qa/requirements/configuration.md`, §1.6 and §3.6. Group precondition:
 | --- | --- | --- |
 | 1 | Open **R2R Copy Products** (a tech user at Distribu-HQ). | The tabs **Copy Products**, **History**, **Package Type Mapping** and the controls of 07-CFG-PIC-03 are shown. |
 
+### 07-CFG-PIC-05 - A package type of another company cannot be opened by changing the address
+
+> Revised 2026-12-29 per review: new TC from corner-case exploration. Known defect BUG-DRAFT-024 makes this TC fail. Expected wording is not specified, so only the absence of the other company's data is asserted.
+
+| Field | Value |
+| --- | --- |
+| Role | Non-Tech User — Cake & Wedding Cottage (`non_tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/PackageType/{id}` |
+| Precondition | Signed in. Another company's package type ID exists (100 on 2026-12-29, not in the CWC grid). Read-only: never save. |
+| Requirements | REQ-CFG-014 |
+| Priority | P1 |
+| Tags | @regression @cfg |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open `/Configuration/PackageType/100` directly. | A not-found or "not valid" message is shown; the response of the page's data request holds no record of another company; no package data is filled in. |
+
 ## Group 08 - Shipping & Delivery Control
 
 Source: `qa/requirements/configuration.md`, §1.7, §2.2 and §3.9. Group precondition: Signed in on `/Configuration/Index`. Read-only. Bumpbar behaviour is owned by the Bumpbar test cases.
@@ -675,6 +727,24 @@ Source: `qa/requirements/configuration.md`, §1.7, §2.2 and §3.9. Group precon
 | --- | --- | --- |
 | 1 | Open **Bumpbar Configuration**. | The message "This option is not valid for HQ" is shown. |
 
+### 08-CFG-SDC-04 - Shipping Carriers search with markup is handled cleanly
+
+> Revised 2026-12-29 per review: new TC from corner-case exploration. Known defect BUG-DRAFT-025 makes this TC fail.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/ShippingCarriers` |
+| Precondition | Signed in. Read-only. |
+| Requirements | REQ-CFG-027, REQ-GRID-002 |
+| Priority | P3 |
+| Tags | @regression @cfg |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Type `<b>x</b>` in **Carrier** and click **Search**. | No script or markup is rendered, no "An unexpected error occurred" message is shown, and the grid shows the empty-list message. |
+| 2 | Click **Reset**. | The filter is cleared and the page stays usable. |
+
 ## Group 09 - Pomodo POS Control
 
 Source: `qa/requirements/configuration.md`, §1.8. Group precondition: Signed in on `/Configuration/Index`. Read-only.
@@ -695,6 +765,24 @@ Source: `qa/requirements/configuration.md`, §1.8. Group precondition: Signed in
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Expand **Pomodo POS Control**. | The links **POS Registers & Sync Options**, **POS Register Options**, **POS Home Screen** are listed. |
+
+### 09-CFG-POS-02 - POS Registers grid columns sort and toggle
+
+> Revised 2026-12-29 per review: new TC from corner-case exploration. Register row GRID-CFG-12. Known defect BUG-DRAFT-028 (**Sync Active**) makes this TC fail.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/PosStations` |
+| Precondition | Signed in; three registers listed. Read-only: sorting only. |
+| Requirements | REQ-CFG-011, REQ-GRID-001 |
+| Priority | P2 |
+| Tags | @regression @cfg |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | For each of **Name**, **Enabled**, **Sync Active**, **Register Code**, **Last Checked In**, **POS Version**: click the header and wait for the grid to refresh. | The column shows the opposite of its previous order, its sort icon shows that direction and the rows are in that order. |
+| 2 | Click the same header again. | The column flips to the opposite order. |
 
 ## Group 10 - Tech Control
 
@@ -919,6 +1007,24 @@ Source: `qa/requirements/configuration.md`, §2.1. Group precondition: Signed in
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Open each of the four routes directly in turn. | Each shows the message "This option is not valid for current user." with no input, select or import control; the session stays valid. |
+
+### 11-CFG-VIS-09 - Non-Tech User cannot read Tech User Config Options data
+
+> Revised 2026-12-29 per review: new TC from corner-case exploration. Known defect BUG-DRAFT-026 makes this TC fail.
+
+| Field | Value |
+| --- | --- |
+| Role | Non-Tech User — Cake & Wedding Cottage (`non_tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/TechUserOptions` |
+| Precondition | Signed in. Read-only request only. |
+| Requirements | REQ-CFG-014 |
+| Priority | P1 |
+| Tags | @regression @cfg |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open `/Configuration/TechUserOptions`. | "This option is not valid for current user." is shown. |
+| 2 | Send the page's settings request `POST /Configuration/GetTechUserConfigOptions` with the same session. | The request is refused (`Success` is false or an error status); no settings values are returned. |
 
 ## Group 12 - Saving, validation and restore
 

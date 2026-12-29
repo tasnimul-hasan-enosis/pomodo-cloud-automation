@@ -125,5 +125,23 @@ test.describe(
         await expectSessionValid(configurationPage);
       },
     );
+
+    test(
+      '11-CFG-VIS-09: Non-Tech User cannot read Tech User Config Options data',
+      { annotation: { type: 'tc', description: '11-CFG-VIS-09' } },
+      async ({ page, configurationPage, techUserOptionsPage }) => {
+        // Step 1: the page is refused.
+        const route = new RestrictedRoutePage(page, techUserOptionsPage.path);
+        await route.goto();
+        await expect(route.notValidForUser).toBeVisible();
+
+        // Step 2: the page's settings request is refused too (known defect BUG-DRAFT-026).
+        const options = await techUserOptionsPage.requestOptions();
+        expect.soft(options.success, 'The settings request must be refused').toBe(false);
+        expect.soft(options.entity, 'No settings values may be returned').toBeNull();
+        // The refusal is not just an expired session.
+        await expectSessionValid(configurationPage);
+      },
+    );
   },
 );

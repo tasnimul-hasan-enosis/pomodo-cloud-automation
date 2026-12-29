@@ -1774,3 +1774,41 @@ Flaky (no action, passed on retry; not re-investigated): 07-SU-SET-02, 10-INV-DP
 - [ ] `tests/features/home-navigation/route-edge-cases.spec.ts:65` — chromium › features\home-navigation\route-edge-cases.spec.ts › Group 02 - Navbar and user menu › Tech User (stored session) › 02-HOME-NAV-22: Invalid record ID shows a friendly error, not a server exception (chromium) [02-HOME-NAV-22]
 - [ ] `tests/features/home-navigation/route-edge-cases.spec.ts:91` — chromium › features\home-navigation\route-edge-cases.spec.ts › Group 02 - Navbar and user menu › Tech User (stored session) › 02-HOME-NAV-23: Markup in the page address does not cause a server error (chromium) [02-HOME-NAV-23]
 - [ ] `tests/features/home-navigation/session-cookies.spec.ts:57` — chromium › features\home-navigation\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out (chromium) [02-HOME-NAV-21]
+
+## RUN-20261229T053500 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-29T05:35:03.405Z |
+| Duration | 491.8s |
+| Suite / grep | `@cfg` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 48 / 6 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 47 / 6 / 0 / 0 / 0 |
+| serial | passed | 1 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/configuration/company-control.spec.ts:118` — chromium › features\configuration\company-control.spec.ts › Group 02 - Company Control › Tech User › 02-CFG-COM-10: Payment Types grid columns sort and toggle (chromium) [02-CFG-COM-10]
+- [x] `tests/features/configuration/control-sections.spec.ts:62` — chromium › features\configuration\control-sections.spec.ts › Group 06 - Customer Control › Tech User (Cake & Wedding Cottage) › 06-CFG-CCT-01: Customer Control links at CWC (chromium) [06-CFG-CCT-01]
+- [x] `tests/features/configuration/control-sections.spec.ts:259` — chromium › features\configuration\control-sections.spec.ts › Group 07 - Product & Inventory Control › Non-Tech User (Cake & Wedding Cottage) › 07-CFG-PIC-05: A package type of another company cannot be opened by changing the address (chromium) [07-CFG-PIC-05]
+- [x] `tests/features/configuration/control-sections.spec.ts:311` — chromium › features\configuration\control-sections.spec.ts › Group 08 - Shipping & Delivery Control › Tech User (Cake & Wedding Cottage) › 08-CFG-SDC-04: Shipping Carriers search with markup is handled cleanly (chromium) [08-CFG-SDC-04]
+- [x] `tests/features/configuration/control-sections.spec.ts:356` — chromium › features\configuration\control-sections.spec.ts › Group 09 - Pomodo POS Control › 09-CFG-POS-02: POS Registers grid columns sort and toggle (chromium) [09-CFG-POS-02]
+- [x] `tests/features/configuration/tech-visibility.spec.ts:129` — chromium › features\configuration\tech-visibility.spec.ts › Group 11 - Tech versus Non-Tech visibility › 11-CFG-VIS-09: Non-Tech User cannot read Tech User Config Options data (chromium) [11-CFG-VIS-09]
+
+### Triage — RUN-20261229T053500 (2026-12-29)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/configuration/company-control.spec.ts:118` | 02-CFG-COM-10 | PRODUCT_DEFECT | verify 3/3 failed; live: Type column unsorted after click 1, unchanged after click 2 | BUG-DRAFT-027 (existing, confidence upgraded 92% -> 97%) | open defect |
+| `tests/features/configuration/control-sections.spec.ts:62` | 06-CFG-CCT-01 | REQUIREMENT_DRIFT | verify 3/3 failed; live snapshot: CWC Customer Control lists 8 links incl. Account Receivable Options and Customer Loyalty; AR page opens normally (screenshot `qa/exploration/screenshots/2026-12-29-cfg-cwc-customer-control-ar.png`) | No code or test-case change; recorded for /sync-test-cases (Q-CFG-014) | awaiting PO/QA decision |
+| `tests/features/configuration/control-sections.spec.ts:259` | 07-CFG-PIC-05 | PRODUCT_DEFECT | verify 3/3 failed; live (non_tech_user): PackageType/100 returns RetailerId 57 and fills the form | BUG-DRAFT-024 (existing, confidence upgraded 90% -> 97%) | open defect |
+| `tests/features/configuration/control-sections.spec.ts:311` | 08-CFG-SDC-04 | PRODUCT_DEFECT | verify 3/3 failed; live: `<b>x</b>` in Carrier gives "An unexpected error occurred while fetching shipping carriers." (HTTP 200) | BUG-DRAFT-025 (existing, confidence upgraded 90% -> 97%) | open defect |
+| `tests/features/configuration/control-sections.spec.ts:356` | 09-CFG-POS-02 | PRODUCT_DEFECT | verify 3/3 failed; live: Sync Active reads No, Yes, Yes after both clicks | BUG-DRAFT-028 (existing, confidence upgraded 92% -> 97%) | open defect |
+| `tests/features/configuration/tech-visibility.spec.ts:129` | 11-CFG-VIS-09 | PRODUCT_DEFECT | verify 3/3 failed; live (non_tech_user): page refused, GetTechUserConfigOptions answers 200 with settings | BUG-DRAFT-026 (existing, confidence upgraded 88% -> 97%) | open defect |
+
+**Self-heal changes:** none (no locator, wait or test-data fault found; no assertion changed).
+**Follow-ups:** /finalize-bug-report for BUG-DRAFT-024 to 028 (paused for approval); /sync-test-cases for 06-CFG-CCT-01 (REQ-CFG-008/016, Q-CFG-014). 06-CFG-CCT-01 also shows as failed in 2026-12-15 runs with no triage row found.

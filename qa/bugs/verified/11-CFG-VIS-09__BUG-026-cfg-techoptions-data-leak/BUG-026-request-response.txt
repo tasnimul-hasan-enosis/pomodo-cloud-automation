@@ -1,0 +1,18 @@
+Captured 2026-12-29 on https://qa.pomodocloud.com as the Cake & Wedding Cottage Non-Tech User.
+Cookies, tokens and request headers that identify the session are omitted.
+
+Page opened in the address bar:
+https://qa.pomodocloud.com/Configuration/TechUserOptions
+The page shows: "This option is not valid for current user."
+
+Request 1 (sent from that page in the browser developer tools):
+POST /Configuration/GetTechUserConfigOptions
+Header: X-Requested-With: XMLHttpRequest
+Response status: 200
+{"Entity":{"FileUploadOptions":{"EnableInventoryFileUploads":false,"EnableCustomerFileUploads":false,"EnableUserFileUploads":false,"EnablePurchaseOrderFileUploads":false,"FileStorageTier":null},"InventoryOptions":{"DisplayModifierButton":false,"PriceIncludesTax":false,"DisplayUpdateChildrenWithParentCostButton":true,"EnableWeightedProducts":false},"PaymentTypesAndCreditCardsOptions":{"EnableTenderSurcharge":false,"EnableTenderSurchargesWithTriPOS":false,"AllowReturnsOnCloudOrderCreditCardTransactions":false,"EnablePomodoGiftCard":false,"EnableGiftCardWebPortal":false,"UnmaskGiftCardNumberInExportFile":false,"ShowExportColumnsAndFiltersInGiftCardGrid":false},"POImportOptions":{"EnableGenericUploadForPurchaseOrder":false,"EnableFintechUploadForPurchaseOrder":false},"RetailerOptions":{"IsBeerRetailer":false}},"Message":null,"Messages":[],"StatusMessages":[],"Success":true,"Reason":0}
+
+Request 2 (same page, for comparison):
+POST /Configuration/GetApiPartners
+Header: X-Requested-With: XMLHttpRequest
+Response status: 200
+{"Entity":null,"Message":"You are not allowed to perform this action.","Messages":["You are not allowed to perform this action."],"StatusMessages":[],"Success":false,"Reason":0}
