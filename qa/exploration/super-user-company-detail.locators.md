@@ -116,3 +116,16 @@ CWC (191) Core Modules state at 10:14 UTC: Customers **ON**, Inventory **ON**, O
   Wait until no `.ajax-loader` is visible (`overlays.locators.md`) before clicking tabs.
 - Double-click on **Save Modules** sends **two** `POST /Admin/SaveRetailerModules/191` requests (no double-submit guard;
   04-SU-MOD-05 run 2026-12-09, same selection saved twice — selection unchanged).
+
+## Users tab and Add form - verified 2026-12-30 via Playwright MCP · role: super_user (read-only)
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Users tab | getByRole('tab', { name: 'Users' }) | tab "Users" | |
+| Allotted users | getByRole('spinbutton', { name: 'Number of Allotted Users' }) | spinbutton | never save |
+| First / Last / User Name | getByRole('tabpanel').getByRole('textbox', { name: 'First Name' }) (same for 'Last Name', 'User Name') | textbox | |
+| Active filter | combobox options Active [selected], Inactive, Both | combobox (no usable name) | |
+| Roles filter | getByRole('listbox', { name: 'Roles' }) + getByRole('button', { name: 'Select Roles' }) | listbox / button | 24 roles |
+| Users grid | getByRole('tabpanel').getByRole('table') | columnheaders "Last Name", "First Name", "User Name", "User Number" (links), "Roles" (no link) | CWC: 7 active, Tech Support login not listed |
+| Add form Save | getByRole('tabpanel').getByText('Save', { exact: true }) | text "Save", "Save & Continue", "Cancel" | not a button role |
+| Required name message | getByText('Company Name is required.') | message after empty Save, no POST | |
+| Add form admin email | getByRole('textbox', { name: 'Company Admin Email (not required as of 12/18/2017)' }) | textbox | |

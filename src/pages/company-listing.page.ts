@@ -1,8 +1,8 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page, type Route } from '@playwright/test';
 import { DataGridComponent } from '../components/data-grid.component';
 import { LetterBarComponent } from '../components/letter-bar.component';
 import { BasePage } from './base.page';
-import { CompanyDetailPage } from './company-detail.page';
+import { CompanyDetailPage, countCredentials, type CredentialCounts } from './company-detail.page';
 
 export type ActiveFilter = 'Active' | 'Inactive' | 'Both';
 
@@ -53,6 +53,8 @@ export class CompanyListingPage extends BasePage {
   readonly addLink: Locator;
   readonly resetCacheButton: Locator;
   readonly caption: Locator;
+  /** Any alert saying that something failed; the app shows none today (BUG-DRAFT-039), so the wording is open. */
+  readonly searchErrorMessage: Locator;
   readonly letterBar: LetterBarComponent;
   readonly grid: DataGridComponent;
 
@@ -72,6 +74,10 @@ export class CompanyListingPage extends BasePage {
     this.addLink = page.getByRole('link', { name: 'Add' });
     this.resetCacheButton = page.getByRole('button', { name: 'Reset Cache' });
     this.caption = page.getByText('Company Listing', { exact: true });
+    this.searchErrorMessage = page
+      .getByRole('alert')
+      .getByText(/fail|error|unable|could not|couldn't|went wrong/i)
+      .first();
     this.letterBar = new LetterBarComponent(page);
     this.grid = new DataGridComponent(
       page,
@@ -109,6 +115,26 @@ export class CompanyListingPage extends BasePage {
 
   /** Fills the given filters (others untouched) and clicks Search. */
   async search(filters: CompanyFilters): Promise<void> {
+    await this.fillFilters(filters);
+    await this.refreshing(() => this.searchButton.click());
+  }
+
+  /** Same as `search`, but the listing request is aborted (simulated network failure); then the network is restored. */
+  async searchWithNetworkFailure(filters: CompanyFilters): Promise<void> {
+    await this.fillFilters(filters);
+    const isListing = (url: URL): boolean => url.pathname === '/Admin/IndexData';
+    const abort = (route: Route): Promise<void> => route.abort('failed');
+    await this.page.route(isListing, abort);
+    try {
+      const failed = this.page.waitForEvent('requestfailed', (r) => isListing(new URL(r.url())));
+      await this.searchButton.click();
+      await failed;
+    } finally {
+      await this.page.unroute(isListing, abort);
+    }
+  }
+
+  private async fillFilters(filters: CompanyFilters): Promise<void> {
     if (filters.id !== undefined) await this.idInput.fill(filters.id);
     if (filters.name !== undefined) await this.nameInput.fill(filters.name);
     if (filters.accountNumber !== undefined)
@@ -116,7 +142,6 @@ export class CompanyListingPage extends BasePage {
     if (filters.companyCode !== undefined) await this.companyCodeInput.fill(filters.companyCode);
     if (filters.active !== undefined)
       await this.activeSelect.selectOption({ label: filters.active });
-    await this.refreshing(() => this.searchButton.click());
   }
 
   async reset(): Promise<void> {
@@ -187,6 +212,21 @@ export class CompanyListingPage extends BasePage {
     const detail = new CompanyDetailPage(this.page);
     await detail.expectLoaded();
     return detail;
+  }
+
+  /**
+   * Opens a company from the grid and counts the credential fields in the company data the page receives.
+   * Leaves the page afterwards, so that no company data is on screen for failure artifacts.
+   */
+  async openCompanyAndCountCredentials(name: string): Promise<CredentialCounts> {
+    const received = this.page.waitForResponse(
+      (r) => r.request().method() === 'POST' && r.url().includes('/Admin/RetailerData/'),
+      { timeout: 30_000 },
+    );
+    await this.companyLink(name).click();
+    const counts = await countCredentials(await received);
+    await this.page.goto('about:blank');
+    return counts;
   }
 
   async openAdd(): Promise<CompanyDetailPage> {

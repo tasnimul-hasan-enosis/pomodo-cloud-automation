@@ -51,3 +51,12 @@ export const EVOLVE_NAVBAR = [
   'Configuration',
   'Support',
 ] as const;
+
+/** Portal pages that need Super User rights (06-SU-ACC-09); 191 = Cake & Wedding Cottage, 0 = Add form. */
+export const PORTAL_PATHS = [
+  '/Admin/Index',
+  '/Admin/Details/191',
+  '/Admin/Details/0',
+  '/Admin/Options',
+  '/Admin/GlobalSettings',
+] as const;

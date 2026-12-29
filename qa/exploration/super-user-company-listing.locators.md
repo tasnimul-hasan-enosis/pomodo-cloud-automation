@@ -66,3 +66,13 @@ States captured:
 - Reset (**corrected** 2026-12-09, automation run): `getByRole('button', { name: /^\W*Reset$/ })` — the accessible name
   includes the icon glyph (" Reset"), so `{ name: 'Reset', exact: true }` matches **0**; the anchored RegExp still excludes "Reset Cache".
 - Every grid refresh (Search, Reset, letter bar, paging) posts `POST /Admin/IndexData` (network log) — used as the sync point.
+
+## Re-verification 2026-12-30 via Playwright MCP · role: super_user
+| Element | Recommended Playwright locator | Evidence | Notes |
+|---|---|---|---|
+| Input rejection message | getByText('Input is not valid') | message text read from the live page after a markup search | use `.first()`: messages stack |
+| Search button after a failed request | expect(getByRole('button', { name: 'Search' })).toBeEnabled() | disabled after an aborted or 500 `POST /Admin/IndexData` | BUG-DRAFT-039 |
+
+## Grid
+- Anchor: columnheader "Company Code". Sortable: Name (text), Account Number (text), Type (text), Company Code (text), Available Registers (number), POS Version(s) Used (text), Last Sync Date (date), # of Users Allotted (number), Purchased Space (GB) (number); POS TriPOS, PIN Pad/Firmware and Standalone PIN Pad have no values on the visible page (unverifiable). Default: Name ascending.
+- Empty (no match): "There are no retailers matching your search."

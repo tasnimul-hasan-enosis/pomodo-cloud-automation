@@ -1,0 +1,158 @@
+{
+  "runId": "RUN-20261229T190900",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "/.*/",
+  "status": "failed",
+  "startedAt": "2026-12-29T19:09:01.867Z",
+  "finishedAt": "2026-12-29T19:13:13.023Z",
+  "durationSec": 251.2,
+  "counts": {
+    "passed": 30,
+    "failed": 5,
+    "flaky": 0,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\super-user\\modules-tab.spec.ts › Group 04 - Modules tab › Distribu-HQ (read only) › 04-SU-MOD-06: Module items are keyboard operable and expose their checked state",
+      "file": "tests/features/super-user/modules-tab.spec.ts",
+      "line": 52,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@su"
+      ],
+      "testCaseIds": [
+        "04-SU-MOD-06"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: module item receives keyboard focus\n\nexpect(locator).toBeFocused() failed\n\nLocator:  getByRole('tabpanel').locator('div').filter({ has: getByRole('heading', { name: 'Core Modules', exact: true, level: 4 }) }).last().locator('a').filter({ hasText: /^\\s*Orders\\s*$/ })\nExpected: focused\nReceived: inactive\nTimeout:  10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-super-user-module-eb1ed--expose-their-checked-state-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-super-user-module-eb1ed--expose-their-checked-state-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-super-user-module-eb1ed--expose-their-checked-state-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-super-user-module-eb1ed--expose-their-checked-state-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\super-user\\company-listing-errors.spec.ts › Group 02 - Company Listing › 02-SU-LST-22: Failed listing search shows an error and Search stays usable",
+      "file": "tests/features/super-user/company-listing-errors.spec.ts",
+      "line": 14,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@su"
+      ],
+      "testCaseIds": [
+        "02-SU-LST-22"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: message about the failed search\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('alert').getByText(/fail|error|unable|could not|couldn't|went wrong/i).first()\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found",
+      "attachments": [
+        {
+          "name": "error-context",
+          "path": "test-results/features-super-user-compan-defe0-ror-and-Search-stays-usable-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\super-user\\data-isolation.spec.ts › Group 03 - Company details › 03-SU-DET-10: Company page does not receive user password data",
+      "file": "tests/features/super-user/data-isolation.spec.ts",
+      "line": 24,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@su"
+      ],
+      "testCaseIds": [
+        "03-SU-DET-10"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: records with a password hash\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 4",
+      "attachments": [
+        {
+          "name": "error-context",
+          "path": "test-results/features-super-user-data-i-1589c--receive-user-password-data-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\super-user\\data-isolation.spec.ts › Group 06 - Portal access control › 06-SU-ACC-07: Retailer roles cannot read another company's users",
+      "file": "tests/features/super-user/data-isolation.spec.ts",
+      "line": 45,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@su"
+      ],
+      "testCaseIds": [
+        "06-SU-ACC-07"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: non_tech_user, users of Distribu-HQ: refused (HTTP 200)\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false",
+      "attachments": [
+        {
+          "name": "error-context",
+          "path": "test-results/features-super-user-data-i-b5c07-ead-another-company-s-users-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\super-user\\data-isolation.spec.ts › Group 06 - Portal access control › 06-SU-ACC-08: Retailer roles cannot read another company's registers or accounting settings",
+      "file": "tests/features/super-user/data-isolation.spec.ts",
+      "line": 78,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@su"
+      ],
+      "testCaseIds": [
+        "06-SU-ACC-08"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: sub_retailer_1, registers of Cake & Wedding Cottage: refused (HTTP 200)\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false",
+      "attachments": [
+        {
+          "name": "error-context",
+          "path": "test-results/features-super-user-data-i-6aa0f-ters-or-accounting-settings-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        }
+      ]
+    }
+  ],
+  "flaky": [],
+  "skippedTests": [],
+  "didNotRun": []
+}

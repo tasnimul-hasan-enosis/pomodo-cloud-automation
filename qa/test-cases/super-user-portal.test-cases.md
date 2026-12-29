@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/super-user-portal.analysis.md` · Last synced with live app: 2026-12-11 (grid retrofit, REQ-GRID-001/002; applied by QA review 2026-12-11) · Owner: QA
+Source analysis: `qa/analysis/super-user-portal.analysis.md` · Last synced with live app: 2026-12-30 (5 additive TCs from exploration; advance approval) · Owner: QA
 
 ## Group 01 - Login and portal navigation
 
@@ -392,6 +392,24 @@ Source: `qa/requirements/super-user-portal.md`, §3.1-§3.7. Group precondition:
 | 1 | For each of **Name** (text), **Account Number** (text), **Type** (text), **Company Code** (text), **Available Registers** (number), **POS Version(s) Used** (text), **Last Sync Date** (date), **# of Users Allotted** (number), **Purchased Space (GB)** (number): read the current order of the column, click its header and wait for the grid to refresh. | The column shows the opposite of its previous order (from an unsorted column either direction is accepted); its sort icon shows that direction; the rows are in that order wherever the visible page holds at least two distinct values; the "Showing X - Y of N" total is unchanged. |
 | 2 | Click the same header again. | The column flips to the opposite order again (asc → desc → asc, or desc → asc → desc). |
 
+### 02-SU-LST-22 - Failed listing search shows an error and Search stays usable
+
+> Added 2026-12-30 per review: new TC from Stage 3 exploration.
+
+| Field | Value |
+| --- | --- |
+| Role | Super User (`super_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Admin/Index` |
+| Precondition | Signed in. The search request is made to fail by request interception (no data is changed). |
+| Requirements | REQ-SU-006 |
+| Priority | P2 |
+| Tags | @regression @su |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Type `Evolve` in **Name**, make the search request fail and click **Search**. | A message says that the search failed. |
+| 2 | Restore the request and click **Search** again. | **Search** is enabled, **Name** still holds `Evolve` and the grid shows **Evolve**. |
+
 ## Group 03 - Company details
 
 Source: `qa/requirements/super-user-portal.md`, §3.8, §4.1-§4.3. Group precondition: Signed in as Super User; read-only checks use Distribu-HQ (Id 282).
@@ -547,6 +565,23 @@ Source: `qa/requirements/super-user-portal.md`, §3.8, §4.1-§4.3. Group precon
 | 1 | Open the **Users** tab. For each of **Last Name** (text), **First Name** (text), **User Name** (text), **User Number** (number): read the current order, click the header and wait for the grid to refresh. | The column shows the opposite of its previous order (from an unsorted column either direction is accepted); its sort icon shows that direction; the rows are in that order wherever the visible page holds at least two distinct values; the "Showing X - Y of N" total is unchanged. |
 | 2 | Click the same header again for each column. | The column flips to the opposite order again (asc → desc → asc, or desc → asc → desc). |
 | 3 | Check the **Roles** header. | It is shown without a sort link and clicking it changes nothing (REQ-GRID-001-e). |
+
+### 03-SU-DET-10 - Company page does not receive user password data
+
+> Added 2026-12-30 per review: new TC from Stage 3 exploration.
+
+| Field | Value |
+| --- | --- |
+| Role | Super User (`super_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Admin/Index` |
+| Precondition | Signed in. Read-only: nothing is saved and no credential value is logged. |
+| Requirements | REQ-SU-003 |
+| Priority | P0 |
+| Tags | @regression @su |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Distribu-HQ** from the listing and inspect the company data received by the page. | No user record holds a password hash, security stamp or point-of-sale password. |
 
 ## Group 04 - Modules tab
 
@@ -865,6 +900,58 @@ Source: `qa/requirements/super-user-portal.md`, §2.3, §8.3. Group precondition
 | --- | --- | --- |
 | 1 | Open `/Admin/Index` while not signed in. | The login page is shown; no portal data. |
 | 2 | Sign in as Super User, sign out, then press the browser Back button. | Portal data is not shown; the login page is displayed. |
+
+### 06-SU-ACC-07 - Retailer roles cannot read another company's users
+
+> Added 2026-12-30 per review: new TC from Stage 3 exploration.
+
+| Field | Value |
+| --- | --- |
+| Role | Non-Tech User (`non_tech_user`, credentials from .env); repeat for `tech_user` and `sub_retailer_1` |
+| Environment | `BASE_URL` |
+| Precondition | Signed in. Read-only. Companies: Cake & Wedding Cottage, Distribu-HQ, Evolve only. |
+| Requirements | REQ-SU-003 |
+| Priority | P0 |
+| Tags | @regression @su |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Repeat the company users request of the own company with another company's id. | The request is refused and no user data is returned. |
+
+### 06-SU-ACC-08 - Retailer roles cannot read another company's registers or accounting settings
+
+> Added 2026-12-30 per review: new TC from Stage 3 exploration.
+
+| Field | Value |
+| --- | --- |
+| Role | Sub Retailer 1 (`sub_retailer_1`, credentials from .env); repeat for `master_retailer` |
+| Environment | `BASE_URL` |
+| Precondition | Signed in. Read-only. Target company: Cake & Wedding Cottage. |
+| Requirements | REQ-SU-003 |
+| Priority | P0 |
+| Tags | @regression @su |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Request the register list and the accounting department settings with the other company's id. | Each request is refused; no register, product key or setting is returned. |
+
+### 06-SU-ACC-09 - Portal pages and data requests are refused without Super User rights
+
+> Added 2026-12-30 per review: new TC from Stage 3 exploration.
+
+| Field | Value |
+| --- | --- |
+| Role | Not signed in, then `tech_user`, `non_tech_user`, `master_retailer`, `sub_retailer_1` (credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Read-only requests only. |
+| Requirements | REQ-SU-003 |
+| Priority | P0 |
+| Tags | @regression @su |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Without following redirects, request `/Admin/Index`, `/Admin/Details/191`, `/Admin/Details/0`, `/Admin/Options` and `/Admin/GlobalSettings`. | Each answers with a redirect to `/Account/Login` (or 401/403) and no portal data. |
+| 2 | Send the portal data requests (listing, company data, module groups, accounting). | Same refusal, with an empty body. |
 
 ## Group 07 - QA setup prerequisites
 

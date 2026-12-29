@@ -2015,3 +2015,43 @@ Targeted pass: 7 specs only; every other failure (including `06-CFG-CCT-01`) is 
 - `/finalize-bug-report` for BUG-DRAFT-034 and BUG-DRAFT-035.
 - 03-RPT-EXE-17: the owner-read of the first report page failed once in 6 verify attempts (cause not established); watch for recurrence.
 - Console "6 skipped": the six `setup` logins skip when a saved session is reused; the execution-log reporter leaves those out on purpose, so last-run.json records 0.
+
+## RUN-20261229T190900 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-29T19:09:01.867Z |
+| Duration | 277.3s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 30 / 6 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 30 / 5 / 0 / 0 / 0 |
+| serial | failed | 0 / 1 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/super-user/modules-tab.spec.ts:52` — chromium › features\super-user\modules-tab.spec.ts › Group 04 - Modules tab › Distribu-HQ (read only) › 04-SU-MOD-06: Module items are keyboard operable and expose their checked state (chromium) [04-SU-MOD-06]
+- [x] `tests/features/super-user/company-listing-errors.spec.ts:14` — chromium › features\super-user\company-listing-errors.spec.ts › Group 02 - Company Listing › 02-SU-LST-22: Failed listing search shows an error and Search stays usable (chromium) [02-SU-LST-22]
+- [x] `tests/features/super-user/data-isolation.spec.ts:24` — chromium › features\super-user\data-isolation.spec.ts › Group 03 - Company details › 03-SU-DET-10: Company page does not receive user password data (chromium) [03-SU-DET-10]
+- [x] `tests/features/super-user/data-isolation.spec.ts:45` — chromium › features\super-user\data-isolation.spec.ts › Group 06 - Portal access control › 06-SU-ACC-07: Retailer roles cannot read another company's users (chromium) [06-SU-ACC-07]
+- [x] `tests/features/super-user/data-isolation.spec.ts:78` — chromium › features\super-user\data-isolation.spec.ts › Group 06 - Portal access control › 06-SU-ACC-08: Retailer roles cannot read another company's registers or accounting settings (chromium) [06-SU-ACC-08]
+- [x] `tests/features/super-user/options-global-settings.spec.ts:108` — serial-state › features\super-user\options-global-settings.spec.ts › Group 05 - Options and Global Settings › 05-SU-OPT-06: Retailer Groups search with no match shows an informational message (serial-state) [05-SU-OPT-06]
+
+### Triage — RUN-20261229T190900 (2026-12-30)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/super-user/modules-tab.spec.ts:52` | 04-SU-MOD-06 | PRODUCT_DEFECT (known) | verify-run 3/3 failed; MCP: Orders cannot take focus, no checkbox/switch role | BUG-004 (existing, confidence upgraded 85% to 95%) | Fails, known defect |
+| `tests/features/super-user/company-listing-errors.spec.ts:14` | 02-SU-LST-22 | PRODUCT_DEFECT (draft on file) | verify-run 3/3 failed; MCP: aborted search gives no alert, Search stays disabled after network restored | BUG-DRAFT-039 (existing, confidence upgraded 85% to 95%) | Awaiting verification |
+| `tests/features/super-user/data-isolation.spec.ts:24` | 03-SU-DET-10 | PRODUCT_DEFECT (draft on file) | verify-run 3/3 failed (4 records with a password hash); live walk from exploration the same day, not repeated in triage | BUG-DRAFT-038 (existing, confidence upgraded 85% to 95%) | Awaiting verification |
+| `tests/features/super-user/data-isolation.spec.ts:45` | 06-SU-ACC-07 | PRODUCT_DEFECT (draft on file) | verify-run 3/3 failed (other company users answered with HTTP 200); live walk from exploration the same day, not repeated in triage | BUG-DRAFT-036 (existing): run linked, confidence stays 95% | Awaiting verification |
+| `tests/features/super-user/data-isolation.spec.ts:78` | 06-SU-ACC-08 | PRODUCT_DEFECT (draft on file) | verify-run 3/3 failed (other company registers answered with HTTP 200); live walk from exploration the same day, not repeated in triage | BUG-DRAFT-037 (existing): run linked, confidence stays 95% | Awaiting verification |
+| `tests/features/super-user/options-global-settings.spec.ts:108` | 05-SU-OPT-06 | PRODUCT_DEFECT (known) | verify-run (serial-state) 3/3 failed; MCP: search returns 200, grid keeps the pre-search text | BUG-006 (existing, confidence upgraded 85% to 95%) | Fails, known defect |
+
+**Self-heal changes:** none. No test, page object or locator was edited.
+**Follow-ups:**
+- `/finalize-bug-report` for BUG-DRAFT-036, 037, 038 and 039.
+- Re-runs used `--no-deps --workers=1`; no data-changing test was re-run.

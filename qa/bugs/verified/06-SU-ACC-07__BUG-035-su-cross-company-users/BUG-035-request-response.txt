@@ -1,0 +1,42 @@
+BUG-035 - redacted request/response summary (QA, captured 2026-12-30 local / 2026-12-29T18:50Z)
+Cookies, tokens, e-mail addresses, names and real company IDs are removed. No response body was stored.
+
+Signed in: non_tech_user (Cake & Wedding Cottage)
+Request sent by the app itself:  POST /Retailer/GetEmployees/[CWC-ID]?Configuration=true   (form body: grid paging + filters)
+
+Same body, company number changed:
+  POST /Retailer/GetEmployees/[CWC-ID]     -> 200 success=true users=7  (own company, baseline)
+  POST /Retailer/GetEmployees/[HQ-ID]      -> 200 success=true users=2  all users belong to [HQ-ID];     users with e-mail: 2
+  POST /Retailer/GetEmployees/[EVOLVE-ID]  -> 200 success=true users=2  all users belong to [EVOLVE-ID]; users with e-mail: 2
+  POST /Retailer/GetEmployees/[UNKNOWN-ID] -> 200 success=true users=0
+
+Status filter = Both (same session and other roles):
+  tech_user (CWC):          [HQ-ID] users=3, [EVOLVE-ID] users=2
+  non_tech_user (CWC):      [HQ-ID] users=3, [EVOLVE-ID] users=2
+  sub_retailer_1 (Evolve):  [CWC-ID] users=10 (7 with e-mail), [HQ-ID] users=3
+
+Re-verification 2026-12-30 (live, default grid filters; users = records returned):
+  non_tech_user (CWC)             own=7  [HQ-ID] 200 success=true users=2   [EVOLVE-ID] 200 success=true users=2
+  tech_user (CWC)                 own=7  [HQ-ID] 200 success=true users=2   [EVOLVE-ID] 200 success=true users=2
+  sub_retailer_1 (Evolve)         own=2  [CWC-ID] 200 success=true users=7
+  master_retailer (Distribu-HQ)   own=2  [CWC-ID] 200 success=true users=7
+  Not signed in -> 302 to /Account/Login, 0 bytes
+  All returned rows belonged to the requested company. These probes left out the ?Configuration=true query;
+  without it PasswordHash, PointOfSalePassword and SecurityStamp were filled in 0 records.
+
+With ?Configuration=true (the address the Users page sends), [CWC-ID] list, default filter:
+  tech_user, sub_retailer_1, master_retailer -> 7 rows, PointOfSalePassword filled in 1
+  PasswordHash and SecurityStamp filled in 0. [HQ-ID] and [EVOLVE-ID] lists: PointOfSalePassword filled in 0.
+  Details: BUG-037 request log, sections C and D.
+  Fix together with BUG-037: POST /Retailer/GetEmployees/{id}?Configuration=true needs both a company check
+  and removal of PointOfSalePassword from the response.
+
+Related request with the same behaviour (earlier capture, not repeated in the re-verification):
+  POST /Retailer/GetEmployeeList/  (body: filter[RetailerId]=[other-company-ID]) -> 200, names and roles of that company
+
+Record fields returned include: Email, UserName, FirstName, LastName, PhoneNumber, ContactDetail, AspNetRoles,
+per-user permission flags. PasswordHash was present as a key but empty; for PointOfSalePassword see above.
+
+Controls (correct behaviour):
+  Not signed in -> 302 to /Account/Login, 0 bytes
+  Retailer roles on POST /Admin/IndexData and /Admin/RetailerData/[ID] -> 302 to /Account/Login, 0 bytes

@@ -7,18 +7,18 @@
 
 | KPI | Count |
 |---|---|
-| Test cases | 519 |
+| Test cases | 524 |
 | Requirements traced | 215 |
-| Automated (spec found) | 354 |
+| Automated (spec found) | 359 |
 | Manual only / needs clarification / deprecated | 166 |
-| Last result: Passed | 314 |
-| Last result: Failed | 39 |
+| Last result: Passed | 315 |
+| Last result: Failed | 43 |
 | Last result: Flaky | 0 |
 | Last result: Skipped | 1 |
 | Last result: Not run | 165 |
-| Verified bugs | 34 |
-| Draft bugs | 1 |
-| Test cases with a linked bug | 45 |
+| Verified bugs | 37 |
+| Draft bugs | 2 |
+| Test cases with a linked bug | 49 |
 
 ## By area
 
@@ -33,7 +33,7 @@
 | RBAC | 42 | 22 | 22 | 0 | 0 | 0 | 20 | 0 |
 | RPT | 35 | 18 | 14 | 4 | 0 | 0 | 17 | 6 |
 | RTL | 40 | 30 | 28 | 2 | 0 | 0 | 10 | 2 |
-| SU | 51 | 39 | 36 | 3 | 0 | 0 | 12 | 3 |
+| SU | 56 | 44 | 37 | 7 | 0 | 0 | 12 | 7 |
 
 ## Test cases
 
@@ -507,54 +507,59 @@
 | 03-RPT-EXE-16 | A date typed in From/To is the date the report uses | REQ-RPT-015 | RPT | [features/reports/execution.spec.ts:104](../../tests/features/reports/execution.spec.ts#L104) | Failed | 2026-12-29 (RUN-20261229T164623) | [BUG-034](../bugs/verified/03-RPT-EXE-16__BUG-034-rpt-typed-date-ignored/BUG-034.md) |
 | 03-RPT-EXE-17 | A report document cannot be read without a session | REQ-RPT-016, REQ-RPT-018 | RPT | [features/reports/document-access.spec.ts:15](../../tests/features/reports/document-access.spec.ts#L15) | Failed | 2026-12-29 (RUN-20261229T162931) | [BUG-033](../bugs/verified/03-RPT-EXE-17__BUG-033-rpt-anonymous-document-access/BUG-033.md) |
 | 03-RPT-EXE-18 | Product List report values match the Products grid | REQ-RPT-015 | RPT | [features/reports/execution.spec.ts:146](../../tests/features/reports/execution.spec.ts#L146) | Passed | 2026-12-29 (RUN-20261229T161226) | — |
-| 01-SU-NAV-01 | Super User lands on System Administration after login | REQ-SU-001 | SU | [features/super-user/portal-navigation.spec.ts:15](../../tests/features/super-user/portal-navigation.spec.ts#L15) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 01-SU-NAV-02 | Portal navbar links open their pages | REQ-SU-002 | SU | [features/super-user/portal-navigation.spec.ts:35](../../tests/features/super-user/portal-navigation.spec.ts#L35) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 01-SU-NAV-03 | Inactivity Warning keeps or ends the Super User session | REQ-SU-001 | SU | [features/super-user/portal-navigation.spec.ts:66](../../tests/features/super-user/portal-navigation.spec.ts#L66) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-SU-LST-01 | Listing shows 10 rows per page and a matching range label | REQ-SU-004 | SU | [features/super-user/company-listing.spec.ts:19](../../tests/features/super-user/company-listing.spec.ts#L19) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-SU-LST-02 | Last and first page paging boundaries | REQ-SU-004 | SU | [features/super-user/company-listing.spec.ts:44](../../tests/features/super-user/company-listing.spec.ts#L44) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-SU-LST-03 | Filter area shows all filters and buttons | REQ-SU-005 | SU | [features/super-user/company-listing.spec.ts:71](../../tests/features/super-user/company-listing.spec.ts#L71) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-SU-LST-04 | Search by company code with Active? = Both | REQ-SU-006, REQ-SU-011 | SU | [features/super-user/company-listing.spec.ts:91](../../tests/features/super-user/company-listing.spec.ts#L91) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-SU-LST-05 | Default Active? filter hides the inactive company | REQ-SU-007 | SU | [features/super-user/company-listing.spec.ts:138](../../tests/features/super-user/company-listing.spec.ts#L138) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-SU-LST-06 | Active? = Inactive lists only the inactive company | REQ-SU-007 | SU | [features/super-user/company-listing.spec.ts:162](../../tests/features/super-user/company-listing.spec.ts#L162) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-SU-LST-07 | Search by Id, Name and Account Number | REQ-SU-006 | SU | [features/super-user/company-listing.spec.ts:180](../../tests/features/super-user/company-listing.spec.ts#L180) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-SU-LST-08 | Name filter accepts lower-case and partial values | REQ-SU-006 | SU | [features/super-user/company-listing.spec.ts:213](../../tests/features/super-user/company-listing.spec.ts#L213) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-SU-LST-09 | Search with no match shows an empty result | REQ-SU-006, REQ-GRID-002 | SU | [features/super-user/company-listing.spec.ts:228](../../tests/features/super-user/company-listing.spec.ts#L228) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-SU-LST-10 | Filter values with special characters are handled safely | REQ-SU-006 | SU | [features/super-user/company-listing.spec.ts:240](../../tests/features/super-user/company-listing.spec.ts#L240) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 01-SU-NAV-01 | Super User lands on System Administration after login | REQ-SU-001 | SU | [features/super-user/portal-navigation.spec.ts:15](../../tests/features/super-user/portal-navigation.spec.ts#L15) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 01-SU-NAV-02 | Portal navbar links open their pages | REQ-SU-002 | SU | [features/super-user/portal-navigation.spec.ts:35](../../tests/features/super-user/portal-navigation.spec.ts#L35) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 01-SU-NAV-03 | Inactivity Warning keeps or ends the Super User session | REQ-SU-001 | SU | [features/super-user/portal-navigation.spec.ts:66](../../tests/features/super-user/portal-navigation.spec.ts#L66) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 02-SU-LST-01 | Listing shows 10 rows per page and a matching range label | REQ-SU-004 | SU | [features/super-user/company-listing.spec.ts:19](../../tests/features/super-user/company-listing.spec.ts#L19) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 02-SU-LST-02 | Last and first page paging boundaries | REQ-SU-004 | SU | [features/super-user/company-listing.spec.ts:44](../../tests/features/super-user/company-listing.spec.ts#L44) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 02-SU-LST-03 | Filter area shows all filters and buttons | REQ-SU-005 | SU | [features/super-user/company-listing.spec.ts:71](../../tests/features/super-user/company-listing.spec.ts#L71) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 02-SU-LST-04 | Search by company code with Active? = Both | REQ-SU-006, REQ-SU-011 | SU | [features/super-user/company-listing.spec.ts:91](../../tests/features/super-user/company-listing.spec.ts#L91) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 02-SU-LST-05 | Default Active? filter hides the inactive company | REQ-SU-007 | SU | [features/super-user/company-listing.spec.ts:138](../../tests/features/super-user/company-listing.spec.ts#L138) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 02-SU-LST-06 | Active? = Inactive lists only the inactive company | REQ-SU-007 | SU | [features/super-user/company-listing.spec.ts:162](../../tests/features/super-user/company-listing.spec.ts#L162) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 02-SU-LST-07 | Search by Id, Name and Account Number | REQ-SU-006 | SU | [features/super-user/company-listing.spec.ts:180](../../tests/features/super-user/company-listing.spec.ts#L180) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 02-SU-LST-08 | Name filter accepts lower-case and partial values | REQ-SU-006 | SU | [features/super-user/company-listing.spec.ts:213](../../tests/features/super-user/company-listing.spec.ts#L213) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 02-SU-LST-09 | Search with no match shows an empty result | REQ-SU-006, REQ-GRID-002 | SU | [features/super-user/company-listing.spec.ts:228](../../tests/features/super-user/company-listing.spec.ts#L228) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 02-SU-LST-10 | Filter values with special characters are handled safely | REQ-SU-006 | SU | [features/super-user/company-listing.spec.ts:240](../../tests/features/super-user/company-listing.spec.ts#L240) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
 | 02-SU-LST-11 | Group Names filter restricts the listing | REQ-SU-008 | SU | — | Not run | — | — |
-| 02-SU-LST-12 | Letter bar filters by first character | REQ-SU-009 | SU | [features/super-user/company-listing.spec.ts:265](../../tests/features/super-user/company-listing.spec.ts#L265) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-SU-LST-13 | Letter bar 0-9 shows digit-prefixed companies or an empty state | REQ-SU-009 | SU | [features/super-user/company-listing.spec.ts:288](../../tests/features/super-user/company-listing.spec.ts#L288) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-SU-LST-14 | Combined filters return the intersection | REQ-SU-006, REQ-SU-007, REQ-SU-009 | SU | [features/super-user/company-listing.spec.ts:301](../../tests/features/super-user/company-listing.spec.ts#L301) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-SU-LST-15 | Grid columns are present | REQ-SU-010 | SU | [features/super-user/company-listing.spec.ts:314](../../tests/features/super-user/company-listing.spec.ts#L314) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-SU-LST-18 | Reset clears the filters | REQ-SU-012 | SU | [features/super-user/company-listing.spec.ts:324](../../tests/features/super-user/company-listing.spec.ts#L324) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-SU-LST-12 | Letter bar filters by first character | REQ-SU-009 | SU | [features/super-user/company-listing.spec.ts:265](../../tests/features/super-user/company-listing.spec.ts#L265) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 02-SU-LST-13 | Letter bar 0-9 shows digit-prefixed companies or an empty state | REQ-SU-009 | SU | [features/super-user/company-listing.spec.ts:288](../../tests/features/super-user/company-listing.spec.ts#L288) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 02-SU-LST-14 | Combined filters return the intersection | REQ-SU-006, REQ-SU-007, REQ-SU-009 | SU | [features/super-user/company-listing.spec.ts:301](../../tests/features/super-user/company-listing.spec.ts#L301) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 02-SU-LST-15 | Grid columns are present | REQ-SU-010 | SU | [features/super-user/company-listing.spec.ts:314](../../tests/features/super-user/company-listing.spec.ts#L314) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 02-SU-LST-18 | Reset clears the filters | REQ-SU-012 | SU | [features/super-user/company-listing.spec.ts:324](../../tests/features/super-user/company-listing.spec.ts#L324) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
 | 02-SU-LST-19 | Reset Cache completes without error | REQ-SU-013 | SU | — | Not run | — | — |
 | 02-SU-LST-20 | Company Listing loads without errors | REQ-SU-025 | SU | — | Not run | — | — |
-| 02-SU-LST-21 | Company Listing columns sort and toggle | REQ-SU-010, REQ-GRID-001 | SU | [features/super-user/company-listing.spec.ts:341](../../tests/features/super-user/company-listing.spec.ts#L341) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 03-SU-DET-01 | Open a company detail page from the listing | REQ-SU-014, REQ-SU-017 | SU | [features/super-user/company-details.spec.ts:15](../../tests/features/super-user/company-details.spec.ts#L15) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 03-SU-DET-02 | Add opens an empty new-company form | REQ-SU-014 | SU | [features/super-user/company-details.spec.ts:27](../../tests/features/super-user/company-details.spec.ts#L27) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 03-SU-DET-03 | Detail page shows all 13 tabs | REQ-SU-015 | SU | [features/super-user/company-details.spec.ts:52](../../tests/features/super-user/company-details.spec.ts#L52) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 03-SU-DET-04 | Details tab shows General Information fields | REQ-SU-016 | SU | [features/super-user/company-details.spec.ts:71](../../tests/features/super-user/company-details.spec.ts#L71) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-SU-LST-21 | Company Listing columns sort and toggle | REQ-SU-010, REQ-GRID-001 | SU | [features/super-user/company-listing.spec.ts:341](../../tests/features/super-user/company-listing.spec.ts#L341) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 02-SU-LST-22 | Failed listing search shows an error and Search stays usable | REQ-SU-006 | SU | [features/super-user/company-listing-errors.spec.ts:15](../../tests/features/super-user/company-listing-errors.spec.ts#L15) | Failed | 2026-12-29 (RUN-20261229T191424) | [BUG-DRAFT-039 (draft)](../bugs/drafts/02-SU-LST-22__BUG-DRAFT-039-su-search-stuck/BUG-DRAFT-039.md) |
+| 03-SU-DET-01 | Open a company detail page from the listing | REQ-SU-014, REQ-SU-017 | SU | [features/super-user/company-details.spec.ts:15](../../tests/features/super-user/company-details.spec.ts#L15) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 03-SU-DET-02 | Add opens an empty new-company form | REQ-SU-014 | SU | [features/super-user/company-details.spec.ts:27](../../tests/features/super-user/company-details.spec.ts#L27) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 03-SU-DET-03 | Detail page shows all 13 tabs | REQ-SU-015 | SU | [features/super-user/company-details.spec.ts:52](../../tests/features/super-user/company-details.spec.ts#L52) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 03-SU-DET-04 | Details tab shows General Information fields | REQ-SU-016 | SU | [features/super-user/company-details.spec.ts:71](../../tests/features/super-user/company-details.spec.ts#L71) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
 | 03-SU-DET-05 | Add form blocks saving with empty required fields | REQ-SU-016 | SU | — | Not run | — | — |
 | 03-SU-DET-06 | Non-existent company id is handled without a stack trace | REQ-SU-014 | SU | — | Not run | — | — |
-| 03-SU-DET-07 | Reload of the detail page keeps the same company | REQ-SU-014 | SU | [features/super-user/company-details.spec.ts:98](../../tests/features/super-user/company-details.spec.ts#L98) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 03-SU-DET-07 | Reload of the detail page keeps the same company | REQ-SU-014 | SU | [features/super-user/company-details.spec.ts:98](../../tests/features/super-user/company-details.spec.ts#L98) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
 | 03-SU-DET-08 | Unsaved edit is not persisted when leaving the page | REQ-SU-016 | SU | — | Not run | — | — |
-| 03-SU-DET-09 | Company Users grid columns sort and toggle | REQ-SU-015, REQ-GRID-001 | SU | [features/super-user/company-details.spec.ts:110](../../tests/features/super-user/company-details.spec.ts#L110) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 04-SU-MOD-01 | Modules tab lists sections and Save Modules | REQ-SU-018, REQ-SU-019 | SU | [features/super-user/modules-tab.spec.ts:29](../../tests/features/super-user/modules-tab.spec.ts#L29) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 04-SU-MOD-02 | QA override banner is shown on the Modules tab | REQ-SU-021 | SU | [features/super-user/modules-tab.spec.ts:45](../../tests/features/super-user/modules-tab.spec.ts#L45) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 03-SU-DET-09 | Company Users grid columns sort and toggle | REQ-SU-015, REQ-GRID-001 | SU | [features/super-user/company-details.spec.ts:110](../../tests/features/super-user/company-details.spec.ts#L110) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 03-SU-DET-10 | Company page does not receive user password data | REQ-SU-003 | SU | [features/super-user/data-isolation.spec.ts:25](../../tests/features/super-user/data-isolation.spec.ts#L25) | Failed | 2026-12-29 (RUN-20261229T193046) | [BUG-037](../bugs/verified/03-SU-DET-10__BUG-037-su-credential-exposure/BUG-037.md) |
+| 04-SU-MOD-01 | Modules tab lists sections and Save Modules | REQ-SU-018, REQ-SU-019 | SU | [features/super-user/modules-tab.spec.ts:29](../../tests/features/super-user/modules-tab.spec.ts#L29) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 04-SU-MOD-02 | QA override banner is shown on the Modules tab | REQ-SU-021 | SU | [features/super-user/modules-tab.spec.ts:45](../../tests/features/super-user/modules-tab.spec.ts#L45) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
 | 04-SU-MOD-03 | Save Modules persists the selection | REQ-SU-020 | SU | [features/super-user/modules-tab.spec.ts:105](../../tests/features/super-user/modules-tab.spec.ts#L105) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 04-SU-MOD-04 | Save Modules with all items of one section de-selected | REQ-SU-020 | SU | — | Not run | — | — |
 | 04-SU-MOD-05 | Double-click on Save Modules saves once | REQ-SU-020 | SU | [features/super-user/modules-tab.spec.ts:142](../../tests/features/super-user/modules-tab.spec.ts#L142) | Failed | 2026-12-29 (RUN-20261229T134030) | [BUG-003](../bugs/verified/04-SU-MOD-05__BUG-003-su-double-save/BUG-003.md) |
-| 04-SU-MOD-06 | Module items are keyboard operable and expose their checked state | REQ-SU-018 | SU | [features/super-user/modules-tab.spec.ts:53](../../tests/features/super-user/modules-tab.spec.ts#L53) | Failed | 2026-12-29 (RUN-20261229T134030) | [BUG-004](../bugs/verified/04-SU-MOD-06__BUG-004-su-keyboard-focus/BUG-004.md) |
+| 04-SU-MOD-06 | Module items are keyboard operable and expose their checked state | REQ-SU-018 | SU | [features/super-user/modules-tab.spec.ts:53](../../tests/features/super-user/modules-tab.spec.ts#L53) | Failed | 2026-12-29 (RUN-20261229T191424) | [BUG-004](../bugs/verified/04-SU-MOD-06__BUG-004-su-keyboard-focus/BUG-004.md) |
 | 04-SU-MOD-07 | Disabling a module removes it from the retailer navbar | REQ-SU-022 | SU | [features/super-user/modules-tab.spec.ts:194](../../tests/features/super-user/modules-tab.spec.ts#L194) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 05-SU-OPT-01 | Retailer Groups tab shows filters and grid | REQ-SU-023 | SU | [features/super-user/options-global-settings.spec.ts:15](../../tests/features/super-user/options-global-settings.spec.ts#L15) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 05-SU-OPT-01 | Retailer Groups tab shows filters and grid | REQ-SU-023 | SU | [features/super-user/options-global-settings.spec.ts:15](../../tests/features/super-user/options-global-settings.spec.ts#L15) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
 | 05-SU-OPT-02 | Retailer Groups filter and Clear Filter | REQ-SU-023 | SU | [features/super-user/options-global-settings.spec.ts:51](../../tests/features/super-user/options-global-settings.spec.ts#L51) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 05-SU-OPT-03 | Options Messages tab opens | REQ-SU-023 | SU | — | Not run | — | — |
 | 05-SU-OPT-04 | Global Settings shows the gift card portal action | REQ-SU-024 | SU | — | Not run | — | — |
 | 05-SU-OPT-05 | Retailer Groups grid columns sort and toggle | REQ-SU-023, REQ-GRID-001 | SU | [features/super-user/options-global-settings.spec.ts:76](../../tests/features/super-user/options-global-settings.spec.ts#L76) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 05-SU-OPT-06 | Retailer Groups search with no match shows an informational message | REQ-SU-023, REQ-GRID-002 | SU | [features/super-user/options-global-settings.spec.ts:109](../../tests/features/super-user/options-global-settings.spec.ts#L109) | Failed | 2026-12-29 (RUN-20261229T134030) | [BUG-006](../bugs/verified/05-SU-OPT-06__BUG-006-su-options-empty-message/BUG-006.md) |
+| 05-SU-OPT-06 | Retailer Groups search with no match shows an informational message | REQ-SU-023, REQ-GRID-002 | SU | [features/super-user/options-global-settings.spec.ts:109](../../tests/features/super-user/options-global-settings.spec.ts#L109) | Failed | 2026-12-29 (RUN-20261229T191807) | [BUG-006](../bugs/verified/05-SU-OPT-06__BUG-006-su-options-empty-message/BUG-006.md) |
 | 06-SU-ACC-01 | Tech User cannot open the System Administration portal | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-02 | Non-Tech User cannot open the System Administration portal | REQ-SU-003 | SU | — | Not run | — | — |
 | 06-SU-ACC-03 | Tech User cannot open other portal routes | REQ-SU-003 | SU | — | Not run | — | — |
-| 06-SU-ACC-04 | Unauthenticated user cannot open the portal | REQ-SU-003 | SU | [features/super-user/portal-access.spec.ts:13](../../tests/features/super-user/portal-access.spec.ts#L13) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 06-SU-ACC-04 | Unauthenticated user cannot open the portal | REQ-SU-003 | SU | [features/super-user/portal-access.spec.ts:13](../../tests/features/super-user/portal-access.spec.ts#L13) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
+| 06-SU-ACC-07 | Retailer roles cannot read another company's users | REQ-SU-003 | SU | [features/super-user/data-isolation.spec.ts:46](../../tests/features/super-user/data-isolation.spec.ts#L46) | Failed | 2026-12-29 (RUN-20261229T192304) | [BUG-035](../bugs/verified/06-SU-ACC-07__BUG-035-su-cross-company-users/BUG-035.md) |
+| 06-SU-ACC-08 | Retailer roles cannot read another company's registers or accounting settings | REQ-SU-003 | SU | [features/super-user/data-isolation.spec.ts:79](../../tests/features/super-user/data-isolation.spec.ts#L79) | Failed | 2026-12-29 (RUN-20261229T192712) | [BUG-036](../bugs/verified/06-SU-ACC-08__BUG-036-su-cross-company-registers/BUG-036.md) |
+| 06-SU-ACC-09 | Portal pages and data requests are refused without Super User rights | REQ-SU-003 | SU | [features/super-user/data-isolation.spec.ts:104](../../tests/features/super-user/data-isolation.spec.ts#L104) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
 | 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-29 (RUN-20261229T170837) | — |
 | 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-29 (RUN-20261229T170837) | — |
 | 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-29 (RUN-20261229T170837) | — |

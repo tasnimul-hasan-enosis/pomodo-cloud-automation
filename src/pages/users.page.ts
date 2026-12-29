@@ -1,7 +1,7 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page, type Request } from '@playwright/test';
 import { DataGridComponent } from '../components/data-grid.component';
 import { UserDialogComponent } from '../components/user-dialog.component';
-import { BasePage } from './base.page';
+import { BasePage, checkAccess, type AccessResult } from './base.page';
 
 export type YesNoBoth = 'Yes' | 'No' | 'Both';
 export type ActiveFilter = 'Active' | 'Inactive' | 'Both';
@@ -108,6 +108,32 @@ export class UsersPage extends BasePage {
     await expect(this.page).toHaveTitle(UsersPage.TITLE, { timeout: 30_000 });
     await expect(this.heading).toBeVisible();
     await expect(this.grid.rangeLabel.or(this.grid.emptyState)).toBeVisible({ timeout: 30_000 });
+  }
+
+  /** Opens the page and returns the user-list request the grid sent for the own company (keep it in memory only). */
+  async openAndCaptureUsersRequest(): Promise<Request> {
+    const request = this.page.waitForRequest(
+      (r) => r.method() === 'POST' && r.url().includes('/Retailer/GetEmployees/'),
+      { timeout: 60_000 },
+    );
+    await this.goto();
+    return request;
+  }
+
+  /** Repeats a captured user-list request (read only), optionally with another company's ID in its address. */
+  async repeatUsersRequest(captured: Request, companyId?: number): Promise<AccessResult> {
+    const url = new URL(captured.url());
+    if (companyId !== undefined) url.pathname = `/Retailer/GetEmployees/${companyId}`;
+    return checkAccess(() =>
+      this.page.request.post(url.href, {
+        headers: {
+          'Content-Type': captured.headers()['content-type'] ?? 'application/x-www-form-urlencoded',
+          'X-Requested-With': 'XMLHttpRequest',
+        },
+        data: captured.postData() ?? '',
+        maxRedirects: 0,
+      }),
+    );
   }
 
   private async refreshing(action: () => Promise<void>): Promise<void> {

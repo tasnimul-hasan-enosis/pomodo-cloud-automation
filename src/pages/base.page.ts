@@ -1,4 +1,5 @@
 import { expect, type APIResponse, type Locator, type Page, type Response } from '@playwright/test';
+import { env } from '../config/env';
 import { NavbarComponent } from '../components/navbar.component';
 import {
   ConnectionIssueComponent,
@@ -166,6 +167,60 @@ export interface ServiceResult {
   /** Returned record or settings; null when nothing was returned. */
   entity: unknown;
   message: string | null;
+}
+
+/**
+ * Outcome of an access check. Holds no header, body text or field value, so it is safe in assertion
+ * messages even when the answer contains personal or credential data.
+ */
+export interface AccessResult {
+  status: number;
+  /** Redirect to the login page, 401 or 403. */
+  denied: boolean;
+  /** `Success` of the JSON envelope; null when the answer is not such an envelope. */
+  success: boolean | null;
+  /** Records (objects held in lists) in the answer. */
+  records: number;
+  /** Body size in bytes. */
+  bytes: number;
+}
+
+/** Sends an access-check request (use `maxRedirects: 0`) and reduces the answer to an `AccessResult`. */
+export async function checkAccess(send: () => Promise<APIResponse>): Promise<AccessResult> {
+  // A Playwright request error lists the request headers (cookies included), so it is not passed on.
+  const response = await send().catch(() => null);
+  if (response === null) throw new Error('Access check: no answer (details withheld)');
+  const status = response.status();
+  const location = response.headers()['location'];
+  const toLogin =
+    location !== undefined &&
+    new URL(location, response.url()).pathname.toLowerCase() === env.loginPath.toLowerCase();
+  const body = await response.body();
+  const json = parseJson(body.toString('utf8'));
+  const success = (json as { Success?: unknown } | null)?.Success;
+  return {
+    status,
+    denied: status === 401 || status === 403 || (status >= 300 && status < 400 && toLogin),
+    success: typeof success === 'boolean' ? success : null,
+    records: countRecords(json),
+    bytes: body.length,
+  };
+}
+
+function parseJson(text: string): unknown {
+  try {
+    return JSON.parse(text) as unknown;
+  } catch {
+    return null;
+  }
+}
+
+/** Objects in the outermost lists of a JSON value (lists nested inside a record are not counted). */
+function countRecords(node: unknown): number {
+  if (node === null || typeof node !== 'object') return 0;
+  if (Array.isArray(node))
+    return node.filter((item) => item !== null && typeof item === 'object').length;
+  return Object.values(node).reduce<number>((sum, value) => sum + countRecords(value), 0);
 }
 
 export async function readServiceResult(response: Response | APIResponse): Promise<ServiceResult> {

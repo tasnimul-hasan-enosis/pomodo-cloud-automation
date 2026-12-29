@@ -1,0 +1,46 @@
+BUG-037 - redacted request/response summary (QA, verified 2026-12-30)
+Only field names, statuses and counts were recorded. No value or response body was stored.
+
+A) Signed in: super_user
+POST /Admin/RetailerData/[company-ID]   -> 200   (sent by the company detail page on load)
+
+  company                 users in AspNetUsers[]  PasswordHash  SecurityStamp  PointOfSalePassword
+  Distribu-HQ                      4                   4              4                1
+  Cake & Wedding Cottage          12                  12             12                2
+  Evolve                           3                   3              3                1
+
+  "filled" = non-empty. PointOfSalePassword is readable (not hashed).
+  Each company has one record with HiddenTechLogin=true (the Tech Support login).
+
+B) Same request, other callers (all three companies above, including the caller's own)
+  anonymous, tech_user, non_tech_user, sub_retailer_1, master_retailer
+      -> 302, 0 bytes, no credential fields
+
+C) POST /Retailer/GetEmployees/[company-ID]   (Users list)
+  tech_user, non_tech_user, sub_retailer_1, master_retailer -> 200
+  PasswordHash, SecurityStamp, PointOfSalePassword field names are present for every caller.
+
+  requested company        PasswordHash filled  SecurityStamp filled  PointOfSalePassword filled
+  Cake & Wedding Cottage            0                    0                      1
+  Distribu-HQ                       0                    0                      0
+  Evolve                            0                    0                      0
+
+  The counts are the same for all four retailer roles. Cake & Wedding Cottage is the own company of
+  tech_user and non_tech_user (their Users page sends this request itself) and another company for
+  sub_retailer_1 and master_retailer (cross-company access: BUG-035).
+  Fix together with BUG-035: POST /Retailer/GetEmployees/{id}?Configuration=true.
+
+D) Condition for the filled value (CWC list)
+  The Users page sends the address with the query ?Configuration=true. The counts in C use it.
+
+  variant (page size 10 and 100 give the same counts)    rows   PointOfSalePassword filled
+  ?Configuration=true, Active filter = Active (default)     7              1
+  ?Configuration=true, Active filter = Both                10              1
+  ?Configuration=true, Active filter = Inactive             3              0
+  same body as default, query removed                       7              0
+
+  Active / Both / Inactive were run as tech_user; the default and query-removed variants also as
+  sub_retailer_1 and master_retailer.
+  The filled record: Active=true, Enabled=true, PointOfSaleLoginEnabled=false, HiddenTechLogin=false.
+
+Not probed: sub_retailer_2.

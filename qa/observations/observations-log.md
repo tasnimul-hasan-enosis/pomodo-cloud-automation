@@ -1008,3 +1008,100 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 **Why it matters:** A user could be unable to get the customer list, with only a generic message.
 
 **Suggestion:** Retry by hand; if it repeats, check the server log and draft a bug.
+
+### OBS-048: Rejected listing search keeps the old results
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-30 |
+| Page / URL | /Admin/Index |
+| Category | UX |
+| Impact | Low |
+| Role | super_user |
+| Related REQ / TC | 02-SU-LST-10 |
+| Status | New |
+| Evidence | live 2026-12-30 |
+
+**What we observed:** A filter with markup shows "Input is not valid" but the previous list stays in the grid.
+
+**Why it matters:** The old list can be read as the result.
+
+**Suggestion:** Clear the grid or say that the search did not run.
+
+### OBS-049: Id filter ignores a negative number
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-30 |
+| Page / URL | /Admin/Index |
+| Category | UX |
+| Impact | Low |
+| Role | super_user |
+| Related REQ / TC | 02-SU-LST-07 |
+| Status | New |
+| Evidence | live 2026-12-30 |
+
+**What we observed:** Id -1 returns the full list with no message.
+
+**Why it matters:** The filter looks applied but is not.
+
+**Suggestion:** Reject or treat as no match.
+
+### OBS-050: Listing filters are lost on reload
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-30 |
+| Page / URL | /Admin/Index |
+| Category | UX |
+| Impact | Low |
+| Role | super_user |
+| Related REQ / TC | 02-SU-LST-18 |
+| Status | New |
+| Evidence | live 2026-12-30 |
+
+**What we observed:** Reloading the page clears the filters.
+
+**Why it matters:** The user has to type them again.
+
+**Suggestion:** Keep filters in the address or session.
+
+### OBS-051: Unknown company ids open an empty form
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-30 |
+| Page / URL | /Admin/Details/[id] |
+| Category | UX |
+| Impact | Medium |
+| Role | super_user |
+| Related REQ / TC | 03-SU-DET-06 |
+| Status | New |
+| Evidence | live 2026-12-30 |
+
+**What we observed:** A non-existent, text or negative id shows an empty company form with Save, with no not-found message.
+
+**Why it matters:** A mistyped link looks like a new company.
+
+**Suggestion:** Show a not-found page.
+
+### OBS-052: Tech Support login is hidden from the company Users tab
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-30 |
+| Page / URL | /Admin/Details/191 (Users) |
+| Category | Security-hygiene |
+| Impact | Low |
+| Role | super_user |
+| Related REQ / TC | 03-SU-DET-03 |
+| Status | New |
+| Evidence | live 2026-12-30, read-only |
+
+**What we observed:** The Cake & Wedding Cottage Users tab lists 7 users; the tech_user login is not among them (flagged as a hidden tech login, no roles). The same company detail data still includes its record (see BUG-DRAFT-038).
+
+**Why it matters:** Administrators cannot see or audit this account in the UI.
+
+**Suggestion:** Confirm with the PO that hiding is intended.
+
+Drafts from 2026-12-30 Super User exploration: BUG-035, was draft 036 (06-SU-ACC-07), BUG-036, was draft 037 (06-SU-ACC-08), BUG-037, was draft 038 (03-SU-DET-10), BUG-DRAFT-039 (02-SU-LST-22).

@@ -1,0 +1,33 @@
+BUG-036 - redacted request/response summary (QA, captured 2026-12-30 local / 2026-12-29T18:49-18:51Z)
+Cookies, tokens, e-mail addresses, product keys and real company IDs are removed. No response body was stored.
+All requests are form posts with header X-Requested-With: XMLHttpRequest.
+
+Scope (signed-in company -> requested company)      registers               accounting
+  Evolve (sub_retailer_1)        -> CWC            leak, live-verified     leak, live-verified
+  Distribu-HQ (master_retailer)  -> CWC            leak, live-verified     leak, live-verified
+  CWC (tech, non-tech)           -> Distribu-HQ    0 rows (inconclusive)   observed in exploration, not retried
+  CWC (tech, non-tech)           -> Evolve         0 rows (inconclusive)   not recorded
+
+Related: BUG-035 is on /Retailer/GetEmployees/{id} (another controller). Check each endpoint individually.
+
+POST /Configuration/SearchRegistersSuperAdmin   body: PageSize=10&PageNumber=0&PrimarySort=Name&RetailerId=[CWC-ID]
+  sub_retailer_1 (Evolve)          -> 200 success=true total=3, all rows RetailerId=[CWC-ID], ProductKey non-empty
+  master_retailer (Distribu-HQ)    -> 200 success=true total=3, all rows RetailerId=[CWC-ID]
+  fields: Id, RetailerId, LocationName, Name, Active, Code, LastCheckedIn, PosVersion, ProductKey,
+          AcceptCreditCard, PINPadAndFirmwareVersionName
+
+POST /Admin/GetAccountingConfigurationsDepartmentData   body: id=[other-company-ID]
+  sub_retailer_1, master_retailer  id=[CWC-ID] -> 200 success=true total=9, rows belong to [CWC-ID]
+  tech_user, non_tech_user (CWC)   id=[HQ-ID]  -> 200 success=true total=20, rows belong to [HQ-ID]
+
+Other requests that accept another company's ID from retailer roles (200 success; exploration only, not retried):
+  POST /Configuration/GetHostedCheckoutConfiguration  retailerId=[other-company-ID]  (tech_user, non_tech_user,
+        sub_retailer_1; returns that company's settings record; no merchant ID or password was set in QA)
+  POST /Configuration/GetECommerceSiteList            retailerId=[CWC-ID]            (sub_retailer_1; 1 site)
+
+Controls (correct behaviour):
+  Not signed in -> 302 to /Account/Login, 0 bytes (all of the above)
+  Retailer roles on /Admin/IndexData, /Admin/RetailerData, /Admin/LoadAccounting, /Admin/GetModuleGroups
+  -> 302 to /Account/Login, 0 bytes
+
+Not tested: any save/delete counterpart of these requests (would change data).

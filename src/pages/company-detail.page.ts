@@ -2,7 +2,34 @@ import { expect, type Locator, type Page, type Response, type Route } from '@pla
 import { DataGridComponent } from '../components/data-grid.component';
 import { ModulesTabComponent } from '../components/modules-tab.component';
 import { SubRetailersComponent } from '../components/sub-retailers.component';
-import { BasePage } from './base.page';
+import { BasePage, checkAccess, type AccessResult } from './base.page';
+
+/** Number of records in a company-data answer whose credential field is filled. Never holds a value. */
+export interface CredentialCounts {
+  /** The answer is a successful company-data answer. */
+  received: boolean;
+  passwordHash: number;
+  securityStamp: number;
+  pointOfSalePassword: number;
+}
+
+/** Counts the filled credential fields anywhere in a `/Admin/RetailerData/<id>` answer. */
+export async function countCredentials(response: Response): Promise<CredentialCounts> {
+  const body = (await response.json().catch(() => null)) as { Success?: boolean } | null;
+  const filled = (node: unknown, field: string): number => {
+    if (node === null || typeof node !== 'object') return 0;
+    return Object.entries(node).reduce(
+      (sum, [key, value]) => sum + (key === field && value ? 1 : 0) + filled(value, field),
+      0,
+    );
+  };
+  return {
+    received: response.ok() && body?.Success === true,
+    passwordHash: filled(body, 'PasswordHash'),
+    securityStamp: filled(body, 'SecurityStamp'),
+    pointOfSalePassword: filled(body, 'PointOfSalePassword'),
+  };
+}
 
 /**
  * Super User company detail (`/Admin/Details/<id>`, `0` = Add form).
@@ -93,6 +120,58 @@ export class CompanyDetailPage extends BasePage {
         .filter({ has: page.getByRole('columnheader', { name: 'User Number' }) }),
       'There are no users matching your search.',
     );
+  }
+
+  /** Sends a read-only portal data request with the session of this page and without following redirects. */
+  private async requestData(
+    path: string,
+    form: Record<string, string | number> = {},
+  ): Promise<AccessResult> {
+    return checkAccess(() =>
+      this.page.request.post(path, {
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        form,
+        maxRedirects: 0,
+      }),
+    );
+  }
+
+  private get requiredCompanyId(): number | string {
+    if (this.companyId === undefined) throw new Error('This request needs a company id');
+    return this.companyId;
+  }
+
+  /** Registers tab request: registers of this company. */
+  async requestRegisters(): Promise<AccessResult> {
+    return this.requestData('/Configuration/SearchRegistersSuperAdmin', {
+      PageSize: 10,
+      PageNumber: 0,
+      PrimarySort: 'Name',
+      RetailerId: this.requiredCompanyId,
+    });
+  }
+
+  /** Accounting tab request: accounting department settings of this company. */
+  async requestAccountingDepartments(): Promise<AccessResult> {
+    return this.requestData('/Admin/GetAccountingConfigurationsDepartmentData', {
+      id: this.requiredCompanyId,
+    });
+  }
+
+  /** The portal's own data requests: listing, company data, module groups and accounting. */
+  async requestPortalData(): Promise<Record<string, AccessResult>> {
+    const id = this.requiredCompanyId;
+    return {
+      listing: await this.requestData('/Admin/IndexData', { PageSize: 10, PageNumber: 0 }),
+      'company data': await this.requestData(`/Admin/RetailerData/${id}`),
+      'module groups': await this.requestData(`/Admin/GetModuleGroups/${id}`),
+      accounting: await this.requestData('/Admin/LoadAccounting', { id }),
+    };
+  }
+
+  /** Requests a portal page without following redirects. */
+  async requestPortalPage(path: string): Promise<AccessResult> {
+    return checkAccess(() => this.page.request.get(path, { maxRedirects: 0 }));
   }
 
   override async expectLoaded(): Promise<void> {
