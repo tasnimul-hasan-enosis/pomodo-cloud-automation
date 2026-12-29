@@ -10,6 +10,8 @@ export const ROUTES = {
   zReports: '/MyHub/ZReports',
   /** Representative date report used for the parameter-page TCs (03-RPT-EXE-*). */
   productSalesByDate: '/MyHub/ProductSalesByDate',
+  detailedSales: '/MyHub/DetailedSales',
+  productList: '/MyHub/ProductList',
 } as const;
 
 export const HUB_TITLE = 'Pomodo Reports';
@@ -103,3 +105,70 @@ export const REQUIRED_REPORTS: Record<keyof typeof CWC_REPORTS, readonly string[
   'User Reports': ['Time Clock'],
   'Accounting Reports': CWC_REPORTS['Accounting Reports'],
 };
+
+/** Stock and price figures of one product, as numbers. */
+export interface ProductFigures {
+  onHand: number;
+  committed: number;
+  onOrder: number;
+  basePrice: number;
+}
+
+/** `$1,234.50` / `-3,087` → number; NaN for a missing or empty value, so that it never equals a real figure. */
+const toNumber = (text: string | undefined): number =>
+  text?.trim() ? Number(text.replace(/[$,\s]/g, '')) : Number.NaN;
+
+const figures = (row: Record<string, string>, columns: Record<keyof ProductFigures, string>) => ({
+  onHand: toNumber(row[columns.onHand]),
+  committed: toNumber(row[columns.committed]),
+  onOrder: toNumber(row[columns.onOrder]),
+  basePrice: toNumber(row[columns.basePrice]),
+});
+
+/** Figures of a Products grid row (caption → text). */
+export const gridFigures = (row: Record<string, string>): ProductFigures =>
+  figures(row, {
+    onHand: 'Qty on Hand',
+    committed: 'Qty Committed',
+    onOrder: 'PO/Transfer/Return Qty',
+    basePrice: 'Price',
+  });
+
+/** Products of an exported Product List report: the records below the "Itemcode" header (captions contain line breaks). */
+export function reportProducts(
+  records: string[][],
+): { itemCode: string; figures: ProductFigures }[] {
+  const start = records.findIndex((record) => record[0] === 'Itemcode');
+  const header = (records[start] ?? []).map((name) => name.replace(/\s+/g, ' ').trim());
+  return records.slice(start + 1).map((record) => ({
+    itemCode: record[0] ?? '',
+    figures: figures(Object.fromEntries(header.map((name, i) => [name, record[i] ?? ''])), {
+      onHand: 'QTY on Hand',
+      committed: "QTY Cmt'd",
+      onOrder: 'QTY on Order',
+      basePrice: 'Base Price',
+    }),
+  }));
+}
+
+/**
+ * A product whose figures are worth comparing: real, non-zero and distinct quantities and a price, so that equal
+ * values cannot be a coincidence. One with a committed quantity is preferred.
+ */
+export function pickProduct(products: ReturnType<typeof reportProducts>) {
+  const candidates = products.filter(({ itemCode, figures: f }) => {
+    const unique = products.filter((other) => other.itemCode === itemCode).length === 1;
+    return (
+      /^\w+$/.test(itemCode) &&
+      unique &&
+      Number.isFinite(f.committed) &&
+      f.onHand &&
+      f.onOrder &&
+      f.onHand !== f.onOrder &&
+      f.basePrice
+    );
+  });
+  const product = candidates.find(({ figures: f }) => f.committed !== 0) ?? candidates[0];
+  if (!product) throw new Error('Product List has no product with stock, open orders and a price.');
+  return product;
+}

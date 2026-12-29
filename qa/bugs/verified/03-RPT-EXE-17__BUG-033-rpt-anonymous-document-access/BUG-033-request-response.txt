@@ -1,0 +1,16 @@
+Observed 2026-12-29, qa.pomodocloud.com. No customer data is copied here. Document ID redacted.
+
+Setup: signed in as Evolve (sub_retailer_1), ran Customer List, noted the documentId of the viewer request. Then all further calls
+were sent from a new browser context with NO cookies.
+
+POST /DXXRDV.axd  actionKey=getDocumentData&arg=<documentId>        -> 200 application/json (displayName "CustomerList")
+POST /DXXRDV.axd  actionKey=getPage&arg={documentId,pageIndex:0}    -> 200 application/json, 84796 bytes; page text bricks begin with "Evolve" (the report page content)
+POST /DXXRDV.axd  actionKey=startExport&arg={documentId,format:csv} -> 200, returns an operation id (the export download itself returned 500 in this attempt)
+Also reproduced with the signed-in browser after clearing its cookies (getDocumentData 200, startExport 200).
+
+Re-check 2026-12-29, Product Sales By Date, Evolve (sub_retailer_1). Document ID and report content not recorded.
+GET  /DXXRDV.axd  actionKey=getPage&arg=<documentId>, new context with 0 cookies -> 200, success=true, page content includes the company name
+POST /DXXRDV.axd  actionKey=startExport (csv), new context with 0 cookies      -> 200, success=true (file download not attempted)
+ID seen in: the query string of the getPage request and the body of two POST /DXXRDV.axd requests.
+ID not seen in: Referer headers, page or frame address, history state, web storage, cookies.
+Second signed-in user (another company) running the same report: ID not found in 45 of 46 responses read, nor in its request addresses or headers.

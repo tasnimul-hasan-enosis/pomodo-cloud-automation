@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/reports.analysis.md` · Last synced with live app: 2026-12-21 · Owner: QA
+Source analysis: `qa/analysis/reports.analysis.md` · Last synced with live app: 2026-12-29 · Owner: QA
 
 ## Group 01 - Reports hub navigation
 
@@ -372,6 +372,8 @@ Source: `qa/requirements/reports.md`, §2. Group precondition: Reports are read-
 
 > Clarification needed: Q-RPT-001 — validation rule and message wording are undefined.
 
+> Revised 2026-12-30 per review: current behaviour observed 2026-12-29 (not confirmed as intended): a start date after the end date, applied in the calendar on Product Sales By Date, is accepted and the report is generated with no validation message.
+
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
@@ -501,7 +503,9 @@ Source: `qa/requirements/reports.md`, §2. Group precondition: Reports are read-
 
 ### 03-RPT-EXE-13 - Export a report containing Unicode names
 
-> Clarification needed: Q-RPT-001 — export formats are undefined; Q-RPT-011 — seed data unknown.
+> Clarification needed: Q-RPT-011 — seed data unknown.
+
+> Revised 2026-12-30 per review: export formats offered by the report viewer (observed 2026-12-29): PDF, XLS, XLSX, RTF, DOCX, MHT, HTML, Text, CSV, Image.
 
 | Field | Value |
 | --- | --- |
@@ -547,3 +551,50 @@ Source: `qa/requirements/reports.md`, §2. Group precondition: Reports are read-
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Run a daily report covering a sale near midnight. | The sale is bucketed on the day per the company time zone. |
+
+### 03-RPT-EXE-16 - A date typed in From/To is the date the report uses
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. |
+| Requirements | REQ-RPT-015 |
+| Priority | P1 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Product Sales By Date**, set the time period to Custom, replace the From value by typing and press Tab (no calendar Apply). Click **Show Report**. | The report request and result use the date shown in the From box. |
+| 2 | Repeat on **Detailed Sales By Invoices** with Enter. | Same as step 1. |
+
+### 03-RPT-EXE-17 - A report document cannot be read without a session
+
+| Field | Value |
+| --- | --- |
+| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | A report was generated and its document ID captured; read-only, no data changed. |
+| Requirements | REQ-RPT-016, REQ-RPT-018 |
+| Priority | P0 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Request the report viewer page and document data for that ID with no cookies. | Refused or redirected to login; no report content returned. |
+
+### 03-RPT-EXE-18 - Product List report values match the Products grid
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/Index` |
+| Precondition | Logged in; read-only, no data changed. Pick an existing product. |
+| Requirements | REQ-RPT-015 |
+| Priority | P1 |
+| Tags | @regression @rpt |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Run **Product List** with default filters and find the product. | The row shows quantity on hand, committed, on order and base price. |
+| 2 | Search the same item code in **Inventory** → **Products**. | The values equal the report row. |

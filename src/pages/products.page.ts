@@ -160,8 +160,8 @@ export class ProductsPage extends InventoryModulePage {
     await this.search();
   }
 
-  /** Opens the page and reads On Hand / Committed of one item from the grid. */
-  async readStock(itemCode: string): Promise<StockLevel> {
+  /** Opens the page, searches one item and returns its grid row as column caption → cell text. */
+  async readProductRow(itemCode: string): Promise<Record<string, string>> {
     await this.goto();
     await this.searchByItemCode(itemCode);
     const row = this.grid.rows.filter({
@@ -172,8 +172,14 @@ export class ProductsPage extends InventoryModulePage {
     await expect(row, `product ${itemCode}`).toHaveCount(1, { timeout: this.requestTimeout });
     const headers = await this.grid.headerNames();
     const cells = await row.getByRole('cell').allInnerTexts();
+    return Object.fromEntries(headers.map((name, i) => [name, cells[i]?.trim() ?? '']));
+  }
+
+  /** Opens the page and reads On Hand / Committed of one item from the grid. */
+  async readStock(itemCode: string): Promise<StockLevel> {
+    const row = await this.readProductRow(itemCode);
     const quantity = (column: string): number => {
-      const value = Number(cells[headers.indexOf(column)]?.replace(/,/g, '').trim() || Number.NaN);
+      const value = Number(row[column]?.replace(/,/g, '').trim() || Number.NaN);
       if (Number.isNaN(value)) throw new Error(`No "${column}" value for ${itemCode}`);
       return value;
     };

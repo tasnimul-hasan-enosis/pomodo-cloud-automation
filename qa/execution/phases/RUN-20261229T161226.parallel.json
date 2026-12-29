@@ -1,0 +1,164 @@
+{
+  "runId": "RUN-20261229T161226",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "/.*/",
+  "status": "failed",
+  "startedAt": "2026-12-29T16:12:27.730Z",
+  "finishedAt": "2026-12-29T16:16:56.503Z",
+  "durationSec": 268.8,
+  "counts": {
+    "passed": 17,
+    "failed": 4,
+    "flaky": 0,
+    "skipped": 0,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\reports\\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-08: Server error or network drop while generating a report",
+      "file": "tests/features/reports/execution.spec.ts",
+      "line": 29,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rpt"
+      ],
+      "testCaseIds": [
+        "03-RPT-EXE-08"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: friendly error after the aborted request\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('alert').filter({ hasText: /error|fail|unable|could not|try again/i })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-reports-execution-923b6-p-while-generating-a-report-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-reports-execution-923b6-p-while-generating-a-report-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-reports-execution-923b6-p-while-generating-a-report-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-reports-execution-923b6-p-while-generating-a-report-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\reports\\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-12: Special characters in free-text report parameters",
+      "file": "tests/features/reports/execution.spec.ts",
+      "line": 68,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rpt"
+      ],
+      "testCaseIds": [
+        "03-RPT-EXE-12"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: no error for markup text\n\nexpect(locator).toBeHidden() failed\n\nLocator:  getByRole('alert').filter({ hasText: /error|fail|unable|could not|try again/i })\nExpected: hidden\nReceived: visible\nTimeout:  10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-reports-execution-3b085-free-text-report-parameters-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-reports-execution-3b085-free-text-report-parameters-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-reports-execution-3b085-free-text-report-parameters-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-reports-execution-3b085-free-text-report-parameters-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\reports\\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-16: A date typed in From/To is the date the report uses",
+      "file": "tests/features/reports/execution.spec.ts",
+      "line": 103,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rpt"
+      ],
+      "testCaseIds": [
+        "03-RPT-EXE-16"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: Product Sales By Date: From sent with the request\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: \"2026-12-28T00:00\"\nReceived: \"2026-12-29T00:00\"",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-reports-execution-efd17-is-the-date-the-report-uses-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-reports-execution-efd17-is-the-date-the-report-uses-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-reports-execution-efd17-is-the-date-the-report-uses-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-reports-execution-efd17-is-the-date-the-report-uses-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\reports\\document-access.spec.ts › Group 03 - Report execution › 03-RPT-EXE-17: A report document cannot be read without a session",
+      "file": "tests/features/reports/document-access.spec.ts",
+      "line": 14,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@rpt"
+      ],
+      "testCaseIds": [
+        "03-RPT-EXE-17"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: document data without a session (HTTP 200) returns content\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: false\nReceived: true",
+      "attachments": [
+        {
+          "name": "error-context",
+          "path": "test-results/features-reports-document--7ece5-t-be-read-without-a-session-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        }
+      ]
+    }
+  ],
+  "flaky": [],
+  "skippedTests": [],
+  "didNotRun": []
+}

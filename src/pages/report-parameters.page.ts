@@ -1,10 +1,55 @@
-import { expect, type Locator, type Page } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { expect, type APIRequestContext, type Locator, type Page } from '@playwright/test';
+import { env } from '../config/env';
 import { BasePage } from './base.page';
+import { parseCsv } from './customer-list.page';
+
+/** Start of the period a report run used, as `YYYY-MM-DDTHH:mm` (null when it was not found). */
+export interface ReportPeriodStart {
+  /** Start date in the request that generates the report. */
+  requested: string | null;
+  /** "From Date/Time" printed on the first page of the report. */
+  printed: string | null;
+}
+
+/** A generated report document as the viewer addresses it. The ID gives access to the content: never log it. */
+export interface ReportDocument {
+  documentId: string;
+  /** The viewer's own request for the first page. */
+  pageUrl: string;
+}
+
+/** Outcome of requesting a report resource. Holds no report content and no document ID, so it is safe to print. */
+export interface ReportAccess {
+  status: number;
+  redirectedToLogin: boolean;
+  contentReturned: boolean;
+}
+
+/** `12/28/2026 12:00AM` (date box) or `12/28/2026 12:00:00 AM` (report) → `2026-12-28T00:00`; null when no date. */
+export function toIsoMinute(text: string): string | null {
+  const match = /(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::\d{2})?\s*([AP])M/i.exec(
+    text,
+  );
+  if (!match) return null;
+  const [, month = '', day = '', year = '', hour = '', minute = '', half = ''] = match;
+  const hours = (Number(hour) % 12) + (half.toUpperCase() === 'P' ? 12 : 0);
+  return `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}T${String(hours).padStart(2, '0')}:${minute}`;
+}
+
+/** Texts of a DevExpress page answer (nested "bricks" with `{ Key: 'text', Value }` entries), in document order. */
+function brickTexts(node: unknown): string[] {
+  if (Array.isArray(node)) return node.flatMap(brickTexts);
+  if (node === null || typeof node !== 'object') return [];
+  const { Key: key, Value: value } = node as { Key?: unknown; Value?: unknown };
+  if (key === 'text') return typeof value === 'string' ? [value] : [];
+  return Object.values(node).flatMap(brickTexts);
+}
 
 /**
  * Parameter page of a report (`/MyHub/<Report>`): collapsible filter panel, "Show Report" and the DevExpress viewer
- * rendered into an iframe. Built for Product Sales By Date (`/MyHub/ProductSalesByDate`); other date reports share
- * the layout. Locators: qa/exploration/reports.locators.md → "Report parameter page".
+ * rendered into an iframe. Built for Product Sales By Date (`/MyHub/ProductSalesByDate`); other reports share
+ * the layout, except that Detailed Sales By Invoices shows its filters without a collapsible panel. Locators: qa/exploration/reports.locators.md → "Report parameter page".
  */
 export class ReportParametersPage extends BasePage {
   readonly path: string;
@@ -33,8 +78,9 @@ export class ReportParametersPage extends BasePage {
     this.timePeriod = page
       .getByRole('combobox')
       .filter({ has: page.getByRole('option', { name: 'Custom' }) });
-    this.from = page.getByRole('textbox', { name: 'From' });
-    this.to = page.getByRole('textbox', { name: 'To' });
+    this.from = page.getByRole('textbox', { name: 'From', exact: true });
+    // Exact: "To" is also part of "Customer Name" on Detailed Sales By Invoices.
+    this.to = page.getByRole('textbox', { name: 'To', exact: true });
     this.itemDescription = page.getByRole('textbox', { name: 'Item Description' });
     this.showReportButton = page.getByRole('button', { name: 'Show Report' });
     this.progressToast = page.getByRole('alert').filter({ hasText: 'Generating report' });
@@ -60,13 +106,108 @@ export class ReportParametersPage extends BasePage {
 
   /** "Custom" period: From / To default to today 12:00AM – 11:59PM. */
   async selectCustomPeriod(): Promise<void> {
-    await this.expandFilters();
+    // Detailed Sales By Invoices has no filter panel: its period select is visible at once.
+    if ((await this.filterToggle.count()) > 0) await this.expandFilters();
     await this.timePeriod.selectOption('Custom');
     await expect(this.from).toBeVisible();
   }
 
+  /** Replaces the From value by typing and leaves the box with `key`; the calendar's Apply is not used. */
+  async typeFrom(value: string, key: 'Tab' | 'Enter'): Promise<void> {
+    await this.from.fill(value);
+    await this.from.press(key);
+  }
+
   async showReport(): Promise<void> {
     await this.showReportButton.click();
+  }
+
+  /** Shows the report and returns the period start it was requested with and the one it prints. */
+  async showReportAndReadPeriodStart(): Promise<ReportPeriodStart> {
+    const generate = this.page.waitForRequest(
+      (request) => request.method() === 'POST' && this.generateUrl.test(request.url()),
+    );
+    const firstPage = this.waitForFirstPage();
+    await this.showReport();
+    const form = new URLSearchParams((await generate).postData() ?? '');
+    await this.expectReportReady();
+    const texts = brickTexts(await (await firstPage).json());
+    // The value follows its label: "From Date/Time:" → "12/29/2026 12:00:00 AM".
+    const label = texts.findIndex((text) => text.startsWith('From Date/Time'));
+    return {
+      // Product Sales By Date sends StartDate, Detailed Sales By Invoices sends FromDate.
+      requested: (form.get('StartDate') ?? form.get('FromDate'))?.slice(0, 16) ?? null,
+      printed: label < 0 ? null : toIsoMinute(texts.slice(label, label + 2).join(' ')),
+    };
+  }
+
+  /** Shows the report and returns how the viewer addresses the generated document. */
+  async showReportAndCaptureDocument(): Promise<ReportDocument> {
+    const firstPage = this.waitForFirstPage();
+    await this.showReport();
+    const pageUrl = (await firstPage).url();
+    await this.expectReportReady();
+    const arg = JSON.parse(new URL(pageUrl).searchParams.get('arg') ?? '{}') as {
+      documentId?: string;
+    };
+    if (!arg.documentId) throw new Error('The viewer page request carries no document ID.');
+    return { documentId: arg.documentId, pageUrl };
+  }
+
+  private waitForFirstPage() {
+    return this.page.waitForResponse(
+      (response) => new URL(response.url()).searchParams.get('actionKey') === 'getPage',
+      { timeout: 60_000 },
+    );
+  }
+
+  /** Requests the report viewer page, the document data and the first report page with the given client. */
+  async requestDocument(
+    client: APIRequestContext,
+    document: ReportDocument,
+  ): Promise<Record<'viewerPage' | 'documentData' | 'firstPage', ReportAccess>> {
+    const read = async (pending: ReturnType<APIRequestContext['get']>): Promise<ReportAccess> => {
+      const response = await pending;
+      const body = (await response.json().catch(() => null)) as {
+        success?: boolean;
+        result?: unknown;
+      } | null;
+      return {
+        status: response.status(),
+        redirectedToLogin: new URL(response.url()).pathname === env.loginPath,
+        contentReturned: body?.success === true && Boolean(body.result),
+      };
+    };
+    return {
+      viewerPage: await read(client.get('/MyHub/DevExpressReportViewer')),
+      documentData: await read(
+        client.post('/DXXRDV.axd', {
+          form: { actionKey: 'getDocumentData', arg: document.documentId },
+        }),
+      ),
+      firstPage: await read(client.get(document.pageUrl)),
+    };
+  }
+
+  /** Clears the tab, so that no report content is left on screen for failure artifacts. */
+  async leaveReport(): Promise<void> {
+    await this.page.goto('about:blank');
+  }
+
+  /** Exports the open report as CSV from the viewer toolbar; returns its records and deletes the file. */
+  async exportCsv(): Promise<string[][]> {
+    const exportMenu = this.viewer.getByRole('menu', { name: 'Export To' });
+    // Icon-only entry without a name. The formats open in an overlay outside the menu element (linked by aria-owns).
+    const toggle = exportMenu.getByRole('menuitem').first();
+    // The overlay is fixed inside the iframe and cannot be scrolled to once open, so the page is scrolled first.
+    await toggle.evaluate((element) => element.scrollIntoView({ block: 'center' }));
+    await toggle.click();
+    const pending = this.page.waitForEvent('download', { timeout: 60_000 });
+    await this.viewer.getByRole('menuitem', { name: 'CSV', exact: true }).click();
+    const download = await pending;
+    const records = parseCsv(await readFile(await download.path(), 'utf8'));
+    await download.delete();
+    return records;
   }
 
   /** Counts the POSTs the page sends to generate the report (call before clicking). */

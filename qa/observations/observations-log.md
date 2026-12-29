@@ -985,3 +985,26 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 - 2026-12-29: BUG-DRAFT-029 (decimal order quantity, 01-ORD-ADD-12) and BUG-DRAFT-030 (negative shipping, 01-ORD-ADD-13) drafted during CUS+INV+ORD exploration (REQ-ORD-014). Also: unknown item code in quick add gives no message; Set Customer / Product Search modals say nothing exists "in the system yet" before a search; unknown customer/order IDs show a blank form with a generic "error occurred" text.
 - 2026-12-29: BUG-DRAFT-031 (Products '<' search, 02-INV-PRD-25, REQ-INV-009) and BUG-DRAFT-032 (Orders '<' search, 02-ORD-FLT-18, REQ-ORD-005) drafted.
 - 2026-12-29: BUG-DRAFT-033 (order line Qty Available ignores On Hand, 01-ORD-ADD-19, REQ-ORD-014) drafted.
+- 2026-12-29: BUG-DRAFT-034 (typed report date ignored without Apply, proposed 03-RPT-EXE-16, REQ-RPT-015) drafted during Reports exploration.
+- 2026-12-29: BUG-DRAFT-035 (report document readable without a session, proposed 03-RPT-EXE-17, REQ-RPT-016/018) drafted.
+
+---
+
+### OBS-047: Customer List report showed an error once, then did not finish
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-29 |
+| Page / URL | Reports → Customer Reports → Customer List |
+| Category | Reliability |
+| Impact | Medium |
+| Role | sub_retailer_1 (Evolve) |
+| Related REQ / TC | REQ-RPT-015 (found while verifying BUG-033) |
+| Status | New |
+| Evidence | Live 2026-12-29, one session; no screenshot |
+
+**What we observed:** Show Report with default filters gave "Unexpected error occurred while generating customer list report." On a later try the request was still pending after more than a minute, and some other pages in the same session timed out. The same report had worked earlier that day. Cause unknown; it may be environment slowness.
+
+**Why it matters:** A user could be unable to get the customer list, with only a generic message.
+
+**Suggestion:** Retry by hand; if it repeats, check the server log and draft a bug.

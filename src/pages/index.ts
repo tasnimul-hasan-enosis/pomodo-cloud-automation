@@ -48,7 +48,7 @@ export { CustomerPaymentsPage } from './customer-payments.page';
 export { AccountsReceivableSummaryPage } from './accounts-receivable-summary.page';
 export { AdditionalContactCustomRolesPage } from './additional-contact-custom-roles.page';
 export { CustomCustomerFieldsPage } from './custom-customer-fields.page';
-export { ReportParametersPage } from './report-parameters.page';
+export { ReportParametersPage, toIsoMinute } from './report-parameters.page';
 export { TenderTypesPage } from './tender-types.page';
 export { PosStationsPage } from './pos-stations.page';
 export { ShippingCarriersPage } from './shipping-carriers.page';

@@ -1978,3 +1978,40 @@ Targeted pass: 7 specs only; every other failure (including `06-CFG-CCT-01`) is 
 
 **Self-heal changes:** `tests/features/home-navigation/navigation-helpers.ts` (idle wait before navbar click); `tests/features/inventory/inventory-snapshot.spec.ts` (90 s sort budget, 11-INV-SNP-05); `tests/features/inventory/products.spec.ts` (30 s wait, 02-INV-PRD-10 dialog grid). No assertion weakened, no skips.
 **Follow-ups:** if 02-INV-PRD-05 flakes again, wait for the grid to re-render after `search()`. BUG-005 and BUG-017 stay open.
+
+## RUN-20261229T161226 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-29T16:12:27.730Z |
+| Duration | 268.8s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 17 / 4 / 0 / 0 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 17 / 4 / 0 / 0 / 0 |
+| serial | passed | 0 / 0 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/reports/execution.spec.ts:29` — chromium › features\reports\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-08: Server error or network drop while generating a report (chromium) [03-RPT-EXE-08]
+- [x] `tests/features/reports/execution.spec.ts:68` — chromium › features\reports\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-12: Special characters in free-text report parameters (chromium) [03-RPT-EXE-12]
+- [x] `tests/features/reports/execution.spec.ts:103` — chromium › features\reports\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-16: A date typed in From/To is the date the report uses (chromium) [03-RPT-EXE-16]
+- [x] `tests/features/reports/document-access.spec.ts:14` — chromium › features\reports\document-access.spec.ts › Group 03 - Report execution › 03-RPT-EXE-17: A report document cannot be read without a session (chromium) [03-RPT-EXE-17]
+
+### Triage — RUN-20261229T161226 (2026-12-29)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/reports/execution.spec.ts:29` | 03-RPT-EXE-08 | PRODUCT_DEFECT (known) | verify-run 3/3 failed; MCP: aborted request gives no error alert, Show Report still disabled after 15 s | BUG-021 (existing): run linked, confidence unchanged at 95% | Fails, known defect |
+| `tests/features/reports/execution.spec.ts:68` | 03-RPT-EXE-12 | PRODUCT_DEFECT (known) | verify-run 3/3 failed; MCP: markup in Item Description gives the error alert | BUG-020 (existing): run linked, confidence unchanged at 95% | Fails, known defect |
+| `tests/features/reports/execution.spec.ts:103` | 03-RPT-EXE-16 | PRODUCT_DEFECT (draft on file) | verify-run 3/3 failed on both reports; MCP: typed 01/01/2020 stays in From, request sends today (Product Sales By Date) | BUG-DRAFT-034 (existing, confidence upgraded 85% to 95%) | Awaiting verification |
+| `tests/features/reports/document-access.spec.ts:14` | 03-RPT-EXE-17 | PRODUCT_DEFECT (draft on file) | verify-run x2: 5 of 6 attempts read document content without a session, 1 stopped at the owner-read precondition; no separate MCP walk (keeps the document ID out of tool output) | BUG-DRAFT-035 (existing, confidence upgraded 82% to 95%); noted the automated report is Product Sales By Date | Awaiting verification |
+
+**Self-heal changes:** none. No test, page object or locator was edited.
+**Follow-ups:**
+- `/finalize-bug-report` for BUG-DRAFT-034 and BUG-DRAFT-035.
+- 03-RPT-EXE-17: the owner-read of the first report page failed once in 6 verify attempts (cause not established); watch for recurrence.
+- Console "6 skipped": the six `setup` logins skip when a saved session is reused; the execution-log reporter leaves those out on purpose, so last-run.json records 0.

@@ -49,3 +49,32 @@ Flow: click Show Report → `POST /Report/ProductSalesByDateReport` (JSON `{Succ
 - **`<script>alert(1)</script>` / `<b>x</b>` in Item Description → suspected defect:** HTTP 200 with `{"Success":false,"Message":"Unexpected error occurred while generating Product Sales by Date Report."}`, toast "Unexpected error occurred while generating report.", no viewer. No dialog fires (no XSS). Plain text and `O'Brien & Sons` work. TC 03-RPT-EXE-12 expects "escaped, no error" → draft **BUG-020**.
 - **Request aborted (network failure) → suspected defect:** after `route.abort` on the POST the "Generating report..." toast vanishes after a few seconds, **no error message is shown and Show Report stays disabled** (`activelyFetching` never cleared) for 15 s+; only a reload recovers. TC 03-RPT-EXE-08 expects a friendly error and a recoverable UI → draft **BUG-021**.
 - **Back/Forward:** exercised by the automated 01-RPT-HUB-07.
+
+## Verified 2026-12-29 via Playwright MCP (tech_user, non_tech_user, master_retailer, sub_retailer_1)
+| Element | Recommended Playwright locator | Snapshot/DOM evidence | Notes |
+|---|---|---|---|
+| Show Report (Customer List, Product List, Detailed Sales) | getByRole('button', { name: 'Show Report', exact: true }) | button "Show Report" | verified by click |
+| Date pickers | getByRole('textbox', { name: 'From', exact: true }) / { name: 'To', exact: true } (the name "To" also matches "Customer Name" without exact) | textbox "From" / "To" | only the picker's **Apply** commits a typed value (see BUG-DRAFT-034) |
+| Picker Apply | getByRole('button', { name: 'Apply' }).filter({ visible: true }) | button "Apply" | DOM-resolved, not snapshotted |
+| Viewer Export To | frameLocator('iframe').locator('[title="Export To"]') then getByText('CSV', { exact: true }).last() | toolbar title "Export To" | CSS: title-only control; downloads CustomerList.csv / ProductListReport.csv |
+
+## States captured
+- Wide range: alert "This report may take some time to generate." and viewer "Creating the document... Cancel NN%".
+- Markup in Customer List Account Number: alert "Unexpected error occurred while generating customer list report." (same cause as BUG-020), shown twice.
+- non_tech_user catalogue equals tech_user (45 hrefs including hidden HQ custom reports).
+- master_retailer signs in to `/Account/SelectRetailer` first.
+- Note: DOM-derived entries above were not taken from a full browser_snapshot; re-confirm before use in `src/`.
+
+## Automation-stage verification (2026-12-29, browser_snapshot / aria snapshot, tech_user)
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Detailed Sales heading | getByRole('heading', { name: 'Detailed Sales By Invoices Report', level: 3 }) | heading [level=3] | `/MyHub/DetailedSales`; same text as the title |
+| Detailed Sales period | getByRole('combobox', { name: 'Time Period Type' }) (also matches the shared "has option Custom" locator) | combobox "Time Period Type" | filters are always visible: no Filter Options toggle |
+| From / To (both reports) | getByRole('textbox', { name: 'From', exact: true }) / { name: 'To', exact: true } | textbox "From": 12/29/2026 12:00AM | one match each; shown after Custom |
+| Product List heading | getByRole('heading', { name: 'Product List', level: 3 }) | heading "Product List" [level=3] | `/MyHub/ProductList` |
+| Viewer Export To | frameLocator('iframe').getByRole('menu', { name: 'Export To' }).getByRole('menuitem').first() | menu "Export To" → menubar → menuitem (icon only) | replaces the title-based CSS locator above |
+| Viewer Export To → CSV | frameLocator('iframe').getByRole('menuitem', { name: 'CSV', exact: true }) | menuitem "CSV" | rendered after the menu is opened, in an overlay outside the menu element: do not scope it to the menu; on a 720 px high window scroll the toolbar to the middle first |
+
+- Requests: `POST /Report/ProductSalesByDateReport` (`StartDate`/`EndDate`), `POST /Report/DetailedSalesReport` (`FromDate`/`ToDate`), `POST /Report/ProductList`; viewer page content = `GET /DXXRDV.axd?actionKey=getPage&arg={pageIndex,documentId,…}`.
+- Both date reports print "From Date/Time" and "To Date/Time" on page 1.
+- Without cookies, `/MyHub/DevExpressReportViewer` redirects to `/Account/Login`; `/DXXRDV.axd` does not (BUG-DRAFT-035).
