@@ -6,6 +6,7 @@ import {
   COMPARISON_OPERATORS,
   FILTER_DEFAULTS,
   FILTER_LABELS,
+  MARKUP_FILTER,
   QUEUE_TABS,
   SCRIPT_PAYLOAD,
 } from './orders.data';
@@ -14,6 +15,7 @@ import {
  * qa/test-cases/orders.test-cases.md — Group 02 - Filters and search (read-only, Distribu-HQ).
  * The saved Grid Options hide eight filters by default; each test shows them for the page view only
  * ("Show All Columns", never Save — orders.locators.md → "Load behaviour").
+ * 02-ORD-FLT-18 runs at Cake & Wedding Cottage, where Ref is shown by default; it fails until BUG-DRAFT-032 is fixed.
  */
 test.describe('Group 02 - Filters and search', { tag: ['@regression', '@ord'] }, () => {
   test.use(useRole('master_retailer'));
@@ -107,4 +109,29 @@ test.describe('Group 02 - Filters and search', { tag: ['@regression', '@ord'] },
       expect(serverErrors, 'no HTTP >= 500').toEqual([]);
     },
   );
+
+  test.describe('Cake & Wedding Cottage', () => {
+    test.use(useRole('tech_user'));
+
+    test(
+      '02-ORD-FLT-18: A "<" character in a filter does not cause a server error',
+      { annotation: { type: 'tc', description: '02-ORD-FLT-18' } },
+      async ({ ordersPage, serverErrors }) => {
+        test.slow();
+        await ordersPage.goto();
+
+        // Step 1: "a<b" in Ref + Search → no "Unexpected error"; the empty-result or a validation message is shown.
+        // The empty-queue text is already there before the search, so the server's answer is checked as well.
+        const result = await ordersPage.searchByRef(MARKUP_FILTER);
+        expect
+          .soft(result.message ?? '', 'answer of SearchOrders')
+          .not.toMatch(/unexpected error/i);
+        await expect(ordersPage.serverFailureToast).toHaveCount(0);
+        await expect(
+          ordersPage.refusedInputToast.or(ordersPage.emptyMessage).first(),
+        ).toBeVisible();
+        expect(serverErrors, 'no HTTP >= 500').toEqual([]);
+      },
+    );
+  });
 });

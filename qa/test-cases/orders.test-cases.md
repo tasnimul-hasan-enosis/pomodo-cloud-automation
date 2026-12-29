@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/orders.analysis.md` · Last synced with live app: 2026-12-21 · Owner: QA
+Source analysis: `qa/analysis/orders.analysis.md` · Last synced with live app: 2026-12-29 (`qa/exploration/drift-report-2026-12-29-cus-inv-ord.md`) · Owner: QA
 
 ## Group 01 - Orders access and New Order
 
@@ -180,6 +180,161 @@ Source: `qa/requirements/orders.md`, §1 and §3. Group precondition: Orders is 
 | --- | --- | --- |
 | 1 | Read the navbar. | **Orders** is shown. |
 | 2 | Click **Orders**. | `/Orders/Index` opens with the four queue tabs; no server error (HTTP 500) is shown. |
+
+### 01-ORD-ADD-12 - A decimal quantity in quick add is not silently changed
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Own `QA-AUTO-` customer. Creates an order: delete it in teardown. |
+| Requirements | REQ-ORD-014 |
+| Priority | P1 |
+| Tags | @regression @ord |
+
+> Known defect: BUG-DRAFT-029.
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Create a New Order and set the customer. | The customer is shown. |
+| 2 | In **Quick add New Products** enter Quantity Ordered 3.7, a Price and an Item Code, press Enter. | The quantity is kept or rejected with a message; it is not saved as 1. |
+
+### 01-ORD-ADD-13 - A negative shipping charge is rejected
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Own `QA-AUTO-` customer. Creates an order: delete it in teardown. |
+| Requirements | REQ-ORD-014 |
+| Priority | P1 |
+| Tags | @regression @ord |
+
+> Known defect: BUG-DRAFT-030. PO to confirm.
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Create a New Order, set the customer and add one item. | The line and totals are shown. |
+| 2 | Type -100 in **Shipping**, click **Save & Continue**, reload. | The value is rejected; **Total** is not reduced. |
+
+### 01-ORD-ADD-14 - An inactive customer cannot be selected on an order
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Own `QA-AUTO-` customer. Creates an order: delete it in teardown. Deactivate the customer at the end. |
+| Requirements | REQ-ORD-014, REQ-CUS-015 |
+| Priority | P1 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | With the customer inactive, click **Set Customer** and search by name. | "There are no customers matching your search." |
+| 2 | Reactivate the customer and search again. | The customer is listed. |
+
+### 01-ORD-ADD-15 - Adding an item commits stock and deleting the order restores it
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Own `QA-AUTO-` customer. Creates an order: delete it in teardown. Uses item `DCPT600` (record On Hand / Committed first). |
+| Requirements | REQ-ORD-014 |
+| Priority | P1 |
+| Tags | @regression @ord |
+
+> Open question Q-ORD-001 (order form rules). Destructive on own data only.
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Create a New Order, set the customer and add quantity 1. | "Successfully added item"; Qty Committed rises by 1, Qty on Hand is unchanged. |
+| 2 | Click **Delete** and confirm **YES**. | The order leaves the open queue, appears under **Deleted**, and Qty Committed returns to the start value. |
+
+### 01-ORD-ADD-16 - Shipping is added to the total and an unsaved change warns on leave
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Own `QA-AUTO-` customer. Creates an order: delete it in teardown. |
+| Requirements | REQ-ORD-014 |
+| Priority | P2 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Create an order with one "No Tax" item and type a positive **Shipping** amount. | **Total** equals Subtotal plus Shipping. |
+| 2 | Reload without saving. | The browser asks to confirm leaving the page. |
+
+### 01-ORD-ADD-17 - An unknown order or customer ID shows no data
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Signed in. Read-only; never save. |
+| Requirements | REQ-ORD-014, REQ-CUS-015 |
+| Priority | P2 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open `/Orders/Edit/100000`. | No order data is shown. |
+| 2 | Open `/Customers/Edit/100000`. | No customer data is shown. |
+
+### 01-ORD-ADD-18 - Another company's record IDs show no data
+
+> Revised 2026-12-29 per review: the purchase order used as test data belongs to Evolve, not Distribu-HQ.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | IDs of a Distribu-HQ customer, product and order, and of an Evolve purchase order, are known as test data. Read-only; never save. |
+| Requirements | REQ-CUS-015, REQ-INV-009, REQ-ORD-014 |
+| Priority | P1 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open `/Customers/Edit/{id}` and `/Inventory/Product/{id}`. | No Distribu-HQ data is shown. |
+| 2 | Open `/Orders/Edit/{id}` and `/Inventory/PurchaseOrder/{id}`. | No other company's data is shown. |
+
+### 01-ORD-ADD-19 - Qty Available on an order line reflects stock on hand
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Own `QA-AUTO-` customer. Creates an order: delete it in teardown. Record On Hand / Committed of the items first. |
+| Requirements | REQ-ORD-014 |
+| Priority | P1 |
+| Tags | @regression @ord |
+
+> Known defect: BUG-DRAFT-033.
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Add 2 of an item with stock on hand to a New Order. | **Qty Available** equals On Hand minus Committed. |
+
+### 01-ORD-ADD-20 - A multi-item order with partial stock commits and restores each item
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Own `QA-AUTO-` customer. Creates an order: delete it in teardown. Record On Hand / Committed of the items first. |
+| Requirements | REQ-ORD-014 |
+| Priority | P1 |
+| Tags | @regression @ord |
+
+> Open: stock policy for quantities above stock on hand is not specified (Q-ORD-001).
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Add one item with more than its stock on hand and a second item within stock. | Both lines are added; **Subtotal** and **Total** equal the sum of the lines; **Qty Committed** rises per item. |
+| 2 | Delete the order and confirm **YES**. | **Qty Committed** of both items returns to the start value; On Hand is unchanged. |
 
 ## Group 02 - Filters and search
 
@@ -472,6 +627,21 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Tab through the filters, tabs and the buttons **Search**, **Clear**, **Search All Tabs**. | Every filter has a programmatic label; tabs and actions are keyboard-operable. |
+
+### 02-ORD-FLT-18 - A "<" character in a filter does not cause a server error
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | Signed in. Read-only. |
+| Requirements | REQ-ORD-005 |
+| Priority | P2 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Type `a<b` in **Ref** and click **Search**. | No "Unexpected error" message; the empty-result or a validation message is shown. |
 
 ## Group 03 - Queue tabs
 

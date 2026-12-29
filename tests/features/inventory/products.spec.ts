@@ -2,6 +2,7 @@ import { test, expect, useRole } from '../../../src/fixtures/test';
 import { ProductsPage } from '../../../src/pages/products.page';
 import {
   ACTIVE_OPTIONS,
+  MARKUP_FILTER,
   MULTI_CATEGORY,
   NO_MATCH,
   PRODUCT_TYPE_OPTIONS_CWC,
@@ -15,7 +16,7 @@ import {
  * qa/test-cases/inventory.test-cases.md — Group 02 - Products search and grid (read-only).
  * Signed in as Tech User (CWC); the Distribu-HQ steps use a second, already signed-in Master Retailer page.
  * Every Products search / sort is a `POST /Inventory/ProductsData` of ≈11 s at CWC.
- * Automated here: 02-INV-PRD-01, -02, -05, -07, -10, -13, -16, -18, -22, -24.
+ * Automated here: 02-INV-PRD-01, -02, -05, -07, -10, -13, -16, -18, -22, -24, -25 (fails until BUG-DRAFT-031 is fixed).
  * Not automated (callout "Clarification needed"): 02-INV-PRD-08 (Q-INV-017), 02-INV-PRD-11 (Q-INV-005),
  * 02-INV-PRD-21 (Q-INV-007).
  */
@@ -338,6 +339,25 @@ test.describe('Group 02 - Products search and grid', { tag: ['@regression', '@in
 
       // Step 3: Vendor Reorder # has no sort link.
       await productsPage.grid.expectNotSortable('Vendor Reorder #');
+    },
+  );
+
+  test(
+    '02-INV-PRD-25: A "<" character in a filter does not cause a server error',
+    { annotation: { type: 'tc', description: '02-INV-PRD-25' } },
+    async ({ productsPage, serverErrors }) => {
+      test.setTimeout(240_000);
+      await productsPage.goto();
+      // A first search without results keeps the before-search text (BUG-007), so search once with results.
+      await productsPage.search();
+      await expect(productsPage.grid.rows.first()).toBeVisible();
+
+      // Step 1: "a<b" in Description + Search → no "Unexpected error"; the no-match or a validation message is shown.
+      const result = await productsPage.trySearchByDescription(MARKUP_FILTER);
+      expect.soft(result.message ?? '', 'answer of ProductsData').not.toMatch(/unexpected error/i);
+      await expect(productsPage.serverFailureToast).toHaveCount(0);
+      await expect(productsPage.refusedInputToast.or(productsPage.noMatchMessage)).toBeVisible();
+      expect(serverErrors, 'no HTTP >= 500').toEqual([]);
     },
   );
 });

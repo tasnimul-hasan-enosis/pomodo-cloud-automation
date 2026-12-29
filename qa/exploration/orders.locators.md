@@ -58,3 +58,47 @@ Live labels differ from the TC/requirement wording: **Total Order Price** (REQ: 
 ## Home / navbar
 - `master_retailer`: navbar link "Orders" → `/Orders/Index`; Home tile link "  New Order" (`href="#"`) — never click (creates a real order).
 - CWC `tech_user`: Orders is a dropdown (see `app-shell.locators.md` → "Orders dropdown (CWC)").
+
+# Locators — Order editor (`/Orders/Edit/{id}`, title "Modify Order") · verified 2026-12-29 via Playwright MCP · role: `master_retailer` (Distribu-HQ)
+
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Set Customer | getByRole('button', { name: 'Set Customer' }) | button "Set Customer" | opens dialog "Select Customer" |
+| Customer dialog Name / Account | getByRole('dialog').getByRole('textbox', { name: 'Name', exact: true }) / `{ name: 'Account Number' }` | textbox "Name", textbox "Account Number" | search is slow; buttons disabled while loading |
+| Customer row | getByRole('dialog').getByRole('cell', { name: <account> }) | cell | click selects |
+| Quick add | getByRole('spinbutton', { name: 'Quantity Ordered' }), getByRole('spinbutton', { name: 'Price' }), getByRole('textbox', { name: 'Item Code' }) | same roles/names | Enter adds and saves the line |
+| Lines grid headers | getByRole('columnheader', { name: … }) | Item Code, Description, Qty Available, Qty Ordered, Unit of Measure, Price, Ext. Price, Tax Amt, Tax Code, Sort Order | |
+| Save & Continue | getByText('Save & Continue', { exact: true }) (filter visible) | button "Save & Continue" | DOM is a link-styled `a.btn`; shown when the order is editable |
+| Delete | getByText('Delete', { exact: true }) (filter visible) | visible text only | confirm text "Are you sure you want to delete this order?" with buttons "NO" / "YES" (dialog is aria-hidden in the snapshot, so role locators do not find them; use `locator('button', { hasText: 'YES' })`, CSS justified) |
+| Shipping amount | last `spinbutton` of the totals block | spinbutton (unnamed) | no accessible name; needs a container-scoped locator |
+| Total | text after "Total" in totals block | paragraph | |
+
+## Automation-stage verification 2026-12-29 (Order editor, `master_retailer`, Distribu-HQ)
+Snapshots taken on own order 189157 (customer `QA-AUTO-900001`), deleted afterwards; customer deactivated.
+
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| New Order tile (Home) | getByRole('link', { name: 'New Order' }) | link "  New Order" | click = `POST /Orders/CreateOrder` → `/Orders/Edit/{id}`; the order exists at once |
+| Select Customer dialog | getByRole('dialog') filtered by heading "Select Customer" [level=4] | dialog → heading "Select Customer" | inside: textbox "Name", textbox "Account Number", button " Search", table with columnheaders Account #, Company Name, First Name, Last Name; search = `POST /Customers/CustomersData` (Active=true only). Name search covers Company + Last Name by default (First Name off) |
+| Customer row | dialog → getByRole('cell', { name: `<account>`, exact }) | cell "QA-AUTO-900001" | click closes the dialog and sends `POST /Orders/SaveOrder` |
+| Account Number / Customer Name / Order Number | `.form-group` filtered by exact label text → getByRole('textbox') | generic "Customer Name" + textbox | labels are not linked (three labels point at one id), so names are missing or merged → CSS container justified |
+| Lines table | getByRole('table') filtered by columnheader /^Qty Ordered/ | table | empty text "There are no products on this order."; the quick-add rows are extra rows of the same table |
+| Line row | lines table → getByRole('row') with cell `<item code>` (exact) | row → cell "DCPT600" | cells follow the 12 header columns |
+| Quick add result | getByRole('alert').getByText('Successfully added item') | alert | `POST /Orders/AddProductToOrder/{id}`, then `POST /Orders/GetOrderProducts/{id}` |
+| Totals block | getByRole('group') filtered by exact text "Subtotal" | group → Total Discounts, Subtotal, Tax, Shipping, Total | exactly one match |
+| Subtotal / Total | totals block → `.form-group` by exact label → getByRole('paragraph') | paragraph "$14.34" | |
+| Shipping | totals block → getByRole('spinbutton') | spinbutton (unnamed), `min=0` | the only spinbutton in the block; the total updates on blur |
+| Delete / Save & Continue | getByRole('button', { name, exact: true }) | button "Delete", button "Save & Continue" | real buttons (corrects the rows above); Delete is hidden once the order is deleted |
+| Delete confirmation | getByRole('dialog', { includeHidden: true }) filtered by text → getByRole('button', { name: 'YES', includeHidden: true }) | dialog [aria-hidden] → button "YES" | role locators work with `includeHidden` (corrects the CSS row above); success returns to `/Orders/Index` |
+| Leave prompt | native `beforeunload` dialog | reload with unsaved Shipping | also raised by Delete while Shipping is unsaved |
+| Deleted queue | tab "Deleted (n)" → fill Customer + Search | row → cell "QA-AUTO-Co 900001" | after a tab click the grid stays empty until Search is clicked; Search refreshes the active tab and all counts |
+| Unknown ID | `/Orders/Edit/100000`: blank fields, "There are no products on this order."; `/Customers/Edit/100000`: heading "Customer: ()" | — | data requests: `POST /Orders/GetOrderProducts/{id}`, `POST /Customers/GetCustomer/{id}` |
+| Select Customer, no match | dialog → getByRole('cell', { name: 'There are no customers matching your search.' }) | cell | 2026-12-29: shown only after an earlier search returned rows; a first search without results keeps "There are no customers in the system yet." (same behaviour as BUG-010) |
+
+## Automation-stage verification 2026-12-29 (`tech_user`, CWC)
+
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Ref filter | getByRole('textbox', { name: 'Ref' }) | textbox | visible without Show All Columns at CWC |
+| Search error (Ref `a<b`) | getByRole('alert').getByText(/Unexpected error/i) | alert "Unexpected error occurred while searching for orders" | `SearchOrders` 200 `Success:false`; BUG-DRAFT-032. The empty text "There are no orders in this queue." is shown before and after |
+| Distribu-HQ order 189155 | as "Unknown ID" above | blank fields, alert "Unexpected error occurred while fetching order products" | no HQ data |

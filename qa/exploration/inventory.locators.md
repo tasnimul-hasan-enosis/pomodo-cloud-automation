@@ -485,3 +485,15 @@ Added by `/write-automation` for locators the exploration did not record.
 | Products → Description `<script>alert(1)</script>` | getByText('Unexpected error while fetching product data.') | `ProductsData` 200 `Success:false` + error toast; no dialog; page stays on Products | request validation rejects the value |
 | Products → Description `' OR 1=1` | — | `ProductsData` 200 `Success:true`, 0 rows (grid shows "Click search…", cf. BUG-007); no toast | |
 | Purchase Orders → Reference | getByRole('textbox', { name: 'Reference', exact: true }) | textbox "Reference" (count 1) | `<script>alert(1)</script>` + Search → `PurchaseOrdersData` 200 `Success:false`, toast **"Input is not valid"**, no dialog, previous rows stay |
+
+## Product record by ID (2026-12-29, Playwright MCP, read-only)
+
+| Page / element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| `/Inventory/Product/691678` as Distribu-HQ | getByRole('heading', { name: /^Item:/, level: 2 }) | heading "Item: DCPT600 \| Center Pull Towel … \| (Each:1)" | title "Product"; data request `POST /Inventory/ProductData/{id}` |
+| Item Code / Item Description / Extended Description | getByRole('textbox', { name: 'Item Code*' / 'Item Description' / 'Extended Description', exact: true }) | textbox "Item Code*": DCPT600 | tab Basic Details |
+| Same ID as CWC | getByRole('alert').getByText('Failed to find product by ID') | heading "Item: \| \| (:1)", blank fields | `ProductData` 200 `Success:false`, `Entity:null`; the `.ajax-loader` overlay never disappears (> 60 s, 2/2), so do not wait for idle |
+| `/Inventory/PurchaseOrder/92964` as CWC | getByRole('heading', { name: 'This option is not valid for current user.', level: 2 }) | title "Support", no inputs or tables | CWC's own PO (137459) opens on the same route |
+| Same PO as Distribu-HQ | getByRole('heading', { name: 'This option is not valid for HQ', level: 2 }) | title "Support" | HQ lists POs of its retailers but cannot open them |
+| Same PO as Evolve (owner, PO # 2011) | getByRole('heading', { name: 'Purchase Order', exact: true, level: 2 }) | heading + filled form | title "Purchase Orders" |
+| Products → Description `a<b` (CWC) | getByRole('alert').getByText(/Unexpected error/i) | toast "Unexpected error while fetching product data." | BUG-DRAFT-031 |

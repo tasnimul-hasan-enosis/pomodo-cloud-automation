@@ -273,3 +273,6 @@ export const SNAPSHOT_LOCATIONS = [
   'Distribu-Houston',
   'Evolve',
 ] as const;
+
+/** Filter text of 02-INV-PRD-25. */
+export const MARKUP_FILTER = 'a<b';

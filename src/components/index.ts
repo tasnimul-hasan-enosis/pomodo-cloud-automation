@@ -17,3 +17,4 @@ export type { CalendarDay } from './date-picker.component';
 export { SelectCategoriesDialogComponent } from './select-categories-dialog.component';
 export type { SortableColumn, SortToggleOptions, SortToggleResult } from './data-grid.component';
 export type { ObservedOrder, SortKind, SortOrder } from './grid-sort';
+export { SelectCustomerDialogComponent } from './select-customer-dialog.component';

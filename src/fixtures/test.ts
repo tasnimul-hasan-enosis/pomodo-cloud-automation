@@ -23,6 +23,8 @@ import { ProfilePage } from '../pages/profile.page';
 import { DashboardPage } from '../pages/dashboard.page';
 import { VirtualTerminalPage } from '../pages/virtual-terminal.page';
 import { OrdersPage } from '../pages/orders.page';
+import { OrderEditPage } from '../pages/order-edit.page';
+import { ProductEditPage } from '../pages/product-edit.page';
 import { TechUserOptionsPage } from '../pages/tech-user-options.page';
 import { ProductImportPage } from '../pages/product-import.page';
 import { CustomerLoyaltyPage } from '../pages/customer-loyalty.page';
@@ -95,6 +97,8 @@ type PageFixtures = {
   dashboardPage: DashboardPage;
   virtualTerminalPage: VirtualTerminalPage;
   ordersPage: OrdersPage;
+  orderEditPage: OrderEditPage;
+  productEditPage: ProductEditPage;
   techUserOptionsPage: TechUserOptionsPage;
   productImportPage: ProductImportPage;
   customerLoyaltyPage: CustomerLoyaltyPage;
@@ -223,6 +227,12 @@ export const test = base.extend<PageFixtures & RoleFixtures & DiagnosticFixtures
   },
   ordersPage: async ({ page }, use) => {
     await use(new OrdersPage(page));
+  },
+  orderEditPage: async ({ page }, use) => {
+    await use(new OrderEditPage(page));
+  },
+  productEditPage: async ({ page }, use) => {
+    await use(new ProductEditPage(page));
   },
   techUserOptionsPage: async ({ page }, use) => {
     await use(new TechUserOptionsPage(page));

@@ -54,3 +54,6 @@ export { PosStationsPage } from './pos-stations.page';
 export { ShippingCarriersPage } from './shipping-carriers.page';
 export { TaxGroupPage } from './tax-group.page';
 export { PackageTypePage } from './package-type.page';
+export { OrderEditPage, parseMoney } from './order-edit.page';
+export type { OrderField, QuickAddItem } from './order-edit.page';
+export { ProductEditPage } from './product-edit.page';

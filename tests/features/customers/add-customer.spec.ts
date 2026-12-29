@@ -14,10 +14,11 @@ import {
   qaEmail,
   todayUsDates,
 } from './customers.data';
+import { CreatedHqCustomers } from '../orders/orders.data';
 
 /**
  * qa/test-cases/customers.test-cases.md — Group 04 - Add customer (Tech User, Cake & Wedding Cottage, QA-safe).
- * Automated here: 04-CUS-ADD-01 … -11.
+ * Automated here: 04-CUS-ADD-01 … -11, and -12 at Distribu-HQ (second describe, own cleanup by record ID).
  *
  * Data (user-approved CRUD pass 2026-12-14): every test that saves creates exactly ONE `QA-AUTO-<6 digits>` customer
  * through the Add form with its own random id, so the tests never share a record. Customers cannot be deleted: the TC
@@ -514,6 +515,50 @@ test.describe('Group 04 - Add customer', { tag: ['@regression', '@cus'] }, () =>
       // Step 4: cleanup → Active off, Save & Continue, toast; Inactive verified.
       expect(await list.deactivateCustomer(account)).toBe('deactivated');
       created.settled(account);
+    },
+  );
+});
+
+test.describe('Group 04 - Add customer (Distribu-HQ)', { tag: ['@regression', '@cus'] }, () => {
+  test.use(useRole('master_retailer'));
+
+  const created = new CreatedHqCustomers();
+
+  test.afterEach(async ({ customerEditPage: form }) => {
+    await created.cleanUp(form);
+  });
+
+  test(
+    '04-CUS-ADD-12: Markup characters in Company Name are rejected, quotes and ampersand accepted',
+    { tag: ['@cascade'], annotation: { type: 'tc', description: '04-CUS-ADD-12' } },
+    async ({ page, customerEditPage: form }) => {
+      test.setTimeout(300_000);
+      const { id: runId, account } = newQaCustomer();
+      await form.goto();
+      await form.waitForFormReady();
+
+      // Step 1: "<" in Company Name + Save & Continue → "Input is not valid", still the Add form.
+      await form.fillDetails({ account, company: `QA-AUTO-X <b ${runId}` });
+      created.expectAccount(account);
+      const refused = await form.trySaveAndContinue();
+      await created.recordOutcome(account, refused, form);
+      expect(refused.success, 'the name with "<" must not be saved').not.toBe(true);
+      await expect(form.refusedInputToast).toBeVisible();
+      await expect(page).toHaveURL((url) => CustomerEditPage.isAddForm(url));
+
+      // Step 2: quotes, apostrophe and "&" → saved. The same Account Number is accepted, and account numbers are
+      // unique (CustomerEditPage.MESSAGES.accountNotUnique), so step 1 created nothing.
+      const name = `QA-AUTO-X ${runId} O'Brien & "Sons"`;
+      created.expectAccount(account);
+      created.created(account, await form.createCustomer({ account, company: name }));
+
+      // The name is shown unchanged, also after a reload.
+      await form.reload();
+      await form.waitForRecord(account);
+      await expect(form.companyNameInput).toHaveValue(name);
+      await expect(form.recordHeading).toHaveText(`Customer: ${name} (${account})`, {
+        useInnerText: true,
+      });
     },
   );
 });

@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/customers.analysis.md` · Last synced with live app: 2026-12-14 · Owner: QA
+Source analysis: `qa/analysis/customers.analysis.md` · Last synced with live app: 2026-12-29 (`qa/exploration/drift-report-2026-12-29-cus-inv-ord.md`) · Owner: QA
 
 ## Group 01 - Customers landing and list page
 
@@ -1075,6 +1075,22 @@ Source: `qa/requirements/customers.md`, §2.5, and the CRUD exploration of 2026-
 | 2 | Wait until **First Name** shows `QA-AUTO-F`, enter `abcxyz` in **Billing Contact Information** → **Phone** and click **Save & Continue**. | The letters are not accepted: a validation message rejects the value or the field does not keep them, and no "Successfully updated customer." toast confirms `abcxyz`. |
 | 3 | Reload the page and wait until **First Name** shows `QA-AUTO-F`. | **Phone** does not contain `abcxyz`. |
 | 4 | Cleanup: switch **Active** off and click **Save & Continue**. | The toast "Successfully updated customer." is shown; the customer is Inactive. |
+
+### 04-CUS-ADD-12 - Markup characters in Company Name are rejected, quotes and ampersand accepted
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | On the new-customer form. Created customer is `QA-AUTO-` and deactivated afterwards. |
+| Requirements | REQ-CUS-015 |
+| Priority | P2 |
+| Tags | @regression @cus |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Enter a Company Name containing `<` and save. | "Input is not valid"; nothing is created. |
+| 2 | Use quotes, an apostrophe and `&` instead and save. | The customer is saved and the name is shown unchanged. |
 
 ## Group 05 - Prospect List
 

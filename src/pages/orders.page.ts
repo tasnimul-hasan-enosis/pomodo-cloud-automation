@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { cleanText } from '../components/data-grid.component';
-import { BasePage, escapeRegExp } from './base.page';
+import { BasePage, escapeRegExp, readServiceResult, type ServiceResult } from './base.page';
 
 /**
  * Orders list (`/Orders/Index`, title "Orders"). Locators: qa/exploration/orders.locators.md (verified 2026-12-21).
@@ -154,14 +154,43 @@ export class OrdersPage extends BasePage {
     await this.itemDescriptionInput.fill(value);
   }
 
-  /** Clicks Search and waits for the search response. */
-  async search(): Promise<void> {
+  /** Clicks Search, waits for the search response and returns the server's verdict. */
+  async search(): Promise<ServiceResult> {
     const response = this.page.waitForResponse(
       (r) => new URL(r.url()).pathname === OrdersPage.SEARCH_REQUEST,
       { timeout: 30_000 },
     );
     await this.searchButton.click();
-    await response;
+    return readServiceResult(await response);
+  }
+
+  /** Searches the active queue by Ref; resolves once the answer is shown. */
+  async searchByRef(ref: string): Promise<ServiceResult> {
+    await this.refInput.fill(ref);
+    const result = await this.search();
+    await this.waitForIdle();
+    return result;
+  }
+
+  /** Message row of an empty queue. */
+  get emptyMessage(): Locator {
+    return this.activeGrid.getByRole('cell', { name: OrdersPage.EMPTY_MESSAGE });
+  }
+
+  /** Data row of the active queue that contains this text. */
+  orderRow(text: string): Locator {
+    return this.activeGrid.getByRole('row').filter({ hasText: text });
+  }
+
+  /**
+   * Opens a queue tab and searches it by customer name. The search is needed: a tab's grid stays empty until Search
+   * is clicked (orders.locators.md → "Automation-stage verification 2026-12-29").
+   */
+  async searchQueueByCustomer(queue: string, customer: string): Promise<void> {
+    await this.queueTab(queue).click();
+    await this.customerInput.fill(customer);
+    await this.search();
+    await this.waitForIdle();
   }
 
   /** Double-clicks Search; returns once the first response arrived (callers count the requests). */

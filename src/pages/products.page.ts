@@ -2,7 +2,14 @@ import { expect, type Locator, type Page, type Route } from '@playwright/test';
 import { DataGridComponent } from '../components/data-grid.component';
 import { SelectCategoriesDialogComponent } from '../components/select-categories-dialog.component';
 import { glyphName } from '../components/sidebar-menu.component';
+import { readServiceResult, type ServiceResult } from './base.page';
 import { InventoryModulePage, oneOfTexts } from './inventory-module.page';
+
+/** Stock figures of one product row. */
+export interface StockLevel {
+  onHand: number;
+  committed: number;
+}
 
 /**
  * Inventory → Products (`/Inventory/Products`): filter panel, Product Search Grid Options panel and the
@@ -153,10 +160,45 @@ export class ProductsPage extends InventoryModulePage {
     await this.search();
   }
 
+  /** Opens the page and reads On Hand / Committed of one item from the grid. */
+  async readStock(itemCode: string): Promise<StockLevel> {
+    await this.goto();
+    await this.searchByItemCode(itemCode);
+    const row = this.grid.rows.filter({
+      has: this.page.getByRole('link', { name: itemCode, exact: true }),
+    });
+    await this.grid.waitUntilIdle(this.requestTimeout);
+    // The rows render after the response; a slow QA server needs more than the default timeout.
+    await expect(row, `product ${itemCode}`).toHaveCount(1, { timeout: this.requestTimeout });
+    const headers = await this.grid.headerNames();
+    const cells = await row.getByRole('cell').allInnerTexts();
+    const quantity = (column: string): number => {
+      const value = Number(cells[headers.indexOf(column)]?.replace(/,/g, '').trim() || Number.NaN);
+      if (Number.isNaN(value)) throw new Error(`No "${column}" value for ${itemCode}`);
+      return value;
+    };
+    return { onHand: quantity('Qty on Hand'), committed: quantity('Qty Committed') };
+  }
+
   /** Enters a Description and clicks Search. */
   async searchByDescription(description: string): Promise<void> {
     await this.descriptionInput.fill(description);
     await this.search();
+  }
+
+  /** Message row of a search without results. */
+  get noMatchMessage(): Locator {
+    return this.grid.root.getByRole('cell', { name: ProductsPage.NO_MATCH });
+  }
+
+  /** Like `searchByDescription()`, but returns the server's verdict on the search. */
+  async trySearchByDescription(description: string): Promise<ServiceResult> {
+    await this.descriptionInput.fill(description);
+    const response = this.waitForGridResponse();
+    await this.searchButton.click({ timeout: this.requestTimeout });
+    const result = await readServiceResult(await response);
+    await this.grid.waitUntilIdle();
+    return result;
   }
 
   /** Selects an Active? option (Active / Inactive / Both) and clicks Search. */

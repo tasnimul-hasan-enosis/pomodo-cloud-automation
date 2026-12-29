@@ -11,6 +11,8 @@ import { BasePage } from './base.page';
  */
 export class HomePage extends BasePage {
   static readonly TITLE = 'My Pomodo Dashboard';
+  /** The only company in which automation may create orders (Q-ORD-002). */
+  static readonly ORDER_COMPANY = 'Distribu-HQ';
   /** Date/time heading, moment format "dddd, MMMM Do, LTS" in the company's time zone. */
   static readonly DATE_TIME_PATTERN =
     /^[A-Z][a-z]+day, [A-Z][a-z]+ \d{1,2}(st|nd|rd|th), \d{1,2}:\d{2}:\d{2} (AM|PM)$/;
@@ -60,9 +62,24 @@ export class HomePage extends BasePage {
     return [...new Set(hrefs.filter((href) => href.startsWith('/') && !href.startsWith('//')))];
   }
 
-  /** Opens a tile (never use for "New Order": it creates a real order, OBS-019). */
+  /** Opens a tile (never use for "New Order": it creates a real order, OBS-019 → `startNewOrder()`). */
   async openTile(name: string): Promise<void> {
     if (/new order/i.test(name)) throw new Error('"New Order" must never be clicked (Q-HOME-021)');
     await this.tile(name).click();
+  }
+
+  /**
+   * Clicks **New Order**, which creates a REAL order at once, and returns its ID. Allowed only at Distribu-HQ (QA-safe,
+   * Q-ORD-002): any other company is refused before the click. The caller must delete the order.
+   */
+  async startNewOrder(): Promise<number> {
+    await expect(this.dateTimeHeading).toBeVisible({ timeout: 30_000 });
+    await expect(
+      this.navbar.userMenu.toggle,
+      'orders are created at Distribu-HQ only',
+    ).toContainText(HomePage.ORDER_COMPANY);
+    await this.tile('New Order').click();
+    await this.page.waitForURL(/\/Orders\/Edit\/\d+$/, { timeout: 60_000 });
+    return Number(new URL(this.page.url()).pathname.split('/').pop());
   }
 }

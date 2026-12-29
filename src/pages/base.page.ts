@@ -123,6 +123,19 @@ export abstract class BasePage {
     return this.page.getByText('Stack Trace');
   }
 
+  /**
+   * A server answered with an unspecific failure, e.g. "Unexpected error while fetching product data." (toast,
+   * inventory.locators.md / orders.locators.md → "Automation-stage verification").
+   */
+  get serverFailureToast(): Locator {
+    return this.page.getByRole('alert').getByText(/Unexpected error/i);
+  }
+
+  /** Validation toast for a value the server refuses, e.g. text with `<` (customers.locators.md). */
+  get refusedInputToast(): Locator {
+    return this.page.getByRole('alert').getByText('Input is not valid');
+  }
+
   /** Override to assert a landmark that proves this page has rendered. */
   async expectLoaded(): Promise<void> {
     await expect(this.page).toHaveURL(new RegExp(escapeRegExp(this.path)));

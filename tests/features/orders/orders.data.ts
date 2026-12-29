@@ -1,3 +1,6 @@
+import type { CustomerEditPage, SaveResult } from '../../../src/pages/customer-edit.page';
+import { OrderEditPage } from '../../../src/pages/order-edit.page';
+
 /**
  * Reference data for qa/test-cases/orders.test-cases.md (live values recorded 2026-12-21 in
  * qa/exploration/orders.locators.md).
@@ -65,3 +68,128 @@ export const SCRIPT_PAYLOAD = '<script>alert(1)</script>"';
 /** Core Modules → Orders for Cake & Wedding Cottage (SETUP-01), toggled by 01-ORD-ADD-03. */
 export { SETUP_01_MODULE } from '../super-user/super-user.data';
 export { COMPANIES } from '../super-user/super-user.data';
+
+// ---- Order editor (01-ORD-ADD-12 … -20, Distribu-HQ) -------------------------------------------------------------
+
+/** Items used by the order editor tests ("No Tax" at Distribu-HQ). Stock figures are read at run time. */
+export const ORDER_ITEMS = {
+  /** Only for tests that do not compare stock. */
+  general: 'M610',
+  /** 01-ORD-ADD-15 (named in the test case). */
+  zeroStock: 'DCPT600',
+  /** 01-ORD-ADD-19 and the within-stock line of -20. */
+  inStock: '2BK',
+  /** 01-ORD-ADD-20: the line that asks for more than On Hand. */
+  partialStock: '612509LCO',
+} as const;
+
+/** Record ID that exists in no company (01-ORD-ADD-17). */
+export const UNKNOWN_ID = 100_000;
+
+/** Filter text of 02-ORD-FLT-18. */
+export const MARKUP_FILTER = 'a<b';
+
+/**
+ * Records of the Distribu group for 01-ORD-ADD-18 (recorded live 2026-12-29). Opened read-only, never saved.
+ * The purchase order (PO # 2011) is listed at Distribu-HQ but belongs to Evolve; HQ itself cannot open any PO
+ * ("This option is not valid for HQ"), so the control step opens it as Evolve.
+ */
+export const HQ_RECORDS = {
+  customer: { id: 134_865, account: 'QA-AUTO-X1' },
+  product: { id: 691_678, itemCode: 'DCPT600' },
+  /** Soft-deleted order of the customer above. */
+  order: { id: 189_155, account: 'QA-AUTO-X1' },
+  purchaseOrder: { path: '/Inventory/PurchaseOrder/92964', heading: 'Purchase Order' },
+} as const;
+
+/** What the app did with a typed quantity (01-ORD-ADD-12). `saved` is null when no line was created. */
+export function quantityOutcome(typed: number, saved: number | null, message: string): string {
+  if (saved === typed) return 'kept';
+  if (saved !== null) return `${typed} silently saved as ${saved}`;
+  return message !== '' && !message.includes(OrderEditPage.ITEM_ADDED)
+    ? 'rejected with a message'
+    : `not saved, message: "${message}"`;
+}
+
+/**
+ * Orders created by the running test, deleted in `afterEach` even when an assertion failed (soft delete: they stay in
+ * the Deleted queue and release their stock). `settled()` marks an order whose test already deleted it.
+ */
+export class CreatedOrders {
+  private readonly ids = new Set<number>();
+
+  add(id: number): void {
+    this.ids.add(id);
+  }
+
+  settled(id: number): void {
+    this.ids.delete(id);
+  }
+
+  /** Deletes every registered order; reports all failures at the end. */
+  async cleanUp(editor: OrderEditPage): Promise<void> {
+    const failures: string[] = [];
+    for (const id of [...this.ids]) {
+      try {
+        await editor.openOrder(id);
+        await editor.deleteOrder();
+      } catch (error) {
+        failures.push(`order ${id}: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+    this.ids.clear();
+    if (failures.length > 0) throw new Error(`Order cleanup failed:\n${failures.join('\n')}`);
+  }
+}
+
+/**
+ * Customers created at Distribu-HQ, deactivated by record ID. The cleanup of customers.data.ts (`CreatedCustomers`)
+ * does not work there: it finds the record through the Account # grid column, which Distribu-HQ hides, and then
+ * reports `not-found` without failing.
+ */
+export class CreatedHqCustomers {
+  private readonly ids = new Map<string, number | null>();
+
+  /** Register before the save that may create the customer. */
+  expectAccount(account: string): void {
+    this.ids.set(account, null);
+  }
+
+  /** Records the ID once the customer has been saved. */
+  created(account: string, id: number): void {
+    this.ids.set(account, id);
+  }
+
+  /**
+   * After a save that should be refused: drops the account when nothing was saved, else records the new ID so that the
+   * cleanup deactivates it.
+   */
+  async recordOutcome(account: string, result: SaveResult, form: CustomerEditPage): Promise<void> {
+    if (result.success !== true) {
+      this.ids.delete(account);
+      return;
+    }
+    await form.page.waitForURL(/\/Customers\/Edit\/[1-9]\d*$/, { timeout: 60_000 });
+    this.ids.set(account, form.recordId());
+  }
+
+  /** Deactivates every registered customer and checks the saved state after a reload; reports all failures. */
+  async cleanUp(form: CustomerEditPage): Promise<void> {
+    const failures: string[] = [];
+    for (const [account, id] of this.ids) {
+      try {
+        if (id === null) throw new Error('record ID unknown, check whether it was created');
+        await form.openRecord(id);
+        await form.waitForRecord(account);
+        if (await form.isActive()) await form.deactivate();
+        await form.reload();
+        await form.waitForRecord(account);
+        if (await form.isActive()) throw new Error('still active after the cleanup');
+      } catch (error) {
+        failures.push(`${account}: ${error instanceof Error ? error.message : String(error)}`);
+      }
+    }
+    this.ids.clear();
+    if (failures.length > 0) throw new Error(`Customer cleanup failed:\n${failures.join('\n')}`);
+  }
+}

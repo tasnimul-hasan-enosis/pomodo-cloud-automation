@@ -981,3 +981,7 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 **Suggestion:** Show a not-found message and hide the Save buttons.
 
 - 2026-12-29: BUG-DRAFT-024 (package type of another company, 07-CFG-PIC-05), BUG-DRAFT-025 (markup in list filter, 08-CFG-SDC-04), BUG-DRAFT-026 (settings readable by non-tech, 11-CFG-VIS-09), BUG-DRAFT-027 (Type sort, 02-CFG-COM-10), BUG-DRAFT-028 (Sync Active sort, 09-CFG-POS-02) drafted during CFG exploration.
+
+- 2026-12-29: BUG-DRAFT-029 (decimal order quantity, 01-ORD-ADD-12) and BUG-DRAFT-030 (negative shipping, 01-ORD-ADD-13) drafted during CUS+INV+ORD exploration (REQ-ORD-014). Also: unknown item code in quick add gives no message; Set Customer / Product Search modals say nothing exists "in the system yet" before a search; unknown customer/order IDs show a blank form with a generic "error occurred" text.
+- 2026-12-29: BUG-DRAFT-031 (Products '<' search, 02-INV-PRD-25, REQ-INV-009) and BUG-DRAFT-032 (Orders '<' search, 02-ORD-FLT-18, REQ-ORD-005) drafted.
+- 2026-12-29: BUG-DRAFT-033 (order line Qty Available ignores On Hand, 01-ORD-ADD-19, REQ-ORD-014) drafted.

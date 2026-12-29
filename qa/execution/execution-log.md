@@ -1812,3 +1812,84 @@ Flaky (no action, passed on retry; not re-investigated): 07-SU-SET-02, 10-INV-DP
 
 **Self-heal changes:** none (no locator, wait or test-data fault found; no assertion changed).
 **Follow-ups:** /finalize-bug-report for BUG-DRAFT-024 to 028 (paused for approval); /sync-test-cases for 06-CFG-CCT-01 (REQ-CFG-008/016, Q-CFG-014). 06-CFG-CCT-01 also shows as failed in 2026-12-15 runs with no triage row found.
+
+## RUN-20261229T092810 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-29T09:28:12.207Z |
+| Duration | 3604.2s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 110 / 23 / 1 / 1 / 0 |
+
+| Phase | Status | Passed / Failed / Flaky / Skipped / Did not run |
+|---|---|---|
+| parallel | failed | 99 / 12 / 1 / 1 / 0 |
+| serial | failed | 11 / 11 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/customers/filters.spec.ts:278` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-10: Search with no match (chromium) [02-CUS-FLT-10]
+- [x] `tests/features/customers/payments-ar-summary.spec.ts:21` — chromium › features\customers\payments-ar-summary.spec.ts › Group 07 - Customer Payments grid › 07-CUS-PAY-01: Customer Payments empty state (chromium) [07-CUS-PAY-01]
+- [x] `tests/features/customers/prospects.spec.ts:54` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-03: Prospects search with no match (chromium) [05-CUS-PRS-03]
+- [x] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:40` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 07 - Buy Down and Price Changes › 07-INV-BDN-05: Buy Down search with no match shows an informational message (chromium) [07-INV-BDN-05]
+- [x] `tests/features/inventory/price-check.spec.ts:118` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › Tech User (Cake & Wedding Cottage) › 04-INV-PRC-08: Price Check search with no match shows an informational message (chromium) [04-INV-PRC-08]
+- [x] `tests/features/inventory/product-quick-add.spec.ts:59` — chromium › features\inventory\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-10: Quick Add lookup with an unknown Item Code shows an informational message (chromium) [03-INV-QAD-10]
+- [x] `tests/features/inventory/products.spec.ts:183` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-18: Network failure during Search shows a recoverable error (chromium) [02-INV-PRD-18]
+- [x] `tests/features/inventory/products.spec.ts:310` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-13: Search with an Item Code that matches nothing (chromium) [02-INV-PRD-13]
+- [x] `tests/features/inventory/products.spec.ts:345` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-25: A "<" character in a filter does not cause a server error (chromium) [02-INV-PRD-25]
+- [x] `tests/features/inventory/purchase-orders-transfers.spec.ts:21` — chromium › features\inventory\purchase-orders-transfers.spec.ts › Group 05 - Purchase Orders › 05-INV-PO-06: Purchase Orders grid columns sort and toggle (chromium) [05-INV-PO-06]
+- [x] `tests/features/orders/filters.spec.ts:88` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › 02-ORD-FLT-16: Double-click Search and Search All Tabs (chromium) [02-ORD-FLT-16]
+- [x] `tests/features/orders/filters.spec.ts:116` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › Cake & Wedding Cottage › 02-ORD-FLT-18: A "<" character in a filter does not cause a server error (chromium) [02-ORD-FLT-18]
+- [x] `tests/features/customers/add-customer.spec.ts:430` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-10: Invalid e-mail is rejected (serial-state) [04-CUS-ADD-10]
+- [x] `tests/features/customers/add-customer.spec.ts:475` — serial-state › features\customers\add-customer.spec.ts › Group 04 - Add customer › 04-CUS-ADD-11: Letters in Phone are rejected (serial-state) [04-CUS-ADD-11]
+- [x] `tests/features/customers/landing-list.spec.ts:162` — serial-state › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › Creates one QA-AUTO customer (deactivated afterwards) › 01-CUS-LST-12: Long names in the grid do not break the layout (serial-state) [01-CUS-LST-12]
+- [x] `tests/features/customers/landing-list.spec.ts:224` — serial-state › features\customers\landing-list.spec.ts › Group 01 - Customers landing and list page › Tech User (Cake & Wedding Cottage) › Creates one QA-AUTO customer (deactivated afterwards) › 01-CUS-LST-15: Long company name does not clip the Edit page heading (serial-state) [01-CUS-LST-15]
+- [x] `tests/features/orders/order-editor.spec.ts:69` — serial-state › features\orders\order-editor.spec.ts › Group 01 - Order editor › Creates an order (state-changing) › 01-ORD-ADD-12: A decimal quantity in quick add is not silently changed (serial-state) [01-ORD-ADD-12]
+- [x] `tests/features/orders/order-editor.spec.ts:89` — serial-state › features\orders\order-editor.spec.ts › Group 01 - Order editor › Creates an order (state-changing) › 01-ORD-ADD-13: A negative shipping charge is rejected (serial-state) [01-ORD-ADD-13]
+- [x] `tests/features/orders/order-editor.spec.ts:113` — serial-state › features\orders\order-editor.spec.ts › Group 01 - Order editor › Creates an order (state-changing) › 01-ORD-ADD-14: An inactive customer cannot be selected on an order (serial-state) [01-ORD-ADD-14]
+- [x] `tests/features/orders/order-editor.spec.ts:140` — serial-state › features\orders\order-editor.spec.ts › Group 01 - Order editor › Creates an order (state-changing) › 01-ORD-ADD-15: Adding an item commits stock and deleting the order restores it (serial-state) [01-ORD-ADD-15]
+- [x] `tests/features/orders/order-editor.spec.ts:176` — serial-state › features\orders\order-editor.spec.ts › Group 01 - Order editor › Creates an order (state-changing) › 01-ORD-ADD-16: Shipping is added to the total and an unsaved change warns on leave (serial-state) [01-ORD-ADD-16]
+- [x] `tests/features/orders/order-editor.spec.ts:197` — serial-state › features\orders\order-editor.spec.ts › Group 01 - Order editor › Creates an order (state-changing) › 01-ORD-ADD-19: Qty Available on an order line reflects stock on hand (serial-state) [01-ORD-ADD-19]
+- [x] `tests/features/orders/order-editor.spec.ts:217` — serial-state › features\orders\order-editor.spec.ts › Group 01 - Order editor › Creates an order (state-changing) › 01-ORD-ADD-20: A multi-item order with partial stock commits and restores each item (serial-state) [01-ORD-ADD-20]
+
+**Flaky** (passed on retry):
+
+- `tests/features/inventory/inventory-snapshot.spec.ts:146` — chromium › features\inventory\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Master Retailer (Distribu-HQ selected) › 11-INV-SNP-07: master_retailer sees Inventory Snapshot values of its sub-retailers
+
+**Skipped** (reason):
+
+- `tests/features/inventory/location-quantities-physical.spec.ts:78` — chromium › features\inventory\location-quantities-physical.spec.ts › Group 13 - Physical Inventory › 13-INV-PHY-03: Physical Inventory grid columns sort and toggle [13-INV-PHY-03]: Blocked: 0 physical inventories at CWC; sorting needs at least 2.
+
+### Triage — RUN-20261229T092810 (2026-12-29)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/customers/filters.spec.ts:278` | 02-CUS-FLT-10 | PRODUCT_DEFECT | last-run error matches the signature of BUG-010; failed incl. retry; not re-run in this triage | BUG-010 (existing) linked | open defect |
+| `tests/features/customers/payments-ar-summary.spec.ts:21` | 07-CUS-PAY-01 | PRODUCT_DEFECT | last-run error matches the signature of BUG-016; failed incl. retry; not re-run in this triage | BUG-016 (existing) linked | open defect |
+| `tests/features/customers/prospects.spec.ts:54` | 05-CUS-PRS-03 | PRODUCT_DEFECT | last-run error matches the signature of BUG-010; failed incl. retry; not re-run in this triage | BUG-010 (existing) linked | open defect |
+| `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:40` | 07-INV-BDN-05 | PRODUCT_DEFECT | last-run error matches the signature of BUG-007; failed incl. retry; not re-run in this triage | BUG-007 (existing) linked | open defect |
+| `tests/features/inventory/price-check.spec.ts:118` | 04-INV-PRC-08 | PRODUCT_DEFECT | last-run error matches the signature of BUG-007; failed incl. retry; not re-run in this triage | BUG-007 (existing) linked | open defect |
+| `tests/features/inventory/product-quick-add.spec.ts:59` | 03-INV-QAD-10 | PRODUCT_DEFECT | last-run error matches the signature of BUG-007; failed incl. retry; not re-run in this triage | BUG-007 (existing) linked | open defect |
+| `tests/features/inventory/products.spec.ts:183` | 02-INV-PRD-18 | PRODUCT_DEFECT | last-run error matches the signature of BUG-019; failed incl. retry; not re-run in this triage | BUG-019 (existing) linked | open defect |
+| `tests/features/inventory/products.spec.ts:310` | 02-INV-PRD-13 | PRODUCT_DEFECT | last-run error matches the signature of BUG-007; failed incl. retry; not re-run in this triage | BUG-007 (existing) linked | open defect |
+| `tests/features/inventory/products.spec.ts:345` | 02-INV-PRD-25 | PRODUCT_DEFECT | last-run error matches the signature of BUG-DRAFT-031; failed incl. retry; not re-run in this triage | BUG-DRAFT-031 (existing) linked | open defect |
+| `tests/features/inventory/purchase-orders-transfers.spec.ts:21` | 05-INV-PO-06 | PRODUCT_DEFECT | last-run error matches the signature of BUG-008; failed incl. retry; not re-run in this triage | BUG-008 (existing) linked | open defect |
+| `tests/features/orders/filters.spec.ts:88` | 02-ORD-FLT-16 | PRODUCT_DEFECT | last-run error matches the signature of BUG-018; failed incl. retry; not re-run in this triage | BUG-018 (existing) linked | open defect |
+| `tests/features/orders/filters.spec.ts:116` | 02-ORD-FLT-18 | PRODUCT_DEFECT | last-run error matches the signature of BUG-DRAFT-032; failed incl. retry; not re-run in this triage | BUG-DRAFT-032 (existing) linked | open defect |
+| `tests/features/customers/add-customer.spec.ts:430` | 04-CUS-ADD-10 | PRODUCT_DEFECT | last-run error matches the signature of BUG-013; failed incl. retry; not re-run in this triage | BUG-013 (existing) linked | open defect |
+| `tests/features/customers/add-customer.spec.ts:475` | 04-CUS-ADD-11 | PRODUCT_DEFECT | last-run error matches the signature of BUG-014; failed incl. retry; not re-run in this triage | BUG-014 (existing) linked | open defect |
+| `tests/features/customers/landing-list.spec.ts:162` | 01-CUS-LST-12 | PRODUCT_DEFECT | last-run error matches the signature of BUG-015; failed incl. retry; not re-run in this triage | BUG-015 (existing) linked | open defect |
+| `tests/features/customers/landing-list.spec.ts:224` | 01-CUS-LST-15 | PRODUCT_DEFECT | last-run error matches the signature of BUG-015; failed incl. retry; not re-run in this triage | BUG-015 (existing) linked | open defect |
+| `tests/features/orders/order-editor.spec.ts:69` | 01-ORD-ADD-12 | PRODUCT_DEFECT | 3/3: "3.7 silently saved as 1" | BUG-DRAFT-029 linked | open defect |
+| `tests/features/orders/order-editor.spec.ts:89` | 01-ORD-ADD-13 | PRODUCT_DEFECT | 3/3: Shipping -100 saved, Total 100 | BUG-DRAFT-030 linked (PO to confirm rule) | open defect |
+| `tests/features/orders/order-editor.spec.ts:113` | 01-ORD-ADD-14 | PRODUCT_DEFECT | 3/3: no-match message not shown (soft assertion); run failure was SaveCustomer server error | BUG-010 linked | open defect |
+| `tests/features/orders/order-editor.spec.ts:140` | 01-ORD-ADD-15 | FLAKY_TIMING | run: product row not rendered in 10 s; verify 3/3 passed before any edit | longer wait in readStock | passes 3/3 |
+| `tests/features/orders/order-editor.spec.ts:176` | 01-ORD-ADD-16 | FLAKY_TIMING | run: Enter press exceeded 10 s; verify 3/3 passed before any edit | longer press timeout | passes 3/3 |
+| `tests/features/orders/order-editor.spec.ts:197` | 01-ORD-ADD-19 | PRODUCT_DEFECT | 3/3: Qty Available -2, expected 3 | BUG-DRAFT-033 linked | open defect |
+| `tests/features/orders/order-editor.spec.ts:217` | 01-ORD-ADD-20 | FLAKY_TIMING | run: product row not rendered in 10 s; first verify 2/3 (Enter press timeout once) | longer press and readStock waits | passes 3/3 |
+| `tests/features/inventory/inventory-snapshot.spec.ts:146` | 11-INV-SNP-07 | FLAKY_TIMING | passed on retry in the run; not investigated | none | flaky, watch |
+
+**Self-heal changes:** `src/pages/order-edit.page.ts` (quick-add Enter press uses the request timeout); `src/pages/products.page.ts` `readStock` (waits for idle, row check uses the request timeout). No assertion changed. 01-ORD-ADD-12/13/14 failed in the run at SaveCustomer "An unexpected error occurred" (not seen in the verify run).
+**Follow-ups:** /finalize-bug-report for BUG-DRAFT-029 to 033 (needs approval). QA-AUTO order/customer cleanup and stock restore not checked live.

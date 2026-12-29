@@ -142,6 +142,17 @@ export class CustomerEditPage extends BasePage {
     await this.waitForFormReady();
   }
 
+  /** Opens an ID that has no record and waits until its (failing) data request has been answered. */
+  async openUnknownRecord(id: number): Promise<void> {
+    const answer = this.page.waitForResponse(
+      (r) => new URL(r.url()).pathname === `/Customers/GetCustomer/${id}`,
+      { timeout: 60_000 },
+    );
+    await this.page.goto(`/Customers/Edit/${id}`);
+    await (await answer).finished();
+    await this.waitForFormReady();
+  }
+
   /** Reloads the record and waits for the form again (the values still arrive later: `waitForValue()`). */
   override async reload(): Promise<void> {
     await this.page.reload();

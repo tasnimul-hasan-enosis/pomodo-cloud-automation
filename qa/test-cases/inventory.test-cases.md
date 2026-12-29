@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/inventory.analysis.md` · Last synced with live app: 2026-12-11 (`qa/exploration/drift-report-2026-12-11.md`) · Owner: QA
+Source analysis: `qa/analysis/inventory.analysis.md` · Last synced with live app: 2026-12-29 (`qa/exploration/drift-report-2026-12-29-cus-inv-ord.md`) · Owner: QA
 
 ## Group 01 - Inventory landing page and access
 
@@ -674,6 +674,21 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 | 1 | For each of **Item Code**, **Description**, **Department**, **Category**, **Sub Category**, **Product Type**, **Pkg Type**, **Active**, **Tax Group**, **Automatic Discount Name** (text) and **Qty on Hand**, **Qty Committed**, **PO/Transfer/Return Qty**, **Price** (number): read the current order, click the header and wait for the grid request to finish. | The column shows the opposite of its previous order (from an unsorted column either direction is accepted); its sort icon shows that direction; the rows are in that order wherever the visible page holds at least two distinct values; the "Showing X - Y of N" total is unchanged. **Pkg Type** and **Active** hold identical values on the page, so only their sort icon is asserted. |
 | 2 | Click the same header again for each column. | The column flips to the opposite order again (asc → desc → asc, or desc → asc → desc). |
 | 3 | Check the **Vendor Reorder #** header. | It has no sort link (not sortable). |
+
+### 02-INV-PRD-25 - A "<" character in a filter does not cause a server error
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Inventory/Products` |
+| Precondition | Signed in. Read-only. |
+| Requirements | REQ-INV-009 |
+| Priority | P2 |
+| Tags | @regression @inv |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Type `a<b` in **Description** and click **Search**. | No "Unexpected error" message; the empty-result or a validation message is shown. |
 
 ## Group 03 - Product Quick Add
 

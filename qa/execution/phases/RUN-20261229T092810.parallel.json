@@ -1,0 +1,521 @@
+{
+  "runId": "RUN-20261229T092810",
+  "kind": "run",
+  "phase": "parallel",
+  "suite": "/.*/",
+  "status": "failed",
+  "startedAt": "2026-12-29T09:28:12.207Z",
+  "finishedAt": "2026-12-29T09:54:32.164Z",
+  "durationSec": 1580,
+  "counts": {
+    "passed": 99,
+    "failed": 12,
+    "flaky": 1,
+    "skipped": 1,
+    "timedOut": 0,
+    "didNotRun": 0
+  },
+  "failures": [
+    {
+      "title": "chromium › features\\customers\\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-10: Search with no match",
+      "file": "tests/features/customers/filters.spec.ts",
+      "line": 278,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cus"
+      ],
+      "testCaseIds": [
+        "02-CUS-FLT-10"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: An empty grid must show its informational message (REQ-GRID-002-a)\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: /^Company/ }) }).getByRole('cell', { name: 'There are no customers matching your search.' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-customers-filters-87abd-FLT-10-Search-with-no-match-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-customers-filters-87abd-FLT-10-Search-with-no-match-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-customers-filters-87abd-FLT-10-Search-with-no-match-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-customers-filters-87abd-FLT-10-Search-with-no-match-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\customers\\payments-ar-summary.spec.ts › Group 07 - Customer Payments grid › 07-CUS-PAY-01: Customer Payments empty state",
+      "file": "tests/features/customers/payments-ar-summary.spec.ts",
+      "line": 21,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cus"
+      ],
+      "testCaseIds": [
+        "07-CUS-PAY-01"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: An empty grid must show no data rows (REQ-GRID-002-a)\n\nexpect(locator).toHaveCount(expected) failed\n\nLocator:  getByRole('table').filter({ has: getByRole('columnheader', { name: /^Payment #/ }) }).getByRole('row').filter({ has: getByRole('cell') }).filter({ hasNot: getByRole('cell', { name: /^(There are no payments in the system yet\\.|There are no payments matching your search\\.)$/ }) })\nExpected: 0\nReceived: 10\nTimeout:  10000ms",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-customers-payment-df222-stomer-Payments-empty-state-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-customers-payment-df222-stomer-Payments-empty-state-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-customers-payment-df222-stomer-Payments-empty-state-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-customers-payment-df222-stomer-Payments-empty-state-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\customers\\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-03: Prospects search with no match",
+      "file": "tests/features/customers/prospects.spec.ts",
+      "line": 54,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@cus"
+      ],
+      "testCaseIds": [
+        "05-CUS-PRS-03"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: An empty grid must show its informational message (REQ-GRID-002-a)\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: /^Company/ }) }).getByRole('cell', { name: 'There are no customers matching your search.' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-customers-prospec-e5eb1-spects-search-with-no-match-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-customers-prospec-e5eb1-spects-search-with-no-match-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-customers-prospec-e5eb1-spects-search-with-no-match-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-customers-prospec-e5eb1-spects-search-with-no-match-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\inventory\\buy-down-vendors-manufacturers.spec.ts › Group 07 - Buy Down and Price Changes › 07-INV-BDN-05: Buy Down search with no match shows an informational message",
+      "file": "tests/features/inventory/buy-down-vendors-manufacturers.spec.ts",
+      "line": 40,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@inv"
+      ],
+      "testCaseIds": [
+        "07-INV-BDN-05"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: An empty grid must show its informational message (REQ-GRID-002-a)\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: /^Saved Base Price/ }) }).getByRole('cell', { name: 'There are no products matching your search.' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-inventory-buy-dow-e0004-ws-an-informational-message-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-inventory-buy-dow-e0004-ws-an-informational-message-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-inventory-buy-dow-e0004-ws-an-informational-message-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-inventory-buy-dow-e0004-ws-an-informational-message-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\inventory\\price-check.spec.ts › Group 04 - Price Check/Change › Tech User (Cake & Wedding Cottage) › 04-INV-PRC-08: Price Check search with no match shows an informational message",
+      "file": "tests/features/inventory/price-check.spec.ts",
+      "line": 118,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@inv"
+      ],
+      "testCaseIds": [
+        "04-INV-PRC-08"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText(/Showing\\s+\\d+\\s+-\\s+\\d+\\s+of\\s+\\d+/).visible().or(getByRole('table').filter({ has: getByRole('columnheader', { name: /^Base Price/ }) }).getByRole('cell', { name: 'There are no products matching your search.' }))\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found\n\nCall log:",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-inventory-price-c-ef493-ws-an-informational-message-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-inventory-price-c-ef493-ws-an-informational-message-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-inventory-price-c-ef493-ws-an-informational-message-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-inventory-price-c-ef493-ws-an-informational-message-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\inventory\\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-10: Quick Add lookup with an unknown Item Code shows an informational message",
+      "file": "tests/features/inventory/product-quick-add.spec.ts",
+      "line": 59,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@inv"
+      ],
+      "testCaseIds": [
+        "03-INV-QAD-10"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: An empty grid must show its informational message (REQ-GRID-002-a)\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: /^Item Code/ }) }).getByRole('cell', { name: 'There are no products matching your search.' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-inventory-product-d7756-ws-an-informational-message-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-inventory-product-d7756-ws-an-informational-message-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-inventory-product-d7756-ws-an-informational-message-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-inventory-product-d7756-ws-an-informational-message-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\inventory\\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-18: Network failure during Search shows a recoverable error",
+      "file": "tests/features/inventory/products.spec.ts",
+      "line": 183,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@inv"
+      ],
+      "testCaseIds": [
+        "02-INV-PRD-18"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: friendly error after a network failure\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByText('Unexpected error while fetching product data.')\nExpected: visible\nTimeout: 30000ms\nError: element(s) not found",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-inventory-product-7f2d4-h-shows-a-recoverable-error-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-inventory-product-7f2d4-h-shows-a-recoverable-error-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-inventory-product-7f2d4-h-shows-a-recoverable-error-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-inventory-product-7f2d4-h-shows-a-recoverable-error-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\inventory\\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-13: Search with an Item Code that matches nothing",
+      "file": "tests/features/inventory/products.spec.ts",
+      "line": 310,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@inv"
+      ],
+      "testCaseIds": [
+        "02-INV-PRD-13"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: An empty grid must show its informational message (REQ-GRID-002-a)\n\nexpect(locator).toBeVisible() failed\n\nLocator: getByRole('table').filter({ has: getByRole('columnheader', { name: /^Item Code/ }) }).getByRole('cell', { name: 'There are no products matching your search.' })\nExpected: visible\nTimeout: 10000ms\nError: element(s) not found",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-inventory-product-4fa6d-m-Code-that-matches-nothing-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-inventory-product-4fa6d-m-Code-that-matches-nothing-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-inventory-product-4fa6d-m-Code-that-matches-nothing-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-inventory-product-4fa6d-m-Code-that-matches-nothing-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\inventory\\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-25: A \"<\" character in a filter does not cause a server error",
+      "file": "tests/features/inventory/products.spec.ts",
+      "line": 345,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@inv"
+      ],
+      "testCaseIds": [
+        "02-INV-PRD-25"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: answer of ProductsData\n\nexpect(received).not.toMatch(expected)\n\nExpected pattern: not /unexpected error/i\nReceived string:      \"Unexpected error while fetching product data.\"",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-inventory-product-92d21-es-not-cause-a-server-error-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-inventory-product-92d21-es-not-cause-a-server-error-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-inventory-product-92d21-es-not-cause-a-server-error-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-inventory-product-92d21-es-not-cause-a-server-error-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\inventory\\purchase-orders-transfers.spec.ts › Group 05 - Purchase Orders › 05-INV-PO-06: Purchase Orders grid columns sort and toggle",
+      "file": "tests/features/inventory/purchase-orders-transfers.spec.ts",
+      "line": 21,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@inv"
+      ],
+      "testCaseIds": [
+        "05-INV-PO-06"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: REQ-GRID-001: first click on \"PO #\" (number) should sort the column\n\nREQ-GRID-001: first click on \"PO #\" (number) should sort the column\n\nexpect(received).toMatch(expected)\n\nExpected pattern: /^(asc|desc)$/\nReceived string:  \"icon asc but rows are unsorted\"",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-inventory-purchas-9b916-rid-columns-sort-and-toggle-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-inventory-purchas-9b916-rid-columns-sort-and-toggle-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-inventory-purchas-9b916-rid-columns-sort-and-toggle-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-inventory-purchas-9b916-rid-columns-sort-and-toggle-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\orders\\filters.spec.ts › Group 02 - Filters and search › 02-ORD-FLT-16: Double-click Search and Search All Tabs",
+      "file": "tests/features/orders/filters.spec.ts",
+      "line": 88,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@ord"
+      ],
+      "testCaseIds": [
+        "02-ORD-FLT-16"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: one SearchOrders request for a double-click on Search\n\nexpect(received).toHaveLength(expected)\n\nExpected length: 1\nReceived length: 2\nReceived array:  [\"POST /Orders/SearchOrders\", \"POST /Orders/SearchOrders\"]",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-orders-filters-Gr-612a2--Search-and-Search-All-Tabs-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-orders-filters-Gr-612a2--Search-and-Search-All-Tabs-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-orders-filters-Gr-612a2--Search-and-Search-All-Tabs-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-orders-filters-Gr-612a2--Search-and-Search-All-Tabs-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    },
+    {
+      "title": "chromium › features\\orders\\filters.spec.ts › Group 02 - Filters and search › Cake & Wedding Cottage › 02-ORD-FLT-18: A \"<\" character in a filter does not cause a server error",
+      "file": "tests/features/orders/filters.spec.ts",
+      "line": 116,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@ord"
+      ],
+      "testCaseIds": [
+        "02-ORD-FLT-18"
+      ],
+      "status": "failed",
+      "retries": 1,
+      "flaky": false,
+      "error": "Error: answer of SearchOrders\n\nexpect(received).not.toMatch(expected)\n\nExpected pattern: not /unexpected error/i\nReceived string:      \"Unexpected error occurred while searching for orders\"",
+      "attachments": [
+        {
+          "name": "screenshot",
+          "path": "test-results/features-orders-filters-Gr-a7163-es-not-cause-a-server-error-chromium-retry1/test-failed-1.png",
+          "contentType": "image/png"
+        },
+        {
+          "name": "video",
+          "path": "test-results/features-orders-filters-Gr-a7163-es-not-cause-a-server-error-chromium-retry1/video.webm",
+          "contentType": "video/webm"
+        },
+        {
+          "name": "error-context",
+          "path": "test-results/features-orders-filters-Gr-a7163-es-not-cause-a-server-error-chromium-retry1/error-context.md",
+          "contentType": "text/markdown"
+        },
+        {
+          "name": "trace",
+          "path": "test-results/features-orders-filters-Gr-a7163-es-not-cause-a-server-error-chromium-retry1/trace.zip",
+          "contentType": "application/zip"
+        }
+      ]
+    }
+  ],
+  "flaky": [
+    {
+      "title": "chromium › features\\inventory\\inventory-snapshot.spec.ts › Group 11 - Inventory Snapshot › Master Retailer (Distribu-HQ selected) › 11-INV-SNP-07: master_retailer sees Inventory Snapshot values of its sub-retailers",
+      "file": "tests/features/inventory/inventory-snapshot.spec.ts",
+      "line": 146,
+      "project": "chromium",
+      "tags": [
+        "@regression",
+        "@inv"
+      ],
+      "testCaseIds": [
+        "11-INV-SNP-07"
+      ],
+      "status": "passed",
+      "retries": 1,
+      "flaky": true,
+      "error": "",
+      "attachments": []
+    }
+  ],
+  "skippedTests": [
+    {
+      "title": "chromium › features\\inventory\\location-quantities-physical.spec.ts › Group 13 - Physical Inventory › 13-INV-PHY-03: Physical Inventory grid columns sort and toggle",
+      "file": "tests/features/inventory/location-quantities-physical.spec.ts",
+      "line": 78,
+      "project": "chromium",
+      "testCaseIds": [
+        "13-INV-PHY-03"
+      ],
+      "reason": "Blocked: 0 physical inventories at CWC; sorting needs at least 2."
+    }
+  ],
+  "didNotRun": []
+}
