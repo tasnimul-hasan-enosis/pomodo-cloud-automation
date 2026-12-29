@@ -196,6 +196,12 @@ function main() {
     entry.finishedAt = null;
     entry.stale = false;
   }
+  // Non-fatal: `done` without a start/step in this cycle usually means the stage was worked outside its skill.
+  if (cmd === 'done' && (!entry.startedAt || entry.finishedAt)) {
+    console.warn(
+      `[progress] warning: ${stage} marked done but was never started in this cycle (no "start" since it last finished)`,
+    );
+  }
   if (['done', 'fail', 'skip'].includes(cmd)) {
     entry.finishedAt = now;
     entry.stale = false;

@@ -123,6 +123,10 @@ Claude summarises every proposed change (changed/added/deprecated test cases) an
 *Apply all / Apply some / Reject / Raise with PO*. Claude Code also shows a permission prompt
 before any file in `qa/test-cases/` changes. Nothing changes without your approval.
 
+If your request already says to sync the new test cases, that counts as approval **only for additive corner-case TCs**.
+Changed or removed test cases, anything destructive, anything depending on an open question and scope changes always
+pause for your answer. After applying, it writes each TC ID first on the matching bug draft's `Linked test case / run:` line.
+
 ### ⑤ Write automation — `/write-automation [module code, test-case file or TC IDs]`
 Claude finds the work with `npm run tc:todo` (TCs that are ready but have no spec) and automates **one batch per run**: the next module
 with gaps, first **8** TCs, then reports how many remain so you can run it again. Narrow or widen it:
@@ -203,7 +207,9 @@ For `<60%` the line must say what is missing, e.g. `40%. Not reproduced on re-ve
 
 #### Early drafting and confidence upgrade (Stage 3 → 5 → 7)
 1. **Stage 3 (explore):** `qa-explorer` drafts a clear defect immediately as `qa/bugs/drafts/<PRIMARY-TC-ID>__BUG-DRAFT-NNN-<module>-<slug>/BUG-DRAFT-NNN.md`
-   (`NO-TC` if none) with `60–79%` (single live reproduction with attachments) or `80–94%` (reproduced repeatedly with attachments), and logs the draft ID in `observations-log.md`.
+   (`NO-TC` only when no existing or proposed TC ID exists yet) with `60–79%` (single live reproduction with attachments) or `80–94%` (reproduced repeatedly with attachments), and logs the draft ID in `observations-log.md`. It writes `Linked test case / run: <primary TC ID or proposed ID> · Found during exploration`, and does not report the `bug-report` stage.
+
+   **TC-ID linking contract (the primary TC ID stays first on that line):** Stage 4 adds the IDs of applied test cases to matching drafts; Stage 7 prepends the failing TC ID if the line has none; Stage 8 stops and asks before promotion if the ID is missing, unsynced or not primary, or if a covered bug would be promoted as `NO-TC`. Promotion then replaces a `NO-TC` folder prefix with the first TC ID on the line.
 2. **Stage 5 (automate):** a known defect never changes the spec. It still asserts the true expected requirement: no weakened or inverted assertion, no `test.skip`.
 3. **Stage 7 (triage):** when that spec fails, `qa-triager` finds the existing draft/verified bug (same TC ID or root cause) instead of creating a duplicate. It appends the spec and run ID to `Linked test case / run:`, adds new evidence if helpful, upgrades `Confidence Score` to `95–100%` (two independent sources: live exploration + automated spec run), leaves any `Verification status: Verified by …` line untouched and ticks the failure in `execution-log.md`.
 4. **Dashboard:** every draft/verified bug shows a confidence badge (`>=95%` highlighted as multi-source confirmed; lower bands muted). `/finalize-bug-report` remains the only way into `qa/bugs/verified/`.

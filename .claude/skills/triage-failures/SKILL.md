@@ -62,7 +62,8 @@ scan bug folders by hand — the prep output replaces both.
         for a bug whose `Linked test case / run:` lists this TC ID, or whose root cause matches (same screen + symptom,
         e.g. drafted during Stage 3 exploration or by an interrupted earlier triage). **If a match exists, do NOT create a
         duplicate.** Instead, in that bug's report: append this spec (`tests/...spec.ts:line`) and the run ID
-        (`RUN-…` from `qa/execution/execution-log.md`) to `Linked test case / run:`; copy a new failure screenshot into
+        (`RUN-…` from `qa/execution/execution-log.md`) to `Linked test case / run:` (if that line holds no TC ID, put the
+        failing TC ID at the front of it, before the spec and run ID); copy a new failure screenshot into
         the bug's folder (`BUG-…-<n+1>.png`, referenced with a relative path) if it adds value; upgrade `Confidence Score`
         to `95–100%` with a one-line justification citing the 2 independent sources (live exploration + automated spec
         run) — never lower an existing score; leave any `Verification status: Verified by …` line untouched (only set
@@ -89,8 +90,10 @@ scan bug folders by hand — the prep output replaces both.
    On an unrecoverable error: `node scripts/progress.mjs fail triage "<reason>"` (ticked items stay ticked).
 
 > **Turn-limit fallback:** if this forked subagent hits its turn limit or exits before step 5 closed
-> `progress.mjs`, the **parent session MUST** finish the remaining steps directly and then run
-> `node scripts/progress.mjs done triage "<summary>"` (or `fail triage "<reason>"`). Never leave `triage` `running`.
+> `progress.mjs`, the parent session does **not** finish the stage work itself (`qa-workflow`). It **resumes the same
+> subagent**, or, if that is not possible, starts a new one of the same type (`qa-triager`) briefed on what is already on
+> disk (ticked failures are skipped). If that also fails, it runs `node scripts/progress.mjs fail triage "<reason>"` and
+> reports what is done and what is not. Never leave `triage` `running`.
 
 ## Return
 Per-test verdict table, files changed by self-healing, draft bugs created, and next step:

@@ -77,6 +77,12 @@ Format rules: header comment of `templates/bug-report.template.md`.
       *Approve as verified / Edit first (tell me what) / Reject (not a bug) / Keep as draft*.
       Right after the answer run `node scripts/progress.mjs step bug-report "<answer> — <ID>"`.
    9. **Approve** → three resumable steps (never rename or delete files by hand):
+      0. **TC link check, before `promote-bug prepare`.** Read `- Linked test case / run:` and search `qa/test-cases/` and
+         `tests/` for coverage of the defect. **Stop and ask** with AskUserQuestion (`progress wait`, then `step`) if:
+         the line has no TC ID; or its first TC ID is not the primary one or does not exist in `qa/test-cases/` (e.g. a
+         proposed ID that was never synced); or the draft would be promoted as `NO-TC` while a test case or spec covers
+         it. `prepare` gives a `NO-TC` draft the first TC ID on that line. Update the line as answered, then continue;
+         `NO-TC` is correct only when the user confirms nothing covers the defect.
       1. Choose the file-name suffix `<module>-<slug>`: `<module>` = lower-case area code of the linked
          TC/REQ (e.g. `rtl`, `rbac`, `su`), `<slug>` = 2-3 lower-case words naming the defect (e.g.
          `role-bypass`). Run `node scripts/qa-files.mjs promote-bug prepare <BUG-DRAFT-ID> --by "<QA name>" --name <module>-<slug>`; it picks the next

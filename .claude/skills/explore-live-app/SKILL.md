@@ -86,10 +86,15 @@ You are running as an isolated task with the Playwright MCP browser. Focus: `$AR
 10. **Suspected bugs & early drafting:** list every suspected defect in the drift report under "Suspected defects".
    For a **clear functional, validation or security defect** (the app contradicts an explicit requirement, accepts
    invalid input, shows wrong data, crashes or exposes data; **not** mere selector/label drift, copy changes or UX
-   observations) follow `.claude/skills/draft-bug-report/SKILL.md` and `templates/bug-report.template.md` right away:
-   create `qa/bugs/drafts/<PRIMARY-TC-ID>__BUG-DRAFT-NNN-<module>-<slug>/BUG-DRAFT-NNN.md` (`NO-TC` if no test case ID
-   exists yet; `NNN` = next free number across drafts **and** verified, never reused) with the screenshot/MP4 evidence
-   in the same folder. Set `Linked test case / run: Found during exploration`, `Verification status: Draft`, and the
+   observations) write the draft right away, using **only the report-writing steps** of
+   `.claude/skills/draft-bug-report/SKILL.md` (steps 2–9) and `templates/bug-report.template.md`. **Do not run its
+   `progress.mjs` steps (1 and 10) or any other `progress.mjs … bug-report` command:** Stage 3 reports only `exploration`.
+   Create `qa/bugs/drafts/<PRIMARY-TC-ID>__BUG-DRAFT-NNN-<module>-<slug>/BUG-DRAFT-NNN.md` (`NNN` = next free number
+   across drafts **and** verified, never reused) with the screenshot/MP4 evidence in the same folder. The primary TC ID is
+   an existing one or the ID you propose in step 8; use `NO-TC` only when no TC ID exists yet. Set
+   `Linked test case / run: <primary TC ID or proposed ID> · Found during exploration` (TC ID first, as in the template;
+   only `Found during exploration` for `NO-TC`; if you assign a proposed ID after drafting, add it to the front of that
+   line), `Verification status: Draft`, and the
    `Confidence Score` per the 4-band rubric (`docs/WORKFLOW_GUIDE.md` → "Bug confidence scale"): `60–79%` for a single
    live reproduction with attachments, `80–94%` if reproduced repeatedly during exploration with attachments
    (`<60%` when evidence is thin; state what is missing). Check existing drafts/verified bugs first: if the same
@@ -100,8 +105,10 @@ You are running as an isolated task with the Playwright MCP browser. Focus: `$AR
     On an unrecoverable error: `browser_close`, then `node scripts/progress.mjs fail exploration "<reason>"`.
 
 > **Turn-limit fallback:** if this forked subagent hits its turn limit or exits before closing `progress.mjs`,
-> the **parent session MUST** complete the remaining steps directly and then run
-> `node scripts/progress.mjs done exploration "<summary>"` (or `fail exploration "<reason>"`). Never leave `exploration` `running`.
+> the parent session does **not** finish the stage work itself (`qa-workflow`). It **resumes the same subagent**, or, if
+> that is not possible, starts a new one of the same type (`qa-explorer`) briefed on what is already on disk. If that also
+> fails, it runs `node scripts/progress.mjs fail exploration "<reason>"` and reports what is done and what is not.
+> Never leave `exploration` `running`.
 
 ## Return
 Pages explored, locator maps written, drift counts by class, proposed files, observations added,

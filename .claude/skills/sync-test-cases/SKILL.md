@@ -28,6 +28,12 @@ Target: `$ARGUMENTS` (default: every `qa/test-cases/*.proposed.md`).
       Raise with PO first*. Never assume approval. Never batch-approve multiple files in one question
       unless the user asks you to. Right after the answer run
       `node scripts/progress.mjs step sync "<answer> — <file>"` so the dashboard leaves the waiting state.
+      **Advance approval:** an explicit instruction in the user's prompt (e.g. "sync the new test cases") counts as
+      approval **only for additive corner-case TCs** (new IDs, nothing existing changed). Apply those without asking, list
+      them in your reply, and record `progress step sync "Advance approval — <file>"`. **Always pause and ask** for:
+      changed or removed test cases; anything destructive (including a new TC whose steps delete, import or cannot be
+      restored); anything that depends on an open question; and scope changes (new module, role, company or requirement,
+      or changes to existing grid-register columns, types or texts).
    5. **Apply** → write the approved content into the real TC file (Claude Code will show a
       permission prompt for `qa/test-cases/**` — that is expected), update `Last synced with live
       app:` in the line under the H1 to today, then remove the proposal with
@@ -47,6 +53,11 @@ Target: `$ARGUMENTS` (default: every `qa/test-cases/*.proposed.md`).
 4. **Grid register:** for every applied grid test case update its row in `qa/standards/grid-register.md` (real TC IDs replace the
    planned ones, status `covered`/`blocked`). Sortable columns, types or empty-state texts that exploration found different from the
    register are changes: show them in the change summary as `[grid]` lines and update the row only after the same approval.
+4a. **Link bug drafts:** for every new or matched TC you applied, find the drafts in `qa/bugs/drafts/*/` for the same
+   defect (the TC or drift report names the `BUG-DRAFT-NNN`, or same screen + symptom) and put its primary TC ID at the
+   front of that draft's `- Linked test case / run:` line, keeping what follows. If the line already starts with another
+   primary TC ID, add the new one after it. For a proposed ID that was rejected or held, do not leave it as the primary:
+   list the draft in your reply. Edit only that line.
 5. `npm run tc:export` and resolve the `[grid]` warnings of the touched grids; report any gap that remains.
 6. `node scripts/progress.mjs done sync "<a> applied, <r> rejected, <p> pending PO"`
    On an unrecoverable error: `node scripts/progress.mjs fail sync "<reason>"`.

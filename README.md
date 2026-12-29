@@ -80,6 +80,12 @@ qa/bugs/verified/<PRIMARY-TC-ID>__BUG-NNN-<module>-<slug>/BUG-NNN.md
 - **Bugs are self-contained folders:** the report plus all evidence (`BUG-NNN-1.png`, `BUG-NNN.mp4`, optional redacted
   `BUG-NNN-request-response.txt`) side by side, linked with relative paths (`./BUG-NNN-1.png`). `NO-TC` replaces the
   TC ID when no test case is linked. Promotion is blocked while a `*trace*.zip` or a `.env` secret value is in the folder.
+- **Early drafts and TC linking:** Stage 3 drafts clear defects, and each later stage keeps the primary TC ID first on
+  the report's `Linked test case / run:` line — see [Early drafting](docs/WORKFLOW_GUIDE.md#early-drafting-and-confidence-upgrade-stage-3--5--7).
+- **Sync approval:** an instruction given in advance covers only additive corner-case test cases; destructive edits,
+  open questions and scope changes always pause for approval.
+- **Subagent turn limits:** the main session resumes the same subagent type instead of finishing the stage itself, and
+  marks the stage failed if that does not work.
 - **Confidence Score** (4 bands: 95–100 / 80–94 / 60–79 / <60) — rubric in the [Workflow guide](docs/WORKFLOW_GUIDE.md#bug-confidence-scale).
 - **`qa/execution/traceability-matrix.md`:** auto-generated KPIs, per-area summary and a TC → requirement → spec → last result →
   linked bug table. Refreshed by `npm run tc:export`, every test run and every bug promotion — never edit it by hand.

@@ -28,8 +28,9 @@ inline in your conversation. Long autonomous skills run in a forked subagent (`c
 their file reads, test output and browser snapshots stay out of your main context.
 
 **Turn limits.** `maxTurns` in the agent file caps a forked skill. If a subagent hits it before closing its stage, the parent session
-completes the remaining steps and runs `progress.mjs done|fail` (written into `run-tests` and `write-automation`; the dashboard also
-auto-settles stale `RUNNING` stages, see ARCHITECTURE). `write-automation` is batch-scoped (`npm run tc:todo`, first 8 TCs) so one run
+resumes the same subagent type rather than finishing inline, and marks the stage `fail` if that does not work (written into
+`explore-live-app`, `write-automation`, `run-tests` and `triage-failures`; the dashboard also auto-settles stale `RUNNING`
+execution and triage stages, see ARCHITECTURE). `write-automation` is batch-scoped (`npm run tc:todo`, first 8 TCs) so one run
 fits its 35 turns; `triage-failures` starts from `triage-prep` and probes before snapshotting to save tokens.
 
 **Split skills.** `finalize-bug-report` needs both: it hands each draft's verification (test re-runs +

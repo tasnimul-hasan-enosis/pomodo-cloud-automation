@@ -99,8 +99,10 @@ user names such a TC explicitly, skip it and list the ID with the reason in your
    On an unrecoverable error: `node scripts/progress.mjs fail automation "<reason>"`.
 
 > **Turn-limit fallback:** if this forked subagent hits its turn limit or exits before closing `progress.mjs`,
-> the **parent session MUST** complete the remaining steps directly and then run
-> `node scripts/progress.mjs done automation "<summary>"` (or `fail automation "<reason>"`). Never leave `automation` `running`.
+> the parent session does **not** finish the stage work itself (`qa-workflow`). It **resumes the same subagent**, or, if
+> that is not possible, starts a new one of the same type (`qa-automation-engineer`) briefed on what is already on disk.
+> If that also fails, it runs `node scripts/progress.mjs fail automation "<reason>"` and reports what is done and what is
+> not. Never leave `automation` `running`.
 
 ## Return
 Files created/changed, TC-IDs automated, test results, any app failures observed, next step: `/run-tests`.

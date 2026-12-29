@@ -139,8 +139,11 @@ Claude Code's status line. Stage definitions live in `scripts/stages.mjs`. No ex
   `browser_snapshot` when the probe is empty, ambiguous or contradicts the error; new locators always come from a full snapshot.
 - `verify-run.mjs` uses the `dot` reporter and prints a failure digest; full runs keep the list/html/json reporters.
 
-**Turn limits.** Forked skills run with the agent's `maxTurns`. `run-tests` and `write-automation` carry a turn-limit fallback: if the subagent
-ends before closing its stage, the parent session finishes the remaining steps and runs `progress.mjs done|fail`.
+**Turn limits.** Forked skills run with the agent's `maxTurns`. If the subagent behind `explore-live-app`, `write-automation`,
+`run-tests` or `triage-failures` ends before closing its stage, the parent session does not do the work itself: it resumes the
+same subagent (or starts one of the same type), and runs `progress.mjs fail` and reports if that fails too.
+`analyze-requirements` still lets the parent finish. `progress.mjs` warns, without failing, when `done` arrives for a stage
+that was not started.
 
 **Interruptions.** The SessionStart hook runs `progress.mjs reconcile`. It marks a stage that a previous
 session left `running`/`waiting` as `interrupted`, and `/qa-workflow` then offers to resume it. Skills are

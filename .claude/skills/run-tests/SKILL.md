@@ -43,8 +43,10 @@ Argument: `$ARGUMENTS` (default: `smoke`).
    If nothing failed or was flaky, also run `node scripts/progress.mjs skip triage "No failures in <RUN-ID>"`.
 
 > **Turn-limit fallback:** if this forked subagent hits its turn limit or exits before closing `progress.mjs`,
-> the **parent session MUST** complete the remaining steps directly and then run
-> `node scripts/progress.mjs done execution "<summary>"` (or `fail execution "<reason>"`). Never leave `execution` `running`.
+> the parent session does **not** finish the stage work itself (`qa-workflow`). It **resumes the same subagent**, or, if
+> that is not possible, invokes `/run-tests` again (same forked subagent type). If that also fails, it runs
+> `node scripts/progress.mjs fail execution "<reason>"` and reports what is done and what is not. Never leave `execution`
+> `running`.
 
 ## Return
 A compact table (suite, passed/failed/flaky/skipped/did not run, per phase and total, duration),
