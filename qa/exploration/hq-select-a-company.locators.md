@@ -43,3 +43,8 @@ shows **Current Selection** on the active row.
   **Orders** (plain link → `/Orders/Index`, title "Orders"), Configuration, Support; user menu "Tech Support Distribu-HQ" →
   e-mail, Profile, **Change Location/Company**, Sign out. Landing pages Inventory / Customers / Configuration / Reports open
   without an error page.
+
+## Error state (2026-12-30, not a full re-verification; the 2026-12-10 rows above were not re-checked)
+- All tried roles, while `POST /Account/GetAvailableRetailers` returned `Success:false`: table with column headers "Code" and
+  "Name", no rows; alert text `getByRole('alert').getByText('An unexpected error occurred.')`; close button "×"; navbar links
+  Home and Support; the user menu toggle has no accessible text, its menu offers Profile and Sign out.

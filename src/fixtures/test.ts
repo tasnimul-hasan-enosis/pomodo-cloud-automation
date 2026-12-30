@@ -30,6 +30,7 @@ import { ProductImportPage } from '../pages/product-import.page';
 import { CustomerLoyaltyPage } from '../pages/customer-loyalty.page';
 import { AccountReceivablePage } from '../pages/account-receivable.page';
 import { BumpbarConfigurationPage } from '../pages/bumpbar-configuration.page';
+import { BumpbarQueuePage } from '../pages/bumpbar-queue.page';
 import { ProductsPage } from '../pages/products.page';
 import { ProductQuickAddPage } from '../pages/product-quick-add.page';
 import { PriceCheckPage } from '../pages/price-check.page';
@@ -104,6 +105,7 @@ type PageFixtures = {
   customerLoyaltyPage: CustomerLoyaltyPage;
   accountReceivablePage: AccountReceivablePage;
   bumpbarConfigurationPage: BumpbarConfigurationPage;
+  bumpbarQueuePage: BumpbarQueuePage;
   productsPage: ProductsPage;
   productQuickAddPage: ProductQuickAddPage;
   priceCheckPage: PriceCheckPage;
@@ -248,6 +250,9 @@ export const test = base.extend<PageFixtures & RoleFixtures & DiagnosticFixtures
   },
   bumpbarConfigurationPage: async ({ page }, use) => {
     await use(new BumpbarConfigurationPage(page));
+  },
+  bumpbarQueuePage: async ({ page }, use) => {
+    await use(new BumpbarQueuePage(page));
   },
   productsPage: async ({ page }, use) => {
     await use(new ProductsPage(page));

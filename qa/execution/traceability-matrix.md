@@ -7,51 +7,56 @@
 
 | KPI | Count |
 |---|---|
-| Test cases | 524 |
-| Requirements traced | 215 |
-| Automated (spec found) | 359 |
-| Manual only / needs clarification / deprecated | 166 |
-| Last result: Passed | 315 |
-| Last result: Failed | 43 |
+| Test cases | 533 |
+| Requirements traced | 216 |
+| Automated (spec found) | 367 |
+| Manual only / needs clarification / deprecated | 167 |
+| Last result: Passed | 322 |
+| Last result: Failed | 44 |
 | Last result: Flaky | 0 |
 | Last result: Skipped | 1 |
-| Last result: Not run | 165 |
-| Verified bugs | 37 |
+| Last result: Not run | 166 |
+| Verified bugs | 39 |
 | Draft bugs | 2 |
-| Test cases with a linked bug | 49 |
+| Test cases with a linked bug | 51 |
 
 ## By area
 
 | Area | Test cases | Automated | Passed | Failed | Flaky | Skipped | Not run | With linked bug |
 |---|---|---|---|---|---|---|---|---|
-| BMP | 13 | 7 | 7 | 0 | 0 | 0 | 6 | 0 |
+| BMP | 18 | 11 | 10 | 1 | 0 | 0 | 7 | 1 |
 | CFG | 65 | 51 | 45 | 6 | 0 | 0 | 14 | 5 |
 | CUS | 66 | 62 | 55 | 7 | 0 | 0 | 4 | 11 |
 | HOME | 56 | 55 | 52 | 3 | 0 | 0 | 1 | 4 |
-| INV | 99 | 49 | 40 | 8 | 0 | 1 | 50 | 9 |
+| INV | 99 | 49 | 41 | 7 | 0 | 1 | 50 | 9 |
 | ORD | 52 | 21 | 15 | 6 | 0 | 0 | 31 | 5 |
 | RBAC | 42 | 22 | 22 | 0 | 0 | 0 | 20 | 0 |
 | RPT | 35 | 18 | 14 | 4 | 0 | 0 | 17 | 6 |
-| RTL | 40 | 30 | 28 | 2 | 0 | 0 | 10 | 2 |
+| RTL | 44 | 34 | 31 | 3 | 0 | 0 | 10 | 3 |
 | SU | 56 | 44 | 37 | 7 | 0 | 0 | 12 | 7 |
 
 ## Test cases
 
 | TC ID | Title | Req ID | Area | Spec Link | Last Result | Last Run | Linked Bug |
 |---|---|---|---|---|---|---|---|
-| 01-BMP-CFG-01 | tech_user opens Bumpbar Configuration | REQ-BMP-001 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:16](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L16) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 01-BMP-CFG-01 | tech_user opens Bumpbar Configuration | REQ-BMP-001 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:16](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L16) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
 | 01-BMP-CFG-02 | non_tech_user opens Bumpbar Configuration | REQ-BMP-001 | BMP | — | Not run | — | — |
-| 01-BMP-CFG-03 | Bumpbar Configuration is not valid for HQ | REQ-BMP-002 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:80](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L80) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 01-BMP-CFG-03 | Bumpbar Configuration is not valid for HQ | REQ-BMP-002 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:80](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L80) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
 | 01-BMP-CFG-04 | Open Bumpbar Configuration and leave without saving | REQ-BMP-006 | BMP | — | Not run | — | — |
 | 01-BMP-CFG-05 | Unsaved edits on Bumpbar Configuration then navigate away | REQ-BMP-006 | BMP | — | Not run | — | — |
 | 01-BMP-CFG-06 | sub_retailer_1 has no Bumpbar Configuration | REQ-BMP-007 | BMP | — | Not run | — | — |
-| 01-BMP-CFG-07 | Anonymous access to Bumpbar Configuration redirects to login | REQ-BMP-008 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:99](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L99) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 01-BMP-CFG-08 | Refresh and Back/Forward on Bumpbar Configuration | REQ-BMP-001 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:33](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L33) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 01-BMP-CFG-09 | Network failure while opening Bumpbar Configuration | REQ-BMP-001 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:60](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L60) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-BMP-DLV-01 | Delivery Bumpbar category lists its three reports | REQ-BMP-003 | BMP | [features/bumpbar/delivery-reports.spec.ts:15](../../tests/features/bumpbar/delivery-reports.spec.ts#L15) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 01-BMP-CFG-07 | Anonymous access to Bumpbar Configuration redirects to login | REQ-BMP-008 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:99](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L99) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
+| 01-BMP-CFG-08 | Refresh and Back/Forward on Bumpbar Configuration | REQ-BMP-001 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:33](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L33) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
+| 01-BMP-CFG-09 | Network failure while opening Bumpbar Configuration | REQ-BMP-001 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:60](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L60) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
+| 02-BMP-DLV-01 | Delivery Bumpbar category lists its three reports | REQ-BMP-003 | BMP | [features/bumpbar/delivery-reports.spec.ts:15](../../tests/features/bumpbar/delivery-reports.spec.ts#L15) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
 | 02-BMP-DLV-02 | Each Delivery Bumpbar report opens without error | REQ-BMP-003 | BMP | — | Not run | — | — |
-| 03-BMP-NAV-01 | Bumpbar navbar entry is shown only for roles with Bumpbar access | REQ-BMP-004 | BMP | [features/bumpbar/entry-points.spec.ts:18](../../tests/features/bumpbar/entry-points.spec.ts#L18) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 03-BMP-NAV-01 | Bumpbar navbar entry is shown only for roles with Bumpbar access | REQ-BMP-004 | BMP | [features/bumpbar/entry-points.spec.ts:18](../../tests/features/bumpbar/entry-points.spec.ts#L18) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
 | 03-BMP-NAV-02 | Super User Modules tab lists the Bumpbar items | REQ-BMP-005 | BMP | — | Not run | — | — |
+| 04-BMP-SCR-01 | Bumpbar screen shows the four queues | REQ-BMP-009 | BMP | [features/bumpbar/queue-screen.spec.ts:25](../../tests/features/bumpbar/queue-screen.spec.ts#L25) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
+| 04-BMP-SCR-02 | Shipped queue filters and Reset | REQ-BMP-009 | BMP | [features/bumpbar/queue-screen.spec.ts:41](../../tests/features/bumpbar/queue-screen.spec.ts#L41) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
+| 04-BMP-SCR-03 | Sort the Shipped grid | REQ-BMP-009, REQ-GRID-001 | BMP | — | Not run | — | — |
+| 04-BMP-SCR-04 | Empty queue message | REQ-BMP-009, REQ-GRID-002 | BMP | [features/bumpbar/queue-screen.spec.ts:60](../../tests/features/bumpbar/queue-screen.spec.ts#L60) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
+| 04-BMP-SCR-05 | Markup in Customer Name search | REQ-BMP-009 | BMP | [features/bumpbar/queue-screen.spec.ts:77](../../tests/features/bumpbar/queue-screen.spec.ts#L77) | Failed | 2026-12-30 (RUN-20261230T054648) | [BUG-039](../bugs/verified/04-BMP-SCR-05__BUG-039-bmp-search-markup/BUG-039.md) |
 | 01-CFG-PAG-01 | Open Configuration as Tech User | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:20](../../tests/features/configuration/configuration-page.spec.ts#L20) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-CFG-PAG-02 | Open Configuration as Master Retailer | REQ-CFG-001, REQ-CFG-016 | CFG | [features/configuration/configuration-page.spec.ts:152](../../tests/features/configuration/configuration-page.spec.ts#L152) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-CFG-PAG-03 | Expand and collapse each section | REQ-CFG-002 | CFG | — | Not run | — | — |
@@ -332,8 +337,8 @@
 | 11-INV-SNP-05 | Inventory Snapshot grid columns sort and toggle | REQ-INV-037, REQ-GRID-001 | INV | [features/inventory/inventory-snapshot.spec.ts:113](../../tests/features/inventory/inventory-snapshot.spec.ts#L113) | Passed | 2026-12-29 (RUN-20261229T151813) | — |
 | 11-INV-SNP-06 | Inventory Snapshot search with no match shows an informational message | REQ-INV-037, REQ-GRID-002 | INV | [features/inventory/inventory-snapshot.spec.ts:136](../../tests/features/inventory/inventory-snapshot.spec.ts#L136) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 11-INV-SNP-07 | master_retailer sees Inventory Snapshot values of its sub-retailers | REQ-INV-037, REQ-INV-040 | INV | [features/inventory/inventory-snapshot.spec.ts:152](../../tests/features/inventory/inventory-snapshot.spec.ts#L152) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 12-INV-LQT-01 | Location Quantities is empty until Search, then shows per-location quantities | REQ-INV-038, REQ-INV-040 | INV | [features/inventory/location-quantities-physical.spec.ts:25](../../tests/features/inventory/location-quantities-physical.spec.ts#L25) | Failed | 2026-12-29 (RUN-20261229T134030) | [BUG-017](../bugs/verified/12-INV-LQT-01__BUG-017-inv-location-qty-error/BUG-017.md) |
-| 12-INV-LQT-02 | Refresh after Search restores the default empty prompt | REQ-INV-038 | INV | [features/inventory/location-quantities-physical.spec.ts:60](../../tests/features/inventory/location-quantities-physical.spec.ts#L60) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 12-INV-LQT-01 | Location Quantities is empty until Search, then shows per-location quantities | REQ-INV-038, REQ-INV-040 | INV | [features/inventory/location-quantities-physical.spec.ts:25](../../tests/features/inventory/location-quantities-physical.spec.ts#L25) | Passed | 2026-12-30 (RUN-20261230T044355) | [BUG-017](../bugs/verified/12-INV-LQT-01__BUG-017-inv-location-qty-error/BUG-017.md) |
+| 12-INV-LQT-02 | Refresh after Search restores the default empty prompt | REQ-INV-038 | INV | [features/inventory/location-quantities-physical.spec.ts:60](../../tests/features/inventory/location-quantities-physical.spec.ts#L60) | Passed | 2026-12-30 (RUN-20261230T044355) | — |
 | 13-INV-PHY-01 | Physical Inventory filters, Search, Reset and Export Grid | REQ-INV-039 | INV | — | Not run | — | — |
 | 13-INV-PHY-02 | Physical Inventory date range with Open later than Close | REQ-INV-039 | INV | — | Not run | — | — |
 | 13-INV-PHY-03 | Physical Inventory grid columns sort and toggle | REQ-INV-039, REQ-GRID-001 | INV | [features/inventory/location-quantities-physical.spec.ts:79](../../tests/features/inventory/location-quantities-physical.spec.ts#L79) | Skipped | 2026-12-29 (RUN-20261229T134030) | — |
@@ -347,37 +352,41 @@
 | 01-RTL-ENA-07 | Enabling is reflected in the Super User Company Listing | REQ-RTL-001, REQ-RTL-003, REQ-RTL-004 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:202](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L202) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-RTL-ENA-08 | Disabling a Sub-Retailer while its user has an open session | REQ-RTL-001, REQ-RTL-002 | RTL | — | Not run | — | — |
 | 01-RTL-ENA-09 | Sub-Retailer 2 session is created after activation | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:240](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L240) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 01-RTL-ENA-10 | Sub-Retailer cannot enable companies | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:442](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L442) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 01-RTL-ENA-11 | Distribu-HQ offers no sub-retailer enable or disable control | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:401](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L401) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 01-RTL-ENA-12 | Distribu-Houston state probe (pre-check for the group) | REQ-RTL-001, REQ-RTL-003, REQ-RTL-004 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:489](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L489) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 01-RTL-ENA-10 | Sub-Retailer cannot enable companies | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:442](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L442) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
+| 01-RTL-ENA-11 | Distribu-HQ offers no sub-retailer enable or disable control | REQ-RTL-001 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:401](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L401) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
+| 01-RTL-ENA-12 | Distribu-Houston state probe (pre-check for the group) | REQ-RTL-001, REQ-RTL-003, REQ-RTL-004 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:489](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L489) | Passed | 2026-12-30 (RUN-20261230T051745) | — |
 | 01-RTL-ENA-13 | Unlinking a Sub-Retailer only removes it from the Master Retailer's Select a Company | REQ-RTL-017, REQ-RTL-008 | RTL | [features/multi-retailer/sub-retailer-activation.spec.ts:348](../../tests/features/multi-retailer/sub-retailer-activation.spec.ts#L348) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 02-RTL-HIE-01 | Listing shows inactive Sub-Retailer only with Inactive or Both | REQ-RTL-003, REQ-RTL-004 | RTL | [features/multi-retailer/company-hierarchy.spec.ts:24](../../tests/features/multi-retailer/company-hierarchy.spec.ts#L24) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 02-RTL-HIE-02 | Hierarchy types and codes match the QA baseline | REQ-RTL-015 | RTL | — | Not run | — | — |
 | 02-RTL-HIE-03 | Enabled and Active toggles of an active and an inactive Sub-Retailer | REQ-RTL-003, REQ-RTL-001 | RTL | — | Not run | — | — |
-| 03-RTL-SEL-01 | Sub-Retailer goes straight to the dashboard after login | REQ-RTL-005 | RTL | [features/multi-retailer/company-selection.spec.ts:42](../../tests/features/multi-retailer/company-selection.spec.ts#L42) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 03-RTL-SEL-02 | Sub-Retailer dashboard is scoped to its own company | REQ-RTL-006 | RTL | [features/multi-retailer/company-selection.spec.ts:140](../../tests/features/multi-retailer/company-selection.spec.ts#L140) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 03-RTL-SEL-04 | Master Retailer company selection after login | REQ-RTL-008 | RTL | [features/multi-retailer/company-selection.spec.ts:56](../../tests/features/multi-retailer/company-selection.spec.ts#L56) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 03-RTL-SEL-05 | Unauthenticated user cannot open Select a Company | REQ-RTL-005 | RTL | [features/multi-retailer/company-selection.spec.ts:77](../../tests/features/multi-retailer/company-selection.spec.ts#L77) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 03-RTL-SEL-07 | Dashboard stays on the selected company after refresh and Back | REQ-RTL-006 | RTL | [features/multi-retailer/company-selection.spec.ts:151](../../tests/features/multi-retailer/company-selection.spec.ts#L151) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 03-RTL-SEL-08 | Sub-Retailer goes straight to the dashboard on every login | REQ-RTL-005 | RTL | [features/multi-retailer/company-selection.spec.ts:210](../../tests/features/multi-retailer/company-selection.spec.ts#L210) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 03-RTL-SEL-01 | Sub-Retailer goes straight to the dashboard after login | REQ-RTL-005 | RTL | [features/multi-retailer/company-selection.spec.ts:42](../../tests/features/multi-retailer/company-selection.spec.ts#L42) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
+| 03-RTL-SEL-02 | Sub-Retailer dashboard is scoped to its own company | REQ-RTL-006 | RTL | [features/multi-retailer/company-selection.spec.ts:140](../../tests/features/multi-retailer/company-selection.spec.ts#L140) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
+| 03-RTL-SEL-04 | Master Retailer company selection after login | REQ-RTL-008 | RTL | [features/multi-retailer/company-selection.spec.ts:56](../../tests/features/multi-retailer/company-selection.spec.ts#L56) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
+| 03-RTL-SEL-05 | Unauthenticated user cannot open Select a Company | REQ-RTL-005 | RTL | [features/multi-retailer/company-selection.spec.ts:77](../../tests/features/multi-retailer/company-selection.spec.ts#L77) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
+| 03-RTL-SEL-07 | Dashboard stays on the selected company after refresh and Back | REQ-RTL-006 | RTL | [features/multi-retailer/company-selection.spec.ts:151](../../tests/features/multi-retailer/company-selection.spec.ts#L151) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
+| 03-RTL-SEL-08 | Sub-Retailer goes straight to the dashboard on every login | REQ-RTL-005 | RTL | [features/multi-retailer/company-selection.spec.ts:210](../../tests/features/multi-retailer/company-selection.spec.ts#L210) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
 | 03-RTL-SEL-09 | Select is operable with the keyboard | REQ-RTL-005 | RTL | — | Not run | — | — |
 | 03-RTL-SEL-10 | Concurrent Sub-Retailer sessions | REQ-RTL-005 | RTL | — | Not run | — | — |
 | 03-RTL-SEL-11 | Master Retailer opens an enabled Sub-Retailer with Select and switches back | REQ-RTL-001, REQ-RTL-008, REQ-RTL-011 | RTL | [features/multi-retailer/company-selection.spec.ts:87](../../tests/features/multi-retailer/company-selection.spec.ts#L87) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 03-RTL-SEL-12 | Master Retailer with no linked Sub-Retailer goes straight to the dashboard | REQ-RTL-008 | RTL | [features/multi-retailer/company-selection.spec.ts:239](../../tests/features/multi-retailer/company-selection.spec.ts#L239) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 03-RTL-SEL-13 | Sub-Retailer cannot reach other companies through /Account/SelectRetailer | REQ-RTL-016, REQ-RTL-012 | RTL | [features/multi-retailer/company-selection.spec.ts:173](../../tests/features/multi-retailer/company-selection.spec.ts#L173) | Failed | 2026-12-29 (RUN-20261229T134030) | [BUG-001](../bugs/verified/03-RTL-SEL-13__BUG-001-rtl-retailer-bypass/BUG-001.md) |
-| 04-RTL-MST-01 | Your Pomodo Account Details lists Distribu-HQ and its linked Sub-Retailers | REQ-RTL-009 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:24](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L24) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 04-RTL-MST-02 | Account Details search returns only companies in the Distribu-HQ hierarchy | REQ-RTL-009 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:39](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L39) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 04-RTL-MST-03 | Location Quantities shows quantity columns per linked company | REQ-RTL-010 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:61](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L61) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 04-RTL-MST-04 | Location Quantities with Distribu-Houston enabled | REQ-RTL-010 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:129](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L129) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 04-RTL-MST-05 | Master Retailer user menu offers Change Location/Company | REQ-RTL-011 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:146](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L146) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 04-RTL-MST-06 | R2R Copy Products page offers Select Retailer to Copy From | REQ-RTL-013 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:189](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L189) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 03-RTL-SEL-13 | Sub-Retailer cannot reach other companies through /Account/SelectRetailer | REQ-RTL-016, REQ-RTL-012 | RTL | [features/multi-retailer/company-selection.spec.ts:173](../../tests/features/multi-retailer/company-selection.spec.ts#L173) | Failed | 2026-12-30 (RUN-20261230T050247) | [BUG-001](../bugs/verified/03-RTL-SEL-13__BUG-001-rtl-retailer-bypass/BUG-001.md) |
+| 04-RTL-MST-01 | Your Pomodo Account Details lists Distribu-HQ and its linked Sub-Retailers | REQ-RTL-009 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:26](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L26) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
+| 04-RTL-MST-02 | Account Details search returns only companies in the Distribu-HQ hierarchy | REQ-RTL-009 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:41](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L41) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
+| 04-RTL-MST-03 | Location Quantities shows quantity columns per linked company | REQ-RTL-010 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:63](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L63) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
+| 04-RTL-MST-04 | Location Quantities with Distribu-Houston enabled | REQ-RTL-010 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:185](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L185) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 04-RTL-MST-05 | Master Retailer user menu offers Change Location/Company | REQ-RTL-011 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:202](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L202) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
+| 04-RTL-MST-06 | R2R Copy Products page offers Select Retailer to Copy From | REQ-RTL-013 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:245](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L245) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
 | 04-RTL-MST-07 | Select Retailer to Copy From list content | REQ-RTL-013 | RTL | — | Not run | — | — |
-| 04-RTL-MST-08 | Location Quantities columns sort and toggle | REQ-RTL-010, REQ-GRID-001 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:75](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L75) | Failed | 2026-12-29 (RUN-20261229T151854) | [BUG-005](../bugs/verified/04-RTL-MST-08__BUG-005-rtl-location-quantities-sort/BUG-005.md), [BUG-017](../bugs/verified/12-INV-LQT-01__BUG-017-inv-location-qty-error/BUG-017.md) |
-| 04-RTL-MST-09 | Location Quantities shows an informational message before the first search | REQ-RTL-010, REQ-GRID-002 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:114](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L114) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 04-RTL-MST-08 | Location Quantities columns sort and toggle | REQ-RTL-010, REQ-GRID-001 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:77](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L77) | Failed | 2026-12-30 (RUN-20261230T050547) | [BUG-005](../bugs/verified/04-RTL-MST-08__BUG-005-rtl-location-quantities-sort/BUG-005.md), [BUG-017](../bugs/verified/12-INV-LQT-01__BUG-017-inv-location-qty-error/BUG-017.md) |
+| 04-RTL-MST-09 | Location Quantities shows an informational message before the first search | REQ-RTL-010, REQ-GRID-002 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:116](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L116) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
+| 04-RTL-MST-10 | Location Quantities search accepts text containing "<" | REQ-RTL-010 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:126](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L126) | Failed | 2026-12-30 (RUN-20261230T052003) | [BUG-038](../bugs/verified/04-RTL-MST-10__BUG-038-rtl-search-markup/BUG-038.md) |
+| 04-RTL-MST-11 | Account Details search is contains, case-insensitive, trimmed and resettable | REQ-RTL-009 | RTL | [features/multi-retailer/master-retailer-scope.spec.ts:152](../../tests/features/multi-retailer/master-retailer-scope.spec.ts#L152) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
 | 05-RTL-ISO-01 | Sub-Retailer 2 cannot see a Sub-Retailer 1 record in lists and search | REQ-RTL-012 | RTL | — | Not run | — | — |
 | 05-RTL-ISO-02 | Sub-Retailer 2 cannot open a Sub-Retailer 1 record by URL | REQ-RTL-012 | RTL | — | Not run | — | — |
 | 05-RTL-ISO-03 | Sub-Retailer 1 cannot find a Sub-Retailer 2 record | REQ-RTL-012 | RTL | — | Not run | — | — |
-| 05-RTL-ISO-05 | Evolve Inventory page does not return a server error | REQ-RTL-014 | RTL | [features/multi-retailer/sub-retailer-isolation.spec.ts:16](../../tests/features/multi-retailer/sub-retailer-isolation.spec.ts#L16) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 05-RTL-ISO-05 | Evolve Inventory page does not return a server error | REQ-RTL-014 | RTL | [features/multi-retailer/sub-retailer-isolation.spec.ts:20](../../tests/features/multi-retailer/sub-retailer-isolation.spec.ts#L20) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
+| 05-RTL-ISO-06 | Sub-Retailer Account Details returns only its own company | REQ-RTL-012 | RTL | [features/multi-retailer/sub-retailer-isolation.spec.ts:33](../../tests/features/multi-retailer/sub-retailer-isolation.spec.ts#L33) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
+| 05-RTL-ISO-07 | Signed-out requests return no company or stock data | REQ-RTL-012 | RTL | [features/multi-retailer/sub-retailer-isolation.spec.ts:52](../../tests/features/multi-retailer/sub-retailer-isolation.spec.ts#L52) | Passed | 2026-12-30 (RUN-20261230T045447) | — |
 | 01-ORD-ADD-01 | Orders item and New Order tile are available | REQ-ORD-001 | ORD | [features/orders/availability.spec.ts:19](../../tests/features/orders/availability.spec.ts#L19) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-ORD-ADD-02 | Orders link opens the Orders list | REQ-ORD-001, REQ-ORD-003 | ORD | — | Not run | — | — |
 | 01-ORD-ADD-03 | Orders is absent for CWC users | REQ-ORD-002 | ORD | [features/orders/availability.spec.ts:108](../../tests/features/orders/availability.spec.ts#L108) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
@@ -560,6 +569,6 @@
 | 06-SU-ACC-07 | Retailer roles cannot read another company's users | REQ-SU-003 | SU | [features/super-user/data-isolation.spec.ts:46](../../tests/features/super-user/data-isolation.spec.ts#L46) | Failed | 2026-12-29 (RUN-20261229T192304) | [BUG-035](../bugs/verified/06-SU-ACC-07__BUG-035-su-cross-company-users/BUG-035.md) |
 | 06-SU-ACC-08 | Retailer roles cannot read another company's registers or accounting settings | REQ-SU-003 | SU | [features/super-user/data-isolation.spec.ts:79](../../tests/features/super-user/data-isolation.spec.ts#L79) | Failed | 2026-12-29 (RUN-20261229T192712) | [BUG-036](../bugs/verified/06-SU-ACC-08__BUG-036-su-cross-company-registers/BUG-036.md) |
 | 06-SU-ACC-09 | Portal pages and data requests are refused without Super User rights | REQ-SU-003 | SU | [features/super-user/data-isolation.spec.ts:104](../../tests/features/super-user/data-isolation.spec.ts#L104) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
-| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-29 (RUN-20261229T170837) | — |
-| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-29 (RUN-20261229T170837) | — |
-| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-29 (RUN-20261229T170837) | — |
+| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2026-12-30 (RUN-20261230T054648) | — |
+| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2026-12-30 (RUN-20261230T054648) | — |
+| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2026-12-30 (RUN-20261230T054648) | — |

@@ -2,7 +2,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { DataGridComponent } from '../components/data-grid.component';
 import { ModalComponent } from '../components/modal.component';
 import { SidebarMenuComponent } from '../components/sidebar-menu.component';
-import { BasePage } from './base.page';
+import { BasePage, checkAccess, type AccessResult } from './base.page';
 
 export interface AccountFilters {
   companyCode?: string;
@@ -86,6 +86,17 @@ export class AccountDetailsPage extends BasePage {
     await this.searchButton.click();
     await (await response).finished();
     await this.waitForIdle();
+  }
+
+  /** Sends the grid's data request with this page's session (or none), without following redirects. */
+  async requestGridData(): Promise<AccessResult> {
+    return checkAccess(() =>
+      this.page.request.post('/Configuration/LocationsData', {
+        headers: { 'X-Requested-With': 'XMLHttpRequest' },
+        form: { PageSize: 10, PageNumber: 0 },
+        maxRedirects: 0,
+      }),
+    );
   }
 
   /** Clicks Reset, which clears both filters and reloads the grid. */

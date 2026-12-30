@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/bumpbar.analysis.md` · Last synced with live app: 2026-12-15 (01-BMP-CFG-01, -08, 03-BMP-NAV-01) · Owner: QA
+Source analysis: `qa/analysis/bumpbar.analysis.md` · Last synced with live app: 2026-12-30 (CFG-02, Group 04) · Owner: QA
 
 ## Group 01 - Bumpbar Configuration
 
@@ -26,6 +26,8 @@ Source: `qa/requirements/bumpbar.md`, §1 and §2.1. Group precondition: Page `/
 
 ### 01-BMP-CFG-02 - non_tech_user opens Bumpbar Configuration
 
+> Revised 2026-12-30 per review: expected heading is the live **Bumpbar Configuration**, not the old placeholder.
+
 > Clarification needed: Q-BMP-003 — access may depend on per-user roles; same access as tech_user assumed.
 
 | Field | Value |
@@ -40,7 +42,7 @@ Source: `qa/requirements/bumpbar.md`, §1 and §2.1. Group precondition: Page `/
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Log in as Non-Tech User and open **Configuration → Shipping & Delivery Control → Bumpbar Configuration**. | The same page opens. |
-| 2 | Read the heading. | The heading is **Bumpbar, Delivery Bumpbar**. |
+| 2 | Read the heading. | The heading is **Bumpbar Configuration**. |
 
 ### 01-BMP-CFG-03 - Bumpbar Configuration is not valid for HQ
 
@@ -239,3 +241,94 @@ Source: `qa/requirements/bumpbar.md`, §1.1, §1.4. Group precondition: Bumpbar 
 | 1 | Log in as Super User, open a company and its **Modules** tab. | The Modules list is shown. |
 | 2 | Find **Shipping & Delivery Control**. | It contains **Bumpbar** and **Delivery Bumpbar**. |
 | 3 | Find **Reports**. | It contains **Bumpbar Activity Log*** and **Bumpbar Status Report*** (`*` = not yet available). |
+
+## Group 04 - Bumpbar queue screen
+
+Source: live exploration 2026-12-30 (no written requirement; Q-BMP-006).
+
+### 04-BMP-SCR-01 - Bumpbar screen shows the four queues
+
+> Revised 2026-12-30 per review: new TC from exploration.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Bumpbar/ShippingBumpBar` |
+| Precondition | Logged in; read-only. Never move, tender, print or save. |
+| Requirements | REQ-BMP-009 |
+| Priority | P2 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Click **Bumpbar**. | Tabs **Pending**, **In Process**, **Shipped**, **On Hold** each show a count. |
+
+### 04-BMP-SCR-02 - Shipped queue filters and Reset
+
+> Revised 2026-12-30 per review: new TC from exploration.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Bumpbar/ShippingBumpBar` |
+| Precondition | Logged in; read-only. Never move, tender, print or save. |
+| Requirements | REQ-BMP-009 |
+| Priority | P2 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | On **Shipped**, choose a Time Period Type, type a Customer Name, Search, then Reset. | Period returns to **Today** and Customer Name is empty. |
+
+### 04-BMP-SCR-03 - Sort the Shipped grid
+
+> Clarification needed: needs at least two shipments; the CWC queues are empty.
+>
+> Revised 2026-12-30 per review: new TC from exploration.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Bumpbar/ShippingBumpBar` |
+| Precondition | Logged in; read-only. Never move, tender, print or save. |
+| Requirements | REQ-BMP-009, REQ-GRID-001 |
+| Priority | P3 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | With at least two shipments, click the **Customer** header twice. | Order flips on every click. |
+
+### 04-BMP-SCR-04 - Empty queue message
+
+> Revised 2026-12-30 per review: new TC from exploration.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Bumpbar/ShippingBumpBar` |
+| Precondition | Logged in; read-only. Never move, tender, print or save. |
+| Requirements | REQ-BMP-009, REQ-GRID-002 |
+| Priority | P2 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Search a Customer Name with no match. | **There are no shipments in this queue.** is shown. |
+
+### 04-BMP-SCR-05 - Markup in Customer Name search
+
+> Revised 2026-12-30 per review: new TC from exploration.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Bumpbar/ShippingBumpBar` |
+| Precondition | Logged in; read-only. Never move, tender, print or save. |
+| Requirements | REQ-BMP-009 |
+| Priority | P2 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | On **Shipped**, search `<b>x</b>`. | No error; the text is treated as plain text (currently fails: BUG-039). |

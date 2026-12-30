@@ -14,6 +14,8 @@ const R2R_LINK = 'R2R Copy Products';
  * qa/test-cases/multi-retailer.test-cases.md — Group 04 - Master Retailer data scope.
  * Signed in as Master Retailer with Distribu-HQ selected (saved session); read-only, no copy is run.
  * Not automated (callout "Clarification needed"): 04-RTL-MST-07 (Q-RTL-012).
+ * 04-RTL-MST-10 asserts the true requirement and currently fails on BUG-038: Item Code `<b>x</b>` returns
+ * the error toast, while plain `<` text such as `a < b` is accepted (live 2026-12-30).
  * 04-RTL-MST-04 runs in `@cascade` (serial-state) after the activation TCs; the Distribu-Houston
  * baseline (selected in Distribu-HQ's Sub Retailers) is re-asserted in a guaranteed afterEach.
  */
@@ -117,6 +119,60 @@ test.describe('Group 04 - Master Retailer data scope', { tag: ['@regression', '@
       await page.goto();
       await expect(page.grid.rows).toHaveCount(0);
       await page.grid.expectEmptyMessage('Click search to find the matching products.');
+    },
+  );
+
+  test(
+    '04-RTL-MST-10: Location Quantities search accepts text containing "<"',
+    {
+      annotation: [
+        { type: 'tc', description: '04-RTL-MST-10' },
+        {
+          type: 'issue',
+          description:
+            'BUG-038 — Item Code "<b>x</b>" returns the error toast. OBS-054: a first search without a match keeps the "Click search…" prompt',
+        },
+      ],
+    },
+    async ({ locationQuantitiesPage: page }) => {
+      // A search request takes ~20–25 s in QA.
+      test.setTimeout(240_000);
+      await page.goto();
+      const answer = await page.submitItemCodeSearch('<b>x</b>');
+      expect
+        .soft(answer.success, `search accepted (HTTP ${answer.status}, message: ${answer.message})`)
+        .toBe(true);
+      expect(await page.searchOutcome(), 'outcome of searching "<b>x</b>"').toMatch(
+        /^(results|no match)$/,
+      );
+    },
+  );
+
+  test(
+    '04-RTL-MST-11: Account Details search is contains, case-insensitive, trimmed and resettable',
+    { annotation: { type: 'tc', description: '04-RTL-MST-11' } },
+    async ({ accountDetailsPage: page }) => {
+      const allCodes = [...HQ_SELECTABLE_CODES].sort();
+      const shownCodes = async (): Promise<string[]> => (await page.companyCodes()).sort();
+      await page.goto();
+
+      // Step 1: contains, then case-insensitive, then trimmed.
+      await page.search({ companyCode: 'is' });
+      await expect.poll(shownCodes, { message: 'Company Code "is"' }).toEqual(allCodes);
+      for (const companyCode of ['DISHQ', '  dishq  ']) {
+        await page.search({ companyCode });
+        await expect
+          .poll(shownCodes, { message: `Company Code "${companyCode}"` })
+          .toEqual([distribuHq.code]);
+      }
+
+      // Step 2: a company outside the hierarchy is not found.
+      await page.search({ companyCode: 'cwc' });
+      await page.grid.expectEmptyMessage(AccountDetailsPage.EMPTY_STATE);
+
+      // Step 3: Reset lists the three companies again.
+      await page.reset();
+      await expect.poll(shownCodes, { message: 'after Reset' }).toEqual(allCodes);
     },
   );
 

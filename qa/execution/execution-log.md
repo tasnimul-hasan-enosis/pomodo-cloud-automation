@@ -2055,3 +2055,57 @@ Targeted pass: 7 specs only; every other failure (including `06-CFG-CCT-01`) is 
 **Follow-ups:**
 - `/finalize-bug-report` for BUG-DRAFT-036, 037, 038 and 039.
 - Re-runs used `--no-deps --workers=1`; no data-changing test was re-run.
+
+## RUN-20261230T045447 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-30T04:54:47.946Z |
+| Duration | 444.9s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 22 / 3 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/multi-retailer/company-selection.spec.ts:172` — chromium › features\multi-retailer\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer (chromium) [03-RTL-SEL-13]
+- [x] `tests/features/multi-retailer/master-retailer-scope.spec.ts:76` — chromium › features\multi-retailer\master-retailer-scope.spec.ts › Group 04 - Master Retailer data scope › 04-RTL-MST-08: Location Quantities columns sort and toggle (chromium) [04-RTL-MST-08]
+- [x] `tests/features/multi-retailer/master-retailer-scope.spec.ts:125` — chromium › features\multi-retailer\master-retailer-scope.spec.ts › Group 04 - Master Retailer data scope › 04-RTL-MST-10: Location Quantities search accepts text containing "<" (chromium) [04-RTL-MST-10]
+
+### Triage — RUN-20261230T045447 (2026-12-30)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/multi-retailer/company-selection.spec.ts:172` | 03-RTL-SEL-13 | PRODUCT_DEFECT (known) | verify-run 3/3 failed; MCP (sub_retailer_1): /Account/SelectRetailer lists dishq, dismn and diswh, each with Select | BUG-001 (existing): run linked, confidence stays 97% | Fails, known defect |
+| `tests/features/multi-retailer/master-retailer-scope.spec.ts:76` | 04-RTL-MST-08 | PRODUCT_DEFECT (known) | verify-run 3/3 failed "icon asc but rows are unsorted"; MCP: same first-page Item Code order with ascending icon | BUG-005 (existing): run linked, confidence stays 96%; BUG-017 not the cause of this failure, not changed | Fails, known defect |
+| `tests/features/multi-retailer/master-retailer-scope.spec.ts:125` | 04-RTL-MST-10 | PRODUCT_DEFECT (draft on file) | verify-run 3/3 failed with the error message for Item Code `<b>x</b>`; MCP: same (HTTP 200, Success false, 65 ms) | BUG-DRAFT-040 (existing, confidence upgraded 85% to 95%), screenshot added | Awaiting verification |
+
+**Self-heal changes:** none. No test, page object or locator was edited.
+**Follow-ups:**
+- `/finalize-bug-report` for BUG-DRAFT-040.
+- The application build is now 1.0.8.0 (the older bug reports cite 1.0.7.1).
+- Live side observation: one unfiltered Location Quantities search failed with the same error after 30.3 s (BUG-017 pattern). No automated reproduction in this run, so BUG-017 is unchanged.
+- The header comment of `master-retailer-scope.spec.ts` (lines 17-18) still says 04-RTL-MST-10 searches `a < b` and fails on OBS-054; the test now uses Item Code `<b>x</b>` and fails on BUG-DRAFT-040.
+
+## RUN-20261230T054056 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2026-12-30T05:40:56.152Z |
+| Duration | 95.1s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 13 / 1 / 0 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/bumpbar/queue-screen.spec.ts:76` — chromium › features\bumpbar\queue-screen.spec.ts › Group 04 - Bumpbar queue screen › 04-BMP-SCR-05: Markup in Customer Name search (chromium) [04-BMP-SCR-05]
+
+### Triage — RUN-20261230T054056 (2026-12-30)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/bumpbar/queue-screen.spec.ts:76` | 04-BMP-SCR-05 | PRODUCT_DEFECT | Fails 3/3 on re-run; live tech_user search for `<b>x</b>` answered HTTP 200 with Success=false and the toast "Unexpected error while getting shipments" | BUG-DRAFT-041 (existing, confidence upgraded 85% to 95%); no new draft | Awaiting verification |
+
+**Self-heal changes:** none
+**Follow-ups:** run `/finalize-bug-report` for BUG-DRAFT-041. No written requirement covers this expectation in the draft (Q-BMP-006). The stage had been marked skipped by the run step although one failure was pending.

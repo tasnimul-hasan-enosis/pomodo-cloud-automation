@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/multi-retailer.analysis.md` · Last synced with live app: 2026-12-11 (grid retrofit, REQ-GRID-001/002; applied by QA review 2026-12-11) · Owner: QA
+Source analysis: `qa/analysis/multi-retailer.analysis.md` · Last synced with live app: 2026-12-30 (additive corner cases) · Owner: QA
 
 ## Group 01 - Sub-retailer activation
 
@@ -727,6 +727,42 @@ Source: `qa/requirements/multi-retailer.md`, §4.1-§4.3, §4.5. Group precondit
 | --- | --- | --- |
 | 1 | Open **Location Quantities** and do not search. | No data rows are shown; one message row shows "Click search to find the matching products."; no "Showing X - Y of N" label is shown. |
 
+### 04-RTL-MST-10 - Location Quantities search accepts text containing "<"
+
+> Revised 2026-12-30 per review: step 1 searches the input that reproduces BUG-038.
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/Inventory/LocationQuantities` |
+| Precondition | Distribu-HQ selected. Read-only. |
+| Requirements | REQ-RTL-010 |
+| Priority | P3 |
+| Tags | @regression @rtl |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Type `<b>x</b>` in **Item Code** and click **Search**. | No error message; matching products or "There are no products matching your search." (currently fails: BUG-038). |
+
+### 04-RTL-MST-11 - Account Details search is contains, case-insensitive, trimmed and resettable
+
+> Revised 2026-12-30 per review: new TC from corner-case exploration.
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/Locations` |
+| Precondition | Distribu-HQ selected. Read-only. |
+| Requirements | REQ-RTL-009 |
+| Priority | P3 |
+| Tags | @regression @rtl |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Search **Company Code** `is`, then `DISHQ`, then `  dishq  `. | `is` returns the three companies; the other two return only `dishq`. |
+| 2 | Search **Company Code** `cwc`. | "There are no locations matching your search." |
+| 3 | Click **Reset**. | The three companies are listed again. |
+
 ## Group 05 - Sub-retailer isolation and Evolve baseline
 
 Source: `qa/requirements/multi-retailer.md`, §4.4, §5.1. Group precondition: Isolation needs SETUP-02 (operational modules for Evolve, `07-SU-SET-02`; Q-RTL-004 answered 2026-12-09) and Distribu-Houston enabled (baseline since 2026-12-10; Super User **Sub Retailers** toggle on Distribu-HQ, Q-RTL-014). Evolve is QA-safe: it creates `QA-AUTO-<runId>` records and deletes them in teardown. Distribu-Houston is only read.
@@ -809,3 +845,38 @@ Source: `qa/requirements/multi-retailer.md`, §4.4, §5.1. Group precondition: I
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Open `/Inventory/Index` directly. | The Inventory page renders; no HTTP 500 and no stack trace is disclosed. |
+
+### 05-RTL-ISO-06 - Sub-Retailer Account Details returns only its own company
+
+> Revised 2026-12-30 per review: new TC from corner-case exploration.
+
+| Field | Value |
+| --- | --- |
+| Role | Sub-Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/Locations` |
+| Precondition | Signed in. Read-only. |
+| Requirements | REQ-RTL-012 |
+| Priority | P1 |
+| Tags | @regression @rtl |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Your Pomodo Account Details**. | Only `diswh` Evolve is listed. |
+| 2 | Search **Company Code** `dishq`. | "There are no locations matching your search." |
+
+### 05-RTL-ISO-07 - Signed-out requests return no company or stock data
+
+> Revised 2026-12-30 per review: new TC from corner-case exploration.
+
+| Field | Value |
+| --- | --- |
+| Role | Anonymous |
+| Environment | `BASE_URL` |
+| Precondition | No session. |
+| Requirements | REQ-RTL-012 |
+| Priority | P1 |
+| Tags | @regression @rtl |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open `/Configuration/Locations` and `/Inventory/LocationQuantities`, and send their data requests without a session. | Every request is redirected to the login page; no data is returned. |

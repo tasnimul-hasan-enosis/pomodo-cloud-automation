@@ -27,6 +27,7 @@ export { ProductImportPage } from './product-import.page';
 export { CustomerLoyaltyPage } from './customer-loyalty.page';
 export { AccountReceivablePage } from './account-receivable.page';
 export { BumpbarConfigurationPage } from './bumpbar-configuration.page';
+export { BumpbarQueuePage } from './bumpbar-queue.page';
 export { InventoryModulePage, oneOfTexts } from './inventory-module.page';
 export { ProductsPage } from './products.page';
 export { ProductQuickAddPage } from './product-quick-add.page';

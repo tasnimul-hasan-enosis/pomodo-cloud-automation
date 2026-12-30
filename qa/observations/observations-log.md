@@ -1105,3 +1105,68 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 **Suggestion:** Confirm with the PO that hiding is intended.
 
 Drafts from 2026-12-30 Super User exploration: BUG-035, was draft 036 (06-SU-ACC-07), BUG-036, was draft 037 (06-SU-ACC-08), BUG-037, was draft 038 (03-SU-DET-10), BUG-DRAFT-039 (02-SU-LST-22).
+
+### OBS-053: A failed company list leaves every role on a dead-end Select a Company page
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-30 |
+| Page / URL | /Account/SelectRetailer |
+| Category | Error-handling |
+| Impact | Medium |
+| Role | super_user, tech_user, master_retailer, sub_retailer_1, sub_retailer_2 |
+| Related REQ / TC | REQ-RTL-005, REQ-RTL-008 |
+| Status | New |
+| Evidence | exploration/screenshots/2026-12-30-rtl-su-login-selectretailer-error-menu.png; drift-report-2026-12-30-rtl.md |
+
+**What we observed:** While `Account/GetAvailableRetailers` returned `Success:false`, every tried role (also Super User and Tech User) was sent to Select a Company with an empty grid and "An unexpected error occurred.". There is no retry or explanation; the user menu toggle has no text (Profile and Sign out are still offered).
+
+**Why it matters:** An outage looks like an account that has no companies, and users who never pick a company see a page that is not meant for them.
+
+**Suggestion:** Show a clear "service unavailable, try again" message and do not route single-company users to Select a Company.
+
+### OBS-054: A first search with no result keeps the "Click search" message on Location Quantities
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-30 |
+| Page / URL | /Inventory/LocationQuantities |
+| Category | Usability |
+| Impact | Low |
+| Role | master_retailer |
+| Related REQ / TC | REQ-GRID-002, 04-RTL-MST-09 |
+| Status | New |
+| Evidence | drift-report-2026-12-30-rtl.md |
+
+**What we observed:** When the first search after opening the page finds nothing (after about 20 s), the grid still says "Click search to find the matching products.". After a search with results, the same no-match search says "There are no products matching your search.".
+
+**Why it matters:** The user cannot tell that the search ran.
+
+**Suggestion:** Show the no-match message on the first empty search too.
+
+### OBS-055: The company list request returns full company records, including empty credential fields
+
+| Field | Value |
+|---|---|
+| Date | 2026-12-30 |
+| Page / URL | POST /Account/GetAvailableRetailers |
+| Category | Security hardening |
+| Impact | Medium |
+| Role | master_retailer, sub_retailer_1, sub_retailer_2 |
+| Related REQ / TC | REQ-RTL-016, 03-RTL-SEL-13 (BUG-001) |
+| Status | New |
+| Evidence | drift-report-2026-12-30-rtl.md |
+
+**What we observed:** The list shows only Code and Name, but each record has 250 fields, including payment and integration password, token and key fields. All credential fields were empty for the QA companies. Sub-retailers receive these records for other companies too (BUG-001).
+
+**Why it matters:** If the fields are filled elsewhere, they would be sent to the browser (compare BUG-009, BUG-026, BUG-037). Unverified.
+
+**Suggestion:** Return only the fields the page needs.
+
+- BUG-DRAFT-040 (2026-12-30): Location Quantities search containing "<" fails; proposed 04-RTL-MST-10.
+
+### OBS-056: Bumpbar queue screen is live but has no written requirement, no station selector and no auto-refresh (2026-12-30)
+**What we observed:** /Bumpbar/ShippingBumpBar works for CWC with four queues. No data request repeated in 75 s. BUG-DRAFT-041 (04-BMP-SCR-05): markup in Customer Name search returns "Unexpected error while getting shipments".
+
+### OBS-057: Bumpbar data requests answer for a company whose Bumpbar module is off (2026-12-30)
+**What we observed:** sub_retailer_1 sees "This module is not activated" on the screen, but the queue data, count, column configuration and tender requests return 200. No foreign data was shown (REQ-BMP-004, REQ-BMP-007).

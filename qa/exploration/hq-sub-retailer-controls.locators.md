@@ -51,3 +51,17 @@ buttons **Enabled** / **Active** (`super-user-company-detail.locators.md`).
 - Account Details lists 3 companies; Location Quantities shows Distribu-Houston, Evolve and Distribu-HQ columns. Screenshots:
   `qa/exploration/screenshots/2026-12-10-rtl-hq-account-details-three-companies.png`,
   `qa/exploration/screenshots/2026-12-10-rtl-hq-location-quantities-sub-columns.png`.
+
+## Re-verified 2026-12-30 via Playwright MCP (master_retailer)
+| Element | Recommended Playwright locator | Snapshot evidence (role "name") | Notes |
+|---|---|---|---|
+| Item Code filter | getByRole('textbox', { name: 'Item Code' }) | textbox "Item Code" | `/Inventory/LocationQuantities` |
+| Description filter | getByRole('textbox', { name: 'Description' }) | textbox "Description" | |
+| Search | getByRole('button', { name: 'Search' }).first() | button " Search" | scope to the filter group in specs |
+| No-match message | getByRole('table').filter({ has: page.getByRole('columnheader', { name: 'Item Code' }) }).getByRole('cell', { name: 'There are no products matching your search.' }) | cell | only after a search with results (OBS-054); Description `a < b` → `Success:true`, 0 rows; Item Code `<b>x</b>` → `Success:false` + error toast |
+| Sort header | getByRole('columnheader', { name: 'Item Code' }).getByRole('link') | columnheader "Item Code" -> link "Item Code" | same for Description, Department, Category, Sub Category, Product Type, Pkg Type |
+
+## States captured (2026-12-30)
+- No match after results: "There are no products matching your search."; search error toast as in BUG-DRAFT-040.
+- Account Details no match: "There are no locations matching your search."
+- With HQ selected the Location Quantities grid showed no Qty Available columns; with Evolve selected it did.

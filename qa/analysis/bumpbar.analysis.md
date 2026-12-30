@@ -30,6 +30,7 @@ Company scope: **CWC** = Cake & Wedding Cottage (`tech_user`, `non_tech_user`); 
 | REQ-BMP-006 | Bumpbar Configuration page content: fields, saving and their effect on Delivery Bumpbar are not defined (Q-BMP-001); page must at least load without error and Cancel/leave must not change data | §2.1 | P2 | tech_user, non_tech_user |
 | REQ-BMP-007 | `sub_retailer_1` (Evolve) has no Configuration entry and therefore no Bumpbar Configuration; direct-URL behaviour is undefined (Q-BMP-004) | plan §4.3 | P3 | sub_retailer_1 |
 | REQ-BMP-008 | Unauthenticated access to `/Configuration/BumpbarConfigure` redirects to the login page (implicit; observed pattern for `/Admin/Index`) | checklist C2/C5, plan §4.4 | P2 | anonymous |
+| REQ-BMP-009 | CWC: **Bumpbar** (`/Bumpbar/ShippingBumpBar`) shows the Pending, In Process, Shipped and On Hold queues with counts; search, Reset, empty state and sorting work read-only (added 2026-12-30, QA approved) | live exploration 2026-12-30 | P2 | tech_user, non_tech_user |
 
 ## 3. Testable Scenarios
 ### 3.1 Functional (happy path)
@@ -56,6 +57,7 @@ Company scope: **CWC** = Cake & Wedding Cottage (`tech_user`, `non_tech_user`); 
 | SC-BMP-011 | REQ-BMP-001 | Refresh and Back/Forward on the Bumpbar Configuration page | Page reloads with heading intact |
 | SC-BMP-012 | REQ-BMP-006 | Unsaved changes (if the form allows edits) then navigate away | Warning or silent discard per app behaviour (Q-BMP-001) |
 | SC-BMP-013 | REQ-BMP-001, 003 | tech_user and non_tech_user compare access to Bumpbar Configuration and Delivery Bumpbar reports | Same result unless user record roles differ (Q-BMP-003) |
+| SC-BMP-014 | REQ-BMP-009 | Queue screen: four queues with counts, Shipped filters and Reset, sorting, empty message, markup in Customer Name (read-only; never move, tender, print or save) | Queues and filters work without error |
 
 ## 4. Coverage Checklist Cross-Check
 | Checklist item | Applies? | Covered by requirement? | Added scenario / question |
@@ -87,7 +89,7 @@ Company scope: **CWC** = Cake & Wedding Cottage (`tech_user`, `non_tech_user`); 
 | Q-BMP-006 | out-of-scope | Should a Bumpbar queue screen be enabled for a test company? (brief Q2) | Whole operating flow (queue, bump, status) is untested | Out of scope (QA 2026-12-09) | PO | Closed 2026-12-21: out of scope — Bumpbar queue screen is not enabled for test companies (QA 2026-12-09) |
 
 ## 6. Out of Scope / Not Testable
-- Bumpbar operating (queue) screen — not enabled for test companies (QA 2026-12-09).
+- Bumpbar queue screen actions (move, tender, print) — read-only coverage only since 2026-12-30 (REQ-BMP-009; the screen is now live for CWC).
 - Effect of enabling/disabling Bumpbar modules per company — QA banner makes all modules accessible (plan §4.4); not testable until the override is removed.
 - Delivery Bumpbar report content (trips, status, activity) — needs Bumpbar usage data; see Reports analysis.
 - Bumpbar for `sub_retailer_1` / `sub_retailer_2` (no modules / inactive company).
