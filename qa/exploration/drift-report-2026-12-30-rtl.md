@@ -68,3 +68,5 @@ The Account Details "Update Company" dialog is filled from the grid data (no by-
 
 ### Counts (re-run)
 Match 9 · Requirement drift 2 · Bug 3 (1 new, 2 known) · Observation 1.
+
+> ID mapping added 2026-12-30: (BUG-DRAFT-040 is now verified BUG-038.)

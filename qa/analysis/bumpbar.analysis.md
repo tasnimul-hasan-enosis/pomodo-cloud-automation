@@ -9,11 +9,11 @@
 | Overall readiness | 🟡 Ready with open questions |
 
 ## 1. Summary
-No top-level Bumpbar module exists for any test company. Bumpbar appears only as **Configuration → Shipping & Delivery
-Control → Bumpbar Configuration** (`/Configuration/BumpbarConfigure`, heading "Bumpbar, Delivery Bumpbar") for CWC (Cake &
+Update 2026-12-30: CWC has a top-level **Bumpbar** module (`/Bumpbar/ShippingBumpBar`); other test companies do not. Bumpbar also appears as **Configuration → Shipping & Delivery
+Control → Bumpbar Configuration** (`/Configuration/BumpbarConfigure`, CWC heading now "Bumpbar Configuration") for CWC (Cake &
 Wedding Cottage), as the **Reports → Delivery Bumpbar** category (My Trips, Activity Log, Status Report), and as entries
 in the Super User Modules list. For Distribu-HQ, Bumpbar Configuration shows "This option is not valid for HQ". The
-Bumpbar operating (queue) screen is out of scope until enabled for a test company (QA 2026-12-09). The configuration
+Bumpbar queue screen is covered read-only (REQ-BMP-009). The configuration
 fields and their effect are unknown, so coverage is limited to presence, access and page-open checks.
 
 ## 2. Requirements Inventory
@@ -22,10 +22,10 @@ Company scope: **CWC** = Cake & Wedding Cottage (`tech_user`, `non_tech_user`); 
 
 | REQ-ID | Requirement (normalised, testable wording) | Source ref | Priority | Roles affected |
 |---|---|---|---|---|
-| REQ-BMP-001 | CWC: Configuration → Shipping & Delivery Control → Bumpbar Configuration opens `/Configuration/BumpbarConfigure` with heading "Bumpbar, Delivery Bumpbar" | §1.1 | P1 | tech_user, non_tech_user |
+| REQ-BMP-001 | CWC: Configuration → Shipping & Delivery Control → Bumpbar Configuration opens `/Configuration/BumpbarConfigure` with heading "Bumpbar Configuration" (was "Bumpbar, Delivery Bumpbar" until 2026-12-15) | §1.1 | P1 | tech_user, non_tech_user |
 | REQ-BMP-002 | HQ: Bumpbar Configuration shows "This option is not valid for HQ" and no configuration controls | §1.2 | P1 | master_retailer |
 | REQ-BMP-003 | CWC: Reports → Delivery Bumpbar lists My Trips, Activity Log, Status Report, and each opens its parameter/result page (detail covered by REQ-RPT-010/014) | §1.1 | P2 | tech_user, non_tech_user |
-| REQ-BMP-004 | No role (tech_user, non_tech_user, master_retailer, sub_retailer_1) has a top-level **Bumpbar** navbar entry | §1.1, plan §4.3 | P2 | all retailer roles |
+| REQ-BMP-004 | A top-level **Bumpbar** navbar entry is shown only to users of a company with the module (CWC: tech_user, non_tech_user); master_retailer and sub_retailer_1 have none (revised 2026-12-30, matches 03-BMP-NAV-01) | §1.1, plan §4.3 | P2 | all retailer roles |
 | REQ-BMP-005 | Super User company Modules tab: Shipping & Delivery Control contains Bumpbar and Delivery Bumpbar; Reports contains Bumpbar Activity Log* and Bumpbar Status Report* (`*` = module not yet available) | §1.4 | P3 | super_user |
 | REQ-BMP-006 | Bumpbar Configuration page content: fields, saving and their effect on Delivery Bumpbar are not defined (Q-BMP-001); page must at least load without error and Cancel/leave must not change data | §2.1 | P2 | tech_user, non_tech_user |
 | REQ-BMP-007 | `sub_retailer_1` (Evolve) has no Configuration entry and therefore no Bumpbar Configuration; direct-URL behaviour is undefined (Q-BMP-004) | plan §4.3 | P3 | sub_retailer_1 |
@@ -81,13 +81,12 @@ Company scope: **CWC** = Cake & Wedding Cottage (`tech_user`, `non_tech_user`); 
 ## 5. Ambiguities & Missing Details  ⚠️
 | Q-ID | REQ-ID | Question / gap | Why it matters (risk) | Assumption made (if any) | Owner | Status |
 |---|---|---|---|---|---|---|
-| Q-BMP-001 | REQ-BMP-006 | What fields does Bumpbar Configuration have, are they saved, and what effect do they have on Delivery Bumpbar (Trips, Activity Log, Status Report)? | Without it only page-open tests are possible; saving settings may alter live delivery behaviour | Read-only: open and leave, never save | PO | Open |
+| Q-BMP-001 | REQ-BMP-006 | What fields does Bumpbar Configuration have, are they saved, and what effect do they have on Delivery Bumpbar (Trips, Activity Log, Status Report)? | Without it only page-open tests are possible; saving settings may alter live delivery behaviour | Read-only: open and leave, never save | PO | Open: observed 2026-12-30 that a local edit is discarded without warning and nothing autosaves (`drift-report-2026-12-30-audit.md`); save effect unknown |
 | Q-BMP-002 | REQ-BMP-001, 003 | Relationship between "Bumpbar Configuration" (heading "Bumpbar, Delivery Bumpbar") and Reports → Delivery Bumpbar, and the Super User list entries "Bumpbar Activity Log*"/"Bumpbar Status Report*" (not yet available) versus the live Delivery Bumpbar reports | Naming/ownership of modules is inconsistent; hard to tell which are in scope | Treat live Configuration page + three reports as the scope | PO | Open |
 | Q-BMP-003 | REQ-BMP-001, 003 | Is access per user (user record Menu Roles/Specific Roles) so non_tech_user could lack Bumpbar Configuration? Observed: Configuration identical to tech except Tech Control and R2R Copy Products | RBAC baseline for non_tech | Same access as tech_user | PO | Open |
-| Q-BMP-004 | REQ-BMP-007, 008 | Expected behaviour for direct URL to Bumpbar Configuration for sub_retailer_1 and anonymous users (sub_retailer_1 Inventory returns HTTP 500, D1) | C2 expectations undefined; possible repeat of unhandled error | Assert only no 500/stack trace and no data | PO | Open |
+| Q-BMP-004 | REQ-BMP-007, 008 | Expected behaviour for direct URL to Bumpbar Configuration for sub_retailer_1 and anonymous users (sub_retailer_1 Inventory returns HTTP 500, D1) | C2 expectations undefined; possible repeat of unhandled error | Assert only no 500/stack trace and no data | PO | Answered 2026-12-30 (QA audit): anonymous is redirected to login; sub_retailer_1 gets 200 with "These modules are not activated" and no form (`drift-report-2026-12-30-bmp.md:13,33`) |
 | Q-BMP-005 | all | Mobile/tablet usage in scope? (plan Q7); a delivery bumpbar suggests kitchen/dispatch screens | Responsive coverage | Desktop only | PO | Closed 2026-12-21: duplicate of Q-HOME-015 (desktop web application; mobile/tablet not tested) |
-| Q-BMP-006 | out-of-scope | Should a Bumpbar queue screen be enabled for a test company? (brief Q2) | Whole operating flow (queue, bump, status) is untested | Out of scope (QA 2026-12-09) | PO | Closed 2026-12-21: out of scope — Bumpbar queue screen is not enabled for test companies (QA 2026-12-09) |
-
+| Q-BMP-006 | out-of-scope | Should a Bumpbar queue screen be enabled for a test company? (brief Q2) | Whole operating flow (queue, bump, status) is untested | Out of scope (QA 2026-12-09) | PO | Answered 2026-12-30: the queue screen is live for CWC (`drift-report-2026-12-30-bmp.md:5`); read-only coverage added as REQ-BMP-009 (QA approved) |
 ## 6. Out of Scope / Not Testable
 - Bumpbar queue screen actions (move, tender, print) — read-only coverage only since 2026-12-30 (REQ-BMP-009; the screen is now live for CWC).
 - Effect of enabling/disabling Bumpbar modules per company — QA banner makes all modules accessible (plan §4.4); not testable until the override is removed.

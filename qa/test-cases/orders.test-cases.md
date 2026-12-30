@@ -192,7 +192,7 @@ Source: `qa/requirements/orders.md`, §1 and §3. Group precondition: Orders is 
 | Priority | P1 |
 | Tags | @regression @ord |
 
-> Known defect: BUG-DRAFT-029.
+> Known defect: BUG-029.
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -210,7 +210,7 @@ Source: `qa/requirements/orders.md`, §1 and §3. Group precondition: Orders is 
 | Priority | P1 |
 | Tags | @regression @ord |
 
-> Known defect: BUG-DRAFT-030. PO to confirm.
+> Known defect: BUG-030. PO to confirm.
 
 | # | Steps | Expected result |
 | --- | --- | --- |

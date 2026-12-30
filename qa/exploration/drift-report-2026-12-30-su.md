@@ -21,3 +21,5 @@
 | 03-SU-DET-03 / self-serve Item 5 | CWC Users tab | 7 of 7 active users; the Tech Support login (`tech_user`) is **not** listed. Server data marks it `HiddenTechLogin=true` with no roles; visible roles include Admin and Manager; most rows show no role | Match (answers Item 5: hidden by flag) / **Observation** | live, read-only | OBS |
 | 06-SU-ACC-04 | Anonymous access blocked | 5 `/Admin` pages and 8 data endpoints: 302 to `/Account/Login`, 0 bytes (guessed retailer-group/message routes: 404) | Match | live | extend TC (06-SU-ACC-09) |
 | 06-SU-ACC-01..03 | Retailer roles blocked from the portal | `tech_user`, `non_tech_user`, `master_retailer`, `sub_retailer_1`: 5 `/Admin` pages 302 to login, no `/Admin` menu link. Admin data POSTs 302 (re-run for `tech_user`, `master_retailer`; `non_tech_user`, `sub_retailer_1` in the BUG-DRAFT-036/037 logs) | Match (retailer APIs: see Bugs above). `master_retailer` was probed before selecting a company | live | add TC 06-SU-ACC-09 |
+
+> ID mapping added 2026-12-30: (BUG-DRAFT-036, 037 and 038 are now verified BUG-035, BUG-036 and BUG-037.)

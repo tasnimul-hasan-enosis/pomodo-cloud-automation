@@ -36,3 +36,5 @@ tech_user's own report pages (non_tech_user opened them), Configuration client v
 | Select a Company (master_retailer) | The company list loaded (Distribu-HQ, Distribu-Houston, Evolve). The profiler timing widget overlapped the HQ "Select" link and intercepted the click until removed from the DOM | Observation: disable the widget outside dev. Automation must not rely on a plain click while it is shown |
 
 Only Distribu-HQ was selected (session context); Distribu-Houston was not touched.
+
+> ID mapping added 2026-12-30: (BUG-DRAFT-041 is now verified BUG-039 (not `BUG-DRAFT-039`, which is a different, open draft).)

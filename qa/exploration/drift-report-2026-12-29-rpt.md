@@ -20,3 +20,5 @@
 ## Suspected defects
 - BUG-DRAFT-034 (typed date ignored), BUG-DRAFT-035 (report document readable without session).
 - Unconfirmed: Customer List "Reset" left Account Number unchanged in one attempt; the retry could not locate the button. Not drafted.
+
+> ID mapping added 2026-12-30: (BUG-DRAFT-035 is now verified BUG-033 (not `BUG-DRAFT-033`, which is a different, open draft).)
