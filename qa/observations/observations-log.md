@@ -222,6 +222,8 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 
 **Suggestion:** Make Enter submit every filter bar (wrap the filters in a form or bind keyup Enter to Search).
 
+**Note 2026-12-30:** did not reproduce. Enter in **Name** on the Company Listing ran the search ("Evolve" showed "Showing 1 - 1 of 1"; "zzzqa" showed "There are no retailers matching your search.").
+
 ---
 
 ### OBS-011: Toggle buttons do not expose their on/off state
@@ -812,6 +814,8 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 
 **Suggestion:** Run the search on Enter in every filter field, as Products does.
 
+**Note 2026-12-30:** did not reproduce. Enter sent the search from the Name, Account #, Phone, Email and Address fields ("cake" showed "Showing 1 - 2 of 2"). A search with no match keeps "Click search or select a letter to find the matching customers." (BUG-010), which can look as if nothing happened.
+
 ---
 
 ### OBS-039: A name filter of only spaces returns fewer customers than no filter
@@ -1170,3 +1174,6 @@ Drafts from 2026-12-30 Super User exploration: BUG-035, was draft 036 (06-SU-ACC
 
 ### OBS-057: Bumpbar data requests answer for a company whose Bumpbar module is off (2026-12-30)
 **What we observed:** sub_retailer_1 sees "This module is not activated" on the screen, but the queue data, count, column configuration and tender requests return 200. No foreign data was shown (REQ-BMP-004, REQ-BMP-007).
+
+### OBS-058: Pressing Enter in a filter sends the search request twice (2026-12-30)
+**What we observed:** On Users and on Products (Item Code), one press of Enter sends two identical search requests (CWC, tech_user). No wrong result was seen. Related: BUG-018 (repeated requests).

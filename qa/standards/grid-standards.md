@@ -59,3 +59,26 @@ register. OBS-024 (a rejected search keeps the previous rows) is a separate stal
 | An empty-result test case of the page (new, or the existing no-match test with `REQ-GRID-002` added through `/sync-test-cases`) | `REQ-<AREA>-…, REQ-GRID-002` | Zero rows, message row with the registered text, no range label, no stale rows. |
 
 Automation uses `DataGridComponent` (`src/components/data-grid.component.ts`) only.
+
+---
+
+## Proposed app-wide standards (pending PO answers, pm-questions rows 84-94 and 33)
+
+**Not in force.** Nothing here is asserted by a test until the product owner approves it.
+
+| Proposal | PM row | Proposed rule |
+|---|---|---|
+| B1 | 84 | A failed load stops the spinner, re-enables the button, shows "Something went wrong while loading. Please try again." and clears old or empty-state text. |
+| B2 | 85 | A search with no match, including the first one: "There are no <items> matching your search." |
+| B3 | 86 | Before a search: "Click Search to find matching <items>."; never empty-state text. |
+| B4 | 87 | No records at all: "There are no <items> yet." |
+| B5 | 88 | One "Reset" control restores the default filters and the opening state. |
+| B6 | 89 | Text filters trim, ignore case and match partially (except exact ID/code fields, if any); number filters reject letters with a message. |
+| B7 | 90 | Rejected input: "Please check your search values.", naming the field where possible. |
+| B8 | 91 | Typed dates are kept and validated (or the box is pick-only); Start after End is blocked with a message. |
+| B9 | 92 | "This option is not available for your account." / "This option is not available for HQ." / "This module is not activated." |
+| B10 | 93 | A successful save shows "<Item> saved." |
+| B11 | 94 | Delete or deactivate asks for confirmation; leaving unsaved changes warns. |
+| B12 | 33 | A report with no data shows "There is no data for these criteria." |
+
+B3 is stricter than **REQ-GRID-002-b** (which lets the three situations share a message) and will supersede it if the product owner approves.
