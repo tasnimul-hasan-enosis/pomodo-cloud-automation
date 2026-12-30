@@ -50,7 +50,7 @@ export const STAGES = [
     num: 3,
     label: 'Explore Live App (MCP)',
     short: 'Explore App',
-    caption: 'Audit live app',
+    caption: 'Audit & draft bugs',
     icon: '🧭',
     svg: 'compass',
     skills: [{ name: 'explore-live-app' }],

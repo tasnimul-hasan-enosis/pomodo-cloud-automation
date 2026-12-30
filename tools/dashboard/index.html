@@ -2135,6 +2135,10 @@
       let activityOpen = false; // the right-hand drawer shows the Activity Log instead of a stage
       let feedShown = 0;
       let feedTotal = 0;
+      // Mirrors MAX_EVENTS in scripts/progress.mjs: older events are removed from progress.json,
+      // so once the log is full every count shown here covers only this window.
+      const EVENT_CAP = 300;
+      const atCap = () => (state.events || []).length >= EVENT_CAP;
 
       const stageState = (id) => state.stages?.[id] || { status: 'pending' };
       const shortOf = (m) => m.short || m.label;
@@ -2506,8 +2510,15 @@
       const TERMINAL = ['done', 'failed', 'skipped', 'interrupted'];
       function paintFeedCount() {
         if (!feedTotal || !$('feedCount')) return;
+        const all = atCap() ? `latest ${feedTotal}` : feedTotal;
+        const count =
+          feedShown !== feedTotal
+            ? `${feedShown} of ${all}`
+            : atCap()
+              ? `Latest ${feedTotal}`
+              : all;
         $('feedCount').textContent =
-          `${feedShown === feedTotal ? feedTotal : `${feedShown} of ${feedTotal}`} events · updated ${ago(state.updatedAt)}`;
+          `${count} events${atCap() ? ' (older not kept)' : ''} · updated ${ago(state.updatedAt)}`;
       }
       function renderFeed() {
         if (!activityOpen || !$('feed')) return;
@@ -2554,7 +2565,7 @@
                   <div class="msg"><span class="stl${sup ? ' superseded' : ''}"${sup ? '' : ` style="color:var(--${TONE_VAR[e.status] || 'muted'})"`}>${STATUS_TEXT[e.status] || e.status}</span>${esc(e.detail)}${tagsFor(e.detail)}</div></div>`;
               })
               .join('')
-          : '<div class="nomatch">No events match these filters.</div>';
+          : `<div class="nomatch">No events match these filters${atCap() ? ` in the latest ${EVENT_CAP}` : ''}.</div>`;
       }
 
       // ------------------------------------------------------------------ drawer
@@ -2709,7 +2720,7 @@
             ${m.num === meta.stages.length && s.status === 'done' ? `<div class="note">${svg('loop')}Start a new cycle: <code>/qa-workflow reset</code></div>` : ''}</section>
           ${m.id === 'execution' || m.id === 'triage' ? renderExecutionSection() : ''}
           <section class="dr-sec"><h4>Generated artifacts</h4><div class="files" id="drFiles"><span class="muted">Loading…</span></div></section>
-          <section class="dr-sec"><h4>Recent Stage Events${allEvs.length ? ` (${allEvs.length})` : ''}</h4>${
+          <section class="dr-sec"><h4>Recent Stage Events${allEvs.length ? ` (${allEvs.length}${atCap() ? ` of latest ${EVENT_CAP}` : ''})` : ''}</h4>${
             evs.length
               ? evs
                   .map(
@@ -2717,7 +2728,7 @@
                       `<div class="mini-ev"><span class="mono muted">${hhmmss(e.ts)}</span><span><b style="color:var(--${TONE_VAR[e.status] || 'muted'})">${STATUS_TEXT[e.status] || e.status}</b> ${esc(e.detail)}</span></div>`,
                   )
                   .join('')
-              : '<span class="muted">No events for this stage yet.</span>'
+              : `<span class="muted">No events for this stage ${atCap() ? `in the latest ${EVENT_CAP}` : 'yet'}.</span>`
           }${allEvs.length ? `<div style="margin-top:8px"><button type="button" class="linkbtn" data-activity="${m.id}">View all in Activity Log</button></div>` : ''}</section>`;
       }
       const fileRow = (f) =>
@@ -3024,7 +3035,8 @@
         renderMetrics();
         renderLiveFocus();
         renderCharts();
-        $('actBtn').textContent = `Activity Log (${(state.events || []).length})`;
+        $('actBtn').textContent =
+          `Activity Log (${atCap() ? 'Latest ' : ''}${(state.events || []).length})`;
         renderFeed();
         if (selected) {
           renderDrawer();
