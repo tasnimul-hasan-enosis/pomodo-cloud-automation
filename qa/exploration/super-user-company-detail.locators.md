@@ -129,3 +129,9 @@ CWC (191) Core Modules state at 10:14 UTC: Customers **ON**, Inventory **ON**, O
 | Add form Save | getByRole('tabpanel').getByText('Save', { exact: true }) | text "Save", "Save & Continue", "Cancel" | not a button role |
 | Required name message | getByText('Company Name is required.') | message after empty Save, no POST | |
 | Add form admin email | getByRole('textbox', { name: 'Company Admin Email (not required as of 12/18/2017)' }) | textbox | |
+
+## Unknown company id · automation-stage verification 2027-01-01 (super_user; aria snapshot of the live page, saved role session; nothing saved)
+
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Not-found message | getByRole('alert').getByText('Could not find company with given id') | alert → text | `/Admin/Details/999999999`; the form stays empty. Replaces the 2026-12-09 note "no not-found message" |

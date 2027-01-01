@@ -317,3 +317,10 @@ Tax Groups (1 row; "Taxes in Group" not sortable), Price Levels (1), Custom Prod
 | Page | Recommended Playwright locator | Snapshot evidence | Notes |
 |---|---|---|---|
 | Product Pricing / Product Markup / Vendor / Customer Import | getByRole('heading', { name: <link name>, level: 3 }); getByRole('button', { name: /import/i }) | heading [level=3]; group "Microsoft Excel File Upload" → button " Import Local File" | title = link name; not clicked |
+
+## Unit of Measure (`/Configuration/UnitOfMeasure`) · automation-stage verification 2027-01-01 (tech_user CWC; aria snapshot of the live page, saved role session; nothing saved)
+
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Heading | getByRole('heading', { name: 'Unit of Measure', level: 3 }) | heading [level=3] | title "Unit of Measure" |
+| Grid | getByRole('table').filter({ has: getByRole('columnheader', { name: 'Abbreviated Name' }) }) | headers Name, Abbreviated Name, Active | loads on open: `POST /Configuration/GetUnitOfMeasures`; cell "There are no unit of measure in the system yet." (BUG-047) |

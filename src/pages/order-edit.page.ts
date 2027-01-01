@@ -10,7 +10,8 @@ export interface QuickAddItem {
   price: number;
 }
 
-export type OrderField = 'Order Number' | 'Account Number' | 'Customer Name';
+export type OrderField =
+  'Order Type' | 'Order Number' | 'Account Number' | 'Reference Number' | 'Customer Name';
 
 /** Parses `$1,234.50`, `-$5.00` and `($5.00)`. */
 export function parseMoney(text: string): number {
@@ -84,6 +85,14 @@ export class OrderEditPage extends BasePage {
   /** Opens an order by ID and waits until its lines have been requested. */
   async openOrder(id: number): Promise<void> {
     await this.loadLines(id, () => this.page.goto(`${this.path}/${id}`));
+  }
+
+  /** Opens a return order, which has its own route. */
+  // TODO: selector unverified against live HQ DOM (return route and its Delete button).
+  async openReturn(id: number): Promise<void> {
+    await this.page.goto(`/Orders/Return/${id}`);
+    await expect(this.deleteButton).toBeVisible({ timeout: OrderEditPage.REQUEST_TIMEOUT });
+    await this.waitForIdle(OrderEditPage.REQUEST_TIMEOUT);
   }
 
   /** Reloads the saved order (an unsaved change is dropped). */

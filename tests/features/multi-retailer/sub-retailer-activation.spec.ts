@@ -33,7 +33,7 @@ const { distribuHq, distribuHouston, evolve, cakeAndWeddingCottage } = COMPANIES
  * qa/test-cases/multi-retailer.test-cases.md — Group 01 - Sub-retailer activation.
  * QA decision Q-RTL-016 (2026-12-10): activation = Distribu-Houston's own Status → Active + Enabled
  * (`/Admin/Details/283`); linking = Distribu-HQ's Sub Retailers toggle (`/Admin/Details/282`).
- * Not automated (callout "Clarification needed"): 01-RTL-ENA-03 (Q-RTL-008), 01-RTL-ENA-08 (Q-RTL-006).
+ * Not automated (callout "Clarification needed"): 01-RTL-ENA-08 (Q-RTL-006).
  */
 test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl'] }, () => {
   test.describe('Distribu-Houston temporarily deactivated (serial-state)', () => {
@@ -44,7 +44,7 @@ test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl
     test(
       '01-RTL-ENA-01: Super User activates Sub-Retailer, Sub-Retailer logs in',
       {
-        tag: ['@smoke', '@cascade'],
+        tag: ['@smoke', '@houston-mutation'],
         annotation: { type: 'tc', description: '01-RTL-ENA-01' },
       },
       async ({ asRole, page, loginPage, homePage, selectCompanyPage, welcomePage }) => {
@@ -118,7 +118,7 @@ test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl
     test(
       '01-RTL-ENA-02: Inactive Sub-Retailer user cannot sign in',
       {
-        tag: ['@smoke', '@cascade'],
+        tag: ['@smoke', '@houston-mutation'],
         annotation: { type: 'tc', description: '01-RTL-ENA-02' },
       },
       async ({ page, loginPage }) => {
@@ -138,7 +138,7 @@ test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl
 
     test(
       '01-RTL-ENA-04: Refused inactive login leaves no session',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '01-RTL-ENA-04' } },
+      { tag: ['@houston-mutation'], annotation: { type: 'tc', description: '01-RTL-ENA-04' } },
       async ({ loginPage, welcomePage }) => {
         const subRetailer2 = getRole('sub_retailer_2');
 
@@ -151,6 +151,37 @@ test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl
         await welcomePage.goto();
         await expect(welcomePage.heading).toBeVisible();
         await expect(welcomePage.loginLink).toBeVisible();
+      },
+    );
+  });
+
+  test.describe('Wrong password while Distribu-Houston is deactivated (serial-state)', () => {
+    // Lockout safety (Q-HOME-005): one wrong attempt for the real account per run, never retried.
+    test.describe.configure({ retries: 0 });
+    test.use(useAnonymous());
+    useTemporaryHoustonDeactivation();
+
+    test(
+      '01-RTL-ENA-03: Inactive-account message does not appear for a wrong password',
+      { tag: ['@houston-mutation'], annotation: { type: 'tc', description: '01-RTL-ENA-03' } },
+      async ({ loginPage }, testInfo) => {
+        const record = (step: string, text: string) =>
+          testInfo.annotations.push({ type: 'outcome', description: `${step}: ${text}` });
+
+        // Step 1: Sub-Retailer 2 e-mail + wrong password → a clear message, not the inactive-account one.
+        await loginPage.goto();
+        await loginPage.login(getRole('sub_retailer_2').username, `QA-wrong-${Date.now()}`);
+        await expect(loginPage.summaryMessages.first()).toBeVisible({ timeout: 30_000 });
+        await expect(loginPage.inactiveCompanyError).toHaveCount(0);
+        await loginPage.expectLoaded();
+        record('wrong password', (await loginPage.summaryMessages.allInnerTexts()).join(' | '));
+
+        // Step 2: unknown e-mail → "Invalid login attempt."; both outcomes are recorded for comparison.
+        await loginPage.goto();
+        await loginPage.login(`qa-auto-${Date.now()}@example.com`, `QA-wrong-${Date.now()}`);
+        await expect(loginPage.invalidLoginError).toBeVisible({ timeout: 30_000 });
+        await expect(loginPage.inactiveCompanyError).toHaveCount(0);
+        record('unknown e-mail', (await loginPage.summaryMessages.allInnerTexts()).join(' | '));
       },
     );
   });
@@ -169,7 +200,7 @@ test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl
 
     test(
       '01-RTL-ENA-05: Disabling Distribu-Houston again blocks login',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '01-RTL-ENA-05' } },
+      { tag: ['@houston-mutation'], annotation: { type: 'tc', description: '01-RTL-ENA-05' } },
       async ({ asRole, loginPage }) => {
         // Two Super User saves + reloads, a login and the afterEach restore (save + reload): verify-run
         // 2026-12-10 measured 53-55 s against the 60 s default, so the test gets a per-test budget.
@@ -200,7 +231,7 @@ test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl
 
     test(
       '01-RTL-ENA-07: Enabling is reflected in the Super User Company Listing',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '01-RTL-ENA-07' } },
+      { tag: ['@houston-mutation'], annotation: { type: 'tc', description: '01-RTL-ENA-07' } },
       async ({ asRole }) => {
         // Two Super User saves + reloads and three listing searches: verify-run 2026-12-10 measured
         // 50-57 s against the 60 s default, so the test gets a per-test budget.
@@ -238,7 +269,7 @@ test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl
 
     test(
       '01-RTL-ENA-09: Sub-Retailer 2 session is created after activation',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '01-RTL-ENA-09' } },
+      { tag: ['@houston-mutation'], annotation: { type: 'tc', description: '01-RTL-ENA-09' } },
       async ({ asRole, browser, loginPage, homePage, page }, testInfo) => {
         const status = houstonStatus(await asRole('super_user'));
         const recorded = await status.isOn();
@@ -290,7 +321,7 @@ test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl
 
     test(
       '01-RTL-ENA-06: Enabling an already enabled Sub-Retailer is harmless',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '01-RTL-ENA-06' } },
+      { tag: ['@houston-mutation'], annotation: { type: 'tc', description: '01-RTL-ENA-06' } },
       async ({ asRole, loginPage, selectCompanyPage }, testInfo) => {
         // Up to two Super User saves, four company-data reloads (3-5 s each) and a login: verify-run
         // 2026-12-10 measured 29-53 s against the 60 s default, so the test gets a per-test budget.
@@ -346,7 +377,7 @@ test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl
 
       test(
         "01-RTL-ENA-13: Unlinking a Sub-Retailer only removes it from the Master Retailer's Select a Company",
-        { tag: ['@cascade'], annotation: { type: 'tc', description: '01-RTL-ENA-13' } },
+        { tag: ['@houston-mutation'], annotation: { type: 'tc', description: '01-RTL-ENA-13' } },
         async ({ asRole, signInAs, page, loginPage, selectCompanyPage, welcomePage }) => {
           // Five steps with three logins and two Super User saves (each 3-5 s on QA): per-test budget.
           test.slow();
@@ -399,7 +430,7 @@ test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl
 
     test(
       '01-RTL-ENA-11: Distribu-HQ offers no sub-retailer enable or disable control',
-      { annotation: { type: 'tc', description: '01-RTL-ENA-11' } },
+      { tag: ['@houston-mutation'], annotation: { type: 'tc', description: '01-RTL-ENA-11' } },
       async ({ configurationPage, accountDetailsPage, retailerCompanyDetailsPage }) => {
         // Step 1: every Configuration section — no link about sub-retailers, activation or status.
         await configurationPage.goto();
@@ -487,7 +518,7 @@ test.describe('Group 01 - Sub-retailer activation', { tag: ['@regression', '@rtl
 
     test(
       '01-RTL-ENA-12: Distribu-Houston state probe (pre-check for the group)',
-      { annotation: { type: 'tc', description: '01-RTL-ENA-12' } },
+      { tag: ['@houston-mutation'], annotation: { type: 'tc', description: '01-RTL-ENA-12' } },
       async ({ page, companyListingPage }, testInfo) => {
         const record = (description: string): void => {
           testInfo.annotations.push({ type: 'state', description });

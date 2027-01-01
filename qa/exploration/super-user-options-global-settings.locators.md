@@ -70,3 +70,10 @@ Behaviour observed:
   `QA-AUTO` and `explore` (partial) return no rows.
 - **Clear Filter** empties Group Name and resets Active? to Active (option value `true`) but **does not re-query**: the grid keeps the previous result.
 - Active? option values: Active=`true`, Inactive=`false`, Both=`null` (request field `Active`). Search posts `POST /Admin/GetGroupData`.
+
+## Options — Messages tab · automation-stage verification 2027-01-01 (super_user; aria snapshot of the live page, saved role session; nothing saved)
+
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Title filter | getByRole('tabpanel').getByRole('textbox', { name: /^Title/ }) | textbox "Title Title *" | |
+| Grid | getByRole('table').filter({ has: getByRole('columnheader', { name: 'Scheduled On' }) }) | 8 named headers, also Enabled and Group Count | cell "Click Search to find the matching messages." |

@@ -3,7 +3,7 @@
  * Two-phase test run (automation-plan §1.4, QA decision 2026-12-10).
  *
  *   Phase 1 "parallel": setup → qa-setup → chromium (+ mobile) — read-only / self-contained tests.
- *   Phase 2 "serial":   setup → qa-setup → serial-state — @cascade / @retailer-switch tests, one at a
+ *   Phase 2 "serial":   setup → qa-setup → serial-state — state-changing and @retailer-switch tests, one at a
  *                       time. Runs even when phase 1 failed, so one read-only failure never blocks
  *                       the cascade tests.
  *
@@ -16,7 +16,8 @@
  *   node scripts/run-suite.mjs [playwright args…]      e.g. --grep @smoke, tests/features/super-user
  *
  * If you pass --project, a single ordinary run is made instead (no phases).
- * `@cascade` tests are left out unless ALLOW_HOUSTON_MUTATION=1 (gate in playwright.config.ts).
+ * `@houston-mutation` / `@cascade` tests are left out unless ALLOW_HOUSTON_MUTATION=1, `@writes-cwc` tests unless
+ * ALLOW_CWC_WRITES=1 (gate in playwright.config.ts).
  * Exit code: non-zero if either phase failed.
  */
 import fs from 'node:fs';
@@ -34,11 +35,19 @@ if (!fs.existsSync(CLI)) {
 }
 
 const args = process.argv.slice(2);
-console.log(
-  process.env.ALLOW_HOUSTON_MUTATION === '1'
-    ? '[run-suite] ALLOW_HOUSTON_MUTATION=1 → @cascade tests INCLUDED (they change Distribu-Houston and other shared state)'
-    : '[run-suite] @cascade tests excluded (set ALLOW_HOUSTON_MUTATION=1 to include them, with approval)',
-);
+for (const [flag, tags] of [
+  [
+    'ALLOW_HOUSTON_MUTATION',
+    '@houston-mutation and @cascade (Distribu-Houston / HQ / cross-company)',
+  ],
+  ['ALLOW_CWC_WRITES', '@writes-cwc (Cake & Wedding Cottage)'],
+]) {
+  console.log(
+    process.env[flag] === '1'
+      ? `[run-suite] ${flag}=1 → ${tags} tests INCLUDED`
+      : `[run-suite] ${tags} tests excluded (set ${flag}=1 to include them, with approval)`,
+  );
+}
 // Refresh qa/execution/traceability-matrix.md (+ CSV exports) with the new results.
 const refreshMatrix = () => {
   const exp = spawnSync(

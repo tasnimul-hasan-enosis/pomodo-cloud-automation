@@ -125,3 +125,23 @@ Snapshots taken on own order 189157 (customer `QA-AUTO-900001`), deleted afterwa
 |---|---|---|---|
 | Add Shipment | getByText('Add Shipment', { exact: true }) | generic " Add Shipment" (no button/link role) | **never click**: `POST /Orders/CreateOrder` creates a permanent record |
 | In Bump Bar tab | getByRole('tab', { name: /^In Bump Bar \(\d+\)$/ }) | tab "In Bump Bar (0)" | tab order: Open Orders, In Bump Bar, Partial, Complete, Quotes, Deleted |
+
+## Automation-stage verification 2027-01-01, batch 2 (`master_retailer`, Distribu-HQ; read-only, every write request blocked)
+
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Grid Options (any tab) | getByRole('button', { name: /Grid Options for/ }) | button " Grid Options for Deleted Orders " | the caption names the active tab; **Show All Columns** works per tab |
+| Selected Order(s) group | getByRole('group', { name: 'Selected Order(s)', exact: true }) | group "Selected Order(s)" | Print, Copy Order and the combobox are disabled with nothing selected; Print gains a " (n)" suffix (page code) |
+| Copy Order type | group above → getByRole('combobox') | combobox: Select order type, Order, Quote, Return | unnamed; the only combobox of the group |
+| Export Grid / Export Order Bill to Address | getByRole('button', { name }) | buttons | Export Grid = `window.open('/Orders/ExportOrdersQueue?…')` (GET, CSV, no double-click guard); Bill to Address is an on/off option |
+| Select All / Uncheck Selected Items | getByRole('tabpanel').getByRole('button', { name }) | DOM only, disabled without rows | on Open Orders, Complete, Quotes; **not on Deleted**. With more than one page Select All asks "Select orders from all pages?" (page code). Never used live |
+| Empty state | grid cell /^There are no (matching )?orders in this queue\.$/ | cell | filtered: "There are no matching orders in this queue." |
+| Pager | `DataGridComponent` pager | links 1 … 5, next, last; "Showing 1 - 10 of 73" | the range label changes before the rows do: wait for `POST /Orders/SearchOrders` |
+| Queue tab state | tab `aria-expanded` | missing on Open Orders until the first tab change | a click on the active tab changes nothing |
+| Order editor: Reference Number, Order Type | `.form-group` by exact label → getByRole('textbox') | text "Reference Number" + textbox (`maxlength` 50) | seen disabled on deleted order 189226 |
+
+Not live-verified (they need a write): the success message of Save & Continue, the result of Copy Order (page code: "Successfully copied.",
+then `/Orders/Edit/{id}`, or `/Orders/Return/{id}` for a return), and the return editor with its Delete button.
+
+Behaviour: an Item Code search on Deleted (73 orders) answers after about 34 s with "Unexpected error occurred while searching for
+orders" for a matching and a non-matching code (CD-7). Clear resets the filters without a new search.

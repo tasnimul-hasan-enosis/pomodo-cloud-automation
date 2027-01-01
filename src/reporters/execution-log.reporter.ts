@@ -22,7 +22,7 @@ import type {
  *
  * Two-phase runs (scripts/run-suite.mjs sets QA_RUN_ID and QA_RUN_PHASE):
  *   - phase "parallel" (chromium + mobile) only writes qa/execution/phases/<runId>.parallel.json;
- *   - phase "serial"   (serial-state, the @cascade / @retailer-switch tests) merges that file with
+ *   - phase "serial"   (serial-state, the state-changing and @retailer-switch tests) merges that file with
  *     its own results and writes ONE last-run.json and ONE execution-log entry for the whole run.
  *   The parallel phase file is kept, so the first execution's results are never overwritten.
  */

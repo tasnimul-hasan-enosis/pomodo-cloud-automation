@@ -82,6 +82,9 @@ export class CompanyDetailPage extends BasePage {
   readonly r2rCopyProduct: R2RCopyProductTabComponent;
   /** Users tab grid (Last Name, First Name, User Name, User Number, Roles). */
   readonly usersGrid: DataGridComponent;
+  readonly notFoundToast: Locator;
+  /** A Windows path such as `D:\inetpub\…` on the page. */
+  readonly serverPathText: Locator;
 
   constructor(page: Page, companyId?: number | string) {
     super(page);
@@ -124,6 +127,13 @@ export class CompanyDetailPage extends BasePage {
         .filter({ has: page.getByRole('columnheader', { name: 'User Number' }) }),
       'There are no users matching your search.',
     );
+    this.notFoundToast = page.getByRole('alert').getByText('Could not find company with given id');
+    this.serverPathText = page.getByText(/[A-Z]:\\\w+\\/);
+  }
+
+  /** Validation message of an empty required field, e.g. "Company Name is required." (Q-SU-009). */
+  requiredMessage(field: 'Company Name' | 'Company Code' | 'Company Type'): Locator {
+    return this.page.getByText(`${field} is required.`);
   }
 
   /** Sends a read-only portal data request with the session of this page and without following redirects. */

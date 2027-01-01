@@ -314,7 +314,8 @@ Rate limit, closed terminal, browser timeout, pressed Esc? Nothing is lost:
 | Re-check the app after a new deployment | `/explore-live-app` → `/sync-test-cases` |
 | See which test cases still need a spec | `npm run tc:todo` (`-- --module BMP`, `--all`) |
 | Automate the next batch / a module / specific TCs | `/write-automation` · `/write-automation BMP` · `/write-automation 01-ADM-MOD-01,01-ADM-MOD-04` |
-| Include `@cascade` (state-changing) tests, with approval | `ALLOW_HOUSTON_MUTATION=1 npm test` (excluded otherwise, see `CLAUDE.md`) |
+| Include `@writes-cwc` tests (CWC writes), with approval | `ALLOW_CWC_WRITES=1 npm test` (excluded otherwise, see `CLAUDE.md`) |
+| Include `@houston-mutation` / `@cascade` tests, with approval | `ALLOW_HOUSTON_MUTATION=1 npm test` (excluded otherwise) |
 | Preview what triage will look at | `node scripts/triage-prep.mjs` |
 | Run one feature | `npx playwright test --grep @checkout` |
 | Run as a different role in a test | `test.use(useRole('tech_user'))` or `await asRole('super_user')` |

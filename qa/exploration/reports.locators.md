@@ -82,3 +82,16 @@ Flow: click Show Report → `POST /Report/ProductSalesByDateReport` (JSON `{Succ
 ## Report categories at Distribu-HQ · automation-stage verification 2027-01-01 (`master_retailer`)
 All nine sections expand. Accounting Reports and Custom Reports are empty; Delivery Bumpbar lists My Trips, Activity Log,
 Status Report; the other sections list the REQ-RPT names without the CWC extras.
+
+## Calendar of From / To and further reports · automation-stage verification 2027-01-01 (tech_user, master_retailer; aria snapshot of the live page, saved role session; nothing saved)
+
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Calendar (open one) | getByRole('table').filter({ has: getByRole('columnheader', { name: 'Su', exact: true }) }).filter({ visible: true }) | table → row " Jan 2027 " | opens on a click in From / To |
+| Next month | calendar.getByRole('row').first().getByRole('columnheader').last() | columnheader (icon only) | no name |
+| Day | calendar.getByRole('cell', { name: '15', exact: true }) | cell "15" | days 13-22 occur once per view |
+| Apply | getByRole('button', { name: 'Apply' }).filter({ visible: true }) | button "Apply" | commits the date; the time is kept |
+| Customer List / Vendor List | as the report parameter page: `/MyHub/CustomerList`, `/MyHub/VendorList` | heading [level=3], button "Show Report" | `POST /Report/CustomerListReport/`; Customer List prints "Generatd On: …" (BUG-047) |
+| Year (Customer Sales Totals By Month/Year, `/MyHub/CustomerSales`) | getByRole('spinbutton', { name: 'Year' }) | spinbutton "Year": "2027" | `POST /Report/CustomerSalesByMonthYearReport`; a blank Year is sent and answered "Please enter a valid year to generate the report." |
+
+The report page is an image in the viewer; its texts are in the `getPage` answer.

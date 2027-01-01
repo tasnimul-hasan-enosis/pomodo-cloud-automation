@@ -60,6 +60,9 @@ import { ProductConfigurationPage } from '../pages/product-configuration.page';
 import { MarkupsPage } from '../pages/markups.page';
 import { DiscountPricingPage } from '../pages/discount-pricing.page';
 import { ReceiptControlPage } from '../pages/receipt-control.page';
+import { AutoApplyArCreditsPage } from '../pages/auto-apply-ar-credits.page';
+import { CustomerStatementsPage } from '../pages/customer-statements.page';
+import { UnitOfMeasurePage } from '../pages/unit-of-measure.page';
 import { blockMiniProfiler, trackDialogs, trackServerErrors } from './network';
 
 /**
@@ -141,6 +144,9 @@ type PageFixtures = {
   markupsPage: MarkupsPage;
   discountPricingPage: DiscountPricingPage;
   receiptControlPage: ReceiptControlPage;
+  autoApplyArCreditsPage: AutoApplyArCreditsPage;
+  customerStatementsPage: CustomerStatementsPage;
+  unitOfMeasurePage: UnitOfMeasurePage;
 };
 
 type RoleFixtures = {
@@ -352,6 +358,15 @@ export const test = base.extend<PageFixtures & RoleFixtures & DiagnosticFixtures
   },
   receiptControlPage: async ({ page }, use) => {
     await use(new ReceiptControlPage(page));
+  },
+  autoApplyArCreditsPage: async ({ page }, use) => {
+    await use(new AutoApplyArCreditsPage(page));
+  },
+  customerStatementsPage: async ({ page }, use) => {
+    await use(new CustomerStatementsPage(page));
+  },
+  unitOfMeasurePage: async ({ page }, use) => {
+    await use(new UnitOfMeasurePage(page));
   },
 
   serverErrors: async ({ page }, use) => {

@@ -454,7 +454,7 @@ Source: `qa/requirements/rbac-cascade.md`, §4.1-§4.4. Group precondition: Cake
 | Precondition | The `non_tech_user` record in Cake & Wedding Cottage, original values recorded. Change a non-permission field only (e.g. a contact field). Restore: set the user back to the recorded original values. |
 | Requirements | REQ-RBAC-019 |
 | Priority | P3 |
-| Tags | @regression @rbac @cascade |
+| Tags | @regression @rbac @writes-cwc |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -556,7 +556,7 @@ Source: `qa/requirements/rbac-cascade.md`, §1.1-§1.3, §4.5, §7. Group precon
 | Precondition | Cake & Wedding Cottage; the module under test is in both users' navbar and is not **Orders** (SETUP-01). Restore: re-enable the module, save and verify it is back for both users. |
 | Requirements | REQ-RBAC-001 |
 | Priority | P1 |
-| Tags | @regression @rbac @cascade |
+| Tags | @regression @rbac @writes-cwc |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -661,7 +661,7 @@ Source: `qa/requirements/rbac-cascade.md`, §1.1-§1.3, §4.5, §7. Group precon
 | Precondition | The `non_tech_user` record (CWC, QA-safe); two tabs as the same Tech User. Restore: re-grant the removed permission. |
 | Requirements | REQ-RBAC-022 |
 | Priority | P3 |
-| Tags | @regression @rbac @cascade |
+| Tags | @regression @rbac @writes-cwc |
 
 | # | Steps | Expected result |
 | --- | --- | --- |

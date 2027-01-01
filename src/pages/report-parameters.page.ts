@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import { expect, type APIRequestContext, type Locator, type Page } from '@playwright/test';
 import { env } from '../config/env';
+import { DateTimePickerComponent } from '../components/date-time-picker.component';
 import { BasePage } from './base.page';
 import { parseCsv } from './customer-list.page';
 
@@ -63,9 +64,18 @@ export class ReportParametersPage extends BasePage {
   readonly from: Locator;
   readonly to: Locator;
   readonly itemDescription: Locator;
+  /** Customer Sales Totals By Month/Year only. */
+  readonly yearInput: Locator;
   readonly showReportButton: Locator;
   readonly progressToast: Locator;
   readonly errorToast: Locator;
+  /** Toasts other than the progress toast. */
+  readonly notices: Locator;
+  /** Any message that the date range is invalid; the wording is not specified (Q-RPT-001). */
+  readonly dateRangeMessage: Locator;
+  /** "Please enter a valid year to generate the report." */
+  readonly yearMessage: Locator;
+  readonly calendar: DateTimePickerComponent;
 
   constructor(page: Page, path: string, reportName: string, generateUrl: RegExp) {
     super(page);
@@ -82,7 +92,16 @@ export class ReportParametersPage extends BasePage {
     // Exact: "To" is also part of "Customer Name" on Detailed Sales By Invoices.
     this.to = page.getByRole('textbox', { name: 'To', exact: true });
     this.itemDescription = page.getByRole('textbox', { name: 'Item Description' });
+    this.yearInput = page.getByRole('spinbutton', { name: 'Year' });
     this.showReportButton = page.getByRole('button', { name: 'Show Report' });
+    this.notices = page
+      .getByRole('alert')
+      .filter({ hasText: /\w/, hasNotText: 'Generating report' });
+    this.dateRangeMessage = page.getByText(
+      /\b(start|from|end|to)\b.{0,40}\b(before|after|earlier|later|greater|less)\b|invalid date|date range/i,
+    );
+    this.yearMessage = page.getByText(/valid year/i);
+    this.calendar = new DateTimePickerComponent(page);
     this.progressToast = page.getByRole('alert').filter({ hasText: 'Generating report' });
     this.errorToast = page
       .getByRole('alert')
@@ -120,6 +139,23 @@ export class ReportParametersPage extends BasePage {
 
   async showReport(): Promise<void> {
     await this.showReportButton.click();
+  }
+
+  /**
+   * Shows the report and returns every text the user gets: the toasts and the texts of the first page (drawn as an
+   * image in the viewer, so they are read from the page data).
+   */
+  async showReportAndReadTexts(): Promise<string[]> {
+    const firstPage = this.waitForFirstPage().catch(() => null);
+    await this.showReport();
+    const notice = this.notices
+      .first()
+      .waitFor({ timeout: 60_000 })
+      .then(() => null)
+      .catch(() => null);
+    const response = await Promise.race([firstPage, notice]);
+    const texts = response ? brickTexts(await response.json()) : [];
+    return [...(await this.notices.allInnerTexts()), ...texts];
   }
 
   /** Shows the report and returns the period start it was requested with and the one it prints. */

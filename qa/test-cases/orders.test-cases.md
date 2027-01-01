@@ -49,7 +49,7 @@ Source: `qa/requirements/orders.md`, §1 and §3. Group precondition: Orders is 
 | Precondition | SETUP-01 applied. Super User has de-selected **Orders** on the Cake & Wedding Cottage **Modules** tab and saved. Restore: re-select **Orders**, **Save Modules** and verify Orders is back in the Tech User's navbar. |
 | Requirements | REQ-ORD-002 |
 | Priority | P1 |
-| Tags | @regression @ord @cascade |
+| Tags | @regression @ord @writes-cwc |
 
 | # | Steps | Expected result |
 | --- | --- | --- |

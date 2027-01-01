@@ -37,6 +37,8 @@ export class LoginPage extends BasePage {
   /** "Invalid login attempt." — same text for an unknown e-mail and a wrong password. */
   readonly invalidLoginError: Locator;
   readonly inactiveCompanyError: Locator;
+  /** Every message of the validation summary, whatever its wording. */
+  readonly summaryMessages: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -60,6 +62,7 @@ export class LoginPage extends BasePage {
     this.errorMessage = page
       .getByRole('listitem')
       .filter({ hasText: /Invalid login attempt\.|Your company's account is inactive\./ });
+    this.summaryMessages = page.getByRole('form').getByRole('listitem').filter({ hasText: /\w/ });
     this.invalidLoginError = page
       .getByRole('form')
       .getByRole('listitem')

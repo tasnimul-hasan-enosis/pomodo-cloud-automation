@@ -18,7 +18,7 @@ const NAVBAR_ENTRY = 'Customers';
 
 /**
  * qa/test-cases/rbac-cascade.test-cases.md — Group 05 - Permission cascade.
- * All TCs change shared state and run in `serial-state` (@cascade) on Cake & Wedding Cottage (QA-safe).
+ * All TCs change shared state and run in `serial-state` (@writes-cwc) on Cake & Wedding Cottage (QA-safe).
  * Every change is restored in afterEach and verified; `non_tech_user` changes are verified with the
  * 04-RBAC-USR-13 baseline. Not automated ("Clarification needed"): 05-RBAC-CAS-02 … -05.
  */
@@ -39,7 +39,7 @@ test.describe('Group 05 - Permission cascade', { tag: ['@regression', '@rbac'] }
 
     test(
       '05-RBAC-CAS-01: Super User disables a module and company users lose it',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '05-RBAC-CAS-01' } },
+      { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '05-RBAC-CAS-01' } },
       async ({ page, signInAs }) => {
         const navbarEntryFor = async (role: string) => {
           const home = new HomePage(await signInAs(role));
@@ -89,7 +89,7 @@ test.describe('Group 05 - Permission cascade', { tag: ['@regression', '@rbac'] }
 
     test(
       '05-RBAC-CAS-06: Permission change in a second tab does not corrupt the first session',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '05-RBAC-CAS-06' } },
+      { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '05-RBAC-CAS-06' } },
       async ({ signInAs }) => {
         // Two tabs of the same Tech User session.
         const tab1 = await signInAs('tech_user');

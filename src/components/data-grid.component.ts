@@ -121,6 +121,11 @@ export class DataGridComponent extends BaseComponent {
     );
   }
 
+  /** Every body cell, including the message cell of an empty grid. */
+  get cells(): Locator {
+    return this.root.getByRole('cell');
+  }
+
   rowContaining(text: string | RegExp): Locator {
     return this.rows.filter({ hasText: text });
   }

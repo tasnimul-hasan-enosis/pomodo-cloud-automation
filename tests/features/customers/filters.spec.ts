@@ -35,7 +35,7 @@ import {
  * BUG-011: State located by its options).
  *
  * 02-CUS-FLT-05, -21 and -22 create ONE `QA-AUTO-<6 digits>` customer each (user-approved CRUD pass 2026-12-14) and
- * deactivate it; `afterEach` deactivates it too when an assertion failed first. They are tagged `@cascade` (serial-state
+ * deactivate it; `afterEach` deactivates it too when an assertion failed first. They are tagged `@writes-cwc` (serial-state
  * phase): creating and deactivating a customer changes the CWC totals that the parallel read-only tests compare
  * (02-CUS-FLT-06, -07, -09, -14, -17, 01-CUS-LST-11).
  */
@@ -140,7 +140,7 @@ test.describe('Group 02 - Filters and search', { tag: ['@regression', '@cus'] },
 
     test(
       '02-CUS-FLT-05: Search by Phone Number and Email',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '02-CUS-FLT-05' } },
+      { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '02-CUS-FLT-05' } },
       async ({ customerListPage: list, customerEditPage: form }) => {
         test.setTimeout(300_000);
         const { id, account } = newQaCustomer();
@@ -553,7 +553,7 @@ test.describe('Group 02 - Filters and search', { tag: ['@regression', '@cus'] },
 
     test(
       '02-CUS-FLT-21: Address filter matches Address Line 1 (case-insensitive substring)',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '02-CUS-FLT-21' } },
+      { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '02-CUS-FLT-21' } },
       async ({ customerListPage: list, customerEditPage: form }) => {
         test.setTimeout(300_000);
         const { id, account } = newQaCustomer();
@@ -603,7 +603,7 @@ test.describe('Group 02 - Filters and search', { tag: ['@regression', '@cus'] },
 
     test(
       '02-CUS-FLT-22: Email filter is a case-insensitive substring',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '02-CUS-FLT-22' } },
+      { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '02-CUS-FLT-22' } },
       async ({ customerListPage: list, customerEditPage: form }) => {
         test.setTimeout(300_000);
         const { id, account } = newQaCustomer();

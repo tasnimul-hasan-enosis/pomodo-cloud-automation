@@ -15,7 +15,7 @@ const { distribuHq, distribuHouston, evolve } = COMPANIES;
  *   removes it from the Master Retailer's Select a Company; Houston stays active.
  *
  * Baseline: Houston active (both on) and linked (Houston + Evolve selected in Distribu-HQ's Sub Retailers).
- * State changes happen only in `@cascade` (serial-state) tests and are always restored and verified.
+ * State changes happen only in `@houston-mutation` (serial-state) tests and are always restored and verified.
  */
 
 /** Distribu-Houston's own Status buttons (activation), as a Super User page object. */

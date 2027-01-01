@@ -28,6 +28,8 @@ export class InventorySnapshotPage extends InventoryModulePage {
   readonly locationSelect: Locator;
   readonly savePdfButton: Locator;
   readonly emailPdfButton: Locator;
+  /** Any message about the value entered; the wording is not specified (pm-questions row 89). */
+  readonly invalidValueMessage: Locator;
   readonly datePicker: DatePickerComponent;
   readonly grid: DataGridComponent;
 
@@ -48,6 +50,7 @@ export class InventorySnapshotPage extends InventoryModulePage {
     this.savePdfButton = page.getByRole('button', { name: 'Save PDF' });
     this.emailPdfButton = page.getByRole('button', { name: 'Email PDF' });
     this.datePicker = new DatePickerComponent(page);
+    this.invalidValueMessage = page.getByText(/valid|numeric|numbers? only|must be a number/i);
     this.grid = new DataGridComponent(
       page,
       page.getByRole('table').filter({
@@ -83,6 +86,19 @@ export class InventorySnapshotPage extends InventoryModulePage {
   async searchByBatchId(batchId: string): Promise<void> {
     await this.batchIdInput.fill(batchId);
     await this.search();
+  }
+
+  /** Like `searchByBatchId()`, for a value the page may refuse without sending a request. */
+  async trySearchByBatchId(batchId: string): Promise<void> {
+    await this.batchIdInput.fill(batchId);
+    const answer = this.page
+      .waitForResponse((r) => new URL(r.url()).pathname === this.options.gridRequest, {
+        timeout: 15_000,
+      })
+      .catch(() => null);
+    await this.searchButton.click({ timeout: this.requestTimeout });
+    await (await answer)?.finished();
+    await this.grid.waitUntilIdle();
   }
 
   /** HQ: selects a Location option ("Select Location" = no filter) and searches. */

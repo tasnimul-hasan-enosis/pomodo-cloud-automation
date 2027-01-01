@@ -330,7 +330,7 @@ test.describe('Group 01 - Sign-in page', { tag: ['@regression', '@home'] }, () =
 
     test(
       '01-HOME-SIN-12: Inactive company user cannot sign in',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '01-HOME-SIN-12' } },
+      { tag: ['@houston-mutation'], annotation: { type: 'tc', description: '01-HOME-SIN-12' } },
       async ({ asRole, page, loginPage, homePage }) => {
         // Two Super User saves + reloads and two logins (each save 3-5 s on QA): per-test budget.
         test.slow();

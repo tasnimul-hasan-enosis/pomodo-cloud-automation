@@ -1,18 +1,21 @@
 import { test, expect, useAnonymous, useRole } from '../../../src/fixtures/test';
 import { getRole } from '../../../src/config/roles';
+import { ProductEditPage } from '../../../src/pages/product-edit.page';
 import { RestrictedRoutePage } from '../../../src/pages/restricted-route.page';
 import {
   CWC_ABSENT_SUB_MODULES,
+  CWC_PRODUCT_ID,
   CWC_SUB_MODULES,
   EVOLVE_SUB_MODULES,
   HQ_ABSENT_SUB_MODULES,
+  HQ_PRODUCT,
   HQ_SUB_MODULES,
   ROUTES,
 } from './inventory.data';
 
 /**
  * qa/test-cases/inventory.test-cases.md — Group 01 - Inventory landing page and access (read-only).
- * Automated here: the revised TCs 01-INV-NAV-02, -03, -04, -05, -06, -07, -08.
+ * Automated here: the revised TCs 01-INV-NAV-02, -03, -04, -05, -06, -07, -08, -11.
  * Not automated (callout "Clarification needed"): 01-INV-NAV-01 (Q-INV-022), 01-INV-NAV-09 (Q-INV-016/-018,
  * blocked by INV-D1), 01-INV-NAV-12 (Q-INV-023).
  */
@@ -138,6 +141,32 @@ test.describe(
           await expect(physical.tables).toHaveCount(0);
 
           // Step 3: no Vendors or Physical Inventory data is displayed.
+          expect(serverErrors).toEqual([]);
+        },
+      );
+
+      test(
+        '01-INV-NAV-11: master_retailer cannot read another company record by editing an ID in the URL',
+        { annotation: { type: 'tc', description: '01-INV-NAV-11' } },
+        async ({ asRole, productEditPage: product, serverErrors }) => {
+          test.setTimeout(180_000);
+          // Precondition: the CWC record exists; its values are read in its own company.
+          const own = new ProductEditPage(await asRole('tech_user'));
+          await own.openProduct(CWC_PRODUCT_ID);
+          await expect(own.itemCodeInput).not.toHaveValue('', { timeout: 30_000 });
+          const itemCode = await own.itemCodeInput.inputValue();
+
+          // Step 1: a Distribu-HQ product opens.
+          await product.openProduct(HQ_PRODUCT.id);
+          await expect(product.itemCodeInput).toHaveValue(HQ_PRODUCT.itemCode, { timeout: 30_000 });
+
+          // Step 2: the ID of the CWC product → a clear message, no CWC data, no server error.
+          await product.openProduct(CWC_PRODUCT_ID);
+          await expect(product.notFoundToast).toBeVisible({ timeout: 30_000 });
+          await expect(product.itemCodeInput).toHaveValue('');
+          await expect(product.descriptionInput).toHaveValue('');
+          await expect(product.recordHeading).not.toContainText(itemCode);
+          await expect(product.serverErrorPage).toHaveCount(0);
           expect(serverErrors).toEqual([]);
         },
       );

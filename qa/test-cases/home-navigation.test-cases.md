@@ -214,7 +214,7 @@ Source: `qa/requirements/home-navigation.md`, §1. Group precondition: Browser h
 | Precondition | Distribu-Houston active (baseline). Serial-state only. Restore (always, in `finally`): switch Distribu-Houston's **Active** then **Enabled** back on and **Save**; confirm `sub_retailer_2` can sign in. |
 | Requirements | REQ-HOME-003 |
 | Priority | P2 |
-| Tags | @regression @home @cascade |
+| Tags | @regression @home @houston-mutation |
 
 | # | Steps | Expected result |
 | --- | --- | --- |

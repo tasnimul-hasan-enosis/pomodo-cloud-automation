@@ -16,7 +16,7 @@ const R2R_LINK = 'R2R Copy Products';
  * Not automated (callout "Clarification needed"): 04-RTL-MST-07 (Q-RTL-012).
  * 04-RTL-MST-10 asserts the true requirement and currently fails on BUG-038: Item Code `<b>x</b>` returns
  * the error toast, while plain `<` text such as `a < b` is accepted (live 2026-12-30).
- * 04-RTL-MST-04 runs in `@cascade` (serial-state) after the activation TCs; the Distribu-Houston
+ * 04-RTL-MST-04 runs in `@houston-mutation` (serial-state) after the activation TCs; the Distribu-Houston
  * baseline (selected in Distribu-HQ's Sub Retailers) is re-asserted in a guaranteed afterEach.
  */
 test.describe('Group 04 - Master Retailer data scope', { tag: ['@regression', '@rtl'] }, () => {
@@ -183,7 +183,7 @@ test.describe('Group 04 - Master Retailer data scope', { tag: ['@regression', '@
 
     test(
       '04-RTL-MST-04: Location Quantities with Distribu-Houston enabled',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '04-RTL-MST-04' } },
+      { tag: ['@houston-mutation'], annotation: { type: 'tc', description: '04-RTL-MST-04' } },
       async ({ asRole, locationQuantitiesPage }) => {
         // Precondition: Distribu-Houston active and selected in Distribu-HQ's Sub Retailers (baseline).
         await restoreHoustonBaseline(await asRole('super_user'));

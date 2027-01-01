@@ -32,6 +32,10 @@ export class AdminOptionsPage extends BasePage {
   readonly grid: DataGridComponent;
   readonly groupDialog: ModalComponent;
   readonly savedMessage: Locator;
+  // Messages tab
+  /** Name duplicated by a hidden form label. */
+  readonly messageTitleFilter: Locator;
+  readonly messagesGrid: DataGridComponent;
 
   constructor(page: Page) {
     super(page);
@@ -57,12 +61,25 @@ export class AdminOptionsPage extends BasePage {
     );
     this.groupDialog = ModalComponent.withHeading(page, /^(Add|Update) Group$/);
     this.savedMessage = page.getByRole('alert').filter({ hasText: 'Group successfully saved.' });
+    this.messageTitleFilter = this.activePanel.getByRole('textbox', { name: /^Title/ });
+    this.messagesGrid = new DataGridComponent(
+      page,
+      page
+        .getByRole('table')
+        .filter({ has: page.getByRole('columnheader', { name: 'Scheduled On' }) }),
+      'Click Search to find the matching messages.',
+    );
   }
 
   override async expectLoaded(): Promise<void> {
     await expect(this.page).toHaveURL(/\/Admin\/Options/);
     await expect(this.heading).toBeVisible();
     await expect(this.activeFilter).toBeVisible();
+  }
+
+  async openMessagesTab(): Promise<void> {
+    await this.messagesTab.click();
+    await expect(this.messagesTab).toHaveAttribute('aria-expanded', 'true');
   }
 
   activeOption(label: GroupActiveFilter): Locator {

@@ -6,6 +6,7 @@ import { ROUTES, gridFigures, pickProduct, reportProducts } from './reports.data
  * qa/test-cases/reports.test-cases.md — Group 03 - Report execution.
  * Read-only: Product Sales By Date (`/MyHub/ProductSalesByDate`) stands in for "a date report" / "a report with a
  * free-text parameter"; reports are only viewed, nothing is exported or e-mailed.
+ * 03-RPT-EXE-05 and -09 fail while the candidate defects CD-17 / CD-18 exist.
  * 03-RPT-EXE-08 and -12 assert the stated requirement and fail while suspected defects RPT-D1 / RPT-D2 exist
  * (see qa/bugs/verified/*BUG-020* and *BUG-021*); 03-RPT-EXE-16 does so for BUG-DRAFT-034.
  * 03-RPT-EXE-17 is in document-access.spec.ts (it needs file-level artifact settings).
@@ -13,6 +14,10 @@ import { ROUTES, gridFigures, pickProduct, reportProducts } from './reports.data
 const GENERATE = /\/Report\/ProductSalesByDateReport/;
 const reportPage = (page: ConstructorParameters<typeof ReportParametersPage>[0]) =>
   new ReportParametersPage(page, ROUTES.productSalesByDate, 'Product Sales By Date', GENERATE);
+
+/** Any clear empty-state wording (Q-RPT-011). */
+const NO_DATA_TEXT =
+  /\b(no|not any)\b.*\b(data|records?|sales|results?|products?|transactions?)\b|not found|nothing/i;
 
 /** The day before a date-box value such as `12/29/2026 12:00AM`, in the same format. */
 const dayBefore = (value: string): string => {
@@ -25,6 +30,78 @@ const dayBefore = (value: string): string => {
 
 test.describe('Group 03 - Report execution', { tag: ['@regression', '@rpt'] }, () => {
   test.use(useRole('tech_user'));
+
+  test(
+    '03-RPT-EXE-02: Run one report per category with default parameters',
+    { tag: ['@smoke'], annotation: { type: 'tc', description: '03-RPT-EXE-02' } },
+    async ({ page }) => {
+      test.setTimeout(300_000);
+      // Step 1: Product List. Step 2: Customer List and Vendor List.
+      for (const [route, name, endpoint] of [
+        [ROUTES.productList, 'Product List', /\/Report\/ProductList/],
+        [ROUTES.customerList, 'Customer List', /\/Report\/CustomerListReport/],
+        [ROUTES.vendorList, 'Vendor List', /\/Report\/Vendor/],
+      ] as const) {
+        await test.step(name, async () => {
+          const report = new ReportParametersPage(page, route, name, endpoint);
+          await report.goto();
+          await report.showReport();
+          await report.waitForOutcome(90_000);
+          await expect(report.errorToast, `${name}: no error`).toBeHidden();
+          await report.expectReportReady();
+        });
+      }
+    },
+  );
+
+  test(
+    '03-RPT-EXE-05: Date report with start date after end date',
+    {
+      annotation: [
+        { type: 'tc', description: '03-RPT-EXE-05' },
+        {
+          type: 'issue',
+          description: 'Candidate CD-17: the report is generated with no message, so this fails',
+        },
+      ],
+    },
+    async ({ page }) => {
+      test.setTimeout(120_000);
+      const report = reportPage(page);
+      await report.goto();
+
+      // Step 1: From a day of next month, To today → a message about the range; no report, no error.
+      await report.selectCustomPeriod();
+      await report.calendar.pickNextMonth(report.from, 15);
+      await report.showReport();
+      await expect
+        .soft(report.dateRangeMessage.first(), 'message that the date range is invalid')
+        .toBeVisible({ timeout: 30_000 });
+      expect(await report.viewerCount(), 'no report is produced').toBe(0);
+      await expect(report.serverErrorPage).toHaveCount(0);
+    },
+  );
+
+  test(
+    '03-RPT-EXE-06: Report with a required parameter blank or invalid',
+    { annotation: { type: 'tc', description: '03-RPT-EXE-06' } },
+    async ({ page }) => {
+      const report = new ReportParametersPage(
+        page,
+        ROUTES.customerSales,
+        'Customer Sales Totals By Month/Year',
+        /\/Report\/CustomerSalesByMonthYearReport/,
+      );
+      await report.goto();
+
+      // Step 1: Year cleared + Show Report → asks for a valid year; no report.
+      await report.yearInput.clear();
+      await report.showReport();
+      // The server checks the year, so the message can take as long as a report.
+      await expect(report.yearMessage).toBeVisible({ timeout: 60_000 });
+      expect(await report.viewerCount(), 'no report is produced').toBe(0);
+    },
+  );
 
   test(
     '03-RPT-EXE-08: Server error or network drop while generating a report',
@@ -166,6 +243,39 @@ test.describe('Group 03 - Report execution', { tag: ['@regression', '@rpt'] }, (
         gridFigures(row),
         `Products grid vs Product List report, item ${product.itemCode}`,
       ).toEqual(product.figures);
+    },
+  );
+});
+
+test.describe('Group 03 - Report execution (Distribu-HQ)', { tag: ['@regression', '@rpt'] }, () => {
+  test.use(useRole('master_retailer'));
+
+  test(
+    '03-RPT-EXE-09: Report over a date range with no data',
+    {
+      annotation: [
+        { type: 'tc', description: '03-RPT-EXE-09' },
+        {
+          type: 'issue',
+          description: 'Candidate CD-18: $0.00 totals and no empty-state message, so this fails',
+        },
+      ],
+    },
+    async ({ page }) => {
+      test.setTimeout(120_000);
+      const report = reportPage(page);
+      await report.goto();
+
+      // Step 1: one day of next month, which cannot have sales → an empty-state message, not an error.
+      await report.selectCustomPeriod();
+      await report.calendar.pickNextMonth(report.from, 15);
+      await report.calendar.pickNextMonth(report.to, 15);
+      const texts = await report.showReportAndReadTexts();
+      await expect(report.errorToast, 'no error').toBeHidden();
+      expect(
+        texts.filter((text) => NO_DATA_TEXT.test(text)),
+        `empty-state message among: ${texts.join(' | ')}`,
+      ).not.toEqual([]);
     },
   );
 });

@@ -105,6 +105,73 @@ export const HQ_RECORDS = {
   purchaseOrder: { path: '/Inventory/PurchaseOrder/92964', heading: 'Purchase Order' },
 } as const;
 
+/**
+ * Deleted orders of earlier runs, used read-only as the "seeded order" of the list tests: Distribu-HQ has no order in
+ * any other queue. Deleted orders cannot be edited, so these values are stable (read live 2027-01-01).
+ */
+export const SEEDED_ORDER = {
+  queue: 'Deleted',
+  number: '64',
+  customer: 'QA-AUTO-Ord 112715',
+  itemCode: '612509LCO',
+  /** Order of the same queue that does not contain `itemCode`. */
+  numberWithoutItem: '63',
+  /** Ref of order 1. */
+  ref: 'QA-AUTO-ORD-1229',
+} as const;
+
+/** Values that match no order (02-ORD-FLT-09). */
+export const NO_SUCH_ORDER = { number: '999999999', itemCode: 'QA-NOPE-99999' } as const;
+
+/** Boundary values of 02-ORD-FLT-11; each is tried with every operator. */
+export const AMOUNT_BOUNDARIES = [
+  { label: 'Total Order Price', values: ['0', '-1', '0.01', '999999999999'] },
+  { label: 'QTY of Items', values: ['0'] },
+  { label: 'QTY Back Ordered', values: ['0'] },
+] as const;
+
+/** Targets of Copy Order (04-ORD-BAT-05) with the route and the cleanup kind of the copy. */
+export const COPY_TARGETS = [
+  { type: 'Order', route: 'Edit', kind: 'order' },
+  { type: 'Quote', route: 'Edit', kind: 'order' },
+  { type: 'Return', route: 'Return', kind: 'return' },
+] as const;
+
+/** Grid column that shows each amount filter's value. */
+export const AMOUNT_COLUMNS = {
+  'Total Order Price': 'Total Order Price',
+  'QTY of Items': 'Quantity of Items',
+  'QTY Back Ordered': 'Quantity Back Ordered',
+} as const;
+
+/** True when `actual <operator> expected` holds. */
+export function satisfies(
+  actual: number,
+  operator: (typeof COMPARISON_OPERATORS)[number],
+  expected: number,
+): boolean {
+  switch (operator) {
+    case '=':
+      return actual === expected;
+    case '<':
+      return actual < expected;
+    case '>':
+      return actual > expected;
+    case '>=':
+      return actual >= expected;
+    case '<=':
+      return actual <= expected;
+  }
+}
+
+/** Date period that contains a grid date (`MM/DD/YYYY`) of this year or the last. */
+export function yearPeriodOf(date: string, now = new Date()): 'This Year' | 'Last Year' {
+  const year = Number(date.slice(-4));
+  if (year === now.getFullYear()) return 'This Year';
+  if (year === now.getFullYear() - 1) return 'Last Year';
+  throw new Error(`Seeded order of ${date} is too old for a year period; pick a newer one`);
+}
+
 /** What the app did with a typed quantity (01-ORD-ADD-12). `saved` is null when no line was created. */
 export function quantityOutcome(typed: number, saved: number | null, message: string): string {
   if (saved === typed) return 'kept';
@@ -119,10 +186,11 @@ export function quantityOutcome(typed: number, saved: number | null, message: st
  * the Deleted queue and release their stock). `settled()` marks an order whose test already deleted it.
  */
 export class CreatedOrders {
-  private readonly ids = new Set<number>();
+  private readonly ids = new Map<number, 'order' | 'return'>();
 
-  add(id: number): void {
-    this.ids.add(id);
+  /** Quotes open like orders; returns have their own route. */
+  add(id: number, kind: 'order' | 'return' = 'order'): void {
+    this.ids.set(id, kind);
   }
 
   settled(id: number): void {
@@ -132,9 +200,10 @@ export class CreatedOrders {
   /** Deletes every registered order; reports all failures at the end. */
   async cleanUp(editor: OrderEditPage): Promise<void> {
     const failures: string[] = [];
-    for (const id of [...this.ids]) {
+    for (const [id, kind] of [...this.ids]) {
       try {
-        await editor.openOrder(id);
+        if (kind === 'return') await editor.openReturn(id);
+        else await editor.openOrder(id);
         await editor.deleteOrder();
       } catch (error) {
         failures.push(`order ${id}: ${error instanceof Error ? error.message : String(error)}`);

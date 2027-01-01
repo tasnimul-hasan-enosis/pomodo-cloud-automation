@@ -1,21 +1,31 @@
 import { test, expect, useRole } from '../../../src/fixtures/test';
 import { trackRequests } from '../../../src/fixtures/network';
+import { parseMoney } from '../../../src/pages/order-edit.page';
 import { OrdersPage } from '../../../src/pages/orders.page';
 import {
+  AMOUNT_BOUNDARIES,
+  AMOUNT_COLUMNS,
   AMOUNT_FILTERS,
   COMPARISON_OPERATORS,
   FILTER_DEFAULTS,
   CWC_ONLY_FILTER_LABEL,
   FILTER_LABELS,
   MARKUP_FILTER,
+  NO_SUCH_ORDER,
   QUEUE_TABS,
   SCRIPT_PAYLOAD,
+  SEEDED_ORDER,
+  satisfies,
+  yearPeriodOf,
 } from './orders.data';
 
 /**
  * qa/test-cases/orders.test-cases.md — Group 02 - Filters and search (read-only, Distribu-HQ).
  * The saved Grid Options hide eight filters by default; each test shows them for the page view only
  * ("Show All Columns", never Save — orders.locators.md → "Load behaviour").
+ * Data: -08 … -15 use the Deleted queue, the only one with orders at Distribu-HQ (`SEEDED_ORDER`).
+ * Known defect, asserted as the required behaviour: an Item Code search at Distribu-HQ fails after about 34 s
+ * (-08 step 2, -09 step 2; candidate CD-7).
  * 02-ORD-FLT-18 runs at Cake & Wedding Cottage, where Ref is shown by default; it fails until BUG-DRAFT-032 is fixed.
  */
 test.describe('Group 02 - Filters and search', { tag: ['@regression', '@ord'] }, () => {
@@ -84,6 +94,136 @@ test.describe('Group 02 - Filters and search', { tag: ['@regression', '@ord'] },
   );
 
   test(
+    '02-ORD-FLT-08: Search by Order Number, Customer and Item Code',
+    { annotation: { type: 'tc', description: '02-ORD-FLT-08' } },
+    async ({ ordersPage }) => {
+      test.setTimeout(240_000);
+      const { queue, number, customer, itemCode, numberWithoutItem } = SEEDED_ORDER;
+      const orderNumbers = () => ordersPage.grid.columnValues('Order #');
+      await ordersPage.goto();
+      await ordersPage.openQueue(queue);
+      // Read before any search: the tab count follows the filters afterwards.
+      const allInQueue = await ordersPage.queueCount(queue);
+
+      // Step 1: Order Number → only that order.
+      await ordersPage.orderNumberInput.fill(number);
+      expect((await ordersPage.searchAndSettle()).success, 'Order Number search').toBe(true);
+      await expect.poll(orderNumbers).toEqual([number]);
+
+      // Step 2a: Clear, Customer → only that customer's orders.
+      await ordersPage.clearFilters();
+      await expect(ordersPage.orderNumberInput).toHaveValue('');
+      await ordersPage.customerInput.fill(customer);
+      expect((await ordersPage.searchAndSettle()).success, 'Customer search').toBe(true);
+      await expect.poll(orderNumbers).toContain(number);
+      for (const name of await ordersPage.grid.columnValues('Customer')) {
+        expect(name).toContain(customer);
+      }
+
+      // Step 2b: Item Code → some, but not all, orders of the queue.
+      await ordersPage.clearFilters();
+      await ordersPage.itemCodeInput.fill(itemCode);
+      const byItem = await ordersPage.searchAndSettle();
+      expect(byItem.success, `Item Code search: ${byItem.message ?? ''}`).toBe(true);
+      await expect(ordersPage.grid.rows.first()).toBeVisible();
+      expect(await ordersPage.grid.total()).toBeLessThan(allInQueue);
+      // The grid shows no item codes: the order with the item matches, the one without it does not.
+      await ordersPage.orderNumberInput.fill(number);
+      await ordersPage.searchAndSettle();
+      await expect.poll(orderNumbers).toEqual([number]);
+      await ordersPage.orderNumberInput.fill(numberWithoutItem);
+      expect((await ordersPage.searchAndSettle()).success).toBe(true);
+      await expect(ordersPage.grid.rows).toHaveCount(0);
+    },
+  );
+
+  test(
+    '02-ORD-FLT-09: Search for a non-existing order',
+    { annotation: { type: 'tc', description: '02-ORD-FLT-09' } },
+    async ({ ordersPage, serverErrors }) => {
+      test.slow();
+      await ordersPage.goto();
+      await ordersPage.openQueue(SEEDED_ORDER.queue);
+
+      // Step 1: unknown Order Number → empty-state message, no error page.
+      await ordersPage.orderNumberInput.fill(NO_SUCH_ORDER.number);
+      expect((await ordersPage.searchAndSettle()).success, 'Order Number search').toBe(true);
+      await ordersPage.grid.expectEmptyMessage();
+      await expect(ordersPage.serverErrorPage).toBeHidden();
+
+      // Step 2: unknown Item Code → the same, and not a search error.
+      await ordersPage.clearFilters();
+      await ordersPage.itemCodeInput.fill(NO_SUCH_ORDER.itemCode);
+      const byItem = await ordersPage.searchAndSettle();
+      expect(byItem.success, `Item Code search: ${byItem.message ?? ''}`).toBe(true);
+      await expect(ordersPage.serverFailureToast).toHaveCount(0);
+      await ordersPage.grid.expectEmptyMessage();
+      expect(serverErrors, 'no HTTP >= 500').toEqual([]);
+    },
+  );
+
+  test(
+    '02-ORD-FLT-10: Non-numeric text in Total',
+    { annotation: { type: 'tc', description: '02-ORD-FLT-10' } },
+    async ({ ordersPage, serverErrors }) => {
+      await ordersPage.goto();
+      await ordersPage.openQueue(SEEDED_ORDER.queue);
+      await ordersPage.showAllColumns();
+
+      // Step 1: "abc" in Total → not accepted; the search runs without an error.
+      const total = ordersPage.amountInput('Total Order Price');
+      await ordersPage.typeInto(total, 'abc');
+      await expect(total).toHaveValue('');
+      expect((await ordersPage.searchAndSettle()).success, 'search').toBe(true);
+      await expect(ordersPage.grid.rows.first()).toBeVisible();
+      await expect(ordersPage.serverFailureToast).toHaveCount(0);
+      await expect(ordersPage.serverErrorPage).toBeHidden();
+      expect(serverErrors, 'no HTTP >= 500').toEqual([]);
+    },
+  );
+
+  test(
+    '02-ORD-FLT-11: Amount boundaries',
+    { annotation: { type: 'tc', description: '02-ORD-FLT-11' } },
+    async ({ ordersPage, serverErrors }) => {
+      // 30 searches of about 3 s each.
+      test.setTimeout(420_000);
+      await ordersPage.goto();
+      await ordersPage.openQueue(SEEDED_ORDER.queue);
+      await ordersPage.showAllColumns();
+
+      // Step 1: Total with four boundary values; step 2: both quantities with 0. Each with every operator.
+      for (const { label, values } of AMOUNT_BOUNDARIES) {
+        for (const value of values) {
+          for (const operator of COMPARISON_OPERATORS) {
+            await test.step(`${label} ${operator} ${value}`, async () => {
+              await ordersPage.filterByAmount(label, operator, value);
+              const result = await ordersPage.searchAndSettle();
+              expect(result.success, `search: ${result.message ?? ''}`).toBe(true);
+              await expect(
+                ordersPage.grid.rows.first().or(ordersPage.grid.emptyState),
+              ).toBeVisible();
+              await expect
+                .poll(
+                  async () =>
+                    (await ordersPage.grid.columnValues(AMOUNT_COLUMNS[label])).filter(
+                      (shown) => !satisfies(parseMoney(shown), operator, Number(value)),
+                    ),
+                  { message: 'listed amounts that do not match' },
+                )
+                .toEqual([]);
+            });
+          }
+        }
+        await ordersPage.clearFilters();
+      }
+      await expect(ordersPage.serverFailureToast).toHaveCount(0);
+      await expect(ordersPage.serverErrorPage).toBeHidden();
+      expect(serverErrors, 'no HTTP >= 500').toEqual([]);
+    },
+  );
+
+  test(
     '02-ORD-FLT-12: Script text in text filters',
     { annotation: { type: 'tc', description: '02-ORD-FLT-12' } },
     async ({ ordersPage, dialogs, serverErrors }) => {
@@ -102,6 +242,81 @@ test.describe('Group 02 - Filters and search', { tag: ['@regression', '@ord'] },
       await ordersPage.search();
       expect(dialogs, 'no dialog after the second search').toEqual([]);
       await expect(ordersPage.serverErrorPage).toBeHidden();
+    },
+  );
+
+  test(
+    '02-ORD-FLT-14: Combined filters then Clear',
+    { annotation: { type: 'tc', description: '02-ORD-FLT-14' } },
+    async ({ ordersPage }) => {
+      test.slow();
+      const { queue, number, customer } = SEEDED_ORDER;
+      await ordersPage.goto();
+      await ordersPage.openQueue(queue);
+      await ordersPage.showAllColumns();
+
+      // Seeded values: date and total of the order, read from the grid.
+      await ordersPage.orderNumberInput.fill(number);
+      await ordersPage.searchAndSettle();
+      await expect(ordersPage.grid.rows).toHaveCount(1);
+      const [date] = await ordersPage.grid.columnValues('Order Date');
+      const [total] = await ordersPage.grid.columnValues('Total Order Price');
+      await ordersPage.clearFilters();
+
+      // Step 1: Customer + date period + Total → every row satisfies all three.
+      await ordersPage.customerInput.fill(customer);
+      await ordersPage.orderDateSelect.selectOption(yearPeriodOf(date));
+      await ordersPage.filterByAmount('Total Order Price', '=', String(parseMoney(total)));
+      expect((await ordersPage.searchAndSettle()).success, 'combined search').toBe(true);
+      await expect.poll(() => ordersPage.grid.columnValues('Order #')).toContain(number);
+      for (const name of await ordersPage.grid.columnValues('Customer')) {
+        expect(name).toContain(customer);
+      }
+      for (const shown of await ordersPage.grid.columnValues('Order Date')) {
+        expect(shown.slice(-4), `year of ${shown}`).toBe(date.slice(-4));
+      }
+      for (const shown of await ordersPage.grid.columnValues('Total Order Price')) {
+        expect(shown).toBe(total);
+      }
+
+      // Step 2: Clear → defaults.
+      await ordersPage.clearFilters();
+      await expect(ordersPage.customerInput).toHaveValue('');
+      await expect(ordersPage.orderDateSelect).toHaveValue('');
+      await expect(ordersPage.amountInput('Total Order Price')).toHaveValue('');
+      expect(
+        await ordersPage.selectedOption(ordersPage.comparisonSelect('Total Order Price')),
+      ).toBe(COMPARISON_OPERATORS[0]);
+      expect(await ordersPage.selectedOption(ordersPage.orderSourceSelect)).toBe(
+        FILTER_DEFAULTS.orderSource,
+      );
+    },
+  );
+
+  test(
+    '02-ORD-FLT-15: Whitespace in Order Number and Ref',
+    { annotation: { type: 'tc', description: '02-ORD-FLT-15' } },
+    async ({ ordersPage, serverErrors }) => {
+      test.slow();
+      await ordersPage.goto();
+      await ordersPage.openQueue(SEEDED_ORDER.queue);
+
+      // Step 1: spaces only, then a padded value, in each field → rows or the empty state, never an error.
+      // Whether the value is trimmed is not asserted (candidate CD-9).
+      for (const [input, value] of [
+        [ordersPage.orderNumberInput, SEEDED_ORDER.number],
+        [ordersPage.refInput, SEEDED_ORDER.ref],
+      ] as const) {
+        for (const text of ['   ', `  ${value}  `]) {
+          await ordersPage.typeInto(input, text);
+          const result = await ordersPage.searchAndSettle();
+          expect(result.success, `search for "${text}": ${result.message ?? ''}`).toBe(true);
+          await expect(ordersPage.grid.rows.first().or(ordersPage.grid.emptyState)).toBeVisible();
+        }
+        await ordersPage.clearFilters();
+      }
+      await expect(ordersPage.serverFailureToast).toHaveCount(0);
+      expect(serverErrors, 'no HTTP >= 500').toEqual([]);
     },
   );
 

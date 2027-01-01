@@ -20,7 +20,7 @@ import {
  * "Clarification needed" callout whose stated baseline is asserted (per named user; navigation only).
  * Read-only except 01-CUS-LST-12 and -15, which each create ONE `QA-AUTO-<6 digits>` customer (user-approved CRUD pass
  * 2026-12-14, unique per test) and deactivate it; `afterEach` deactivates it too when an assertion failed first. They are
- * tagged `@cascade` (serial-state phase) because a create + deactivate changes the CWC totals that parallel read-only
+ * tagged `@writes-cwc` (serial-state phase) because a create + deactivate changes the CWC totals that parallel read-only
  * tests compare (e.g. 01-CUS-LST-11). Both assert the expected layout and fail while suspected defect CUS-D9 exists.
  */
 const created = new CreatedCustomers();
@@ -162,7 +162,7 @@ test.describe(
         test(
           '01-CUS-LST-12: Long names in the grid do not break the layout',
           {
-            tag: ['@cascade'],
+            tag: ['@writes-cwc'],
             annotation: [
               { type: 'tc', description: '01-CUS-LST-12' },
               {
@@ -224,7 +224,7 @@ test.describe(
         test(
           '01-CUS-LST-15: Long company name does not clip the Edit page heading',
           {
-            tag: ['@cascade'],
+            tag: ['@writes-cwc'],
             annotation: [
               { type: 'tc', description: '01-CUS-LST-15' },
               {

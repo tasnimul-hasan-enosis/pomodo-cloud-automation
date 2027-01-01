@@ -1,7 +1,19 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { cleanText } from '../components/data-grid.component';
+import { cleanText, DataGridComponent } from '../components/data-grid.component';
 import { SelectCustomerDialogComponent } from '../components/select-customer-dialog.component';
-import { BasePage, escapeRegExp, readServiceResult, type ServiceResult } from './base.page';
+import {
+  BasePage,
+  escapeRegExp,
+  readServiceResult,
+  submitForResult,
+  type ServiceResult,
+} from './base.page';
+
+/** Files and export requests caused by one user action on Export Grid. */
+export interface ExportOutcome {
+  requests: number;
+  fileNames: string[];
+}
 
 /**
  * Orders list (`/Orders/Index`, title "Orders"). Locators: qa/exploration/orders.locators.md (verified 2026-12-21).
@@ -13,6 +25,12 @@ export class OrdersPage extends BasePage {
   static readonly TITLE = 'Orders';
   static readonly SEARCH_REQUEST = '/Orders/SearchOrders';
   static readonly EMPTY_MESSAGE = 'There are no orders in this queue.';
+  /** Any empty state of a queue: unfiltered ("no orders") or filtered ("no matching orders"). */
+  static readonly ANY_EMPTY_MESSAGE = /^There are no (matching )?orders in this queue\.$/;
+  static readonly EXPORT_REQUEST = '/Orders/ExportOrdersQueue';
+  static readonly COPY_REQUEST = '/Orders/CopyOrder';
+  /** An Item Code search at Distribu-HQ answers (with an error) only after about 34 s. */
+  static readonly SEARCH_TIMEOUT = 60_000;
   static readonly COLUMN_CONFIG_REQUEST = '/Configuration/GetOrderGridsColumnConfiguration';
   /** Slow QA page: first render + configuration take about 12 s. */
   static readonly LOAD_TIMEOUT = 60_000;
@@ -33,6 +51,14 @@ export class OrdersPage extends BasePage {
   readonly searchButton: Locator;
   readonly clearButton: Locator;
   readonly searchAllTabsButton: Locator;
+  readonly exportGridButton: Locator;
+  /** On/off toggle that adds address columns to Export Grid. */
+  readonly exportBillToButton: Locator;
+  readonly printButton: Locator;
+  readonly copyOrderButton: Locator;
+  readonly copyTypeSelect: Locator;
+  /** Not offered on the Deleted tab. */
+  readonly selectAllButton: Locator;
   readonly customerPopUpButton: Locator;
   /** Replaces the Customer textbox while "Use Customer Selection Pop Up" is on. */
   readonly selectCustomerButton: Locator;
@@ -43,6 +69,8 @@ export class OrdersPage extends BasePage {
   readonly addShipmentButton: Locator;
   readonly queueTabs: Locator;
   readonly activeGrid: Locator;
+  /** Active queue as a data grid (rows, pager, empty state). */
+  readonly grid: DataGridComponent;
   readonly columnHeaders: Locator;
 
   constructor(page: Page) {
@@ -63,17 +91,26 @@ export class OrdersPage extends BasePage {
     this.searchButton = page.getByRole('button', { name: /^\W*Search$/ });
     this.clearButton = page.getByRole('button', { name: /^\W*Clear$/ });
     this.searchAllTabsButton = page.getByRole('button', { name: 'Search All Tabs' });
+    this.exportGridButton = page.getByRole('button', { name: 'Export Grid' });
+    this.exportBillToButton = page.getByRole('button', { name: 'Export Order Bill to Address' });
+    const selectedOrders = page.getByRole('group', { name: 'Selected Order(s)', exact: true });
+    // The caption gains a " (n)" suffix while rows are selected.
+    this.printButton = selectedOrders.getByRole('button', { name: /^\W*Print( \(\d+\))?$/ });
+    this.copyOrderButton = selectedOrders.getByRole('button', { name: 'Copy Order' });
+    this.copyTypeSelect = selectedOrders.getByRole('combobox');
+    this.selectAllButton = page.getByRole('tabpanel').getByRole('button', { name: 'Select All' });
     this.customerPopUpButton = page.getByRole('button', {
       name: 'Use Customer Selection Pop Up',
     });
     this.selectCustomerButton = page.getByRole('button', { name: 'Select Customer', exact: true });
     this.selectCustomerDialog = new SelectCustomerDialogComponent(page);
-    this.gridOptionsButton = page.getByRole('button', { name: /Grid Options for Open Orders/ });
+    this.gridOptionsButton = page.getByRole('button', { name: /Grid Options for/ });
     this.showAllColumnsButton = page.getByRole('button', { name: 'Show All Columns' });
     // `<a>` without href: no button or link role (orders.locators.md → "Shipment entry points").
     this.addShipmentButton = page.getByText('Add Shipment', { exact: true });
     this.queueTabs = page.getByRole('tab');
     this.activeGrid = page.getByRole('tabpanel').getByRole('table');
+    this.grid = new DataGridComponent(page, this.activeGrid, OrdersPage.ANY_EMPTY_MESSAGE);
     this.columnHeaders = page.getByRole('tabpanel').getByRole('columnheader');
   }
 
@@ -190,10 +227,116 @@ export class OrdersPage extends BasePage {
   async search(): Promise<ServiceResult> {
     const response = this.page.waitForResponse(
       (r) => new URL(r.url()).pathname === OrdersPage.SEARCH_REQUEST,
-      { timeout: 30_000 },
+      { timeout: OrdersPage.SEARCH_TIMEOUT },
     );
     await this.searchButton.click();
     return readServiceResult(await response);
+  }
+
+  /**
+   * Opens another queue tab (its grid stays empty until Search is clicked). Not for the tab that is already active: a
+   * click on it changes nothing, and Open Orders has no `aria-expanded` until the first tab change.
+   */
+  async openQueue(name: string): Promise<void> {
+    await this.queueTab(name).click();
+    await expect(this.queueTab(name)).toHaveAttribute('aria-expanded', 'true');
+  }
+
+  /** Like `search()`, and waits until the grid has taken over the answer. */
+  async searchAndSettle(): Promise<ServiceResult> {
+    const result = await this.search();
+    await this.grid.waitUntilIdle();
+    await this.waitForIdle();
+    return result;
+  }
+
+  /** Resets every filter; the grid keeps its rows until the next Search. */
+  async clearFilters(): Promise<void> {
+    await this.clearButton.click();
+    await this.waitForIdle();
+  }
+
+  /** Value box of Total Order Price / QTY of Items / QTY Back Ordered. */
+  amountInput(label: string): Locator {
+    return this.filterGroup(label).getByRole('spinbutton');
+  }
+
+  async filterByAmount(label: string, operator: string, value: string): Promise<void> {
+    await this.comparisonSelect(label).selectOption(operator);
+    await this.amountInput(label).fill(value);
+  }
+
+  /** Types key by key, as number inputs drop characters they do not accept (`fill()` would throw). */
+  async typeInto(input: Locator, text: string): Promise<void> {
+    await input.clear();
+    await input.pressSequentially(text);
+  }
+
+  /** Waits until a searched queue shows rows, or its empty message when it holds no order. */
+  async expectQueueShown(count: number): Promise<void> {
+    if (count === 0) await this.grid.expectEmptyMessage();
+    else await expect(this.grid.rows.first()).toBeVisible();
+  }
+
+  /** Counts the rows of the searched queue on every page; each page must hold the rows its range label announces. */
+  async countRowsOnAllPages(): Promise<number> {
+    const next = this.grid.nextPageLink.filter({ visible: true });
+    let rows = 0;
+    for (;;) {
+      const range = await this.grid.range();
+      if (range === null) return rows + (await this.grid.rows.count());
+      const size = range.to - range.from + 1;
+      await expect(this.grid.rows, `rows ${range.from} - ${range.to}`).toHaveCount(size);
+      rows += size;
+      if ((await next.count()) === 0) return rows;
+      const response = this.page.waitForResponse(
+        (r) => new URL(r.url()).pathname === OrdersPage.SEARCH_REQUEST,
+        { timeout: OrdersPage.SEARCH_TIMEOUT },
+      );
+      await next.click();
+      await (await response).finished();
+      await this.grid.waitUntilIdle();
+    }
+  }
+
+  /**
+   * Double-clicks Export Grid (read-only `GET`, opened with `window.open`) and returns the export requests and files,
+   * once every request has produced its file.
+   */
+  async exportGridWithDoubleClick(): Promise<ExportOutcome> {
+    const context = this.page.context();
+    const outcome: ExportOutcome = { requests: 0, fileNames: [] };
+    const watchDownloads = (page: Page): void => {
+      page.on('download', (download) => outcome.fileNames.push(download.suggestedFilename()));
+    };
+    watchDownloads(this.page);
+    context.on('page', watchDownloads);
+    context.on('request', (request) => {
+      if (new URL(request.url()).pathname === OrdersPage.EXPORT_REQUEST) outcome.requests++;
+    });
+    await this.exportGridButton.dblclick();
+    await expect
+      .poll(() => outcome.requests > 0 && outcome.fileNames.length >= outcome.requests, {
+        message: 'every export request produces a file',
+        timeout: OrdersPage.SEARCH_TIMEOUT,
+      })
+      .toBe(true);
+    return outcome;
+  }
+
+  /**
+   * STATE-CHANGING: copies the one selected order and returns the new order's ID, read from the answer because the app
+   * navigates to the copy at once. The caller must delete the copy.
+   */
+  async copySelectedOrder(type: 'Order' | 'Quote' | 'Return'): Promise<number> {
+    await this.copyTypeSelect.selectOption(type);
+    const result = await submitForResult(this.page, OrdersPage.COPY_REQUEST, () =>
+      this.copyOrderButton.click(),
+    );
+    const id = (result?.entity as { Id?: unknown } | null | undefined)?.Id;
+    if (typeof id !== 'number')
+      throw new Error(`Copy as ${type} returned no order: ${result?.message ?? 'no answer'}`);
+    return id;
   }
 
   /** Searches the active queue by Ref; resolves once the answer is shown. */

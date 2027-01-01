@@ -19,7 +19,7 @@ Source: `qa/requirements/multi-retailer.md`, §2. Group precondition: **QA decis
 | Precondition | Setup (`@cascade` only, QA decision 2026-12-10): as Super User open Distribu-Houston (`/Admin/Details/283`) **Details** tab, switch **Status** → **Active** and **Enabled** off and click **Save** (temporary deactivation). Cleanup (guaranteed `try/finally` / `afterEach`): switch **Active** and **Enabled** on again, **Save**, and verify both show `toggle-active` after reload (baseline). Distribu-Houston stays linked in Distribu-HQ's **Sub Retailers**. |
 | Requirements | REQ-RTL-001, REQ-RTL-002 |
 | Priority | P0 |
-| Tags | @regression @smoke @rtl @cascade |
+| Tags | @regression @smoke @rtl @houston-mutation |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ Source: `qa/requirements/multi-retailer.md`, §2. Group precondition: **QA decis
 | Precondition | Setup (`@cascade` only, QA decision 2026-12-10): as Super User open Distribu-Houston (`/Admin/Details/283`) **Details** tab, switch **Status** → **Active** and **Enabled** off and click **Save** (temporary deactivation). Cleanup (guaranteed `try/finally` / `afterEach`): switch **Active** and **Enabled** on again, **Save**, and verify both show `toggle-active` after reload (baseline). |
 | Requirements | REQ-RTL-002, REQ-RTL-003 |
 | Priority | P0 |
-| Tags | @regression @smoke @rtl @cascade |
+| Tags | @regression @smoke @rtl @houston-mutation |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -68,7 +68,7 @@ Source: `qa/requirements/multi-retailer.md`, §2. Group precondition: **QA decis
 | Precondition | Setup (`@cascade` only, QA decision 2026-12-10): as Super User open Distribu-Houston (`/Admin/Details/283`) **Details** tab, switch **Status** → **Active** and **Enabled** off and click **Save** (temporary deactivation). Cleanup (guaranteed `try/finally` / `afterEach`): switch **Active** and **Enabled** on again, **Save**, and verify both show `toggle-active` after reload (baseline). |
 | Requirements | REQ-RTL-002 |
 | Priority | P2 |
-| Tags | @regression @rtl @cascade |
+| Tags | @regression @rtl @houston-mutation |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -90,7 +90,7 @@ Source: `qa/requirements/multi-retailer.md`, §2. Group precondition: **QA decis
 | Precondition | Setup (`@cascade` only, QA decision 2026-12-10): as Super User open Distribu-Houston (`/Admin/Details/283`) **Details** tab, switch **Status** → **Active** and **Enabled** off and click **Save** (temporary deactivation). Cleanup (guaranteed `try/finally` / `afterEach`): switch **Active** and **Enabled** on again, **Save**, and verify both show `toggle-active` after reload (baseline). |
 | Requirements | REQ-RTL-002 |
 | Priority | P2 |
-| Tags | @regression @rtl @cascade |
+| Tags | @regression @rtl @houston-mutation |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ Source: `qa/requirements/multi-retailer.md`, §2. Group precondition: **QA decis
 | Precondition | Distribu-Houston active (baseline). Cleanup (guaranteed `try/finally` / `afterEach`): switch **Active** and **Enabled** on again, **Save**, and verify `toggle-active` after reload. |
 | Requirements | REQ-RTL-001 |
 | Priority | P1 |
-| Tags | @regression @rtl @cascade |
+| Tags | @regression @rtl @houston-mutation |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -135,7 +135,7 @@ Source: `qa/requirements/multi-retailer.md`, §2. Group precondition: **QA decis
 | Precondition | Distribu-Houston linked in Distribu-HQ's **Sub Retailers** (baseline). Cleanup (guaranteed `try/finally` / `afterEach`): restore the **Distribu-Houston** toggle to the state recorded at the start, **Save**, and verify after reload. |
 | Requirements | REQ-RTL-001 |
 | Priority | P3 |
-| Tags | @regression @rtl @cascade |
+| Tags | @regression @rtl @houston-mutation |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -158,7 +158,7 @@ Source: `qa/requirements/multi-retailer.md`, §2. Group precondition: **QA decis
 | Precondition | Distribu-Houston active (baseline). Cleanup (guaranteed `try/finally` / `afterEach`): switch **Active** and **Enabled** on again, **Save**, and verify `toggle-active` after reload. |
 | Requirements | REQ-RTL-001, REQ-RTL-003, REQ-RTL-004 |
 | Priority | P1 |
-| Tags | @regression @rtl @cascade |
+| Tags | @regression @rtl @houston-mutation |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -201,7 +201,7 @@ Source: `qa/requirements/multi-retailer.md`, §2. Group precondition: **QA decis
 | Precondition | State recorded by `01-RTL-ENA-12`; auth setup skips this role while inactive. Restore: set Distribu-Houston back to the recorded state; if that is inactive the saved Sub-Retailer 2 session becomes invalid. |
 | Requirements | REQ-RTL-001 |
 | Priority | P3 |
-| Tags | @regression @rtl @cascade |
+| Tags | @regression @rtl @houston-mutation |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -278,7 +278,7 @@ Source: `qa/requirements/multi-retailer.md`, §2. Group precondition: **QA decis
 | Precondition | Distribu-Houston active and linked (baseline). Cleanup (guaranteed `try/finally` / `afterEach`): select **Distribu-Houston** in Distribu-HQ's **Sub Retailers** again, **Save**, and verify `toggle-active` after reload. |
 | Requirements | REQ-RTL-017, REQ-RTL-008 |
 | Priority | P1 |
-| Tags | @regression @rtl @cascade |
+| Tags | @regression @rtl @houston-mutation |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -307,7 +307,7 @@ Source: `qa/requirements/multi-retailer.md`, §1, §2.5, §6.5. Group preconditi
 | Precondition | Setup (`@cascade` only, QA decision 2026-12-10): as Super User open Distribu-Houston (`/Admin/Details/283`) **Details** tab, switch **Status** → **Active** and **Enabled** off and click **Save** (temporary deactivation). Cleanup (guaranteed `try/finally` / `afterEach`): switch **Active** and **Enabled** on again, **Save**, and verify both show `toggle-active` after reload (baseline). |
 | Requirements | REQ-RTL-003, REQ-RTL-004 |
 | Priority | P1 |
-| Tags | @regression @smoke @rtl @cascade |
+| Tags | @regression @smoke @rtl @houston-mutation |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -533,7 +533,7 @@ Source: `qa/requirements/multi-retailer.md`, §3.1-§3.4. Group precondition: **
 | Precondition | Baseline: Distribu-Houston and Evolve linked in Distribu-HQ's **Sub Retailers**. Setup (`@cascade` only): deselect **Distribu-Houston** and **Evolve**, **Save & Continue**. Cleanup (guaranteed `try/finally` / `afterEach`): select both again, **Save & Continue**, and verify both `toggle-active` after reload. |
 | Requirements | REQ-RTL-008 |
 | Priority | P2 |
-| Tags | @regression @rtl @cascade |
+| Tags | @regression @rtl @houston-mutation |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -632,7 +632,7 @@ Source: `qa/requirements/multi-retailer.md`, §4.1-§4.3, §4.5. Group precondit
 | Precondition | Distribu-Houston active and selected in Distribu-HQ's **Sub Retailers** (baseline, QA decision 2026-12-10). Runs in `@cascade` after the activation TCs; cleanup guarantees the baseline (select **Distribu-Houston**, **Save**). |
 | Requirements | REQ-RTL-010 |
 | Priority | P3 |
-| Tags | @regression @rtl @cascade |
+| Tags | @regression @rtl @houston-mutation |
 
 | # | Steps | Expected result |
 | --- | --- | --- |

@@ -8,7 +8,7 @@ const { cakeAndWeddingCottage: cwc } = COMPANIES;
 /**
  * qa/test-cases/orders.test-cases.md — Group 01 - Availability and access.
  * Read-only TCs only look at the navbar, the Home tiles and the Orders landing ("New Order" is never clicked, OBS-019).
- * 01-ORD-ADD-03 is the only state-changing TC: it disables Orders for Cake & Wedding Cottage (@cascade → serial-state)
+ * 01-ORD-ADD-03 is the only state-changing TC: it disables Orders for Cake & Wedding Cottage (@writes-cwc → serial-state)
  * and restores it, also in `afterEach` when an assertion stops it early.
  */
 test.describe('Group 01 - Availability and access', { tag: ['@regression', '@ord'] }, () => {
@@ -106,7 +106,7 @@ test.describe('Group 01 - Availability and access', { tag: ['@regression', '@ord
 
     test(
       '01-ORD-ADD-03: Orders is absent for CWC users',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '01-ORD-ADD-03' } },
+      { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '01-ORD-ADD-03' } },
       async ({ page, signInAs }) => {
         const homeOf = async (role: string): Promise<HomePage> => {
           const home = new HomePage(await signInAs(role));

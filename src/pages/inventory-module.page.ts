@@ -1,4 +1,11 @@
-import { expect, type Download, type Locator, type Page, type Response } from '@playwright/test';
+import {
+  expect,
+  type Download,
+  type Locator,
+  type Page,
+  type Response,
+  type Route,
+} from '@playwright/test';
 import type { DataGridComponent } from '../components/data-grid.component';
 import { glyphName } from '../components/sidebar-menu.component';
 import { BasePage, escapeRegExp, readServiceResult } from './base.page';
@@ -40,6 +47,8 @@ export abstract class InventoryModulePage extends BasePage {
   readonly resetButton: Locator;
   /** Products, Transfers and Vendors (Departments calls it "Export Data"). */
   readonly exportGridButton: Locator;
+  /** Any error message shown as a toast; the wording is not specified (Q-CUS-011). */
+  readonly errorToast: Locator;
 
   protected readonly options: InventoryModuleOptions;
 
@@ -52,6 +61,9 @@ export abstract class InventoryModulePage extends BasePage {
     this.searchButton = buttons.getByRole('button', { name: glyphName('Search') });
     this.resetButton = buttons.getByRole('button', { name: glyphName('Reset') });
     this.exportGridButton = page.getByRole('button', { name: glyphName('Export Grid') });
+    this.errorToast = page
+      .getByRole('alert')
+      .filter({ hasText: /error|fail|unable|could not|try again/i });
   }
 
   get requestTimeout(): number {
@@ -106,6 +118,22 @@ export abstract class InventoryModulePage extends BasePage {
   /** Clicks Search and waits for the grid request to finish. */
   async search(): Promise<void> {
     await this.refreshGrid(() => this.searchButton.click({ timeout: this.requestTimeout }));
+  }
+
+  /** Same as `search`, but the grid request is aborted (simulated network failure); then the network is restored. */
+  async searchWithNetworkFailure(): Promise<void> {
+    const isGridRequest = (url: URL): boolean => url.pathname === this.options.gridRequest;
+    const abort = (route: Route): Promise<void> => route.abort('failed');
+    await this.page.route(isGridRequest, abort);
+    try {
+      const failed = this.page.waitForEvent('requestfailed', (r) =>
+        isGridRequest(new URL(r.url())),
+      );
+      await this.searchButton.click({ timeout: this.requestTimeout });
+      await failed;
+    } finally {
+      await this.page.unroute(isGridRequest, abort);
+    }
   }
 
   /** Clicks Search and returns the IDs behind the row links named exactly `name` (`/Inventory/…/<id>`). */

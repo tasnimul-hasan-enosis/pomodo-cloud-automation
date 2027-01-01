@@ -30,11 +30,16 @@ There is no `qa/bugs/attachments/`: each bug is a self-contained folder holding 
   Testing is desktop-only (`Q-HOME-015`: mobile/tablet out of scope).
 - **`Distribu-Houston`:** never edit, deactivate, toggle or delete it autonomously. The enable → login → restore flow in
   `qa/automation-plan.md` (`01-RTL-ENA-*`, also `01-HOME-SIN-12`) needs **explicit user approval for each run**.
-- **`@cascade` is opt-in:** every `@cascade` test (the Houston ones and all other state-changing tests) is excluded from
-  all Playwright runs unless `ALLOW_HOUSTON_MUTATION=1` is set for that run. Set it only after the user approves that run,
-  inline so it does not linger: `ALLOW_HOUSTON_MUTATION=1 npm test` (PowerShell:
-  `$env:ALLOW_HOUSTON_MUTATION=1; try { npm test } finally { Remove-Item Env:ALLOW_HOUSTON_MUTATION }`). Putting it in
-  `.env` has no effect. Without it, verifying a `@cascade` spec reports "No tests found".
+- **State-changing tests are opt-in**, by tag, and excluded from all Playwright runs without their flag:
+  `@houston-mutation` (touches `Distribu-Houston` or writes on `Distribu-HQ`, which propagates) and `@cascade` (other
+  cross-company or global checks) need `ALLOW_HOUSTON_MUTATION=1`; `@writes-cwc` (Cake & Wedding Cottage only) needs
+  `ALLOW_CWC_WRITES=1`. Neither flag grants the other. Set one only after the user approves that run, inline so it does
+  not linger: `ALLOW_CWC_WRITES=1 npm test` (PowerShell:
+  `$env:ALLOW_CWC_WRITES=1; try { npm test } finally { Remove-Item Env:ALLOW_CWC_WRITES }`). Putting a flag in
+  `.env` has no effect. Without it, verifying such a spec reports "No tests found". The `qa-setup` project is not
+  gated and saves a missing module on CWC or Evolve; use `--no-deps` for a strictly read-only run. Two untagged negative
+  tests, `04-CUS-ADD-03` and `02-INV-PRD-14`, click Save on CWC and expect a refusal; if the app ever accepts it, a
+  record is created there.
 - **Secrets:** never read, print, or commit `.env` or `.auth/`. Use `node scripts/print-config.mjs` for
   non-secret config. In the browser, type credentials with the Playwright MCP secret names
   (`PASSWORD`, `TECH_USER_USERNAME`, …) — never the values.

@@ -18,7 +18,7 @@ const SORT_WAIT = { timeout: 90_000 };
 /**
  * qa/test-cases/inventory.test-cases.md — Group 11 - Inventory Snapshot (read-only: Create Snapshot, Save PDF
  * and Email PDF are never clicked).
- * Automated here: 11-INV-SNP-01, -04, -05, -06, -07.
+ * Automated here: 11-INV-SNP-01, -04, -05, -06, -07, -08.
  * Not automated: 11-INV-SNP-02 (Clarification needed: Q-INV-001/-014), 11-INV-SNP-03 (Manual only).
  */
 test.describe('Group 11 - Inventory Snapshot', { tag: ['@regression', '@inv'] }, () => {
@@ -208,6 +208,27 @@ test.describe('Group 11 - Inventory Snapshot', { tag: ['@regression', '@inv'] },
         for (const location of await locationsShown()) {
           expect([distribuHq.name, distribuHouston.name, evolve.name]).toContain(location);
         }
+      },
+    );
+
+    test(
+      '11-INV-SNP-08: A non-numeric BatchId is not silently ignored',
+      {
+        annotation: [
+          { type: 'tc', description: '11-INV-SNP-08' },
+          { type: 'bug', description: 'BUG-045 — fails while the defect exists (full list shown)' },
+        ],
+      },
+      async ({ inventorySnapshotPage: snapshot }) => {
+        await snapshot.gotoAndWaitForGrid();
+        await expect(snapshot.grid.rows.first()).toBeVisible();
+
+        // Step 1: BatchId abc + Search → told that the value is not valid, or no matches; never the unfiltered list.
+        await snapshot.trySearchByBatchId('abc');
+        await expect(snapshot.grid.rows, 'the unfiltered list is not shown').toHaveCount(0);
+        await expect(
+          snapshot.invalidValueMessage.or(snapshot.grid.emptyState).first(),
+        ).toBeVisible();
       },
     );
   });

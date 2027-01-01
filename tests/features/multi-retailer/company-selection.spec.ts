@@ -88,7 +88,7 @@ test.describe('Group 03 - Company selection after login', { tag: ['@regression',
       {
         // @retailer-switch (automation-plan §2.3): the selected company may be stored server-side for
         // the HQ login, so switching runs in the serial-state phase and ends on Distribu-HQ.
-        tag: ['@retailer-switch'],
+        tag: ['@retailer-switch', '@houston-mutation'],
         annotation: { type: 'tc', description: '03-RTL-SEL-11' },
       },
       async ({ asRole, loginPage, selectCompanyPage, homePage }) => {
@@ -237,7 +237,7 @@ test.describe('Group 03 - Company selection after login', { tag: ['@regression',
 
     test(
       '03-RTL-SEL-12: Master Retailer with no linked Sub-Retailer goes straight to the dashboard',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '03-RTL-SEL-12' } },
+      { tag: ['@houston-mutation'], annotation: { type: 'tc', description: '03-RTL-SEL-12' } },
       async ({ asRole, page, loginPage, homePage }) => {
         // Hooks save twice and reload company data four times (3-5 s each): verify-run 2026-12-10
         // measured 33-60 s against the 60 s default, so the test gets a per-test budget.

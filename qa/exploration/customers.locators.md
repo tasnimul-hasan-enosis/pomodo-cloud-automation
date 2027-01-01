@@ -375,3 +375,15 @@ Sort sweep GRID-CUS-03 (231 payments, each click = one `GetAllCustomerPayments`,
 | Move to Complete | getByText('Move to Complete', { exact: true }) | generic "Move to Complete" | `<a>` without href. Client-side warning with nothing selected; otherwise `POST /Bumpbar/MarkShipmentsComplete` |
 | Nothing-selected toast | getByRole('alert').getByText('No shipments selected') | alert → generic "No shipments selected" | no request sent |
 | Run Auto E-mail | — | generic "Run Auto E-mail" | e-mails customers: **never click** |
+
+## Auto Apply AR Credits and Customer Statements · automation-stage verification 2027-01-01 (aria snapshot of the live page, saved role session; nothing saved)
+
+Roles: `master_retailer` (Distribu-HQ) and `tech_user` (CWC). Apply, Print Statements and Email Statements were not clicked.
+
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Headings | getByRole('heading', { name: 'Auto Apply AR Credits', level: 3 }) / { name: 'Customer Statements', level: 3 } | heading [level=3] | title = heading |
+| Search (both) | getByRole('group', { name: 'Enter filter data then click "Search"' }).getByRole('button', { name: glyphName('Search') }) | button " Search" | `POST /Customers/GetCustomersForAutoApplyARCredits` / `POST /Customers/GetCustomerStatements` |
+| Uncheck all (Auto Apply) | getByRole('button', { name: /^Uncheck All/ }) | button "Uncheck All Customeres" | BUG-047 |
+| Grid (Auto Apply) | getByRole('table').filter({ has: getByRole('columnheader', { name: 'Total Credits' }) }) | 8 named headers | before Search: cell "There are no customers in the system yet." (BUG-046); HQ Search: "Showing 1 - 5 of 5" |
+| Grid (Statements) | getByRole('table').filter({ has: getByRole('columnheader', { name: 'Total Due' }) }) | 7 headers | before Search: cell "There are no customers statements yet."; HQ Search: "Showing 1 - 5 of 5" |

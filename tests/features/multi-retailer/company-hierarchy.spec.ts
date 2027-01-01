@@ -23,7 +23,7 @@ test.describe(
       test(
         '02-RTL-HIE-01: Listing shows inactive Sub-Retailer only with Inactive or Both',
         {
-          tag: ['@smoke', '@cascade'],
+          tag: ['@smoke', '@houston-mutation'],
           annotation: { type: 'tc', description: '02-RTL-HIE-01' },
         },
         async ({ companyListingPage }) => {

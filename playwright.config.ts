@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { allowHoustonMutation, env } from './src/config/env';
+import { allowCwcWrites, allowHoustonMutation, env } from './src/config/env';
 import { defaultRole, storageStateFor } from './src/config/roles';
 
 /**
@@ -21,9 +21,11 @@ import { defaultRole, storageStateFor } from './src/config/roles';
  * A bare `npx playwright test` leaves `serial-state` out (it would overlap the parallel suite);
  * name it explicitly (`--project serial-state`) to run cascade tests on their own.
  *
- * `@cascade` tests are EXCLUDED from every project unless ALLOW_HOUSTON_MUTATION=1 is set in the shell
- * or CI job for that run. This gate applies to every way of starting Playwright (run-suite, verify-run,
- * UI mode, a bare CLI call).
+ * State-changing tests are EXCLUDED unless their flag is set in the shell or CI job for that run:
+ *   @houston-mutation, @cascade → ALLOW_HOUSTON_MUTATION=1
+ *   @writes-cwc                 → ALLOW_CWC_WRITES=1
+ * A test carrying tags of both kinds needs both. When allowed they run in `serial-state` only. The gate
+ * applies to every way of starting Playwright (run-suite, verify-run, UI mode, a bare CLI call).
  */
 const phase = process.env.QA_RUN_PHASE; // 'parallel' | 'serial' | undefined
 // Workers reload this config without the CLI args, so the "--project serial-state" decision is
@@ -33,7 +35,11 @@ if (phase !== 'parallel' && process.argv.some((a) => a.includes('serial-state'))
 const includeSerial = phase === 'serial' || process.env.QA_INCLUDE_SERIAL === '1';
 const includeParallel = phase !== 'serial';
 const phaseSuffix = phase === 'serial' ? '/serial-state' : '';
-const cascadeGate = allowHoustonMutation ? [] : [/@cascade/];
+const STATE_CHANGING = /@houston-mutation|@writes-cwc|@cascade/;
+const mutationGate = [
+  ...(allowHoustonMutation ? [] : [/@houston-mutation|@cascade/]),
+  ...(allowCwcWrites ? [] : [/@writes-cwc/]),
+];
 
 export default defineConfig({
   testDir: './tests',
@@ -85,7 +91,7 @@ export default defineConfig({
             name: 'chromium',
             use: { ...devices['Desktop Chrome'], storageState: storageStateFor(defaultRole()) },
             dependencies: ['qa-setup'],
-            grepInvert: /@mobile-only|@cascade|@retailer-switch/,
+            grepInvert: [/@mobile-only|@retailer-switch/, STATE_CHANGING],
           },
         ]
       : []),
@@ -98,8 +104,8 @@ export default defineConfig({
             name: 'serial-state',
             use: { ...devices['Desktop Chrome'], storageState: storageStateFor(defaultRole()) },
             dependencies: ['qa-setup'],
-            grep: /@cascade|@retailer-switch/,
-            grepInvert: [/@mobile-only/, ...cascadeGate],
+            grep: [STATE_CHANGING, /@retailer-switch/],
+            grepInvert: [/@mobile-only/, ...mutationGate],
             fullyParallel: false,
             workers: 1,
           },
@@ -112,7 +118,7 @@ export default defineConfig({
             use: { ...devices['Pixel 7'], storageState: storageStateFor(defaultRole()) },
             dependencies: ['setup'],
             grep: /@mobile/,
-            grepInvert: cascadeGate,
+            grepInvert: mutationGate,
           },
         ]
       : []),

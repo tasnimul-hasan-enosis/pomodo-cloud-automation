@@ -666,7 +666,7 @@ Source: `qa/requirements/super-user-portal.md`, §5.1-§5.5. Group precondition:
 | Precondition | Cake & Wedding Cottage (QA-safe) with its original module selection recorded. Change an item other than **Orders** (SETUP-01). Restore: re-select the original items and click **Save Modules**; verify after reload. |
 | Requirements | REQ-SU-020 |
 | Priority | P1 |
-| Tags | @regression @su @cascade |
+| Tags | @regression @su @writes-cwc |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -706,7 +706,7 @@ Source: `qa/requirements/super-user-portal.md`, §5.1-§5.5. Group precondition:
 | Precondition | Cake & Wedding Cottage (QA-safe), Modules tab, selection unchanged. Restore: verify the original selection after the test. |
 | Requirements | REQ-SU-020 |
 | Priority | P3 |
-| Tags | @regression @su @cascade |
+| Tags | @regression @su @writes-cwc |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
@@ -742,7 +742,7 @@ Source: `qa/requirements/super-user-portal.md`, §5.1-§5.5. Group precondition:
 | Precondition | Cake & Wedding Cottage (QA-safe); the module under test is visible in the CWC navbar and is not **Orders** (SETUP-01). Restore: re-enable the module, save and verify it is back in the navbar. |
 | Requirements | REQ-SU-022 |
 | Priority | P1 |
-| Tags | @regression @su @cascade |
+| Tags | @regression @su @writes-cwc |
 
 | # | Steps | Expected result |
 | --- | --- | --- |

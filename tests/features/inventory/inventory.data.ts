@@ -292,6 +292,12 @@ export const SEEDS = {
 /** Item Code of a Distribu-HQ product (orders.data.ts → HQ_RECORDS) that Cake & Wedding Cottage does not have. */
 export const HQ_ONLY_ITEM_CODE = 'DCPT600';
 
+/** The same Distribu-HQ product with its record ID (01-INV-NAV-11). */
+export const HQ_PRODUCT = { id: 691_678, itemCode: HQ_ONLY_ITEM_CODE } as const;
+
+/** Product ID of Cake & Wedding Cottage that another company must not be able to open (01-INV-NAV-11). */
+export const CWC_PRODUCT_ID = 1_417_637;
+
 export const QA_AUTO_PREFIX = 'QA-AUTO-';
 
 /** Required values of a created product; the Item Code is added per test. */

@@ -32,6 +32,19 @@ test.describe('Group 05 - Options and Global Settings', { tag: ['@regression', '
     },
   );
 
+  test(
+    '05-SU-OPT-03: Options Messages tab opens',
+    { annotation: { type: 'tc', description: '05-SU-OPT-03' } },
+    async ({ adminOptionsPage: options, serverErrors }) => {
+      // Step 1: Messages → its filters and grid are shown, no error.
+      await options.openMessagesTab();
+      await expect(options.messageTitleFilter).toBeVisible();
+      await expect(options.messagesGrid.root).toBeVisible();
+      await expect(options.toast.root).toHaveCount(0);
+      expect(serverErrors).toEqual([]);
+    },
+  );
+
   test.describe('with a QA-AUTO retailer group', () => {
     let groupName = '';
 
@@ -49,7 +62,7 @@ test.describe('Group 05 - Options and Global Settings', { tag: ['@regression', '
 
     test(
       '05-SU-OPT-02: Retailer Groups filter and Clear Filter',
-      { annotation: { type: 'tc', description: '05-SU-OPT-02' } },
+      { tag: ['@cascade'], annotation: { type: 'tc', description: '05-SU-OPT-02' } },
       async ({ adminOptionsPage: options }) => {
         // Reference: the full (default-filter) list, which now contains the new group.
         await options.searchGroups();

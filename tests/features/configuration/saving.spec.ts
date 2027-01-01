@@ -11,7 +11,7 @@ const PO_IMPORT_TAB = 'PO Import';
  * (PO Import tab); tender and credit-card settings are never changed.
  * Not automated ("Clarification needed"): 12-CFG-SAV-01, -03, -04 (Q-CFG-002 / Q-CFG-007), -07 (Q-CFG-012).
  *
- * 12-CFG-SAV-05 saves a value, so it is tagged `@cascade` and runs in the serial-state phase; the
+ * 12-CFG-SAV-05 saves a value, so it is tagged `@writes-cwc` and runs in the serial-state phase; the
  * read-only 12-CFG-SAV-02 / -06 compare against the stored value and must not run concurrently with it.
  */
 test.describe('Group 12 - Saving, validation and restore', { tag: ['@regression', '@cfg'] }, () => {
@@ -82,7 +82,7 @@ test.describe('Group 12 - Saving, validation and restore', { tag: ['@regression'
 
     test(
       '12-CFG-SAV-05: Double-click Save & Continue saves once',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '12-CFG-SAV-05' } },
+      { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '12-CFG-SAV-05' } },
       async ({ page, techUserOptionsPage }) => {
         const genericUpload = techUserOptionsPage.toggle(TechUserOptionsPage.GENERIC_UPLOAD);
         await techUserOptionsPage.open();

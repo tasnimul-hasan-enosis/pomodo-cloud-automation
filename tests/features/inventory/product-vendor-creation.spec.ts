@@ -22,7 +22,7 @@ import {
  * qa/test-cases/inventory.test-cases.md — the data-changing TCs of Groups 02, 03 and 08, at Cake & Wedding Cottage.
  * Automated here: 02-INV-PRD-14, -15, -17, 03-INV-QAD-07, -08, 08-INV-VND-02.
  *
- * The creating tests are tagged `@cascade`: they change CWC totals that read-only tests compare in parallel, and they
+ * The creating tests are tagged `@writes-cwc`: they change CWC totals that read-only tests compare in parallel, and they
  * would add records on every nightly CI run. They run only when a person allows it for that run (CLAUDE.md).
  * Every TC except 02-INV-PRD-14 and -17 (both expect a rejected save) leaves ONE inactive `QA-AUTO-` record per run (no Delete exists, Q-INV-001). Retries
  * are off so that a failing run does not add more.
@@ -72,7 +72,7 @@ test.describe(
 
     test(
       '02-INV-PRD-15: Add product with an existing Item Code is rejected',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '02-INV-PRD-15' } },
+      { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '02-INV-PRD-15' } },
       async ({ page, context, productsPage, productEditPage: form }) => {
         test.setTimeout(420_000);
         const product = { ...QA_PRODUCT, itemCode: newQaCode() };
@@ -106,7 +106,7 @@ test.describe(
 
     test(
       '02-INV-PRD-17: Script text in a new product description is rejected',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '02-INV-PRD-17' } },
+      { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '02-INV-PRD-17' } },
       async ({ page, context, productsPage, productEditPage: form }) => {
         test.setTimeout(360_000);
         const product = {
@@ -147,7 +147,7 @@ test.describe(
 
     test(
       '03-INV-QAD-07: Double-click on Save Products creates one product',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '03-INV-QAD-07' } },
+      { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '03-INV-QAD-07' } },
       async ({ page, context, productsPage, productQuickAddPage: quickAdd }) => {
         test.setTimeout(360_000);
         const product = { ...QA_PRODUCT, itemCode: newQaCode() };
@@ -173,7 +173,7 @@ test.describe(
 
     test(
       '03-INV-QAD-08: Length limits and Unicode in the product form',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '03-INV-QAD-08' } },
+      { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '03-INV-QAD-08' } },
       async ({ context, productsPage, productEditPage: form, productQuickAddPage: quickAdd }) => {
         test.setTimeout(360_000);
         const itemCode = newQaCode();
@@ -203,7 +203,7 @@ test.describe(
 
     test(
       '08-INV-VND-02: Add and remove a vendor',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '08-INV-VND-02' } },
+      { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '08-INV-VND-02' } },
       async ({ page, context, vendorsPage, vendorEditPage: form }) => {
         test.setTimeout(240_000);
         const name = newQaCode();

@@ -12,7 +12,7 @@ import {
 /**
  * qa/test-cases/inventory.test-cases.md — Group 07 - Buy Down and Price Changes, Group 08 - Vendors and
  * Group 09 - Manufacturers (read-only: no buy down, vendor or manufacturer is created or removed).
- * Automated here: 07-INV-BDN-04, -05; 08-INV-VND-01, -03, -04; 09-INV-MFR-01, -02, -03.
+ * Automated here: 07-INV-BDN-04, -05; 08-INV-VND-01, -03, -04, -05; 09-INV-MFR-01, -02, -03.
  * 08-INV-VND-02 creates a vendor: product-vendor-creation.spec.ts.
  * Not automated (callout "Clarification needed"): 07-INV-BDN-01 (Q-INV-013), 07-INV-BDN-03 (Q-INV-013).
  */
@@ -132,6 +132,38 @@ test.describe('Group 08 - Vendors', { tag: ['@regression', '@inv'] }, () => {
       // Step 1: Name zzzz-no-such + Search → no rows, no-match message, no range label.
       await vendorsPage.searchByName(NO_MATCH.name);
       await vendorsPage.grid.expectEmptyMessage(VendorsPage.NO_MATCH);
+    },
+  );
+
+  test(
+    '08-INV-VND-05: A failed Vendors search stops the spinner and shows an error',
+    {
+      annotation: [
+        { type: 'tc', description: '08-INV-VND-05' },
+        {
+          type: 'bug',
+          description:
+            'BUG-043 — fails while the defect exists (spinner stays, no message, Search disabled)',
+        },
+      ],
+    },
+    async ({ vendorsPage }) => {
+      test.setTimeout(120_000);
+      await vendorsPage.goto();
+      await vendorsPage.waitForIdle();
+
+      // Step 1: the request fails → the spinner stops, an error message, no "no vendors" text.
+      await vendorsPage.searchWithNetworkFailure();
+      await expect.soft(vendorsPage.errorToast.first(), 'loading-failed message').toBeVisible();
+      await expect
+        .soft(vendorsPage.grid.loadingOverlay, 'loading spinner')
+        .toHaveCount(0, { timeout: 10_000 });
+      await expect.soft(vendorsPage.grid.emptyState, 'no "no vendors" text').toHaveCount(0);
+
+      // Step 2: requests succeed again → Search can be clicked and the list loads.
+      await expect(vendorsPage.searchButton).toBeEnabled();
+      await vendorsPage.search();
+      await expect(vendorsPage.grid.rows.first()).toBeVisible();
     },
   );
 });

@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { DataGridComponent } from '../components/data-grid.component';
+import { ModalComponent } from '../components/modal.component';
 import { glyphName } from '../components/sidebar-menu.component';
 import { InventoryModulePage, oneOfTexts } from './inventory-module.page';
 import { ProductsPage } from './products.page';
@@ -30,6 +31,14 @@ export class PriceCheckPage extends InventoryModulePage {
   readonly includePackageFamilyToggle: Locator;
   readonly multiCategoryButton: Locator;
   readonly grid: DataGridComponent;
+  /** Price dialog of a row (Edit). */
+  readonly priceDialog: ModalComponent;
+  readonly basePriceInput: Locator;
+  /** Not a button role in this dialog (inventory.locators.md → "Dialog footer"). */
+  readonly savePriceAction: Locator;
+  readonly savedToast: Locator;
+  /** Any message other than the success toast; the wording is not specified (Q-INV-009). */
+  readonly rejectionToast: Locator;
 
   constructor(page: Page) {
     super(page, { title: 'Price Check/Price Change', heading: 'Price Check/Price Change' });
@@ -57,6 +66,12 @@ export class PriceCheckPage extends InventoryModulePage {
         .filter({ has: page.getByRole('columnheader', { name: /^Base Price/ }) }),
       oneOfTexts(PriceCheckPage.BEFORE_SEARCH, ProductsPage.NO_MATCH),
     );
+    this.priceDialog = ModalComponent.withHeading(page, 'Price Check/Change');
+    this.basePriceInput = this.priceDialog.root.getByRole('spinbutton', { name: 'Base Price' });
+    this.savePriceAction = this.priceDialog.root.getByText('Save', { exact: true });
+    const toasts = page.getByRole('alert').filter({ hasText: /\w/ });
+    this.savedToast = toasts.filter({ hasText: 'Successfully updated information.' });
+    this.rejectionToast = toasts.filter({ hasNotText: 'Successfully updated information.' });
   }
 
   /** Expands Full Product Search (collapsed on load: filters and grid are hidden until then). */
@@ -84,6 +99,44 @@ export class PriceCheckPage extends InventoryModulePage {
   async searchByItemCode(itemCode: string): Promise<void> {
     await this.itemCodeInput.fill(itemCode);
     await this.search();
+  }
+
+  /** Opens the page afresh and searches one item, sellable or not. */
+  async openAndFind(itemCode: string): Promise<Locator> {
+    await this.goto();
+    await this.expandFullProductSearch();
+    if (await this.isToggleOn(this.onlySellableToggle)) await this.onlySellableToggle.click();
+    await this.searchByItemCode(itemCode);
+    const row = this.grid.rowContaining(itemCode);
+    await expect(row, `product ${itemCode}`).toHaveCount(1, { timeout: this.requestTimeout });
+    return row;
+  }
+
+  /** Base Price of one item as the grid shows it on a fresh load, e.g. "$5.00". */
+  async readBasePrice(itemCode: string): Promise<string> {
+    await this.openAndFind(itemCode);
+    return (await this.grid.columnValues('Base Price'))[0] ?? '';
+  }
+
+  /** Opens the price dialog of one item on a fresh load (so no earlier toast is left). */
+  async openPriceDialog(itemCode: string): Promise<void> {
+    const row = await this.openAndFind(itemCode);
+    // The dialog can show before its data: text typed earlier would be overwritten.
+    const data = this.page.waitForResponse(
+      (r) => new URL(r.url()).pathname.startsWith('/Inventory/GetPriceCheckInfo'),
+      { timeout: this.requestTimeout },
+    );
+    await row.getByText('Edit', { exact: true }).click();
+    await (await data).finished();
+    await this.waitForIdle();
+    await expect(this.basePriceInput).toBeVisible({ timeout: this.requestTimeout });
+  }
+
+  /** Replaces the Base Price by typing (`fill()` refuses letters in a number input) and clicks Save. */
+  async typeBasePriceAndSave(text: string): Promise<void> {
+    await this.basePriceInput.press('ControlOrMeta+a');
+    await this.basePriceInput.pressSequentially(text);
+    await this.savePriceAction.click();
   }
 
   /** Whether a toggle button is on (class `toggle-active`, inventory.locators.md → "Only Show Sellable Products"). */

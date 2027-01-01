@@ -8,7 +8,7 @@ const { distribuHq, cakeAndWeddingCottage: cwc } = COMPANIES;
 
 /**
  * qa/test-cases/super-user-portal.test-cases.md — Group 04 - Modules tab.
- * Read-only TCs use Distribu-HQ. State-changing TCs (@cascade) use Cake & Wedding Cottage (QA-safe),
+ * Read-only TCs use Distribu-HQ. State-changing TCs (@writes-cwc) use Cake & Wedding Cottage (QA-safe),
  * run in the `serial-state` project (one worker, after the parallel suite), never remove the
  * SETUP-01 selection (Core Modules → Orders) and restore the original selection.
  * 04-SU-MOD-05 stays failing while BUG-003 exists; 04-SU-MOD-06 stays failing while BUG-004 exists.
@@ -118,7 +118,7 @@ test.describe('Group 04 - Modules tab', { tag: ['@regression', '@su'] }, () => {
 
       test(
         '04-SU-MOD-03: Save Modules persists the selection',
-        { tag: ['@cascade'], annotation: { type: 'tc', description: '04-SU-MOD-03' } },
+        { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '04-SU-MOD-03' } },
         async ({ page, companyListingPage, serverErrors }) => {
           const detail = new CompanyDetailPage(page, cwc.id);
           await detail.goto();
@@ -156,7 +156,7 @@ test.describe('Group 04 - Modules tab', { tag: ['@regression', '@su'] }, () => {
       test(
         '04-SU-MOD-05: Double-click on Save Modules saves once',
         {
-          tag: ['@cascade'],
+          tag: ['@writes-cwc'],
           annotation: [
             { type: 'tc', description: '04-SU-MOD-05' },
             {
@@ -207,7 +207,7 @@ test.describe('Group 04 - Modules tab', { tag: ['@regression', '@su'] }, () => {
 
       test(
         '04-SU-MOD-07: Disabling a module removes it from the retailer navbar',
-        { tag: ['@cascade'], annotation: { type: 'tc', description: '04-SU-MOD-07' } },
+        { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '04-SU-MOD-07' } },
         async ({ page, companyListingPage, signInAs }) => {
           // Precondition: the module is visible in the CWC navbar.
           const techBefore = new HomePage(await signInAs('tech_user'));

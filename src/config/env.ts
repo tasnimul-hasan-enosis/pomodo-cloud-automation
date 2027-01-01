@@ -7,10 +7,13 @@ import dotenv from 'dotenv';
  * Never hard-code URLs or credentials in tests — read them from here.
  */
 /**
- * Opt-in for the `@cascade` tests, which change shared server state (including deactivating
- * Distribu-Houston). Read BEFORE `.env` is loaded: approval is per run, so `.env` must not grant it.
+ * Opt-ins for state-changing tests. Read BEFORE `.env` is loaded: approval is per run, so `.env` must not grant it.
+ * `ALLOW_HOUSTON_MUTATION` covers `@houston-mutation` (Distribu-Houston, or anything propagating from
+ * Distribu-HQ) and the remaining cross-company `@cascade` tests; `ALLOW_CWC_WRITES` covers `@writes-cwc`
+ * (Cake & Wedding Cottage only). Neither grants the other.
  */
 export const allowHoustonMutation = process.env.ALLOW_HOUSTON_MUTATION === '1';
+export const allowCwcWrites = process.env.ALLOW_CWC_WRITES === '1';
 
 dotenv.config({ path: path.resolve(process.cwd(), '.env'), quiet: true });
 

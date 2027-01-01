@@ -6,6 +6,7 @@ import { ProductEditPage } from '../../../src/pages/product-edit.page';
 import { RestrictedRoutePage } from '../../../src/pages/restricted-route.page';
 import { newQaCustomer } from '../customers/customers.data';
 import {
+  COPY_TARGETS,
   CreatedHqCustomers,
   CreatedOrders,
   HQ_RECORDS,
@@ -16,12 +17,15 @@ import {
 
 /**
  * qa/test-cases/orders.test-cases.md — Group 01 - Orders access and New Order: order editor (Distribu-HQ).
- * Automated here: 01-ORD-ADD-12 … -20.
+ * Automated here: 01-ORD-ADD-08, -09, -12 … -20, and 04-ORD-BAT-05 (Group 04), which needs the same seed and cleanup.
  *
  * Data: every test except -17 and -18 (read-only) creates ONE `QA-AUTO-<6 digits>` customer and ONE order. `afterEach` deletes the order
  * first (which releases its stock) and then deactivates the customer, also when an assertion failed. These tests are
- * tagged `@cascade` (serial-state phase, one at a time) because they change shared stock figures and customer totals.
- * Verify them with `verify-run … --project serial-state`: the default project (chromium) leaves `@cascade` out.
+ * tagged `@houston-mutation` (serial-state phase, one at a time) because they write on Distribu-HQ.
+ * Verify them with `verify-run … --project serial-state`: the default project (chromium) leaves state-changing tests out.
+ *
+ * 01-ORD-ADD-08, -09 and 04-ORD-BAT-05 have not been run yet (no approved write run): the save message, the copy flow
+ * and the return editor are taken from the page's code, not from a live write (orders.locators.md, 2027-01-01).
  *
  * Known defects, asserted as the required behaviour: -12 (BUG-DRAFT-029), -13 (BUG-DRAFT-030), -19 (BUG-DRAFT-033).
  * -14 also fails on the text of a first search without results ("… in the system yet."), the behaviour of BUG-010.
@@ -29,7 +33,7 @@ import {
 test.describe('Group 01 - Order editor', { tag: ['@regression', '@ord'] }, () => {
   test.use(useRole('master_retailer'));
 
-  test.describe('Creates an order (state-changing)', { tag: ['@cascade'] }, () => {
+  test.describe('Creates an order (state-changing)', { tag: ['@houston-mutation'] }, () => {
     // Slow QA pages (a product search takes about 16 s) plus the cleanup, which shares the test's budget.
     test.describe.configure({ timeout: 420_000 });
 
@@ -65,6 +69,103 @@ test.describe('Group 01 - Order editor', { tag: ['@regression', '@ord'] }, () =>
       await editor.openOrder(id);
       return id;
     }
+
+    /** Saved order with a customer, one item and this Reference Number; the editor stays open. */
+    async function createSavedOrder(
+      form: CustomerEditPage,
+      home: HomePage,
+      editor: OrderEditPage,
+      reference: string,
+    ): Promise<number> {
+      const customer = await createCustomer(form);
+      const id = await createOrder(home, editor);
+      await editor.setCustomer(customer.name, customer.account);
+      await editor.addItem({ itemCode: ORDER_ITEMS.general, quantity: 1, price: 2 });
+      await editor.field('Reference Number').fill(reference);
+      await editor.submitSave();
+      // TODO: selector unverified against live HQ DOM (success message of Save & Continue).
+      await expect(editor.alerts.first(), 'success message').toContainText(/success/i);
+      return id;
+    }
+
+    test(
+      '01-ORD-ADD-08: Create an order and see it under Open Orders',
+      { annotation: { type: 'tc', description: '01-ORD-ADD-08' } },
+      async ({ homePage, customerEditPage, orderEditPage: editor, ordersPage }) => {
+        const reference = `QA-AUTO-${Date.now()}`;
+        await ordersPage.goto();
+        const openBefore = await ordersPage.queueCount('Open Orders');
+
+        // Step 1: New Order, customer, item, Reference Number, Save & Continue → success message.
+        await createSavedOrder(customerEditPage, homePage, editor, reference);
+
+        // Step 2: Ref search under Open Orders → listed, count n+1.
+        await ordersPage.goto();
+        await ordersPage.searchByRef(reference);
+        await expect(ordersPage.orderRow(reference)).toHaveCount(1);
+        await expect.poll(() => ordersPage.queueCount('Open Orders')).toBe(openBefore + 1);
+      },
+    );
+
+    test(
+      '01-ORD-ADD-09: Delete a test order moves it to Deleted',
+      { annotation: { type: 'tc', description: '01-ORD-ADD-09' } },
+      async ({ homePage, customerEditPage, orderEditPage: editor, ordersPage }) => {
+        const reference = `QA-AUTO-${Date.now()}`;
+        // TODO: selector unverified against live HQ DOM (success message asserted in createSavedOrder).
+        const id = await createSavedOrder(customerEditPage, homePage, editor, reference);
+        await ordersPage.goto();
+        const openBefore = await ordersPage.queueCount('Open Orders');
+        const deletedBefore = await ordersPage.queueCount('Deleted');
+
+        // Step 1: Delete → YES: the order leaves Open Orders.
+        await editor.openOrder(id);
+        await editor.deleteOrder();
+        orders.settled(id);
+        await ordersPage.goto();
+        expect((await ordersPage.searchByRef(reference)).success, 'Open Orders search').toBe(true);
+        await ordersPage.grid.expectEmptyMessage();
+
+        // Step 2: it is listed under Deleted and both counts changed by one.
+        await ordersPage.openQueue('Deleted');
+        await ordersPage.searchByRef(reference);
+        await expect(ordersPage.orderRow(reference)).toHaveCount(1);
+        await expect.poll(() => ordersPage.queueCount('Open Orders')).toBe(openBefore - 1);
+        await expect.poll(() => ordersPage.queueCount('Deleted')).toBe(deletedBefore + 1);
+      },
+    );
+
+    test(
+      '04-ORD-BAT-05: Copy Order to each target type',
+      { annotation: { type: 'tc', description: '04-ORD-BAT-05' } },
+      async ({ page, homePage, customerEditPage, orderEditPage: editor, ordersPage }) => {
+        // One seed order, three copies and their cleanup.
+        test.setTimeout(600_000);
+        const reference = `QA-AUTO-${Date.now()}`;
+        const sourceId = await createSavedOrder(customerEditPage, homePage, editor, reference);
+        await editor.reloadOrder();
+        const sourceNumber = await editor.field('Order Number').inputValue();
+
+        // Steps 1-2: copy as Order, Quote and Return → a new record of that type opens.
+        for (const { type, route, kind } of COPY_TARGETS) {
+          await ordersPage.goto();
+          // By number, because a copy may keep the reference. One row, so Select All selects only the seed.
+          await ordersPage.orderNumberInput.fill(sourceNumber);
+          await ordersPage.searchAndSettle();
+          await expect(ordersPage.grid.rows).toHaveCount(1);
+          await expect(ordersPage.orderRow(reference)).toHaveCount(1);
+          await ordersPage.selectAllButton.click();
+          // TODO: selector unverified against live HQ DOM (Copy Order result; return editor and its Delete button).
+          const copyId = await ordersPage.copySelectedOrder(type);
+          orders.add(copyId, kind);
+          expect(copyId, 'the copy is a new record').not.toBe(sourceId);
+          await expect(page).toHaveURL(new RegExp(`/Orders/${route}/${copyId}$`), {
+            timeout: 60_000,
+          });
+          await expect(editor.field('Order Type')).toHaveValue(type, { timeout: 60_000 });
+        }
+      },
+    );
 
     test(
       '01-ORD-ADD-12: A decimal quantity in quick add is not silently changed',

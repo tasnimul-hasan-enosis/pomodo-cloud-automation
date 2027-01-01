@@ -23,7 +23,7 @@ import { CreatedHqCustomers } from '../orders/orders.data';
  * Data (user-approved CRUD pass 2026-12-14): every test that saves creates exactly ONE `QA-AUTO-<6 digits>` customer
  * through the Add form with its own random id, so the tests never share a record. Customers cannot be deleted: the TC
  * cleanup step deactivates the record, and `afterEach` deactivates (and verifies Inactive) every registered account the
- * test did not settle, also when an assertion failed. The creating tests are tagged `@cascade` (serial-state phase):
+ * test did not settle, also when an assertion failed. The creating tests are tagged `@writes-cwc`, the Distribu-HQ one `@houston-mutation` (serial-state phase):
  * each create + deactivate changes the CWC Active / Both totals that parallel read-only tests compare (02-CUS-FLT-06,
  * -07, -09, -14, -17, 01-CUS-LST-11). 04-CUS-ADD-01, -03 and -09 save nothing and stay in the parallel phase.
  *
@@ -63,7 +63,7 @@ test.describe('Group 04 - Add customer', { tag: ['@regression', '@cus'] }, () =>
 
   test(
     '04-CUS-ADD-02: Create a customer and find it',
-    { tag: ['@cascade'], annotation: { type: 'tc', description: '04-CUS-ADD-02' } },
+    { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '04-CUS-ADD-02' } },
     async ({ page, customerListPage: list, customerEditPage: form }) => {
       test.setTimeout(300_000);
       const { id, account } = newQaCustomer();
@@ -146,7 +146,7 @@ test.describe('Group 04 - Add customer', { tag: ['@regression', '@cus'] }, () =>
 
   test(
     '04-CUS-ADD-04: Edit a customer and the change persists',
-    { tag: ['@cascade'], annotation: { type: 'tc', description: '04-CUS-ADD-04' } },
+    { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '04-CUS-ADD-04' } },
     async ({ page, customerListPage: list, customerEditPage: form }) => {
       test.setTimeout(300_000);
       const { id, account } = newQaCustomer();
@@ -201,7 +201,7 @@ test.describe('Group 04 - Add customer', { tag: ['@regression', '@cus'] }, () =>
 
   test(
     '04-CUS-ADD-05: Cancel discards unsaved edits',
-    { tag: ['@cascade'], annotation: { type: 'tc', description: '04-CUS-ADD-05' } },
+    { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '04-CUS-ADD-05' } },
     async ({ page, customerListPage: list, customerEditPage: form, dialogs }) => {
       test.setTimeout(300_000);
       const { account } = newQaCustomer();
@@ -249,7 +249,7 @@ test.describe('Group 04 - Add customer', { tag: ['@regression', '@cus'] }, () =>
 
   test(
     '04-CUS-ADD-06: Deactivate a customer through the Active toggle',
-    { tag: ['@cascade'], annotation: { type: 'tc', description: '04-CUS-ADD-06' } },
+    { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '04-CUS-ADD-06' } },
     async ({ customerListPage: list, customerEditPage: form, dialogs }) => {
       test.setTimeout(300_000);
       const { account } = newQaCustomer();
@@ -292,7 +292,7 @@ test.describe('Group 04 - Add customer', { tag: ['@regression', '@cus'] }, () =>
 
   test(
     '04-CUS-ADD-07: Duplicate Account Number is rejected',
-    { tag: ['@cascade'], annotation: { type: 'tc', description: '04-CUS-ADD-07' } },
+    { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '04-CUS-ADD-07' } },
     async ({ page, customerListPage: list, customerEditPage: form }) => {
       test.setTimeout(300_000);
       const { account } = newQaCustomer();
@@ -329,7 +329,7 @@ test.describe('Group 04 - Add customer', { tag: ['@regression', '@cus'] }, () =>
   test(
     '04-CUS-ADD-08: Name rule: company or first/last name is enough',
     {
-      tag: ['@cascade'],
+      tag: ['@writes-cwc'],
       annotation: [
         { type: 'tc', description: '04-CUS-ADD-08' },
         {
@@ -430,7 +430,7 @@ test.describe('Group 04 - Add customer', { tag: ['@regression', '@cus'] }, () =>
   test(
     '04-CUS-ADD-10: Invalid e-mail is rejected',
     {
-      tag: ['@cascade'],
+      tag: ['@writes-cwc'],
       annotation: [
         { type: 'tc', description: '04-CUS-ADD-10' },
         {
@@ -475,7 +475,7 @@ test.describe('Group 04 - Add customer', { tag: ['@regression', '@cus'] }, () =>
   test(
     '04-CUS-ADD-11: Letters in Phone are rejected',
     {
-      tag: ['@cascade'],
+      tag: ['@writes-cwc'],
       annotation: [
         { type: 'tc', description: '04-CUS-ADD-11' },
         {
@@ -530,7 +530,7 @@ test.describe('Group 04 - Add customer (Distribu-HQ)', { tag: ['@regression', '@
 
   test(
     '04-CUS-ADD-12: Markup characters in Company Name are rejected, quotes and ampersand accepted',
-    { tag: ['@cascade'], annotation: { type: 'tc', description: '04-CUS-ADD-12' } },
+    { tag: ['@houston-mutation'], annotation: { type: 'tc', description: '04-CUS-ADD-12' } },
     async ({ page, customerEditPage: form }) => {
       test.setTimeout(300_000);
       const { id: runId, account } = newQaCustomer();

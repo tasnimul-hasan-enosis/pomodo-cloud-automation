@@ -1,6 +1,7 @@
 import { test, expect, useRole } from '../../../src/fixtures/test';
 import { R2RCopyProductTabComponent } from '../../../src/components/r2r-copy-product-tab.component';
 import { CompanyDetailPage } from '../../../src/pages/company-detail.page';
+import { trackRequests } from '../../../src/fixtures/network';
 import { COMPANIES, DIS_CODE } from './super-user.data';
 
 const { distribuHq, cakeAndWeddingCottage: cwc } = COMPANIES;
@@ -37,6 +38,58 @@ test.describe('Group 03 - Company details', { tag: ['@regression', '@su'] }, () 
       await expect(form.nameInput).toHaveValue('');
       await expect(form.companyCodeInput).toHaveValue('');
       await expect(form.descriptionInput).toHaveValue('');
+    },
+  );
+
+  test(
+    '03-SU-DET-05: Add form blocks saving with empty required fields',
+    // Clicks Save on a global form: companies cannot be deleted, so it runs only when allowed for that run.
+    { tag: ['@cascade'], annotation: { type: 'tc', description: '03-SU-DET-05' } },
+    async ({ companyListingPage: listing, page }) => {
+      const name = `QA-AUTO-${Date.now()}`;
+      await listing.goto();
+      const form = await listing.openAdd();
+      await form.waitForIdle();
+      const saves = trackRequests(page, 'POST', '/Admin/SaveRetailer');
+
+      // Step 1: all empty, then Name, then Name + Company Code → each Save names the next missing field.
+      await form.detailsSaveButton.click();
+      await expect(form.requiredMessage('Company Name')).toBeVisible();
+      await form.nameInput.fill(name);
+      await form.detailsSaveButton.click();
+      await expect(form.requiredMessage('Company Code')).toBeVisible();
+      await form.companyCodeInput.fill(name);
+      await form.detailsSaveButton.click();
+      await expect(form.requiredMessage('Company Type')).toBeVisible();
+      await expect(page).toHaveURL(/\/Admin\/Details\/0$/);
+      expect(saves, 'save requests').toEqual([]);
+
+      // No company was created: search by the entered values, active or not.
+      await listing.goto();
+      await listing.search({ name, active: 'Both' });
+      expect(await listing.companyNames()).toEqual([]);
+      await listing.goto();
+      await listing.search({ companyCode: name, active: 'Both' });
+      expect(await listing.companyNames()).toEqual([]);
+    },
+  );
+
+  test(
+    '03-SU-DET-06: Non-existent company id is handled without a stack trace',
+    { annotation: { type: 'tc', description: '03-SU-DET-06' } },
+    async ({ page, serverErrors }) => {
+      const detail = new CompanyDetailPage(page, 999_999_999);
+
+      // Step 1: a "company not found" message, no company data, no stack trace or server path.
+      await detail.goto();
+      await expect(detail.notFoundToast).toBeVisible({ timeout: 30_000 });
+      await expect(detail.nameInput).toHaveValue('');
+      await expect(detail.companyCodeInput).toHaveValue('');
+      await expect(detail.accountNumberInput).toHaveValue('');
+      await expect(detail.stackTraceText).toHaveCount(0);
+      await expect(detail.serverErrorPage).toHaveCount(0);
+      await expect(detail.serverPathText).toHaveCount(0);
+      expect(serverErrors).toEqual([]);
     },
   );
 

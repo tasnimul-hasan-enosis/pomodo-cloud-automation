@@ -18,7 +18,7 @@ const CONTACT_FIELD = 'Address Line 2';
 
 /**
  * qa/test-cases/rbac-cascade.test-cases.md — Group 04 - Users and role definitions.
- * Cake & Wedding Cottage, Configuration > Users; read-only unless @cascade (QA-safe `non_tech_user` record,
+ * Cake & Wedding Cottage, Configuration > Users; read-only unless @writes-cwc (QA-safe `non_tech_user` record,
  * verified restore). Not automated ("Clarification needed"): 04-RBAC-USR-08, -09, -11, -12.
  */
 test.describe('Group 04 - Users and role definitions', { tag: ['@regression', '@rbac'] }, () => {
@@ -246,7 +246,7 @@ test.describe('Group 04 - Users and role definitions', { tag: ['@regression', '@
 
     test(
       '04-RBAC-USR-10: Double-click on Save creates one change only',
-      { tag: ['@cascade'], annotation: { type: 'tc', description: '04-RBAC-USR-10' } },
+      { tag: ['@writes-cwc'], annotation: { type: 'tc', description: '04-RBAC-USR-10' } },
       async ({ usersPage, serverErrors }) => {
         const usersBefore = await usersPage.grid.total();
         const changed = `QA-AUTO-${Date.now()}-USR10`;

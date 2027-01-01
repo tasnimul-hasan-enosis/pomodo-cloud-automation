@@ -65,3 +65,6 @@ export { ProductConfigurationPage } from './product-configuration.page';
 export { MarkupsPage } from './markups.page';
 export { DiscountPricingPage } from './discount-pricing.page';
 export { ReceiptControlPage } from './receipt-control.page';
+export { AutoApplyArCreditsPage } from './auto-apply-ar-credits.page';
+export { CustomerStatementsPage } from './customer-statements.page';
+export { UnitOfMeasurePage } from './unit-of-measure.page';

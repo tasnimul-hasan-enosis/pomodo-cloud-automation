@@ -12,6 +12,9 @@ export const ROUTES = {
   productSalesByDate: '/MyHub/ProductSalesByDate',
   detailedSales: '/MyHub/DetailedSales',
   productList: '/MyHub/ProductList',
+  customerList: '/MyHub/CustomerList',
+  vendorList: '/MyHub/VendorList',
+  customerSales: '/MyHub/CustomerSales',
 } as const;
 
 export const HUB_TITLE = 'Pomodo Reports';
