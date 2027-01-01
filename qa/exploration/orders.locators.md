@@ -156,3 +156,30 @@ orders" for a matching and a non-matching code (CD-7). Clear resets the filters 
 | Sort / next page | `DataGridComponent` column header link / pager | `POST /Orders/SearchOrders` only | sorting clears the selection |
 
 Queues seen: Open Orders 0, Complete 271, Quotes 29, Deleted 57. No Reference or customer note of 25+ characters.
+
+## Quotes (2027-01-01, read-only: CWC `tech_user`/`non_tech_user`, Evolve `sub_retailer_1`, Distribu-HQ `master_retailer`)
+
+| Element | Recommended Playwright locator | Evidence | Notes |
+|---|---|---|---|
+| Add Quote | getByText('Add Quote', { exact: true }) | DOM only: `<a class="btn btn-add">`, no href, `click: AddQuote` | **never click**: `POST /Orders/CreateOrder` `type=2` at once. Not at Distribu-HQ |
+| Quotes tab | getByRole('tab', { name: /^Quotes \(\d+\)$/ }) | tab "Quotes (29)" | grid stays empty until Search |
+| Quotes headers | getByRole('tabpanel').getByRole('columnheader', { name }) → getByRole('link') | Type, Order Source, Order Date, Order #, PO #, Customer, Total Order Price, Sales Rep (Evolve) | CWC: Date Created, Ref, Open Order |
+| Quote row | DataGridComponent row → first cell click | row class `clickable` | opens "Modify Order" |
+| Order Number filter | group 'Enter filter data then click "Search"' → getByRole('spinbutton') | DOM only | label "Order Number" |
+| Email (editor) | getByRole('button', { name: /Email$/ }) | button " Email" | opens "Email Report" client-side; wait for the loading overlay first. **Never click Send** |
+| Email dialog | text "Attachment File:"; Cancel by getByText('Cancel', { exact: true }) visible | DOM only | fields have no accessible name |
+| Convert to Order | getByRole('button', { name: 'Convert to Order' }) | button, snapshot | **never click**: `POST /Orders/ConvertOrder/{id}` `type=1`, no confirmation |
+| Delete | getByRole('button', { name: 'Delete', exact: true }) | button, snapshot | **never click**: confirm, then `POST /Orders/DeleteOrder/{id}` |
+| Print / Print Both / Print Packing List | getByRole('button', { name, exact: true }) | buttons, snapshot | not clicked: PDF request not traced |
+| Save & Continue / Save & Add / Back to Orders | getByRole('button', { name, exact: true }) | buttons, snapshot | Save buttons write |
+
+Not seen: the Add Quote form itself, the converted and deleted states, print output.
+
+### Automation-stage verification of Quotes (2027-01-01, aria snapshot, Evolve)
+
+| Element | Locator | Evidence |
+|---|---|---|
+| Reference filter on Evolve | getByRole('textbox', { name: 'PO #' }) | textbox "PO #" |
+| Email dialog | getByRole('dialog', { includeHidden: true }) filtered by "Attachment File:" | one match; heading "Email Report" |
+| Subject / Message | dialog → getByRole('textbox', { name, includeHidden: true }) | textbox "Subject", textbox "Message" (corrects "no accessible name" above) |
+| Cancel | dialog → getByText('Cancel', { exact: true }) | text "Send Cancel" |

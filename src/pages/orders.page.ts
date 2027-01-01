@@ -43,6 +43,8 @@ export class OrdersPage extends BasePage {
   readonly orderNumberInput: Locator;
   readonly orderDateSelect: Locator;
   readonly refInput: Locator;
+  /** The reference filter of companies that call it "PO #" (Evolve). */
+  readonly poNumberInput: Locator;
   readonly shippingCarrierSelect: Locator;
   readonly shippingMethodSelect: Locator;
   readonly customerNoteInput: Locator;
@@ -70,6 +72,8 @@ export class OrdersPage extends BasePage {
   readonly showAllColumnsButton: Locator;
   /** Shown with the shipping modules on. Never click: the click creates a permanent shipment (`POST /Orders/CreateOrder`). */
   readonly addShipmentButton: Locator;
+  /** Never click: creates a quote on click (`POST /Orders/CreateOrder`, type 2). */
+  readonly addQuoteButton: Locator;
   readonly queueTabs: Locator;
   readonly activeGrid: Locator;
   /** Active queue as a data grid (rows, pager, empty state). */
@@ -85,6 +89,7 @@ export class OrdersPage extends BasePage {
     this.orderNumberInput = page.getByRole('spinbutton', { name: 'Order Number' });
     this.orderDateSelect = page.getByRole('combobox', { name: 'Order Date' });
     this.refInput = page.getByRole('textbox', { name: 'Ref' });
+    this.poNumberInput = page.getByRole('textbox', { name: 'PO #' });
     this.shippingCarrierSelect = page.getByRole('combobox', { name: 'Shipping Carrier' });
     this.shippingMethodSelect = page.getByRole('combobox', { name: 'Shipping Method' });
     this.customerNoteInput = page.getByRole('textbox', { name: 'Customer Note' });
@@ -118,6 +123,8 @@ export class OrdersPage extends BasePage {
     this.showAllColumnsButton = page.getByRole('button', { name: 'Show All Columns' });
     // `<a>` without href: no button or link role (orders.locators.md → "Shipment entry points").
     this.addShipmentButton = page.getByText('Add Shipment', { exact: true });
+    // Also an `<a>` without href.
+    this.addQuoteButton = page.getByText('Add Quote', { exact: true });
     this.queueTabs = page.getByRole('tab');
     this.activeGrid = page.getByRole('tabpanel').getByRole('table');
     this.grid = new DataGridComponent(page, this.activeGrid, OrdersPage.ANY_EMPTY_MESSAGE);
@@ -378,6 +385,12 @@ export class OrdersPage extends BasePage {
     await this.grid.waitUntilIdle();
     await this.waitForIdle();
     return result;
+  }
+
+  /** Opens the record of a grid row (the row is clickable; any data cell does). */
+  async openRow(row: Locator): Promise<void> {
+    await this.grid.waitUntilIdle();
+    await row.getByRole('cell').first().click({ timeout: OrdersPage.LOAD_TIMEOUT });
   }
 
   /** Searches the active queue by Ref; resolves once the answer is shown. */

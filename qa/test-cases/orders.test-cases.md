@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/orders.analysis.md` · Last synced with live app: 2027-01-01 (product catalogue test cases applied after QA approval) · Owner: QA
+Source analysis: `qa/analysis/orders.analysis.md` · Last synced with live app: 2027-01-01 (Quote test cases applied after QA approval) · Owner: QA
 
 ## Group 01 - Orders access and New Order
 
@@ -1031,3 +1031,265 @@ Source: `qa/requirements/orders-shipment.md`.
 | 2 | Click **Product Search**, **Include** one product, then **Add Selected to Order**. | The product is on the shipment. |
 | 3 | Click **Save & Send to Bump Bar**. | The shipment is saved. |
 | 4 | Open the **In Bump Bar** tab. | The new shipment is listed. |
+
+## Group 06 - Quotes
+
+Source: `qa/requirements/orders-quote.md`. Group precondition: Orders is enabled for the company. Read-only cases never click **Add Order**, **Add Quote**, **Add Return**, **Copy Order**, **Convert to Order**, **Delete**, **Save** or **Send**. Cases `-10` to `-13` create records (**Add Quote** saves one on click): each run needs explicit approval, and until deletion is verified they are to be gated by `ALLOW_QUOTE_MUTATION=1` (proposed, not implemented).
+
+### 06-ORD-QTE-01 - Add Quote is offered to Tech and Non-Tech users
+
+> Revised 2027-01-01 per review: new TC from `orders-quote.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User and Non-Tech User — Cake & Wedding Cottage (`tech_user`, `non_tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | Read-only: never click **Add Quote**. |
+| Requirements | REQ-ORD-024 |
+| Priority | P1 |
+| Tags | @regression @orders |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Orders** as each role. | **Add Quote** is listed and a **Quotes (n)** tab is shown. |
+
+### 06-ORD-QTE-02 - Distribu-HQ offers no Add Quote
+
+> Clarification needed: Q-ORD-024 — is a Master Retailer meant to create quotes only through Copy Order?
+>
+> Revised 2027-01-01 per review: new TC from `orders-quote.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | Read-only. |
+| Requirements | REQ-ORD-024 |
+| Priority | P2 |
+| Tags | @regression @orders |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Orders**. | No **Add Quote** is listed; the **Copy Order** type list includes **Quote**. |
+
+### 06-ORD-QTE-03 - The Quotes queue lists only quotes
+
+> Revised 2027-01-01 per review: new TC from `orders-quote.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | Evolve has quotes (29 on 2027-01-01). Read-only. |
+| Requirements | REQ-ORD-025 |
+| Priority | P1 |
+| Tags | @regression @orders |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Orders**, select **Quotes** and click **Search**. | Every row shows Type **Quote**; the range total equals the tab count. |
+
+### 06-ORD-QTE-04 - Quotes grid columns sort on every click
+
+> Revised 2027-01-01 per review: new TC from `orders-quote.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | Evolve has quotes. Read-only. |
+| Requirements | REQ-ORD-025, REQ-GRID-001 |
+| Priority | P2 |
+| Tags | @regression @orders |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | On **Quotes**, click each column header twice (Type, Order Source, Order Date, Order #, PO #, Customer, Total Order Price, Sales Rep). | Each click flips that column to the opposite order. |
+
+### 06-ORD-QTE-05 - A Quotes search with no match shows the empty message
+
+> Revised 2027-01-01 per review: new TC from `orders-quote.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | Read-only. The tab count follows the filter (BUG-040). |
+| Requirements | REQ-ORD-025, REQ-GRID-002 |
+| Priority | P2 |
+| Tags | @regression @orders |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | On **Quotes**, type a value that matches nothing in **PO #** and click **Search**. | "There are no matching orders in this queue." and no rows. |
+
+### 06-ORD-QTE-06 - Find a quote by Order Number and by PO #
+
+> Revised 2027-01-01 per review: new TC from `orders-quote.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | A listed quote with a PO #. Read-only. |
+| Requirements | REQ-ORD-025 |
+| Priority | P2 |
+| Tags | @regression @orders |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | On **Quotes**, search by the quote's **Order Number**. | Only that quote is listed. |
+| 2 | Click **Clear**, then search by its **PO #**. | The quote is listed, and every row matches the PO #. |
+
+### 06-ORD-QTE-07 - An opened quote offers the quote actions
+
+> Revised 2027-01-01 per review: new TC from `orders-quote.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | A listed quote. Read-only: click no action button. |
+| Requirements | REQ-ORD-026 |
+| Priority | P1 |
+| Tags | @regression @orders |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | On **Quotes**, click a quote row. | **Modify Order** opens with **Order Type** Quote and the quote's Order Number. |
+| 2 | Read the action buttons. | **Convert to Order**, **Delete**, **Email** and **Print** are shown. |
+
+### 06-ORD-QTE-08 - Emailing a quote does not call it an invoice
+
+> Revised 2027-01-01 per review: new TC from `orders-quote.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | A listed quote. Read-only: never click **Send**. Fails while BUG-DRAFT-050 is open. |
+| Requirements | REQ-ORD-028 |
+| Priority | P2 |
+| Tags | @regression @orders |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open a quote and click **Email**. | Subject, message and attachment name refer to a quote, not an invoice. |
+| 2 | Click **Cancel**. | The dialog closes and nothing is sent. |
+
+### 06-ORD-QTE-09 - Print Price List on a quote follows the Order setting
+
+> Clarification needed: Q-ORD-029 — what the setting shows on screen and in the PDF; checking both states needs a settings change.
+>
+> Revised 2027-01-01 per review: new TC from `orders-quote.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/Orders` |
+| Precondition | A CWC quote. Changes a company setting: needs approval. |
+| Requirements | REQ-ORD-029 |
+| Priority | P3 |
+| Tags | @regression @orders @writes-cwc |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Turn **Enable Print Price List Button On Quotes** on, save and open a quote. | **Print Price List** is offered. |
+| 2 | Turn the setting off, save and reopen the quote. | **Print Price List** is not offered. |
+
+### 06-ORD-QTE-10 - Create a quote
+
+> Clarification needed: Q-ORD-026 — required fields, numbering and cleanup. Add Quote creates the record on click; needs per-run approval.
+>
+> Revised 2027-01-01 per review: new TC from `orders-quote.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | CWC only. A `QA-AUTO-` customer and product. Leaves records. |
+| Requirements | REQ-ORD-024 |
+| Priority | P1 |
+| Tags | @regression @orders @writes-cwc @quote-flow |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Click **Add Quote**, set the customer, add one item and click **Save & Continue**. | The quote is saved with Order Type **Quote**. |
+| 2 | Open **Quotes** and search by its number. | It is listed once; the count rose by one. |
+
+### 06-ORD-QTE-11 - Convert a quote to an order
+
+> Clarification needed: Q-ORD-027 — conversion rules (price and tax lock, stock, number). The button acts with no confirmation.
+>
+> Revised 2027-01-01 per review: new TC from `orders-quote.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | CWC only. A `QA-AUTO-` quote. Leaves records. |
+| Requirements | REQ-ORD-027 |
+| Priority | P1 |
+| Tags | @regression @orders @writes-cwc @quote-flow |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open the quote and click **Convert to Order**. | Order Type becomes **Order**. |
+| 2 | Check **Quotes** and **Open Orders**. | It left Quotes and is listed once under Open Orders, with the same lines and total. |
+
+### 06-ORD-QTE-12 - Delete a quote
+
+> Clarification needed: Q-ORD-026 — where a deleted quote goes and whether it can be restored. Needs per-run approval.
+>
+> Revised 2027-01-01 per review: new TC from `orders-quote.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | CWC only. A `QA-AUTO-` quote. |
+| Requirements | REQ-ORD-026 |
+| Priority | P2 |
+| Tags | @regression @orders @writes-cwc @quote-flow |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open the quote, click **Delete** and confirm. | It leaves **Quotes** and is listed under **Deleted**. |
+
+### 06-ORD-QTE-13 - Leaving a new quote unsaved creates no quote
+
+> Clarification needed: Q-ORD-026 — the app creates the record on click (same contradiction as 01-ORD-ADD-07).
+>
+> Revised 2027-01-01 per review: new TC from `orders-quote.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | CWC only. Leaves a record if the app behaves as observed. |
+| Requirements | REQ-ORD-024 |
+| Priority | P2 |
+| Tags | @regression @orders @writes-cwc @quote-flow |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Click **Add Quote**, then **Back to Orders** without entering anything. | The **Quotes** count is unchanged. |
+
+### 06-ORD-QTE-14 - Who may create, convert and delete quotes
+
+> Clarification needed: Q-ORD-028 — permissions and the "Open Quotes" module.
+>
+> Revised 2027-01-01 per review: new TC from `orders-quote.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User and Non-Tech User — Cake & Wedding Cottage |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | Rules not defined. |
+| Requirements | REQ-ORD-024, REQ-ORD-027 |
+| Priority | P2 |
+| Tags | @regression @orders |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Compare the quote actions offered to each role. | They match the permission rules. |

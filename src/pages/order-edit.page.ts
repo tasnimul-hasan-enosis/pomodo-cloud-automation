@@ -50,6 +50,16 @@ export class OrderEditPage extends BasePage {
   readonly deleteButton: Locator;
   readonly confirmDeleteButton: Locator;
   readonly alerts: Locator;
+  /** Quote actions. Never click Convert to Order: it converts at once, without a confirmation. */
+  readonly convertToOrderButton: Locator;
+  readonly printButton: Locator;
+  readonly emailButton: Locator;
+  /** "Email Report"; opened client-side. Never click its Send. */
+  readonly emailDialog: Locator;
+  readonly emailSubject: Locator;
+  readonly emailMessage: Locator;
+  readonly emailAttachment: Locator;
+  readonly emailCancel: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -75,6 +85,22 @@ export class OrderEditPage extends BasePage {
       .filter({ hasText: OrderEditPage.DELETE_QUESTION })
       .getByRole('button', { name: 'YES', includeHidden: true });
     this.alerts = page.getByRole('alert');
+    this.convertToOrderButton = page.getByRole('button', { name: 'Convert to Order', exact: true });
+    this.printButton = page.getByRole('button', { name: 'Print', exact: true });
+    this.emailButton = page.getByRole('button', { name: /Email$/ });
+    this.emailDialog = page
+      .getByRole('dialog', { includeHidden: true })
+      .filter({ hasText: 'Attachment File:' });
+    this.emailSubject = this.emailDialog.getByRole('textbox', {
+      name: 'Subject',
+      includeHidden: true,
+    });
+    this.emailMessage = this.emailDialog.getByRole('textbox', {
+      name: 'Message',
+      includeHidden: true,
+    });
+    this.emailAttachment = this.emailDialog.getByText(/Attachment File:/);
+    this.emailCancel = this.emailDialog.getByText('Cancel', { exact: true });
   }
 
   override async expectLoaded(): Promise<void> {
@@ -85,6 +111,13 @@ export class OrderEditPage extends BasePage {
   /** Opens an order by ID and waits until its lines have been requested. */
   async openOrder(id: number): Promise<void> {
     await this.loadLines(id, () => this.page.goto(`${this.path}/${id}`));
+  }
+
+  /** Opens the "Email Report" dialog and waits until it is filled in. Nothing is sent. */
+  async openEmail(): Promise<void> {
+    await this.waitForIdle(OrderEditPage.REQUEST_TIMEOUT);
+    await this.emailButton.click({ timeout: OrderEditPage.REQUEST_TIMEOUT });
+    await expect(this.emailSubject).toHaveValue(/\S/);
   }
 
   /** Opens a return order, which has its own route. */

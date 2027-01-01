@@ -7,18 +7,18 @@
 
 | KPI | Count |
 |---|---|
-| Test cases | 578 |
-| Requirements traced | 244 |
-| Automated (spec found) | 440 |
-| Manual only / needs clarification / deprecated | 139 |
-| Last result: Passed | 368 |
+| Test cases | 592 |
+| Requirements traced | 250 |
+| Automated (spec found) | 447 |
+| Manual only / needs clarification / deprecated | 146 |
+| Last result: Passed | 376 |
 | Last result: Failed | 56 |
-| Last result: Flaky | 10 |
+| Last result: Flaky | 9 |
 | Last result: Skipped | 1 |
-| Last result: Not run | 143 |
+| Last result: Not run | 150 |
 | Verified bugs | 47 |
-| Draft bugs | 1 |
-| Test cases with a linked bug | 59 |
+| Draft bugs | 2 |
+| Test cases with a linked bug | 60 |
 
 ## By area
 
@@ -29,7 +29,7 @@
 | CUS | 73 | 66 | 56 | 10 | 0 | 0 | 7 | 14 |
 | HOME | 56 | 55 | 50 | 3 | 2 | 0 | 1 | 4 |
 | INV | 110 | 73 | 56 | 12 | 4 | 1 | 37 | 11 |
-| ORD | 58 | 39 | 25 | 9 | 2 | 0 | 22 | 8 |
+| ORD | 72 | 46 | 33 | 9 | 1 | 0 | 29 | 9 |
 | RBAC | 42 | 28 | 28 | 0 | 0 | 0 | 14 | 0 |
 | RPT | 36 | 23 | 17 | 6 | 0 | 0 | 13 | 6 |
 | RTL | 44 | 35 | 30 | 3 | 1 | 0 | 10 | 3 |
@@ -421,64 +421,78 @@
 | 05-RTL-ISO-05 | Evolve Inventory page does not return a server error | REQ-RTL-014 | RTL | [features/multi-retailer/sub-retailer-isolation.spec.ts:20](../../tests/features/multi-retailer/sub-retailer-isolation.spec.ts#L20) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
 | 05-RTL-ISO-06 | Sub-Retailer Account Details returns only its own company | REQ-RTL-012 | RTL | [features/multi-retailer/sub-retailer-isolation.spec.ts:33](../../tests/features/multi-retailer/sub-retailer-isolation.spec.ts#L33) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
 | 05-RTL-ISO-07 | Signed-out requests return no company or stock data | REQ-RTL-012 | RTL | [features/multi-retailer/sub-retailer-isolation.spec.ts:52](../../tests/features/multi-retailer/sub-retailer-isolation.spec.ts#L52) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
-| 01-ORD-ADD-01 | Orders item and New Order tile are available | REQ-ORD-001 | ORD | [features/orders/availability.spec.ts:19](../../tests/features/orders/availability.spec.ts#L19) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
+| 01-ORD-ADD-01 | Orders item and New Order tile are available | REQ-ORD-001 | ORD | [features/orders/availability.spec.ts:19](../../tests/features/orders/availability.spec.ts#L19) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
 | 01-ORD-ADD-02 | Orders link opens the Orders list | REQ-ORD-001, REQ-ORD-003 | ORD | — | Not run | — | — |
 | 01-ORD-ADD-03 | Orders is absent for CWC users | REQ-ORD-002 | ORD | [features/orders/availability.spec.ts:108](../../tests/features/orders/availability.spec.ts#L108) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-ORD-ADD-05 | Direct URL to Orders without the module | REQ-ORD-002 | ORD | — | Not run | — | — |
-| 01-ORD-ADD-06 | Unauthenticated direct URL redirects to sign-in | REQ-ORD-002 | ORD | [features/orders/availability.spec.ts:35](../../tests/features/orders/availability.spec.ts#L35) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
+| 01-ORD-ADD-06 | Unauthenticated direct URL redirects to sign-in | REQ-ORD-002 | ORD | [features/orders/availability.spec.ts:35](../../tests/features/orders/availability.spec.ts#L35) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
 | 01-ORD-ADD-07 | New Order tile opens a new order | REQ-ORD-014 | ORD | — | Not run | — | — |
 | 01-ORD-ADD-08 | Create an order and see it under Open Orders | REQ-ORD-014, REQ-ORD-015, REQ-ORD-016 | ORD | [features/orders/order-editor.spec.ts:92](../../tests/features/orders/order-editor.spec.ts#L92) | Not run | — | — |
 | 01-ORD-ADD-09 | Delete a test order moves it to Deleted | REQ-ORD-015 | ORD | [features/orders/order-editor.spec.ts:111](../../tests/features/orders/order-editor.spec.ts#L111) | Not run | — | — |
-| 01-ORD-ADD-10 | Orders is available for the CWC Tech User after SETUP-01 | REQ-ORD-018 | ORD | [features/orders/availability.spec.ts:51](../../tests/features/orders/availability.spec.ts#L51) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
-| 01-ORD-ADD-11 | Orders is available for Sub Retailer 1 after SETUP-02 | REQ-ORD-018 | ORD | [features/orders/availability.spec.ts:73](../../tests/features/orders/availability.spec.ts#L73) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
+| 01-ORD-ADD-10 | Orders is available for the CWC Tech User after SETUP-01 | REQ-ORD-018 | ORD | [features/orders/availability.spec.ts:51](../../tests/features/orders/availability.spec.ts#L51) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 01-ORD-ADD-11 | Orders is available for Sub Retailer 1 after SETUP-02 | REQ-ORD-018 | ORD | [features/orders/availability.spec.ts:73](../../tests/features/orders/availability.spec.ts#L73) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
 | 01-ORD-ADD-12 | A decimal quantity in quick add is not silently changed | REQ-ORD-014 | ORD | [features/orders/order-editor.spec.ts:171](../../tests/features/orders/order-editor.spec.ts#L171) | Failed | 2026-12-29 (RUN-20261229T165321) | [BUG-029](../bugs/verified/01-ORD-ADD-12__BUG-029-ord-decimal-quantity/BUG-029.md) |
 | 01-ORD-ADD-13 | A negative shipping charge is rejected | REQ-ORD-014 | ORD | [features/orders/order-editor.spec.ts:191](../../tests/features/orders/order-editor.spec.ts#L191) | Failed | 2026-12-29 (RUN-20261229T165321) | [BUG-030](../bugs/verified/01-ORD-ADD-13__BUG-030-ord-negative-shipping/BUG-030.md) |
 | 01-ORD-ADD-14 | An inactive customer cannot be selected on an order | REQ-ORD-014, REQ-CUS-015 | ORD | [features/orders/order-editor.spec.ts:215](../../tests/features/orders/order-editor.spec.ts#L215) | Failed | 2026-12-29 (RUN-20261229T165321) | — |
 | 01-ORD-ADD-15 | Adding an item commits stock and deleting the order restores it | REQ-ORD-014 | ORD | [features/orders/order-editor.spec.ts:242](../../tests/features/orders/order-editor.spec.ts#L242) | Passed | 2026-12-29 (RUN-20261229T165321) | — |
 | 01-ORD-ADD-16 | Shipping is added to the total and an unsaved change warns on leave | REQ-ORD-014 | ORD | [features/orders/order-editor.spec.ts:278](../../tests/features/orders/order-editor.spec.ts#L278) | Passed | 2026-12-29 (RUN-20261229T165321) | — |
-| 01-ORD-ADD-17 | An unknown order or customer ID shows no data | REQ-ORD-014, REQ-CUS-015 | ORD | [features/orders/order-editor.spec.ts:363](../../tests/features/orders/order-editor.spec.ts#L363) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
-| 01-ORD-ADD-18 | Another company's record IDs show no data | REQ-CUS-015, REQ-INV-009, REQ-ORD-014 | ORD | [features/orders/order-editor.spec.ts:393](../../tests/features/orders/order-editor.spec.ts#L393) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
+| 01-ORD-ADD-17 | An unknown order or customer ID shows no data | REQ-ORD-014, REQ-CUS-015 | ORD | [features/orders/order-editor.spec.ts:363](../../tests/features/orders/order-editor.spec.ts#L363) | Flaky | 2027-01-01 (RUN-20270101T163549) | — |
+| 01-ORD-ADD-18 | Another company's record IDs show no data | REQ-CUS-015, REQ-INV-009, REQ-ORD-014 | ORD | [features/orders/order-editor.spec.ts:393](../../tests/features/orders/order-editor.spec.ts#L393) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
 | 01-ORD-ADD-19 | Qty Available on an order line reflects stock on hand | REQ-ORD-014 | ORD | [features/orders/order-editor.spec.ts:299](../../tests/features/orders/order-editor.spec.ts#L299) | Failed | 2026-12-29 (RUN-20261229T165321) | [BUG-DRAFT-033 (draft)](../bugs/drafts/01-ORD-ADD-19__BUG-DRAFT-033-ord-qty-available/BUG-DRAFT-033.md) |
 | 01-ORD-ADD-20 | A multi-item order with partial stock commits and restores each item | REQ-ORD-014 | ORD | [features/orders/order-editor.spec.ts:319](../../tests/features/orders/order-editor.spec.ts#L319) | Passed | 2026-12-29 (RUN-20261229T165321) | — |
 | 01-ORD-ADD-21 | Volume discount applies to an order line | REQ-ORD-021 | ORD | — | Not run | — | — |
 | 01-ORD-ADD-22 | Print an order with total discounts | REQ-ORD-022 | ORD | — | Not run | — | — |
 | 01-ORD-ADD-23 | Customer price level sets the order price | REQ-ORD-023, REQ-CUS-017 | ORD | — | Not run | — | — |
-| 02-ORD-FLT-01 | Filter panel and default values | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:35](../../tests/features/orders/filters.spec.ts#L35) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
-| 02-ORD-FLT-02 | Customer Selection Pop Up opens | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:61](../../tests/features/orders/filters.spec.ts#L61) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
+| 02-ORD-FLT-01 | Filter panel and default values | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:35](../../tests/features/orders/filters.spec.ts#L35) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 02-ORD-FLT-02 | Customer Selection Pop Up opens | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:61](../../tests/features/orders/filters.spec.ts#L61) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
 | 02-ORD-FLT-03 | Date period options | REQ-ORD-006 | ORD | — | Not run | — | — |
-| 02-ORD-FLT-04 | Comparison operators for amounts | REQ-ORD-007 | ORD | [features/orders/filters.spec.ts:80](../../tests/features/orders/filters.spec.ts#L80) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
+| 02-ORD-FLT-04 | Comparison operators for amounts | REQ-ORD-007 | ORD | [features/orders/filters.spec.ts:80](../../tests/features/orders/filters.spec.ts#L80) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
 | 02-ORD-FLT-05 | Search on each tab with default filters | REQ-ORD-008 | ORD | — | Not run | — | — |
 | 02-ORD-FLT-06 | Clear resets the filters | REQ-ORD-008 | ORD | — | Not run | — | — |
 | 02-ORD-FLT-07 | Search All Tabs | REQ-ORD-008 | ORD | — | Not run | — | — |
-| 02-ORD-FLT-08 | Search by Order Number, Customer and Item Code | REQ-ORD-008 | ORD | [features/orders/filters.spec.ts:97](../../tests/features/orders/filters.spec.ts#L97) | Passed | 2027-01-01 (RUN-20270101T153220) | — |
-| 02-ORD-FLT-09 | Search for a non-existing order | REQ-ORD-008, REQ-ORD-017 | ORD | [features/orders/filters.spec.ts:141](../../tests/features/orders/filters.spec.ts#L141) | Failed | 2027-01-01 (RUN-20270101T145405) | — |
-| 02-ORD-FLT-10 | Non-numeric text in Total | REQ-ORD-007, REQ-ORD-017 | ORD | [features/orders/filters.spec.ts:166](../../tests/features/orders/filters.spec.ts#L166) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
-| 02-ORD-FLT-11 | Amount boundaries | REQ-ORD-007 | ORD | [features/orders/filters.spec.ts:186](../../tests/features/orders/filters.spec.ts#L186) | Flaky | 2027-01-01 (RUN-20270101T145405) | — |
-| 02-ORD-FLT-12 | Script text in text filters | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:227](../../tests/features/orders/filters.spec.ts#L227) | Flaky | 2027-01-01 (RUN-20270101T145405) | — |
+| 02-ORD-FLT-08 | Search by Order Number, Customer and Item Code | REQ-ORD-008 | ORD | [features/orders/filters.spec.ts:97](../../tests/features/orders/filters.spec.ts#L97) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 02-ORD-FLT-09 | Search for a non-existing order | REQ-ORD-008, REQ-ORD-017 | ORD | [features/orders/filters.spec.ts:141](../../tests/features/orders/filters.spec.ts#L141) | Passed | 2027-01-01 (RUN-20270101T164506) | — |
+| 02-ORD-FLT-10 | Non-numeric text in Total | REQ-ORD-007, REQ-ORD-017 | ORD | [features/orders/filters.spec.ts:166](../../tests/features/orders/filters.spec.ts#L166) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 02-ORD-FLT-11 | Amount boundaries | REQ-ORD-007 | ORD | [features/orders/filters.spec.ts:186](../../tests/features/orders/filters.spec.ts#L186) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 02-ORD-FLT-12 | Script text in text filters | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:227](../../tests/features/orders/filters.spec.ts#L227) | Passed | 2027-01-01 (RUN-20270101T164506) | — |
 | 02-ORD-FLT-13 | Custom period with end before start | REQ-ORD-006 | ORD | — | Not run | — | — |
-| 02-ORD-FLT-14 | Combined filters then Clear | REQ-ORD-008 | ORD | [features/orders/filters.spec.ts:249](../../tests/features/orders/filters.spec.ts#L249) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
-| 02-ORD-FLT-15 | Whitespace in Order Number and Ref | REQ-ORD-008 | ORD | [features/orders/filters.spec.ts:297](../../tests/features/orders/filters.spec.ts#L297) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
-| 02-ORD-FLT-16 | Double-click Search and Search All Tabs | REQ-ORD-008, REQ-ORD-017 | ORD | [features/orders/filters.spec.ts:324](../../tests/features/orders/filters.spec.ts#L324) | Failed | 2027-01-01 (RUN-20270101T145405) | [BUG-018](../bugs/verified/02-ORD-FLT-16__BUG-018-ord-search-double-request/BUG-018.md) |
-| 02-ORD-FLT-17 | Filters and tabs are keyboard-operable and labelled | REQ-ORD-005, REQ-ORD-008 | ORD | [features/orders/filters.spec.ts:349](../../tests/features/orders/filters.spec.ts#L349) | Failed | 2027-01-01 (RUN-20270101T145405) | [BUG-042](../bugs/verified/02-ORD-FLT-17__BUG-042-ord-filter-labels/BUG-042.md) |
-| 02-ORD-FLT-18 | A "<" character in a filter does not cause a server error | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:411](../../tests/features/orders/filters.spec.ts#L411) | Failed | 2027-01-01 (RUN-20270101T145405) | [BUG-032](../bugs/verified/02-ORD-FLT-18__BUG-032-ord-search-markup/BUG-032.md) |
-| 03-ORD-QUE-01 | Queue tabs show counts | REQ-ORD-003 | ORD | [features/orders/queues-grid.spec.ts:16](../../tests/features/orders/queues-grid.spec.ts#L16) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
-| 03-ORD-QUE-02 | Switch between queue tabs | REQ-ORD-004 | ORD | [features/orders/queues-grid.spec.ts:30](../../tests/features/orders/queues-grid.spec.ts#L30) | Failed | 2027-01-01 (RUN-20270101T145405) | [BUG-040](../bugs/verified/03-ORD-QUE-03__BUG-040-ord-tab-count/BUG-040.md) |
-| 03-ORD-QUE-03 | Tab counts match the rows | REQ-ORD-003, REQ-ORD-016 | ORD | [features/orders/queues-grid.spec.ts:62](../../tests/features/orders/queues-grid.spec.ts#L62) | Passed | 2027-01-01 (RUN-20270101T145405) | [BUG-040](../bugs/verified/03-ORD-QUE-03__BUG-040-ord-tab-count/BUG-040.md) |
+| 02-ORD-FLT-14 | Combined filters then Clear | REQ-ORD-008 | ORD | [features/orders/filters.spec.ts:249](../../tests/features/orders/filters.spec.ts#L249) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 02-ORD-FLT-15 | Whitespace in Order Number and Ref | REQ-ORD-008 | ORD | [features/orders/filters.spec.ts:297](../../tests/features/orders/filters.spec.ts#L297) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 02-ORD-FLT-16 | Double-click Search and Search All Tabs | REQ-ORD-008, REQ-ORD-017 | ORD | [features/orders/filters.spec.ts:324](../../tests/features/orders/filters.spec.ts#L324) | Failed | 2027-01-01 (RUN-20270101T163549) | [BUG-018](../bugs/verified/02-ORD-FLT-16__BUG-018-ord-search-double-request/BUG-018.md) |
+| 02-ORD-FLT-17 | Filters and tabs are keyboard-operable and labelled | REQ-ORD-005, REQ-ORD-008 | ORD | [features/orders/filters.spec.ts:349](../../tests/features/orders/filters.spec.ts#L349) | Failed | 2027-01-01 (RUN-20270101T163549) | [BUG-042](../bugs/verified/02-ORD-FLT-17__BUG-042-ord-filter-labels/BUG-042.md) |
+| 02-ORD-FLT-18 | A "<" character in a filter does not cause a server error | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:411](../../tests/features/orders/filters.spec.ts#L411) | Failed | 2027-01-01 (RUN-20270101T163549) | [BUG-032](../bugs/verified/02-ORD-FLT-18__BUG-032-ord-search-markup/BUG-032.md) |
+| 03-ORD-QUE-01 | Queue tabs show counts | REQ-ORD-003 | ORD | [features/orders/queues-grid.spec.ts:16](../../tests/features/orders/queues-grid.spec.ts#L16) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 03-ORD-QUE-02 | Switch between queue tabs | REQ-ORD-004 | ORD | [features/orders/queues-grid.spec.ts:30](../../tests/features/orders/queues-grid.spec.ts#L30) | Failed | 2027-01-01 (RUN-20270101T163549) | [BUG-040](../bugs/verified/03-ORD-QUE-03__BUG-040-ord-tab-count/BUG-040.md) |
+| 03-ORD-QUE-03 | Tab counts match the rows | REQ-ORD-003, REQ-ORD-016 | ORD | [features/orders/queues-grid.spec.ts:62](../../tests/features/orders/queues-grid.spec.ts#L62) | Passed | 2027-01-01 (RUN-20270101T163549) | [BUG-040](../bugs/verified/03-ORD-QUE-03__BUG-040-ord-tab-count/BUG-040.md) |
 | 03-ORD-QUE-04 | Refresh and Back/Forward after switching tabs | REQ-ORD-004 | ORD | — | Not run | — | — |
 | 03-ORD-QUE-05 | Counts after a change in another session | REQ-ORD-016 | ORD | — | Not run | — | — |
-| 04-ORD-BAT-01 | Grid column headers | REQ-ORD-009 | ORD | [features/orders/queues-grid.spec.ts:82](../../tests/features/orders/queues-grid.spec.ts#L82) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
-| 04-ORD-BAT-02 | Select All and Uncheck Selected Items | REQ-ORD-010 | ORD | [features/orders/queues-grid.spec.ts:154](../../tests/features/orders/queues-grid.spec.ts#L154) | Passed | 2027-01-01 (RUN-20270101T154922) | — |
+| 04-ORD-BAT-01 | Grid column headers | REQ-ORD-009 | ORD | [features/orders/queues-grid.spec.ts:82](../../tests/features/orders/queues-grid.spec.ts#L82) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 04-ORD-BAT-02 | Select All and Uncheck Selected Items | REQ-ORD-010 | ORD | [features/orders/queues-grid.spec.ts:154](../../tests/features/orders/queues-grid.spec.ts#L154) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
 | 04-ORD-BAT-03 | Export actions download files | REQ-ORD-011 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-04 | Print actions open their output | REQ-ORD-012 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-05 | Copy Order to each target type | REQ-ORD-013 | ORD | [features/orders/order-editor.spec.ts:139](../../tests/features/orders/order-editor.spec.ts#L139) | Not run | — | — |
-| 04-ORD-BAT-06 | Batch actions with nothing selected | REQ-ORD-010, REQ-ORD-011, REQ-ORD-012, REQ-ORD-013 | ORD | [features/orders/queues-grid.spec.ts:103](../../tests/features/orders/queues-grid.spec.ts#L103) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
+| 04-ORD-BAT-06 | Batch actions with nothing selected | REQ-ORD-010, REQ-ORD-011, REQ-ORD-012, REQ-ORD-013 | ORD | [features/orders/queues-grid.spec.ts:103](../../tests/features/orders/queues-grid.spec.ts#L103) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
 | 04-ORD-BAT-07 | Copy Order with several orders selected | REQ-ORD-013 | ORD | — | Not run | — | — |
-| 04-ORD-BAT-08 | Paging, sorting and Select All across pages | REQ-ORD-017 | ORD | [features/orders/queues-grid.spec.ts:180](../../tests/features/orders/queues-grid.spec.ts#L180) | Passed | 2027-01-01 (RUN-20270101T154922) | — |
+| 04-ORD-BAT-08 | Paging, sorting and Select All across pages | REQ-ORD-017 | ORD | [features/orders/queues-grid.spec.ts:180](../../tests/features/orders/queues-grid.spec.ts#L180) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
 | 04-ORD-BAT-09 | Long text in the grid | REQ-ORD-009 | ORD | — | Not run | — | — |
-| 04-ORD-BAT-10 | Double-click Export Grid | REQ-ORD-011 | ORD | [features/orders/queues-grid.spec.ts:131](../../tests/features/orders/queues-grid.spec.ts#L131) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
-| 05-ORD-SHP-01 | Add Shipment and In Bump Bar are offered when the shipping modules are on | REQ-ORD-019 | ORD | [features/orders/shipment.spec.ts:13](../../tests/features/orders/shipment.spec.ts#L13) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
+| 04-ORD-BAT-10 | Double-click Export Grid | REQ-ORD-011 | ORD | [features/orders/queues-grid.spec.ts:131](../../tests/features/orders/queues-grid.spec.ts#L131) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 05-ORD-SHP-01 | Add Shipment and In Bump Bar are offered when the shipping modules are on | REQ-ORD-019 | ORD | [features/orders/shipment.spec.ts:13](../../tests/features/orders/shipment.spec.ts#L13) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
 | 05-ORD-SHP-02 | Add Shipment and In Bump Bar are absent without the Bumpbar module | REQ-ORD-019 | ORD | — | Not run | — | — |
 | 05-ORD-SHP-03 | Create a shipment and send it to the Bump Bar | REQ-ORD-020 | ORD | — | Not run | — | — |
+| 06-ORD-QTE-01 | Add Quote is offered to Tech and Non-Tech users | REQ-ORD-024 | ORD | [features/orders/quotes.spec.ts:56](../../tests/features/orders/quotes.spec.ts#L56) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 06-ORD-QTE-02 | Distribu-HQ offers no Add Quote | REQ-ORD-024 | ORD | — | Not run | — | — |
+| 06-ORD-QTE-03 | The Quotes queue lists only quotes | REQ-ORD-025 | ORD | [features/orders/quotes.spec.ts:88](../../tests/features/orders/quotes.spec.ts#L88) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 06-ORD-QTE-04 | Quotes grid columns sort on every click | REQ-ORD-025, REQ-GRID-001 | ORD | [features/orders/quotes.spec.ts:111](../../tests/features/orders/quotes.spec.ts#L111) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 06-ORD-QTE-05 | A Quotes search with no match shows the empty message | REQ-ORD-025, REQ-GRID-002 | ORD | [features/orders/quotes.spec.ts:127](../../tests/features/orders/quotes.spec.ts#L127) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 06-ORD-QTE-06 | Find a quote by Order Number and by PO # | REQ-ORD-025 | ORD | [features/orders/quotes.spec.ts:141](../../tests/features/orders/quotes.spec.ts#L141) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 06-ORD-QTE-07 | An opened quote offers the quote actions | REQ-ORD-026 | ORD | [features/orders/quotes.spec.ts:172](../../tests/features/orders/quotes.spec.ts#L172) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
+| 06-ORD-QTE-08 | Emailing a quote does not call it an invoice | REQ-ORD-028 | ORD | [features/orders/quotes.spec.ts:189](../../tests/features/orders/quotes.spec.ts#L189) | Failed | 2027-01-01 (RUN-20270101T163549) | [BUG-DRAFT-050 (draft)](../bugs/drafts/NO-TC__BUG-DRAFT-050-ord-quote-email/BUG-DRAFT-050.md) |
+| 06-ORD-QTE-09 | Print Price List on a quote follows the Order setting | REQ-ORD-029 | ORD | — | Not run | — | — |
+| 06-ORD-QTE-10 | Create a quote | REQ-ORD-024 | ORD | — | Not run | — | — |
+| 06-ORD-QTE-11 | Convert a quote to an order | REQ-ORD-027 | ORD | — | Not run | — | — |
+| 06-ORD-QTE-12 | Delete a quote | REQ-ORD-026 | ORD | — | Not run | — | — |
+| 06-ORD-QTE-13 | Leaving a new quote unsaved creates no quote | REQ-ORD-024 | ORD | — | Not run | — | — |
+| 06-ORD-QTE-14 | Who may create, convert and delete quotes | REQ-ORD-024, REQ-ORD-027 | ORD | — | Not run | — | — |
 | 01-RBAC-VIS-05 | Tech and Non-Tech Users see the same CWC navbar, tiles, Reports and Customers | REQ-RBAC-006 | RBAC | [features/rbac/visibility-matrix.spec.ts:66](../../tests/features/rbac/visibility-matrix.spec.ts#L66) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
 | 01-RBAC-VIS-06 | Inventory Snapshot menu entry differs per user | REQ-RBAC-008 | RBAC | — | Not run | — | — |
 | 02-RBAC-CFG-01 | Tech User Configuration shows 9 sections including Tech Control | REQ-RBAC-007 | RBAC | [features/rbac/configuration-access.spec.ts:25](../../tests/features/rbac/configuration-access.spec.ts#L25) | Passed | 2027-01-01 (RUN-20270101T145405) | — |

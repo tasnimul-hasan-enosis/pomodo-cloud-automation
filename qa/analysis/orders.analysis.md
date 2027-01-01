@@ -43,6 +43,12 @@ Stage 3 has explored the New Order form (Q-ORD-001).
 | REQ-ORD-021 | An order line that reaches a volume discount quantity shows the discounted price and a **D** badge | product-catalogue-features.md §5 | P1 | tech_user |
 | REQ-ORD-022 | Printing an order with **Print With Total Discounts** shows the discounts allowed by the Receipt Control settings | product-catalogue-features.md §5 | P2 | tech_user |
 | REQ-ORD-023 | An order for a customer with a price level uses that level’s price | product-catalogue-features.md §5 | P1 | tech_user |
+| REQ-ORD-024 | **Add Quote** is offered on Orders at Cake & Wedding Cottage (`tech_user`, `non_tech_user`) and Evolve, not at Distribu-HQ, where a quote can only come from **Copy Order**. Add Quote creates the record on click. | `orders-quote.md` §2 (observed) | P1 | tech_user, non_tech_user, sub_retailer_1 |
+| REQ-ORD-025 | The **Quotes** queue lists only quotes, with count, filters, sortable columns and the queue empty messages. | `orders-quote.md` §3 (observed) | P1 | sub_retailer_1 |
+| REQ-ORD-026 | An opened quote shows Order Type **Quote** and offers Print, Email, Convert to Order, Delete and Save. | `orders-quote.md` §4 (observed) | P1 | sub_retailer_1 |
+| REQ-ORD-027 | A quote cannot be tendered until **Convert to Order** turns it into an order. | in-app help, `orders-quote.md` §1 | P1 | tech_user |
+| REQ-ORD-028 | Documents and messages for a quote call it a quote; "Invoice" applies only to a tendered order or shipment. | in-app help, `orders-quote.md` §1 | P2 | sub_retailer_1 |
+| REQ-ORD-029 | **Enable Print Price List Button On Quotes** controls Print Price List on quotes. | `orders-quote.md` §5 (observed) | P3 | tech_user |
 
 ## 3. Testable Scenarios
 ### 3.1 Functional (happy path)
@@ -166,9 +172,15 @@ Stage 3 has explored the New Order form (Q-ORD-001).
 | Q-ORD-018 | REQ-ORD-020 | Shipment creation rules: which fields are required, what happens with no customer, no products, zero/over-stock quantity, is stock reserved, and (the record is created as soon as **Add Shipment** is clicked: `POST /Orders/CreateOrder`, client code 2027-01-01) how is a test shipment voided or deleted afterwards? | The source gives a happy path only; no negative cases or cleanup can be written. | Happy path only; run only with approval and log residue. | PO | Open |
 | Q-ORD-019 | REQ-ORD-019 | Which modules gate the entry points? Evolve has **Shipping** on, **Bumpbar** off and has no **Add Shipment**. Is **Mobile Packing Slip\*** (starred) needed for this flow, given the banner says all modules are accessible? | Expected results of the module-off case. | Shipping + Bumpbar are needed (observed per company). | PO + Dev | Open |
 | Q-ORD-020 | REQ-ORD-021, 022, 023 | **Add Order** creates the order on click. How is a test order voided, and what must the PDF show for line and total discounts? | Every run leaves an order behind | None; order TCs stay blocked | PO | Open |
+| Q-ORD-024 | REQ-ORD-024 | Which setting or company type decides that Add Quote is offered? Is Distribu-HQ meant to lack it while Copy Order → Quote works there? | Entry-point expectations per company. | Observed only; 06-ORD-QTE-02 blocked. | PO | Open |
+| Q-ORD-025 | REQ-ORD-025 | Do quotes expire, and is there a validity date or a warning? None was found. | Expiry test cases. | No expiry. | PO | Open |
+| Q-ORD-026 | REQ-ORD-024, 026 | Quote required fields and numbering; Add Quote creates a record on click (intended?); where does a deleted quote go and can it be restored? | Create and cleanup cases. | Treat records as permanent. | PO + Dev | Open |
+| Q-ORD-027 | REQ-ORD-027 | Conversion: are price, price level and tax kept from the quote or recalculated; is stock checked or reserved; does the number change; can it be reversed; why no confirmation? | Conversion cases. | None. | PO | Open |
+| Q-ORD-028 | REQ-ORD-024, 027 | Who may create, convert, delete and email quotes, and what does the "Open Quotes*" module control? | Permission cases. | Tech and Non-Tech see the same actions at CWC. | PO | Open |
+| Q-ORD-029 | REQ-ORD-029 | What do the quote print settings show (Print Price List, Footer Quote, optional dates)? | Print cases. | None. | PO | Open |
 
 ## 6. Out of Scope / Not Testable
-- Add Quote and Add Return flows — no written requirement (buttons live at CWC and Evolve, 2027-01-01). Add Shipment moved into scope 2027-01-01 (REQ-ORD-019/020).
+- Add Return flow — no written requirement (button live at CWC and Evolve, 2027-01-01). Quote moved into scope 2027-01-01 from observation (`orders-quote.md`, REQ-ORD-024 to 029); its write flows stay blocked. Add Shipment in scope (REQ-ORD-019/020).
 - Virtual Terminal card processing — real payment gateway; not automated (see HOME).
 - Payments on orders, shipping carrier integration and printing to physical printers — external systems / shared devices.
 - Order reports (Reports module) — covered by the Reports analysis.

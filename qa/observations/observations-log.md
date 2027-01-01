@@ -6,7 +6,7 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 
 | Summary | Count |
 |---|---|
-| New | 58 |
+| New | 59 |
 | Shared with team | 0 |
 | Accepted / Rejected | 0 / 0 |
 
@@ -1234,3 +1234,22 @@ Drafts from 2026-12-30 Super User exploration: BUG-035, was draft 036 (06-SU-ACC
 **Why it matters:** The grid lists volume discounts, and "For" is capitalised mid-sentence. Same family as the wording errors in BUG-047.
 
 **Suggestion:** For example "There are no volume discounts for this product."
+
+### OBS-062: Convert to Order acts on a quote without asking (2027-01-01)
+
+| Field | Value |
+|---|---|
+| Date | 2027-01-01 |
+| Page / URL | /Orders/Edit/<id> (quote) |
+| Category | UX friction |
+| Impact | Medium |
+| Role | sub_retailer_1 |
+| Related REQ / TC | REQ-ORD-027, Q-ORD-027, 06-ORD-QTE-11 (proposed) |
+| Status | New |
+| Evidence | page code read on 2027-01-01; the button was not clicked |
+
+**What we observed:** Convert to Order sends the conversion at once, while Delete beside it asks for confirmation first.
+
+**Why it matters:** One misclick turns an offer into a live order, and no reverse action was found.
+
+**Suggestion:** Ask for confirmation before converting.
