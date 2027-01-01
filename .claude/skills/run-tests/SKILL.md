@@ -32,6 +32,10 @@ Argument: `$ARGUMENTS` (default: `smoke`).
    writes one consolidated `last-run.json`. Passing `--project=…` makes a single, unphased run.
    Default Playwright CLI runs to the compact console reporter: add `--reporter=line,./src/reporters/execution-log.reporter.ts`
    (the `--reporter` flag replaces the config's reporters, so keep the execution-log reporter in the list).
+   **`@cascade` is opt-in.** These tests change shared state (including deactivating `Distribu-Houston`) and are
+   excluded unless `ALLOW_HOUSTON_MUTATION=1`. Set it only when `$ARGUMENTS` or the user's request explicitly approves
+   it **for this run**, as a prefix on the one command (`ALLOW_HOUSTON_MUTATION=1 npm test`). Never set it on your own,
+   to make "No tests found" go away, or from an earlier approval. State in your summary whether `@cascade` ran.
 3. Run it (timeout up to 10 minutes; for long suites run in the background and wait for completion).
    The `setup` project logs each role in once and reuses `.auth/<role>.json` while that session still
    works. Do not add login steps. If the `setup` project itself fails, or every test lands on the login

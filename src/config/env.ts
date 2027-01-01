@@ -6,6 +6,12 @@ import dotenv from 'dotenv';
  * Values come from `.env` locally and from CI secrets in pipelines.
  * Never hard-code URLs or credentials in tests — read them from here.
  */
+/**
+ * Opt-in for the `@cascade` tests, which change shared server state (including deactivating
+ * Distribu-Houston). Read BEFORE `.env` is loaded: approval is per run, so `.env` must not grant it.
+ */
+export const allowHoustonMutation = process.env.ALLOW_HOUSTON_MUTATION === '1';
+
 dotenv.config({ path: path.resolve(process.cwd(), '.env'), quiet: true });
 
 function optional(name: string, fallback = ''): string {

@@ -12,10 +12,16 @@ on:
         description: 'Suite to run: smoke | regression | full | @<tag>'
         required: false
         default: 'smoke'
+      allow_houston_mutation:
+        description: 'Include @cascade tests (they deactivate Distribu-Houston and change shared data)'
+        type: boolean
+        required: false
+        default: false
 
 concurrency:
-  group: qa-${{ github.ref }}
-  cancel-in-progress: true
+  # An opted-in @cascade run has its own group and is never cancelled: cancelling could skip the restore.
+  group: qa-${{ github.ref }}-${{ inputs.allow_houston_mutation && 'cascade' || 'default' }}
+  cancel-in-progress: ${{ !inputs.allow_houston_mutation }}
 
 jobs:
   quality:
@@ -47,15 +53,28 @@ jobs:
     env:
       CI: true
       BASE_URL: ${{ vars.BASE_URL }}
-      LOGIN_PATH: ${{ vars.LOGIN_PATH || '/login' }}
+      LOGIN_PATH: ${{ vars.LOGIN_PATH || '/Account/Login' }}
       POST_LOGIN_PATH: ${{ vars.POST_LOGIN_PATH || '/' }}
-      TEST_ROLES: ${{ vars.TEST_ROLES || 'admin,standard' }}
-      DEFAULT_ROLE: ${{ vars.DEFAULT_ROLE || 'standard' }}
+      # Only a manual run with the checkbox ticked opts in; push, PR and nightly runs never do.
+      ALLOW_HOUSTON_MUTATION: ${{ inputs.allow_houston_mutation && '1' || '0' }}
+      # sub_retailer_2 (Distribu-Houston) is used only by @cascade tests, so it is added only when opted in.
+      TEST_ROLES: ${{ vars.TEST_ROLES || (inputs.allow_houston_mutation && 'super_user,tech_user,non_tech_user,master_retailer,sub_retailer_1,sub_retailer_2' || 'super_user,tech_user,non_tech_user,master_retailer,sub_retailer_1') }}
+      DEFAULT_ROLE: ${{ vars.DEFAULT_ROLE || 'tech_user' }}
       ENV_NAME: ${{ vars.ENV_NAME || 'ci' }}
-      ADMIN_USERNAME: ${{ secrets.ADMIN_USERNAME }}
-      ADMIN_PASSWORD: ${{ secrets.ADMIN_PASSWORD }}
-      STANDARD_USERNAME: ${{ secrets.STANDARD_USERNAME }}
-      STANDARD_PASSWORD: ${{ secrets.STANDARD_PASSWORD }}
+      MASTER_RETAILER_COMPANY_CODE: ${{ vars.MASTER_RETAILER_COMPANY_CODE || 'dishq' }}
+      PASSWORD: ${{ secrets.PASSWORD }}
+      SUPER_USER_USERNAME: ${{ secrets.SUPER_USER_USERNAME }}
+      SUPER_USER_PASSWORD: ${{ secrets.SUPER_USER_PASSWORD }}
+      TECH_USER_USERNAME: ${{ secrets.TECH_USER_USERNAME }}
+      TECH_USER_PASSWORD: ${{ secrets.TECH_USER_PASSWORD }}
+      NON_TECH_USER_USERNAME: ${{ secrets.NON_TECH_USER_USERNAME }}
+      NON_TECH_USER_PASSWORD: ${{ secrets.NON_TECH_USER_PASSWORD }}
+      MASTER_RETAILER_USERNAME: ${{ secrets.MASTER_RETAILER_USERNAME }}
+      MASTER_RETAILER_PASSWORD: ${{ secrets.MASTER_RETAILER_PASSWORD }}
+      SUB_RETAILER_1_USERNAME: ${{ secrets.SUB_RETAILER_1_USERNAME }}
+      SUB_RETAILER_1_PASSWORD: ${{ secrets.SUB_RETAILER_1_PASSWORD }}
+      SUB_RETAILER_2_USERNAME: ${{ secrets.SUB_RETAILER_2_USERNAME }}
+      SUB_RETAILER_2_PASSWORD: ${{ secrets.SUB_RETAILER_2_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

@@ -68,18 +68,18 @@ spec  ──uses──►  Page object  ──composes──►  Components
 ## Multi-role authentication
 
 ```
-.env: TEST_ROLES=admin,standard + <ROLE>_USERNAME/PASSWORD
+.env: TEST_ROLES=super_user,tech_user,… + <ROLE>_USERNAME, shared PASSWORD
         │
         ▼
 tests/auth/auth.setup.ts  (project "setup", runs first, skips roles whose session is < 60 min old
                            AND still opens POST_LOGIN_PATH without bouncing to the login form)
         │ saves
         ▼
-.auth/admin.json  .auth/standard.json      (gitignored)
+.auth/super_user.json  .auth/tech_user.json  …   (gitignored)
         │
         ├─ playwright.config.ts → default project uses DEFAULT_ROLE session
-        ├─ test.use(useRole('admin'))        → whole file/describe as admin
-        ├─ await asRole('admin')             → extra logged-in page inside one test
+        ├─ test.use(useRole('super_user'))   → whole file/describe as super_user
+        ├─ await asRole('super_user')        → extra logged-in page inside one test
         └─ test.use(useAnonymous())          → logged-out tests
 ```
 

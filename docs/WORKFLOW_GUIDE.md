@@ -49,8 +49,8 @@ Open `.env` and fill in:
 | `BASE_URL` | `https://staging.myapp.com` | Where the app is deployed |
 | `LOGIN_PATH` | `/login` | Login page path |
 | `POST_LOGIN_PATH` | `/dashboard` | A page only logged-in users can see |
-| `TEST_ROLES` | `admin,standard` | Roles to test with — add as many as you need |
-| `ADMIN_USERNAME` / `ADMIN_PASSWORD` | | Credentials per role (`<ROLE>_USERNAME/PASSWORD`) |
+| `TEST_ROLES` | `super_user,tech_user,non_tech_user,master_retailer,sub_retailer_1,sub_retailer_2` | Roles to test with |
+| `<ROLE>_USERNAME` / `PASSWORD` | | One username per role (e.g. `TECH_USER_USERNAME`); shared `PASSWORD`, or `<ROLE>_PASSWORD` to override |
 
 Then confirm the basics work:
 
@@ -314,10 +314,11 @@ Rate limit, closed terminal, browser timeout, pressed Esc? Nothing is lost:
 | Re-check the app after a new deployment | `/explore-live-app` → `/sync-test-cases` |
 | See which test cases still need a spec | `npm run tc:todo` (`-- --module BMP`, `--all`) |
 | Automate the next batch / a module / specific TCs | `/write-automation` · `/write-automation BMP` · `/write-automation 01-ADM-MOD-01,01-ADM-MOD-04` |
+| Include `@cascade` (state-changing) tests, with approval | `ALLOW_HOUSTON_MUTATION=1 npm test` (excluded otherwise, see `CLAUDE.md`) |
 | Preview what triage will look at | `node scripts/triage-prep.mjs` |
 | Run one feature | `npx playwright test --grep @checkout` |
-| Run as a different role in a test | `test.use(useRole('admin'))` or `await asRole('admin')` |
-| Add a role | add it to `TEST_ROLES` + `<ROLE>_USERNAME/PASSWORD` in `.env`, then `npm run auth` |
+| Run as a different role in a test | `test.use(useRole('tech_user'))` or `await asRole('super_user')` |
+| Add a role | add it to `TEST_ROLES` + `<ROLE>_USERNAME` (and `<ROLE>_PASSWORD` if not the shared one) in `.env`, then `npm run auth` |
 | Refresh saved logins | `npm run auth:force` (expired sessions are refreshed automatically on the next run) |
 | Re-run one failing test 3× (dot output + failure digest) | `npm run test:verify -- tests/features/cart/add.spec.ts:12` |
 | Check my setup | `npm run preflight` |

@@ -27,7 +27,7 @@ You are running as an isolated task with the Playwright MCP browser. Focus: `$AR
 3. **Plan & resume:** list the pages/flows in scope. Unless `--fresh` was given, skip pages whose
    `qa/exploration/<page>.locators.md` header already says `verified <today>`, and say which ones you skipped.
 4. **Login (once per role needed).** Navigate to the login page and log in using the MCP secret
-   names (`ADMIN_USERNAME`/`ADMIN_PASSWORD`, etc.). The browser profile is persistent
+   names (`TECH_USER_USERNAME`/`PASSWORD`, etc.). The browser profile is persistent
    (`.playwright-mcp/profile`), so you may already be logged in. Check first. If the session
    expires mid-run, log in again (`docs/MCP_RESILIENCE.md` §1). To explore as a different role, log
    out and log in with that role's secrets.

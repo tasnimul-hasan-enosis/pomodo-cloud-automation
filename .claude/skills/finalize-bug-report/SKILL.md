@@ -43,7 +43,7 @@ Format rules: header comment of `templates/bug-report.template.md`.
    1. **Re-run.** If Tracking links an automated test, run `node scripts/verify-run.mjs <file>:<line>`
       (3 repeats, no retries; does not touch `qa/execution/last-run.json`) and note x/3.
    2. **UI walk-through.** Using Playwright MCP, follow the Steps To Reproduce **verbatim** as the
-      stated role (credentials via MCP secret names, e.g. `STANDARD_PASSWORD`; config via
+      stated role (credentials via MCP secret names, e.g. `TECH_USER_USERNAME`/`PASSWORD`; config via
       `node scripts/print-config.mjs`). Snapshot before each step, and follow `docs/MCP_RESILIENCE.md`
       (expired session, slow pages, dialogs).
       - Steps can't be followed as written (missing setup, wrong label, ambiguous control) → fix the

@@ -16,6 +16,7 @@
  *   node scripts/run-suite.mjs [playwright args…]      e.g. --grep @smoke, tests/features/super-user
  *
  * If you pass --project, a single ordinary run is made instead (no phases).
+ * `@cascade` tests are left out unless ALLOW_HOUSTON_MUTATION=1 (gate in playwright.config.ts).
  * Exit code: non-zero if either phase failed.
  */
 import fs from 'node:fs';
@@ -33,6 +34,11 @@ if (!fs.existsSync(CLI)) {
 }
 
 const args = process.argv.slice(2);
+console.log(
+  process.env.ALLOW_HOUSTON_MUTATION === '1'
+    ? '[run-suite] ALLOW_HOUSTON_MUTATION=1 → @cascade tests INCLUDED (they change Distribu-Houston and other shared state)'
+    : '[run-suite] @cascade tests excluded (set ALLOW_HOUSTON_MUTATION=1 to include them, with approval)',
+);
 // Refresh qa/execution/traceability-matrix.md (+ CSV exports) with the new results.
 const refreshMatrix = () => {
   const exp = spawnSync(

@@ -56,7 +56,7 @@ user names such a TC explicitly, skip it and list the ID with the reason in your
      import { test, expect, useRole } from '../../../src/fixtures/test';
 
      test.describe('Cart', { tag: ['@regression', '@cart'] }, () => {
-       test.use(useRole('standard'));
+       test.use(useRole('tech_user'));
 
        test('01-CRT-ITM-01: Adds an item to the cart', {
          tag: ['@smoke'],
@@ -72,8 +72,8 @@ user names such a TC explicitly, skip it and list the ID with the reason in your
      e.g. `'04-SU-MOD-06: Module items are keyboard operable and expose their checked state'`); tags = the TC's
      **Tags** row in the `tag` option (Playwright appends them to the reported title); annotation `tc` = the same
      TC ID. ESLint (`playwright/valid-title`) rejects feature/setup test titles without the ID prefix. Put the tests of one `## Group` in one `test.describe`.
-   - **Role:** use the role key in backticks from the TC's Role row — e.g. "Tech User (`admin`, …)" →
-     `useRole('admin')`. Use `asRole()` when one test needs two roles (e.g. admin creates, user verifies).
+   - **Role:** use the role key in backticks from the TC's Role row — e.g. "Tech User (`tech_user`, …)" →
+     `useRole('tech_user')`. Use `asRole()` when one test needs two roles (e.g. `super_user` changes, `tech_user` verifies).
    - **Grid standards:** a TC with `REQ-GRID-001` calls `<page>.grid.expectColumnsSortable([{ name, kind }])` (and
      `expectNotSortable(...)` for non-sortable headers); a TC with `REQ-GRID-002` calls `<page>.grid.expectEmptyMessage(<registered text>)`.
      Columns, types and texts come from `qa/standards/grid-register.md`. Never write your own sort loops or comparisons in a

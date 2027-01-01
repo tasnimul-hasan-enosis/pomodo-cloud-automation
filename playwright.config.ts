@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { env } from './src/config/env';
+import { allowHoustonMutation, env } from './src/config/env';
 import { defaultRole, storageStateFor } from './src/config/roles';
 
 /**
@@ -20,6 +20,10 @@ import { defaultRole, storageStateFor } from './src/config/roles';
  * Each phase keeps its own HTML report / JSON / artifacts folder, so phase 2 never wipes phase 1.
  * A bare `npx playwright test` leaves `serial-state` out (it would overlap the parallel suite);
  * name it explicitly (`--project serial-state`) to run cascade tests on their own.
+ *
+ * `@cascade` tests are EXCLUDED from every project unless ALLOW_HOUSTON_MUTATION=1 is set in the shell
+ * or CI job for that run. This gate applies to every way of starting Playwright (run-suite, verify-run,
+ * UI mode, a bare CLI call).
  */
 const phase = process.env.QA_RUN_PHASE; // 'parallel' | 'serial' | undefined
 // Workers reload this config without the CLI args, so the "--project serial-state" decision is
@@ -29,6 +33,7 @@ if (phase !== 'parallel' && process.argv.some((a) => a.includes('serial-state'))
 const includeSerial = phase === 'serial' || process.env.QA_INCLUDE_SERIAL === '1';
 const includeParallel = phase !== 'serial';
 const phaseSuffix = phase === 'serial' ? '/serial-state' : '';
+const cascadeGate = allowHoustonMutation ? [] : [/@cascade/];
 
 export default defineConfig({
   testDir: './tests',
@@ -94,7 +99,7 @@ export default defineConfig({
             use: { ...devices['Desktop Chrome'], storageState: storageStateFor(defaultRole()) },
             dependencies: ['qa-setup'],
             grep: /@cascade|@retailer-switch/,
-            grepInvert: /@mobile-only/,
+            grepInvert: [/@mobile-only/, ...cascadeGate],
             fullyParallel: false,
             workers: 1,
           },
@@ -107,6 +112,7 @@ export default defineConfig({
             use: { ...devices['Pixel 7'], storageState: storageStateFor(defaultRole()) },
             dependencies: ['setup'],
             grep: /@mobile/,
+            grepInvert: cascadeGate,
           },
         ]
       : []),
