@@ -2233,9 +2233,9 @@
   },
   "06-ORD-QTE-08": {
     "result": "failed",
-    "runId": "RUN-20270101T163549",
-    "kind": "run",
-    "at": "2027-01-01T16:44:54.746Z"
+    "runId": "RUN-20270101T165026",
+    "kind": "verify",
+    "at": "2027-01-01T16:51:22.646Z"
   },
   "06-RBAC-SES-01": {
     "result": "passed",

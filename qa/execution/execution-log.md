@@ -2503,3 +2503,10 @@ Result: 27 passed, 7 failed, 1 flaky, 0 skipped. Before it, the seven Quote spec
 
 **Flaky (passed on retry):** 01-ORD-ADD-17 (timing).
 **Self-heal changes:** none. **New bug drafts:** none. BUG-DRAFT-033 and BUG-DRAFT-050 stay held.
+
+### Bug promotion — BUG-048 (2027-01-01)
+
+`BUG-DRAFT-050` promoted to `qa/bugs/verified/06-ORD-QTE-08__BUG-048-ord-quote-email/BUG-048.md` (S3, 95%), approved by
+S M Tasnimul Hasan. Re-run of 06-ORD-QTE-08 failed 3/3 with the invoice wording; the steps were walked as written for
+quote 2007 on Evolve (read-only, dialog cancelled, nothing sent). The video is still named `video.mp4`.
+BUG-DRAFT-033 stays held.

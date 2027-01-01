@@ -40,7 +40,7 @@ Email, **Convert to Order**, **Delete**, Save & Continue, Save & Add, Back to Or
 - **Delete** asks `/Orders/GetDeleteOrderConfirmationMessage/{id}`, then posts `/Orders/DeleteOrder/{id}` after
   confirmation.
 - **Email** opens "Email Report" with Subject "Report of Invoice No. N", Message "Attachment is Invoice Report. Order
-  No. N" and attachment "Invoice N.pdf" (see `BUG-DRAFT-050`).
+  No. N" and attachment "Invoice N.pdf" (see `BUG-048`).
 - No quote expiry date, expiry rule or quote report was found.
 
 ## 5. Related settings

@@ -192,7 +192,7 @@ test.describe('Quotes', { tag: ['@regression', '@orders'] }, () => {
           { type: 'tc', description: '06-ORD-QTE-08' },
           {
             type: 'bug',
-            description: 'BUG-DRAFT-050 — fails while the email is worded as an invoice',
+            description: 'BUG-048 — fails while the email is worded as an invoice',
           },
         ],
       },

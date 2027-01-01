@@ -16,8 +16,8 @@
 | Last result: Flaky | 9 |
 | Last result: Skipped | 1 |
 | Last result: Not run | 150 |
-| Verified bugs | 47 |
-| Draft bugs | 2 |
+| Verified bugs | 48 |
+| Draft bugs | 1 |
 | Test cases with a linked bug | 60 |
 
 ## By area
@@ -486,7 +486,7 @@
 | 06-ORD-QTE-05 | A Quotes search with no match shows the empty message | REQ-ORD-025, REQ-GRID-002 | ORD | [features/orders/quotes.spec.ts:127](../../tests/features/orders/quotes.spec.ts#L127) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
 | 06-ORD-QTE-06 | Find a quote by Order Number and by PO # | REQ-ORD-025 | ORD | [features/orders/quotes.spec.ts:141](../../tests/features/orders/quotes.spec.ts#L141) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
 | 06-ORD-QTE-07 | An opened quote offers the quote actions | REQ-ORD-026 | ORD | [features/orders/quotes.spec.ts:172](../../tests/features/orders/quotes.spec.ts#L172) | Passed | 2027-01-01 (RUN-20270101T163549) | — |
-| 06-ORD-QTE-08 | Emailing a quote does not call it an invoice | REQ-ORD-028 | ORD | [features/orders/quotes.spec.ts:189](../../tests/features/orders/quotes.spec.ts#L189) | Failed | 2027-01-01 (RUN-20270101T163549) | [BUG-DRAFT-050 (draft)](../bugs/drafts/NO-TC__BUG-DRAFT-050-ord-quote-email/BUG-DRAFT-050.md) |
+| 06-ORD-QTE-08 | Emailing a quote does not call it an invoice | REQ-ORD-028 | ORD | [features/orders/quotes.spec.ts:189](../../tests/features/orders/quotes.spec.ts#L189) | Failed | 2027-01-01 (RUN-20270101T165026) | [BUG-048](../bugs/verified/06-ORD-QTE-08__BUG-048-ord-quote-email/BUG-048.md) |
 | 06-ORD-QTE-09 | Print Price List on a quote follows the Order setting | REQ-ORD-029 | ORD | — | Not run | — | — |
 | 06-ORD-QTE-10 | Create a quote | REQ-ORD-024 | ORD | — | Not run | — | — |
 | 06-ORD-QTE-11 | Convert a quote to an order | REQ-ORD-027 | ORD | — | Not run | — | — |

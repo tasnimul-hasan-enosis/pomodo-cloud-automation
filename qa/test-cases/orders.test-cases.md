@@ -1167,7 +1167,7 @@ Source: `qa/requirements/orders-quote.md`. Group precondition: Orders is enabled
 | --- | --- |
 | Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
 | Environment | `BASE_URL` + `/Orders/Index` |
-| Precondition | A listed quote. Read-only: never click **Send**. Fails while BUG-DRAFT-050 is open. |
+| Precondition | A listed quote. Read-only: never click **Send**. Fails while BUG-048 is open. |
 | Requirements | REQ-ORD-028 |
 | Priority | P2 |
 | Tags | @regression @orders |
