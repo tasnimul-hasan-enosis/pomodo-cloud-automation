@@ -72,6 +72,7 @@ src/ tests/         POM pages/components · specs      scripts/     progress · 
                                                         scripts/lib/ shared helpers (tc-parser.mjs)
 tools/dashboard/    live QA Control Center (server.mjs · index.html · statusline.mjs)
 qa/requirements → analysis → test-cases → exploration → observations
+qa/standards/       app-wide UI standards + grid-register.md
 qa/execution/       execution-log.md · last-run.json · tc-results.json · traceability-matrix.md (generated)
 qa/bugs/drafts/<PRIMARY-TC-ID>__BUG-DRAFT-NNN-<module>-<slug>/BUG-DRAFT-NNN.md
 qa/bugs/verified/<PRIMARY-TC-ID>__BUG-NNN-<module>-<slug>/BUG-NNN.md
@@ -110,7 +111,7 @@ qa/bugs/verified/<PRIMARY-TC-ID>__BUG-NNN-<module>-<slug>/BUG-NNN.md
 
 | Script | Purpose |
 |---|---|
-| `npm test` · `test:smoke` · `test:regression` · `test:feature -- @tag` | Run suites |
+| `npm test` · `test:smoke` · `test:regression` · `test:feature -- @tag` | Run suites in two phases: parallel, then `serial-state` (`scripts/run-suite.mjs`) |
 | `test:headed` · `test:ui` · `test:debug` · `report` | Debugging & reports |
 | `auth` · `auth:force` | Refresh expired role sessions · log every role in again (any shell) |
 | `preflight` | Check `.env`, roles, dependencies and `BASE_URL` reachability |
@@ -133,7 +134,7 @@ qa/bugs/verified/<PRIMARY-TC-ID>__BUG-NNN-<module>-<slug>/BUG-NNN.md
 
 ## Security
 `.env`, `.auth/` (saved sessions) and `.playwright-mcp/` (browser profile) are gitignored. Claude Code
-is denied read access to them (`.claude/settings.json`), and credentials typed in the MCP browser are
+is denied read access to `.env` and `.auth/` (`.claude/settings.json`), and credentials typed in the MCP browser are
 redacted from the AI's context through Playwright MCP's `--secrets`.
 
 `.claude/settings.json` also denies reads of bulky or binary outputs that waste tokens: `qa/test-cases/_export/`,

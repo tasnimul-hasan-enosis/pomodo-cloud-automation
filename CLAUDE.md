@@ -45,7 +45,7 @@ There is no `qa/bugs/attachments/`: each bug is a self-contained folder holding 
   lists `REQ-GRID-001` next to the page's own REQ-ID, and an empty-result test case that carries `REQ-GRID-002`.
   Specs call `DataGridComponent.expectColumnsSortable / expectSortToggles / expectNotSortable / expectEmptyMessage` and
   never hand-roll sort loops. `npm run tc:export` reports register gaps (`-- --strict-grids` fails on them). Mandatory
-  for every new page from Slice 6 (`Inventory`); Slices 1–5 are retrofitted first. Standards are edited with the team,
+  for every new page from Slice 6 (`Inventory`) on; per-grid status, including the Slices 1–5 retrofit, is in the register. Standards are edited with the team,
   not by a skill run; new standards follow `qa/standards/README.md`.
 - **Retiring test cases:** during the **initial framework setup phase** (current), an obsolete or unneeded test
   case is **deleted cleanly**: remove its `###` section, its automated test and its analysis scenario row, then

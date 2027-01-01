@@ -8,6 +8,7 @@ Everything the workflow produces for **your** project lives here. The framework 
 | `automation-plan.md` | Pomodo Cloud automation plan: config, roles/retailers, phased roadmap (approval gate before test cases) | Planning session |
 | `known-defects.md` | Defects that current automated tests expose (not bug reports), with status Confirmed / Needs reproduction | Run review |
 | `requirements/` | **You drop client docs here** (`.md`, `.txt`, `.docx`). `_converted/` = auto docx→md | You / `npm run docs:convert` |
+| `standards/` | App-wide UI standards (`grid-standards.md`) and `grid-register.md`, see [standards/README.md](standards/README.md) | QA team; exploration and test-case skills update the register |
 | `analysis/` | `<doc>.analysis.md` — REQ-IDs, scenarios, ambiguities | `/analyze-requirements` |
 | `test-cases/` | `<doc>.test-cases.md` (one per requirement doc) + `*.proposed.md` (pending approval) + `_export/*.csv` | `/create-test-cases`, `/sync-test-cases` |
 | `exploration/` | `<page>.locators.md` (verified locators), `drift-report-<date>.md`, `screenshots/` | `/explore-live-app` |
