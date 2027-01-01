@@ -39,6 +39,8 @@ export class OrdersPage extends BasePage {
   readonly selectCustomerDialog: SelectCustomerDialogComponent;
   readonly gridOptionsButton: Locator;
   readonly showAllColumnsButton: Locator;
+  /** Shown with the shipping modules on. Never click: the click creates a permanent shipment (`POST /Orders/CreateOrder`). */
+  readonly addShipmentButton: Locator;
   readonly queueTabs: Locator;
   readonly activeGrid: Locator;
   readonly columnHeaders: Locator;
@@ -68,6 +70,8 @@ export class OrdersPage extends BasePage {
     this.selectCustomerDialog = new SelectCustomerDialogComponent(page);
     this.gridOptionsButton = page.getByRole('button', { name: /Grid Options for Open Orders/ });
     this.showAllColumnsButton = page.getByRole('button', { name: 'Show All Columns' });
+    // `<a>` without href: no button or link role (orders.locators.md → "Shipment entry points").
+    this.addShipmentButton = page.getByText('Add Shipment', { exact: true });
     this.queueTabs = page.getByRole('tab');
     this.activeGrid = page.getByRole('tabpanel').getByRole('table');
     this.columnHeaders = page.getByRole('tabpanel').getByRole('columnheader');

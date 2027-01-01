@@ -46,6 +46,7 @@ export { ProspectListPage } from './prospect-list.page';
 export { CustomerEditPage } from './customer-edit.page';
 export type { ContactField, CustomerDetails, SaveResult } from './customer-edit.page';
 export { CustomerPaymentsPage } from './customer-payments.page';
+export { PendingShipmentInvoicesPage } from './pending-shipment-invoices.page';
 export { AccountsReceivableSummaryPage } from './accounts-receivable-summary.page';
 export { AdditionalContactCustomRolesPage } from './additional-contact-custom-roles.page';
 export { CustomCustomerFieldsPage } from './custom-customer-fields.page';

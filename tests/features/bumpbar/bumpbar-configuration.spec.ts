@@ -1,5 +1,5 @@
 import { test, expect, useAnonymous, useRole } from '../../../src/fixtures/test';
-import { LINKS, SECTIONS } from './bumpbar.data';
+import { BUMPBAR_OPTIONS, LINKS, SECTIONS } from './bumpbar.data';
 
 /**
  * qa/test-cases/bumpbar.test-cases.md — Group 01 - Bumpbar Configuration.
@@ -68,6 +68,18 @@ test.describe('Group 01 - Bumpbar Configuration', { tag: ['@regression', '@bmp']
         await expect(bumpbarConfigurationPage.navbar.root).toHaveCount(0);
         await expect(bumpbarConfigurationPage.serverErrorPage).toHaveCount(0);
         await expect(bumpbarConfigurationPage.stackTraceText).toHaveCount(0);
+      },
+    );
+
+    test(
+      '01-BMP-CFG-10: Bumpbar Configuration lists the Bumpbar options',
+      { annotation: { type: 'tc', description: '01-BMP-CFG-10' } },
+      async ({ bumpbarConfigurationPage }) => {
+        // Step 1: the four Bumpbar options and the Save control (never clicked).
+        await bumpbarConfigurationPage.goto();
+        for (const option of BUMPBAR_OPTIONS)
+          await expect(bumpbarConfigurationPage.option(option), option).toBeVisible();
+        await expect(bumpbarConfigurationPage.saveButton).toBeVisible();
       },
     );
   });

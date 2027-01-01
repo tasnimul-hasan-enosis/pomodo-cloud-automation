@@ -65,7 +65,7 @@ test.describe('Group 03 - Grid options and export', { tag: ['@regression', '@cus
         test.setTimeout(120_000);
         await list.goto();
 
-        // Step 1: Search (N), Export Grid → `Customers-<MM_DD_YYYY>.csv`; header = visible columns; N data lines.
+        // Step 1: Search (N), Export Grid → `Customers-<M_D_YYYY>.csv`; header = visible columns; N data lines.
         await list.search();
         const total = await list.grid.total();
         const visibleColumns = await list.visibleColumns();

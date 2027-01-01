@@ -798,6 +798,8 @@ Source: `qa/requirements/customers.md`, §2.2 and §2.3. Group precondition: Use
 
 ### 03-CUS-GRD-09 - Export Grid downloads a file
 
+> Revised 2027-01-01 per review: the file name is `Customers-M_D_YYYY.csv` (month and day without a leading zero, seen as `Customers-1_1_2027.csv`); `REQ-CUS-007` does not require two-digit padding.
+>
 > Revised 2026-12-21 per review: Q-CUS-022 is closed (Accepted default 2026-12-14); the observed export format is the baseline.
 >
 > Revised 2026-12-14 per review: Q-CUS-007 answered by exploration — CSV named `Customers-MM_DD_YYYY.csv`, header row = visible grid columns, all rows of the current filter (not only the visible page).
@@ -813,7 +815,7 @@ Source: `qa/requirements/customers.md`, §2.2 and §2.3. Group precondition: Use
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Click **Search** (note N), then click **Export Grid** (capture the download event). | A file `Customers-<MM_DD_YYYY>.csv` is downloaded; its first line equals the visible column headers (`Account #,Company,First Name,Last Name,Customer Since,Phone Number,Email,Loyalty Points` with the saved CWC options) and it has N data lines. |
+| 1 | Click **Search** (note N), then click **Export Grid** (capture the download event). | A file `Customers-<M_D_YYYY>.csv` (month and day without a leading zero) is downloaded; its first line equals the visible column headers (`Account #,Company,First Name,Last Name,Customer Since,Phone Number,Email,Loyalty Points` with the saved CWC options) and it has N data lines. |
 
 ### 03-CUS-GRD-10 - Export Grid with an empty result
 
@@ -1317,14 +1319,15 @@ Source: `qa/requirements/orders-shipment.md`.
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Customers/PendingInvoices` |
-| Precondition | CWC. Read-only. |
-| Requirements | REQ-CUS-016 |
+| Precondition | CWC. Read-only. No shipment is awaiting invoice (the list is empty). |
+| Requirements | REQ-CUS-016, REQ-GRID-002 |
 | Priority | P2 |
 | Tags | @regression @cus |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Open **Customers → Pending Shipment Invoices**. | Heading **Pending Shipment Invoices**; columns Shipped Date, Order #, Shipment #, Customer, Ref, Carrier, Method, Auto Tender Method, Tracking #, Payment Terms, Tendered, Status; **Select All** and **Move to Complete** are present. |
+| 2 | Read the empty list. | The message **There are no shipments in this queue.** is shown. |
 
 ### 11-CUS-PSI-02 - Move to Complete with nothing selected is refused
 

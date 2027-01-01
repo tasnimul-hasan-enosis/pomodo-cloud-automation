@@ -196,3 +196,6 @@ export class CreatedHqCustomers {
     if (failures.length > 0) throw new Error(`Customer cleanup failed:\n${failures.join('\n')}`);
   }
 }
+
+/** Extra queue tab while the shipping modules are on (05-ORD-SHP-01). */
+export const IN_BUMP_BAR_TAB = 'In Bump Bar';

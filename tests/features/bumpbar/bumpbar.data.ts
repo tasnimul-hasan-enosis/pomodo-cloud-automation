@@ -21,3 +21,11 @@ export const ROLES_WITH_BUMPBAR = ['tech_user', 'non_tech_user'] as const;
 
 /** Roles whose company has no Bumpbar access: no navbar entry. */
 export const ROLES_WITHOUT_BUMPBAR = ['master_retailer', 'sub_retailer_1'] as const;
+
+/** Toggles of the "Bumpbar options" group on Bumpbar Configuration (01-BMP-CFG-10). */
+export const BUMPBAR_OPTIONS = [
+  'Show Reference in Bumpbar',
+  'Show Move to Complete',
+  'Allow Tender in Shipped Tab',
+  'Auto Move to Complete',
+] as const;

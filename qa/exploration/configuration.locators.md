@@ -126,6 +126,13 @@ With Shipping & Delivery Control → **Bumpbar** switched on for CWC (OBS-040), 
 | Save / Cancel | getByText('Save', { exact: true }) / getByRole('link', { name: 'Cancel' }) | generic "Save" (no button role); link "Cancel" → `/Configuration/Index` | never click Save |
 | Navbar entry | getByRole('navigation').getByRole('link', { name: 'Bumpbar', exact: true }) | link "Bumpbar" → `/Bumpbar/ShippingBumpBar` | shown for tech_user CWC (see customers.locators.md 2026-12-14) |
 
+### Re-check 2027-01-01 (automation stage, 01-BMP-CFG-10, tech_user CWC, read-only)
+
+| Element | Recommended Playwright locator | Snapshot evidence (role "name") | Notes |
+|---|---|---|---|
+| Option toggle | getByRole('group', { name: 'Bumpbar options' }).locator('a').filter({ hasText: /^\W*<option>\W*$/ }) | generics " Show Reference in Bumpbar", " Show Move to Complete", " Allow Tender in Shipped Tab", " Auto Move to Complete" | **CSS justified:** `<a>` without href (no role), and the help text repeats "Auto Move to Complete" in a `<strong>`. Never click |
+| Save | getByText('Save', { exact: true }) | generic " Save" | one match; never click |
+
 ### Network failure (01-BMP-CFG-09) — verified 2026-12-15 ~13:52 UTC
 
 `page.route('**/Configuration/BumpbarConfigure', r => r.abort())` then `page.goto(...)` → `page.goto` rejects with

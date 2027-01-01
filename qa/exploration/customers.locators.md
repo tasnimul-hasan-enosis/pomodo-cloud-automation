@@ -42,7 +42,7 @@ Direct-URL checks (HTTP via the signed-in session, 2026-12-14): all five new rou
 | Price Level | getByRole('combobox', { name: 'Price Level' }) | combobox "Price Level": All [selected], Base Price | sends `PriceLevelId` |
 | Search | getByRole('button', { name: 'Search' }) | button " Search" | **Enter in a filter does not search** (OBS-038); double-click sends one request |
 | Reset | getByRole('button', { name: 'Reset' }) | button " Reset" | clears every filter **and re-runs the search** (unfiltered list, current sort kept) |
-| Export Grid | getByRole('button', { name: 'Export Grid' }) | button " Export Grid" | downloads `Customers-MM_DD_YYYY.csv` (all rows of the current filter, visible columns, header row; header-only file for an empty result) |
+| Export Grid | getByRole('button', { name: 'Export Grid' }) | button " Export Grid" | downloads `Customers-M_D_YYYY.csv`, month and day not zero-padded (seen `Customers-1_1_2027.csv`, 2027-01-01) (all rows of the current filter, visible columns, header row; header-only file for an empty result) |
 | Name Search Options: Company Name | getByRole('button', { name: 'Company Name', exact: true }) | button " Company Name" | on by default (class `toggle-active`); state only in the class / icon — no aria-pressed |
 | Name Search Options: First Name | getByRole('button', { name: 'First Name', exact: true }) | button "First Name" | **off** by default; switching it on renames the name filter to "Company or First/Last Name"; not persisted (no request, lost on reload) |
 | Name Search Options: Last Name | getByRole('button', { name: 'Last Name', exact: true }) | button " Last Name" | on by default |
@@ -363,3 +363,15 @@ Sort sweep GRID-CUS-03 (231 payments, each click = one `GetAllCustomerPayments`,
 ## Behaviour update 2026-12-29 (DOM probes, no new locators)
 - `sub_retailer_1` (Evolve) and `master_retailer` (HQ) see a "Created At Location" select (dishq / dismn / diswh); HQ customers are listed for Evolve.
 - The Evolve filter panel has no Account #, Customer Since or State field.
+
+## Pending Shipment Invoices (`/Customers/PendingInvoices`, tech_user CWC) · verified 2027-01-01 via Playwright MCP (read-only)
+
+| Element | Recommended Playwright locator | Snapshot evidence (role "name") | Notes |
+|---|---|---|---|
+| Heading | getByRole('heading', { name: /^Pending Shipment Invoices/, level: 3 }) | heading "Pending Shipment Invoices Status Info" [level=3] | includes the "Status Info" help link; page title "Pending Shipment Invoices" |
+| Grid | getByRole('table').filter({ has: getByRole('columnheader', { name: 'Auto Tender Method' }) }) | table, 12 named columnheaders + 2 unnamed | loaded by `/Bumpbar/ShippingBumpbarData` |
+| Empty state | grid.getByRole('cell', { name: 'There are no shipments in this queue.' }) | cell | GRID-CUS-07 |
+| Select All | getByText('Select All', { exact: true }) | generic " Select All" | `<a>` without href: no role |
+| Move to Complete | getByText('Move to Complete', { exact: true }) | generic "Move to Complete" | `<a>` without href. Client-side warning with nothing selected; otherwise `POST /Bumpbar/MarkShipmentsComplete` |
+| Nothing-selected toast | getByRole('alert').getByText('No shipments selected') | alert → generic "No shipments selected" | no request sent |
+| Run Auto E-mail | — | generic "Run Auto E-mail" | e-mails customers: **never click** |

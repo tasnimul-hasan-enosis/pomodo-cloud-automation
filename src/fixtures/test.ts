@@ -47,6 +47,7 @@ import { CustomerListPage } from '../pages/customer-list.page';
 import { ProspectListPage } from '../pages/prospect-list.page';
 import { CustomerEditPage } from '../pages/customer-edit.page';
 import { CustomerPaymentsPage } from '../pages/customer-payments.page';
+import { PendingShipmentInvoicesPage } from '../pages/pending-shipment-invoices.page';
 import { AccountsReceivableSummaryPage } from '../pages/accounts-receivable-summary.page';
 import { AdditionalContactCustomRolesPage } from '../pages/additional-contact-custom-roles.page';
 import { CustomCustomerFieldsPage } from '../pages/custom-customer-fields.page';
@@ -123,6 +124,7 @@ type PageFixtures = {
   prospectListPage: ProspectListPage;
   customerEditPage: CustomerEditPage;
   customerPaymentsPage: CustomerPaymentsPage;
+  pendingShipmentInvoicesPage: PendingShipmentInvoicesPage;
   accountsReceivableSummaryPage: AccountsReceivableSummaryPage;
   additionalContactCustomRolesPage: AdditionalContactCustomRolesPage;
   customCustomerFieldsPage: CustomCustomerFieldsPage;
@@ -303,6 +305,9 @@ export const test = base.extend<PageFixtures & RoleFixtures & DiagnosticFixtures
   },
   customerPaymentsPage: async ({ page }, use) => {
     await use(new CustomerPaymentsPage(page));
+  },
+  pendingShipmentInvoicesPage: async ({ page }, use) => {
+    await use(new PendingShipmentInvoicesPage(page));
   },
   accountsReceivableSummaryPage: async ({ page }, use) => {
     await use(new AccountsReceivableSummaryPage(page));

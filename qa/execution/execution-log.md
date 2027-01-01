@@ -2122,3 +2122,118 @@ Targeted pass: 7 specs only; every other failure (including `06-CFG-CCT-01`) is 
 
 **Self-heal changes:** none.
 **Follow-ups:** `/finalize-bug-report` for BUG-DRAFT-047 and BUG-DRAFT-049; `sync-test-cases` for 06-RBAC-SES-05, 02-INV-PRD-17 and 06-CFG-CCT-01.
+
+## RUN-20270101T111116 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2027-01-01T11:11:16.562Z |
+| Duration | 1571.4s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 308 / 39 / 5 / 1 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/bumpbar/queue-screen.spec.ts:76` — chromium › features\bumpbar\queue-screen.spec.ts › Group 04 - Bumpbar queue screen › 04-BMP-SCR-05: Markup in Customer Name search (chromium) [04-BMP-SCR-05]
+- [x] `tests/features/configuration/control-sections.spec.ts:257` — chromium › features\configuration\control-sections.spec.ts › Group 07 - Product & Inventory Control › Non-Tech User (Cake & Wedding Cottage) › 07-CFG-PIC-05: A package type of another company cannot be opened by changing the address (chromium) [07-CFG-PIC-05]
+- [x] `tests/features/configuration/control-sections.spec.ts:309` — chromium › features\configuration\control-sections.spec.ts › Group 08 - Shipping & Delivery Control › Tech User (Cake & Wedding Cottage) › 08-CFG-SDC-04: Shipping Carriers search with markup is handled cleanly (chromium) [08-CFG-SDC-04]
+- [x] `tests/features/configuration/company-control.spec.ts:144` — chromium › features\configuration\company-control.spec.ts › Group 02 - Company Control › Tech User › 02-CFG-COM-10: Payment Types grid columns sort and toggle (chromium) [02-CFG-COM-10]
+- [x] `tests/features/configuration/tech-visibility.spec.ts:129` — chromium › features\configuration\tech-visibility.spec.ts › Group 11 - Tech versus Non-Tech visibility › 11-CFG-VIS-09: Non-Tech User cannot read Tech User Config Options data (chromium) [11-CFG-VIS-09]
+- [x] `tests/features/configuration/control-sections.spec.ts:365` — chromium › features\configuration\control-sections.spec.ts › Group 09 - Pomodo POS Control › 09-CFG-POS-02: POS Registers grid columns sort and toggle (chromium) [09-CFG-POS-02]
+- [x] `tests/features/customers/filters.spec.ts:281` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-10: Search with no match (chromium) [02-CUS-FLT-10]
+- [x] `tests/features/customers/grid-options-export.spec.ts:61` — chromium › features\customers\grid-options-export.spec.ts › Group 03 - Grid options and export › Tech User (Cake & Wedding Cottage) › 03-CUS-GRD-09: Export Grid downloads a file (chromium) [03-CUS-GRD-09]
+- [x] `tests/features/customers/filters.spec.ts:384` — chromium › features\customers\filters.spec.ts › Group 02 - Filters and search › Tech User (Cake & Wedding Cottage) › 02-CUS-FLT-14: Customer Since boundary and invalid dates (chromium) [02-CUS-FLT-14]
+- [x] `tests/features/customers/payments-ar-summary.spec.ts:21` — chromium › features\customers\payments-ar-summary.spec.ts › Group 07 - Customer Payments grid › 07-CUS-PAY-01: Customer Payments empty state (chromium) [07-CUS-PAY-01]
+- [x] `tests/features/customers/prospects.spec.ts:54` — chromium › features\customers\prospects.spec.ts › Group 05 - Prospect List › 05-CUS-PRS-03: Prospects search with no match (chromium) [05-CUS-PRS-03]
+- [x] `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:41` — chromium › features\inventory\buy-down-vendors-manufacturers.spec.ts › Group 07 - Buy Down and Price Changes › 07-INV-BDN-05: Buy Down search with no match shows an informational message (chromium) [07-INV-BDN-05]
+- [x] `tests/features/inventory/location-quantities-physical.spec.ts:24` — chromium › features\inventory\location-quantities-physical.spec.ts › Group 12 - Location Quantities › 12-INV-LQT-01: Location Quantities is empty until Search, then shows per-location quantities (chromium) [12-INV-LQT-01]
+- [x] `tests/features/inventory/price-check.spec.ts:118` — chromium › features\inventory\price-check.spec.ts › Group 04 - Price Check/Change › Tech User (Cake & Wedding Cottage) › 04-INV-PRC-08: Price Check search with no match shows an informational message (chromium) [04-INV-PRC-08]
+- [x] `tests/features/inventory/product-vendor-creation.spec.ts:40` — chromium › features\inventory\product-vendor-creation.spec.ts › Products and vendors: create and make inactive › 02-INV-PRD-14: Add product with required fields empty is rejected (chromium) [02-INV-PRD-14]
+- [x] `tests/features/inventory/product-quick-add.spec.ts:59` — chromium › features\inventory\product-quick-add.spec.ts › Group 03 - Product Quick Add › 03-INV-QAD-10: Quick Add lookup with an unknown Item Code shows an informational message (chromium) [03-INV-QAD-10]
+- [x] `tests/features/inventory/products.spec.ts:214` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-18: Network failure during Search shows a recoverable error (chromium) [02-INV-PRD-18]
+- [x] `tests/features/inventory/products.spec.ts:344` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-13: Search with an Item Code that matches nothing (chromium) [02-INV-PRD-13]
+- [x] `tests/features/inventory/products.spec.ts:379` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-25: A "<" character in a filter does not cause a server error (chromium) [02-INV-PRD-25]
+- [x] `tests/features/multi-retailer/company-selection.spec.ts:172` — chromium › features\multi-retailer\company-selection.spec.ts › Group 03 - Company selection after login › Sub-Retailer 1 signed in (Evolve) › 03-RTL-SEL-13: Sub-Retailer cannot reach other companies through /Account/SelectRetailer (chromium) [03-RTL-SEL-13]
+- [x] `tests/features/multi-retailer/master-retailer-scope.spec.ts:125` — chromium › features\multi-retailer\master-retailer-scope.spec.ts › Group 04 - Master Retailer data scope › 04-RTL-MST-10: Location Quantities search accepts text containing "<" (chromium) [04-RTL-MST-10]
+- [x] `tests/features/inventory/purchase-orders-transfers.spec.ts:21` — chromium › features\inventory\purchase-orders-transfers.spec.ts › Group 05 - Purchase Orders › 05-INV-PO-06: Purchase Orders grid columns sort and toggle (chromium) [05-INV-PO-06]
+- [x] `tests/features/orders/filters.spec.ts:108` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › 02-ORD-FLT-16: Double-click Search and Search All Tabs (chromium) [02-ORD-FLT-16]
+- [x] `tests/features/orders/filters.spec.ts:195` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › Cake & Wedding Cottage › 02-ORD-FLT-18: A "<" character in a filter does not cause a server error (chromium) [02-ORD-FLT-18]
+- [x] `tests/features/orders/filters.spec.ts:133` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › 02-ORD-FLT-17: Filters and tabs are keyboard-operable and labelled (chromium) [02-ORD-FLT-17]
+- [x] `tests/features/orders/queues-grid.spec.ts:25` — chromium › features\orders\queues-grid.spec.ts › Orders queues and grid › 03-ORD-QUE-02: Switch between queue tabs (chromium) [03-ORD-QUE-02]
+- [x] `tests/features/reports/execution.spec.ts:68` — chromium › features\reports\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-12: Special characters in free-text report parameters (chromium) [03-RPT-EXE-12]
+- [x] `tests/features/reports/execution.spec.ts:29` — chromium › features\reports\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-08: Server error or network drop while generating a report (chromium) [03-RPT-EXE-08]
+- [x] `tests/features/reports/execution.spec.ts:103` — chromium › features\reports\execution.spec.ts › Group 03 - Report execution › 03-RPT-EXE-16: A date typed in From/To is the date the report uses (chromium) [03-RPT-EXE-16]
+- [x] `tests/features/multi-retailer/master-retailer-scope.spec.ts:76` — chromium › features\multi-retailer\master-retailer-scope.spec.ts › Group 04 - Master Retailer data scope › 04-RTL-MST-08: Location Quantities columns sort and toggle (chromium) [04-RTL-MST-08]
+- [x] `tests/features/home-navigation/route-edge-cases.spec.ts:65` — chromium › features\home-navigation\route-edge-cases.spec.ts › Group 02 - Navbar and user menu › Tech User (stored session) › 02-HOME-NAV-22: Invalid record ID shows a friendly error, not a server exception (chromium) [02-HOME-NAV-22]
+- [x] `tests/features/home-navigation/route-edge-cases.spec.ts:91` — chromium › features\home-navigation\route-edge-cases.spec.ts › Group 02 - Navbar and user menu › Tech User (stored session) › 02-HOME-NAV-23: Markup in the page address does not cause a server error (chromium) [02-HOME-NAV-23]
+- [x] `tests/features/reports/document-access.spec.ts:14` — chromium › features\reports\document-access.spec.ts › Group 03 - Report execution › 03-RPT-EXE-17: A report document cannot be read without a session (chromium) [03-RPT-EXE-17]
+- [x] `tests/features/super-user/data-isolation.spec.ts:24` — chromium › features\super-user\data-isolation.spec.ts › Group 03 - Company details › 03-SU-DET-10: Company page does not receive user password data (chromium) [03-SU-DET-10]
+- [x] `tests/features/super-user/modules-tab.spec.ts:52` — chromium › features\super-user\modules-tab.spec.ts › Group 04 - Modules tab › Distribu-HQ (read only) › 04-SU-MOD-06: Module items are keyboard operable and expose their checked state (chromium) [04-SU-MOD-06]
+- [x] `tests/features/super-user/data-isolation.spec.ts:78` — chromium › features\super-user\data-isolation.spec.ts › Group 06 - Portal access control › 06-SU-ACC-08: Retailer roles cannot read another company's registers or accounting settings (chromium) [06-SU-ACC-08]
+- [x] `tests/features/super-user/data-isolation.spec.ts:45` — chromium › features\super-user\data-isolation.spec.ts › Group 06 - Portal access control › 06-SU-ACC-07: Retailer roles cannot read another company's users (chromium) [06-SU-ACC-07]
+- [x] `tests/features/super-user/company-listing-errors.spec.ts:14` — chromium › features\super-user\company-listing-errors.spec.ts › Group 02 - Company Listing › 02-SU-LST-22: Failed listing search shows an error and Search stays usable (chromium) [02-SU-LST-22]
+- [x] `tests/features/home-navigation/session-cookies.spec.ts:57` — chromium › features\home-navigation\session-cookies.spec.ts › Group 02 - Navbar and user menu › 02-HOME-NAV-21: Sign-in cookie is not accepted after sign out (chromium) [02-HOME-NAV-21]
+
+**Flaky** (passed on retry):
+
+- `tests/features/inventory/products.spec.ts:136` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-02: Products grid is empty until Search is clicked
+- `tests/features/inventory/products.spec.ts:243` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-22: Refresh and Back after a Search
+- `tests/features/rbac/sessions.spec.ts:34` — chromium › features\rbac\sessions.spec.ts › Group 06 - Sessions and dialogs › 06-RBAC-SES-01: Concurrent Super User sessions both stay valid
+- `tests/features/super-user/portal-navigation.spec.ts:14` — chromium › features\super-user\portal-navigation.spec.ts › Group 01 - Login and portal navigation › signed out › 01-SU-NAV-01: Super User lands on System Administration after login
+- `tests/features/super-user/portal-navigation.spec.ts:65` — chromium › features\super-user\portal-navigation.spec.ts › Group 01 - Login and portal navigation › signed in as Super User › 01-SU-NAV-03: Inactivity Warning keeps or ends the Super User session
+
+**Skipped** (reason):
+
+- `tests/features/inventory/location-quantities-physical.spec.ts:78` — chromium › features\inventory\location-quantities-physical.spec.ts › Group 13 - Physical Inventory › 13-INV-PHY-03: Physical Inventory grid columns sort and toggle [13-INV-PHY-03]: Blocked: 0 physical inventories at CWC; sorting needs at least 2.
+
+### Triage — RUN-20270101T111116 (2027-01-01)
+
+Scope: `--project chromium --project mobile --no-deps`, `sub_retailer_2` removed from TEST_ROLES; serial-state,
+qa-setup (07-SU-SET-01..03), 01-RTL-ENA-11 and 01-RTL-ENA-12 were not run.
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/bumpbar/queue-screen.spec.ts:76` | 04-BMP-SCR-05 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-039 (existing, run linked) | Open |
+| `tests/features/configuration/control-sections.spec.ts:257` | 07-CFG-PIC-05 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-024 (existing, run linked) | Open |
+| `tests/features/configuration/control-sections.spec.ts:309` | 08-CFG-SDC-04 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-025 (existing, run linked) | Open |
+| `tests/features/configuration/company-control.spec.ts:144` | 02-CFG-COM-10 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-027 (existing, run linked) | Open |
+| `tests/features/configuration/tech-visibility.spec.ts:129` | 11-CFG-VIS-09 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-026 (existing, run linked) | Open |
+| `tests/features/configuration/control-sections.spec.ts:365` | 09-CFG-POS-02 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-028 (existing, run linked) | Open |
+| `tests/features/customers/filters.spec.ts:281` | 02-CUS-FLT-10 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-010 (existing, run linked) | Open |
+| `tests/features/customers/grid-options-export.spec.ts:61` | 03-CUS-GRD-09 | REQUIREMENT_DRIFT | File is `Customers-1_1_2027.csv`; TC and spec expect two-digit month and day (first run on a single-digit date) | No code or TC change; proposed `M_D_YYYY`, awaiting approval | Open |
+| `tests/features/customers/filters.spec.ts:384` | 02-CUS-FLT-14 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-044 (existing, run linked) | Open |
+| `tests/features/customers/payments-ar-summary.spec.ts:21` | 07-CUS-PAY-01 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-016 (existing, run linked) | Open |
+| `tests/features/customers/prospects.spec.ts:54` | 05-CUS-PRS-03 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-010 (existing, run linked) | Open |
+| `tests/features/inventory/buy-down-vendors-manufacturers.spec.ts:41` | 07-INV-BDN-05 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-007 (existing, run linked) | Open |
+| `tests/features/inventory/location-quantities-physical.spec.ts:24` | 12-INV-LQT-01 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-017 (existing, run linked) | Open |
+| `tests/features/inventory/price-check.spec.ts:118` | 04-INV-PRC-08 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-007 (existing, run linked) | Open |
+| `tests/features/inventory/product-vendor-creation.spec.ts:40` | 02-INV-PRD-14 | FLAKY_TIMING | 30 s response timeout, no retry allowed in this spec; verify run 3/3 passed | No change | Passes 3/3 |
+| `tests/features/inventory/product-quick-add.spec.ts:59` | 03-INV-QAD-10 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-007 (existing, run linked) | Open |
+| `tests/features/inventory/products.spec.ts:214` | 02-INV-PRD-18 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-019 (existing, run linked) | Open |
+| `tests/features/inventory/products.spec.ts:344` | 02-INV-PRD-13 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-007 (existing, run linked) | Open |
+| `tests/features/inventory/products.spec.ts:379` | 02-INV-PRD-25 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-031 (existing, run linked) | Open |
+| `tests/features/multi-retailer/company-selection.spec.ts:172` | 03-RTL-SEL-13 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-001 (existing, run linked) | Open |
+| `tests/features/multi-retailer/master-retailer-scope.spec.ts:125` | 04-RTL-MST-10 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-038 (existing, run linked) | Open |
+| `tests/features/inventory/purchase-orders-transfers.spec.ts:21` | 05-INV-PO-06 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-008 (existing, run linked) | Open |
+| `tests/features/orders/filters.spec.ts:108` | 02-ORD-FLT-16 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-018 (existing, run linked) | Open |
+| `tests/features/orders/filters.spec.ts:195` | 02-ORD-FLT-18 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-032 (existing, run linked) | Open |
+| `tests/features/orders/filters.spec.ts:133` | 02-ORD-FLT-17 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-042 (existing, run linked) | Open |
+| `tests/features/orders/queues-grid.spec.ts:25` | 03-ORD-QUE-02 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-040 (existing, run linked) | Open |
+| `tests/features/reports/execution.spec.ts:68` | 03-RPT-EXE-12 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-020 (existing, run linked) | Open |
+| `tests/features/reports/execution.spec.ts:29` | 03-RPT-EXE-08 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-021 (existing, run linked) | Open |
+| `tests/features/reports/execution.spec.ts:103` | 03-RPT-EXE-16 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-034 (existing, run linked) | Open |
+| `tests/features/multi-retailer/master-retailer-scope.spec.ts:76` | 04-RTL-MST-08 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-017 (existing, run linked) | Open |
+| `tests/features/home-navigation/route-edge-cases.spec.ts:65` | 02-HOME-NAV-22 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-022 (existing, run linked) | Open |
+| `tests/features/home-navigation/route-edge-cases.spec.ts:91` | 02-HOME-NAV-23 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-023 (existing, run linked) | Open |
+| `tests/features/reports/document-access.spec.ts:14` | 03-RPT-EXE-17 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-033 (existing, run linked) | Open |
+| `tests/features/super-user/data-isolation.spec.ts:24` | 03-SU-DET-10 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-037 (existing, run linked) | Open |
+| `tests/features/super-user/modules-tab.spec.ts:52` | 04-SU-MOD-06 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-004 (existing, run linked) | Open |
+| `tests/features/super-user/data-isolation.spec.ts:78` | 06-SU-ACC-08 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-036 (existing, run linked) | Open |
+| `tests/features/super-user/data-isolation.spec.ts:45` | 06-SU-ACC-07 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-035 (existing, run linked) | Open |
+| `tests/features/super-user/company-listing-errors.spec.ts:14` | 02-SU-LST-22 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-041 (existing, run linked) | Open |
+| `tests/features/home-navigation/session-cookies.spec.ts:57` | 02-HOME-NAV-21 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-002 (existing, run linked) | Open |
+
+**Flaky (timeouts, passed on retry):** 02-INV-PRD-02, 02-INV-PRD-22, 06-RBAC-SES-01, 01-SU-NAV-01, 01-SU-NAV-03.
+**Self-heal changes:** none.
+**Follow-ups:** approve the 03-CUS-GRD-09 file-name change. No new bug drafts. BUG-DRAFT-033 stays held (01-ORD-ADD-19 is `@cascade`, not run).

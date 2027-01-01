@@ -1,7 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { cleanText } from '../components/data-grid.component';
-import { glyphName } from '../components/sidebar-menu.component';
-import { BasePage } from './base.page';
+import { BasePage, escapeRegExp } from './base.page';
 
 /**
  * Customers landing page (`/Customers/Index`, title "My Customers"); sub-modules are plain sidebar links.
@@ -34,9 +33,11 @@ export class CustomersPage extends BasePage {
     await expect(this.heading).toBeVisible();
   }
 
-  /** Sub-module link, e.g. "Customer List" (name ends with a glyph). */
+  /** Sub-module link, e.g. "Customer List" (name ends with a glyph, and may carry a live count such as "(0)"). */
   subModule(name: string): Locator {
-    return this.page.getByRole('link', { name: glyphName(name) });
+    return this.page.getByRole('link', {
+      name: new RegExp(`^\\W*${escapeRegExp(name)}(\\s*\\(\\d+\\))?\\W*$`),
+    });
   }
 
   /**

@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page } from '@playwright/test';
-import { SidebarMenuComponent } from '../components/sidebar-menu.component';
+import { glyphName, SidebarMenuComponent } from '../components/sidebar-menu.component';
 import { BasePage } from './base.page';
 import { RestrictedRoutePage } from './restricted-route.page';
 
@@ -26,6 +26,10 @@ export class BumpbarConfigurationPage extends BasePage {
   readonly supportPhoneText: Locator;
   /** Page form inputs (textbox / combobox / spinbutton) — absent when only a denial renders. */
   readonly formControls: Locator;
+  /** Group "Bumpbar options" with its toggles (module on). */
+  readonly optionsGroup: Locator;
+  /** Saves the settings: never click in read-only tests. */
+  readonly saveButton: Locator;
   /** Configuration side list (Shipping & Delivery Control opens automatically here). */
   readonly sidebar: SidebarMenuComponent;
 
@@ -48,7 +52,18 @@ export class BumpbarConfigurationPage extends BasePage {
       .getByRole('textbox')
       .or(page.getByRole('combobox'))
       .or(page.getByRole('spinbutton'));
+    this.optionsGroup = page.getByRole('group', { name: 'Bumpbar options' });
+    // `<a>` without href: no button or link role.
+    this.saveButton = page.getByText('Save', { exact: true });
     this.sidebar = new SidebarMenuComponent(page);
+  }
+
+  /** Toggle of the "Bumpbar options" group, e.g. "Show Move to Complete". */
+  option(name: string): Locator {
+    // CSS justified: the toggles are `<a>` without href (no role), and the help text repeats "Auto Move to Complete"
+    // in a `<strong>`, so the text alone is ambiguous (configuration.locators.md → "Re-check 2027-01-01").
+    // eslint-disable-next-line playwright/no-raw-locators
+    return this.optionsGroup.locator('a').filter({ hasText: glyphName(name) });
   }
 
   /**

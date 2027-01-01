@@ -118,3 +118,10 @@ Snapshots taken on own order 189157 (customer `QA-AUTO-900001`), deleted afterwa
 | Queue tab state | tab `aria-expanded` | `aria-expanded="true"` on the clicked tab | no `aria-selected` |
 | Queue after a tab click | — | Deleted (73) → "There are no orders in this queue.", no request sent | BUG-DRAFT-047 |
 | Total Order Price controls | filter group → combobox, spinbutton | both without an accessible name | label not associated |
+
+## Shipment entry points (`/Orders/Index`, tech_user CWC) · verified 2027-01-01 via Playwright MCP (read-only)
+
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Add Shipment | getByText('Add Shipment', { exact: true }) | generic " Add Shipment" (no button/link role) | **never click**: `POST /Orders/CreateOrder` creates a permanent record |
+| In Bump Bar tab | getByRole('tab', { name: /^In Bump Bar \(\d+\)$/ }) | tab "In Bump Bar (0)" | tab order: Open Orders, In Bump Bar, Partial, Complete, Quotes, Deleted |

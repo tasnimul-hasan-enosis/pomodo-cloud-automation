@@ -171,8 +171,8 @@ export const INVALID_CONTACT_INPUT = { phone: 'abc', email: 'not-an-email' } as 
 /** Invalid date typed into Customer Since (02-CUS-FLT-14 step 2). */
 export const INVALID_DATE = '99/99/9999';
 
-/** Export Grid file name: `Customers-MM_DD_YYYY.csv` (03-CUS-GRD-09). */
-export const EXPORT_FILE_NAME = /^Customers-\d{2}_\d{2}_\d{4}\.csv$/;
+/** Export Grid file name: `Customers-M_D_YYYY.csv`, month and day not zero-padded (03-CUS-GRD-09). */
+export const EXPORT_FILE_NAME = /^Customers-\d{1,2}_\d{1,2}_\d{4}\.csv$/;
 
 /** Parses an MM/DD/YYYY grid date. */
 export function parseUsDate(value: string): { year: number; month: number; day: number } {
@@ -306,3 +306,19 @@ export const TYPED_DATE = '01/01/2020';
 export function toCalendarDay(date: Date): ReturnType<typeof parseUsDate> {
   return { year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() };
 }
+
+/** Named columns of Pending Shipment Invoices, in order (GRID-CUS-07, 11-CUS-PSI-01). */
+export const PENDING_SHIPMENT_COLUMNS = [
+  'Shipped Date',
+  'Order #',
+  'Shipment #',
+  'Customer',
+  'Ref',
+  'Carrier',
+  'Method',
+  'Auto Tender Method',
+  'Tracking #',
+  'Payment Terms',
+  'Tendered',
+  'Status',
+] as const;
