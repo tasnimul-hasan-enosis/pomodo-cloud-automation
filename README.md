@@ -10,6 +10,9 @@ requirements ─► test cases ─► live exploration (MCP) ─► sync ⏸ ─
 
 ⏸ = human-in-the-loop approval gate.
 
+> **Pomodo Cloud safety:** before running tests or touching live data, read the safe-tenant and `Distribu-Houston`
+> approval rules in [CLAUDE.md](CLAUDE.md#non-negotiable-rules).
+
 ## Quick start
 
 ```bash

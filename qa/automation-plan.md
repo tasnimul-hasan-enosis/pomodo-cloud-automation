@@ -141,6 +141,9 @@ Two kinds of tests:
   sweep also deletes stale `QA-AUTO-` records left by aborted runs. Tests never edit or delete records without the
   prefix. Read-only checks use existing records identified during discovery (their IDs go into the test-case file,
   never credentials). Distribu-Houston is used only for the enable → login → restore flow (`01-RTL-ENA-*`).
+- **Approval rule (matches `CLAUDE.md`):** `Distribu-Houston` is never edited, deactivated, toggled or deleted
+  autonomously. The enable → login → restore flow (`01-RTL-ENA-*`, also `01-HOME-SIN-12`) needs explicit user approval
+  **for each run**; without it, run with `--grep-invert @cascade`. Restore rules elsewhere in this plan still apply.
 - Retailer switching may be stored server-side. Switching tests (`@retailer-switch`) therefore run serially and always
   switch back to the home retailer in teardown.
 

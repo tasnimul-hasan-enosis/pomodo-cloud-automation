@@ -26,6 +26,12 @@ qa/bugs/verified/<PRIMARY-TC-ID>__BUG-NNN-<module>-<slug>/BUG-NNN.md
 There is no `qa/bugs/attachments/`: each bug is a self-contained folder holding its report **and all its evidence**.
 
 ## Non-negotiable rules
+- **Safe tenants:** create, change or clean up data only in Cake & Wedding Cottage (`CWC`), `Distribu-HQ` and `Evolve`.
+  Testing is desktop-only (`Q-HOME-015`: mobile/tablet out of scope).
+- **`Distribu-Houston`:** never edit, deactivate, toggle or delete it autonomously. The enable → login → restore flow in
+  `qa/automation-plan.md` (`01-RTL-ENA-*`, also `01-HOME-SIN-12`) needs **explicit user approval for each run**. These are
+  `@cascade` tests, so `npm test`, `run-suite` and `/run-tests` include them: without approval, add
+  `--grep-invert @cascade`. Approval covers that one run only.
 - **Secrets:** never read, print, or commit `.env` or `.auth/`. Use `node scripts/print-config.mjs` for
   non-secret config. In the browser, type credentials with the Playwright MCP secret names
   (`ADMIN_PASSWORD`, …) — never the values.
