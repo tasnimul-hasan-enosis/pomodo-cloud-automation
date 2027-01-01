@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/orders.analysis.md` · Last synced with live app: 2026-12-29 (`qa/exploration/drift-report-2026-12-29-cus-inv-ord.md`) · Owner: QA
+Source analysis: `qa/analysis/orders.analysis.md` · Last synced with live app: 2027-01-01 (stale clarification callouts removed after QA review) · Owner: QA
 
 ## Group 01 - Orders access and New Order
 
@@ -358,7 +358,7 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 
 ### 02-ORD-FLT-02 - Customer Selection Pop Up opens
 
-> Clarification needed: Q-ORD-011 — content of the pop-up; only that it opens and closes is asserted.
+> Revised 2027-01-01 per review: stale callout removed. Q-ORD-011 answered: pop-up content recorded; only open and close are asserted.
 
 | Field | Value |
 | --- | --- |
@@ -613,7 +613,7 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 
 ### 02-ORD-FLT-17 - Filters and tabs are keyboard-operable and labelled
 
-> Clarification needed: Q-ORD-014 — do the tabs expose accessible roles/states?
+> Revised 2027-01-01 per review: stale callout removed. Q-ORD-014 answered: tablist/tab roles are exposed (`aria-selected` not recorded).
 
 | Field | Value |
 | --- | --- |
@@ -664,7 +664,7 @@ Source: `qa/requirements/orders.md`, §2.1. Group precondition: Signed in as `ma
 
 ### 03-ORD-QUE-02 - Switch between queue tabs
 
-> Clarification needed: Q-ORD-014 — accessible roles/states of the tabs; locators decided in exploration.
+> Revised 2027-01-01 per review: stale callout removed. Q-ORD-014 answered: tablist/tab roles are exposed (`aria-selected` not recorded).
 
 | Field | Value |
 | --- | --- |

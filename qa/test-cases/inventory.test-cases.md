@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/inventory.analysis.md` · Last synced with live app: 2026-12-29 (`qa/exploration/drift-report-2026-12-29-cus-inv-ord.md`) · Owner: QA
+Source analysis: `qa/analysis/inventory.analysis.md` · Last synced with live app: 2027-01-01 (stale clarification callouts removed after QA review) · Owner: QA
 
 ## Group 01 - Inventory landing page and access
 
@@ -158,7 +158,8 @@ Source: `qa/requirements/inventory.md`, §1 and §11. Group precondition: Test u
 
 ### 01-INV-NAV-09 - master_retailer sees only Distribu-HQ inventory data
 
-> Clarification needed: Q-INV-018 — stable seed Item Codes per company are not yet known; Q-INV-016 — master scope vs sub-retailer data.
+> Clarification needed: HQ Products **Search** with no filters has not been re-checked since it failed on 2026-12-11 (suspected defect INV-D1). Q-INV-018 is answered: seed `QA-AUTO-SEED-001` exists at Distribu-HQ and a filtered search for it succeeded on 2027-01-01. Sub-retailers cannot create products (catalog model, 2027-01-01), so the HQ Products list holds the HQ catalog.
+>
 > Revised 2026-12-11 per review: blocked — every Distribu-HQ Products search fails after ≈30 s with the toast "Unexpected error while fetching product data." (suspected defect INV-D1). Q-INV-016 is answered for Location Quantities and Inventory Snapshot (HQ sees Distribu-Houston and Evolve); whether the HQ **Products** list may include sub-retailer products still needs PO confirmation, so step 2 is unchanged.
 
 | Field | Value |
@@ -177,7 +178,7 @@ Source: `qa/requirements/inventory.md`, §1 and §11. Group precondition: Test u
 
 ### 01-INV-NAV-10 - tech_user sees only Cake & Wedding Cottage inventory data
 
-> Clarification needed: Q-INV-018 — stable seed Item Codes per company are not yet known.
+> Revised 2027-01-01 per review: Q-INV-018 answered for CWC; seeds `QA-AUTO-SEED-001`/`-002`.
 
 | Field | Value |
 | --- | --- |
@@ -195,7 +196,7 @@ Source: `qa/requirements/inventory.md`, §1 and §11. Group precondition: Test u
 
 ### 01-INV-NAV-11 - master_retailer cannot read another company record by editing an ID in the URL
 
-> Clarification needed: Q-INV-006 — expected denial wording for another company record is undefined; Q-INV-018 — no known foreign record IDs.
+> Clarification needed: Q-INV-006 — expected denial wording for another company record is undefined. Q-INV-018 is answered (2027-01-01): Distribu-HQ seed product 1417640 and CWC product 1417637 (both `QA-AUTO-SEED-001`).
 
 | Field | Value |
 | --- | --- |
@@ -273,7 +274,7 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 
 ### 02-INV-PRD-03 - Search by Item Code returns only the matching product
 
-> Clarification needed: Q-INV-018 — stable seed Item Codes per company are not yet known; Q-INV-007 — exact vs partial matching is undefined.
+> Revised 2027-01-01 per review: seed `QA-AUTO-SEED-001` (Q-INV-018); Item Code filter is "contains", case-insensitive (Q-INV-007).
 
 | Field | Value |
 | --- | --- |
@@ -286,12 +287,12 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open **Inventory → Products**; enter a known Item Code in **Item Code**. | The value is accepted. |
+| 1 | Open **Inventory → Products**; enter `QA-AUTO-SEED-001` in **Item Code**. | The value is accepted. |
 | 2 | Click **Search**. | Only the product(s) with that Item Code are listed. |
 
 ### 02-INV-PRD-04 - Search with combined Description and Department filters
 
-> Clarification needed: Q-INV-007 — filter semantics (partial/exact, case) are not specified.
+> Revised 2027-01-01 per review: stale callout removed. Q-INV-007 answered: Products filters match "contains", case-insensitive.
 
 | Field | Value |
 | --- | --- |
@@ -326,7 +327,7 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 
 ### 02-INV-PRD-06 - Clear Filter resets all filter inputs
 
-> Clarification needed: Q-INV-007 — the effect of Clear Filter on the grid is not specified; only the filter inputs are asserted.
+> Revised 2027-01-01 per review: stale callout removed. Q-INV-007: only the filter inputs are asserted.
 
 | Field | Value |
 | --- | --- |
@@ -387,7 +388,7 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 
 ### 02-INV-PRD-09 - Export Grid starts a download
 
-> Clarification needed: Q-INV-008 — export format, filename and content are not specified; only the download start is asserted.
+> Revised 2027-01-01 per review: stale callout removed. Q-INV-008 answered: CSV with all rows.
 
 | Field | Value |
 | --- | --- |
@@ -444,7 +445,7 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 
 ### 02-INV-PRD-12 - Add opens the new product form
 
-> Clarification needed: Q-INV-002 — required fields and validation of the product form are not specified; only that the form opens is asserted.
+> Revised 2027-01-01 per review: required fields and messages recorded as observed baseline (Q-INV-002).
 
 | Field | Value |
 | --- | --- |
@@ -480,33 +481,31 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 
 ### 02-INV-PRD-14 - Add product with required fields empty is rejected
 
-> Clarification needed: Q-INV-002 — required fields and message wording are undefined.
-> Clarification needed: Q-INV-001 — can tests create and delete this data in the test companies, and how is cleanup done?
+> Revised 2027-01-01 per review: Q-INV-001 / -002 answered; messages are the observed baseline, wording may change with PM row 93.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/Products` |
-| Precondition | Click **Add**. Nothing must be created. Restore: delete any product created by mistake. |
+| Precondition | Click **Add**. Nothing must be created. Restore: make inactive any product created by mistake. |
 | Requirements | REQ-INV-017 |
 | Priority | P2 |
 | Tags | @regression @inv |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Click **Add** and click save with all fields empty. | Save is rejected with a validation message per required field (wording per Q-INV-002). |
+| 1 | Click **Add** and click **Save** with all fields empty. | Save is rejected with "Product Item Code required."; no product is created. |
 | 2 | Search Products for `QA-AUTO-`. | No new product exists. |
 
 ### 02-INV-PRD-15 - Add product with an existing Item Code is rejected
 
-> Clarification needed: Q-INV-002 — uniqueness rule and message for Item Code are undefined.
-> Clarification needed: Q-INV-001 — can tests create and delete this data in the test companies, and how is cleanup done?
+> Revised 2027-01-01 per review: Q-INV-001 / -002 answered; message is the observed baseline.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/Products` |
-| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: remove/deactivate everything created. Needs one QA-AUTO- product to exist. |
+| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: records cannot be deleted; make everything created inactive. Needs one QA-AUTO- product to exist. |
 | Requirements | REQ-INV-017, REQ-INV-020 |
 | Priority | P2 |
 | Tags | @regression @inv |
@@ -514,8 +513,8 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Create a product `QA-AUTO-<timestamp>` via **Add**. | The product is saved. |
-| 2 | Add a second product with the same Item Code. | The save is rejected or handled per Q-INV-002; no duplicate is created. |
-| 3 | Restore: remove/deactivate the QA-AUTO- product. | Cleanup done. |
+| 2 | Add a second product with the same Item Code. | The save is rejected with "This item code is already in use by another product.  Please enter a unique item code."; no duplicate is created. |
+| 3 | Restore: make the QA-AUTO- product inactive. | Cleanup done. |
 
 ### 02-INV-PRD-16 - Special characters in filters are escaped
 
@@ -535,14 +534,13 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 
 ### 02-INV-PRD-17 - Script text in a new product description is stored escaped
 
-> Clarification needed: Q-INV-001 — can tests create and delete this data in the test companies, and how is cleanup done?
-> Clarification needed: Q-INV-002 — product form fields undefined.
+> Revised 2027-01-01 per review: Q-INV-001 / -002 answered.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/Products` |
-| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: remove/deactivate everything created. |
+| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: records cannot be deleted; make everything created inactive. |
 | Requirements | REQ-INV-017 |
 | Priority | P3 |
 | Tags | @regression @inv |
@@ -551,7 +549,7 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 | --- | --- | --- |
 | 1 | Add product `QA-AUTO-<timestamp>` with Description `<script>alert(1)</script>` and save. | The product is saved. |
 | 2 | Search it on Products. | The Description is rendered as text; no script executes. |
-| 3 | Restore: remove/deactivate the product. | Cleanup done. |
+| 3 | Restore: make the product inactive. | Cleanup done. |
 
 ### 02-INV-PRD-18 - Network failure during Search shows a recoverable error
 
@@ -571,7 +569,7 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 
 ### 02-INV-PRD-19 - Item Code whitespace and letter case in Search
 
-> Clarification needed: Q-INV-007 — trim and case rules are undefined; Q-INV-018 — seed data unknown.
+> Revised 2027-01-01 per review: seed `QA-AUTO-SEED-001`; filters are trimmed and case-insensitive (Q-INV-007, Q-INV-018).
 
 | Field | Value |
 | --- | --- |
@@ -584,12 +582,12 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Search with the known Item Code surrounded by spaces. | Result per Q-INV-007 (trimmed match expected). |
-| 2 | Search with the Item Code in upper and in lower case. | Result per Q-INV-007; the same product is found or the rule is documented. |
+| 1 | Search with `  QA-AUTO-SEED-001  ` (spaces around the code). | The spaces are ignored; the seed product is listed. |
+| 2 | Search with `qa-auto-seed-001`. | The same product is listed. |
 
 ### 02-INV-PRD-20 - Search without any filter
 
-> Clarification needed: Q-INV-007 — result for an empty filter set and performance expectation are undefined.
+> Revised 2027-01-01 per review: stale callout removed. Q-INV-007 answered: an empty filter set returns all rows.
 
 | Field | Value |
 | --- | --- |
@@ -606,7 +604,8 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 
 ### 02-INV-PRD-21 - Grid pagination on a large result set
 
-> Clarification needed: Q-INV-007 — page size and pagination rules are unspecified.
+> Revised 2027-01-01 per review: stale callout removed. Q-INV-007 answered: page size 10.
+>
 > Revised 2026-12-11 per review: sorting moved to the grid-standard TC 02-INV-PRD-24 (REQ-GRID-001); this TC keeps pagination. Live: 10 rows per page, label "Showing 1 - 10 of N" (4313 at CWC on 2026-12-11).
 
 | Field | Value |
@@ -641,7 +640,7 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 
 ### 02-INV-PRD-23 - Very long Description in the grid
 
-> Clarification needed: Q-INV-018 — no known product with a long Description.
+> Revised 2027-01-01 per review: seed `QA-AUTO-SEED-LONG` carries a 35-character Description, the Add Product maximum (Q-INV-018).
 
 | Field | Value |
 | --- | --- |
@@ -654,7 +653,7 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Search for the product with the long Description. | The text wraps or truncates; the layout is not broken and columns stay aligned. |
+| 1 | Search Item Code `QA-AUTO-SEED-LONG`. | The text wraps or truncates; the layout is not broken and columns stay aligned. |
 
 ### 02-INV-PRD-24 - Products grid columns sort and toggle
 
@@ -753,35 +752,35 @@ Source: `qa/requirements/inventory.md`, §3. Group precondition: Open **Inventor
 
 ### 03-INV-QAD-04 - Quick Add saves a product that is findable on Products
 
-> Clarification needed: Q-INV-001 — can tests create and delete this data in the test companies, and how is cleanup done?
-> Clarification needed: Q-INV-002 — required fields and success message are undefined.
+> Clarification needed: Q-INV-025 — confirm the field-to-step mapping (observed 2027-01-01: Price, Vendor, Vendor Cost and **Save Products** are on step 3; no Manufacturer or Pkg Type at CWC).
+> Revised 2027-01-01 per review: Q-INV-001 answered for this record type (create `QA-AUTO-` data; cleanup = make inactive or the control named in the precondition).
 > Revised 2026-12-11 per review: step 1 of the live form (Multiple PK Type) has no Manufacturer, Pkg Type, Vendor, Vendor Cost or **Save Products**; they may sit on later steps (not opened, read-only run). Clarification needed: Q-INV-025 — confirm the field-to-step mapping before automating; the entry now starts with **Pick Product Style** + **Next**.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/ProductQuickAdd` |
-| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: remove/deactivate everything created. |
+| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: records cannot be deleted; make everything created inactive. |
 | Requirements | REQ-INV-020 |
 | Priority | P1 |
 | Tags | @regression @smoke @inv |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Choose **Multiple PK Type**, click **Next**, enter Item Code `QA-AUTO-<timestamp>` and complete the form (Item Description `QA-AUTO product`, Department, Category, Manufacturer, Pkg Type, Vendor, Vendor Cost `1.00` — on whichever step holds them) and click **Save Products**. | The product is saved (success feedback per Q-INV-002). |
+| 1 | Choose **Multiple PK Type**, click **Next**, enter Item Code `QA-AUTO-<timestamp>` and complete the form (Item Description `QA-AUTO product`, Department, Category, Manufacturer, Pkg Type, Vendor, Vendor Cost `1.00` — on whichever step holds them) and click **Save Products**. | The product is saved with the message "Successfully created new products." |
 | 2 | Open **Inventory → Products**, filter **Item Code** = `QA-AUTO-<timestamp>`, **Search**. | The product is listed with the entered Description, Department and Category. |
-| 3 | Restore: remove/deactivate the product. | Cleanup done. |
+| 3 | Restore: make the product inactive. | Cleanup done. |
 
 ### 03-INV-QAD-05 - Add Products to PO from Quick Add
 
-> Clarification needed: Q-INV-001 — can tests create and delete this data in the test companies, and how is cleanup done?
+> Revised 2027-01-01 per review: Q-INV-001 answered for this record type (create `QA-AUTO-` data; cleanup = make inactive or the control named in the precondition).
 > Clarification needed: Q-INV-011 — target PO selection and PO lifecycle are undefined.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/ProductQuickAdd` |
-| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: remove/deactivate everything created. Also clean up the PO. |
+| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: make everything created inactive. Also clean up the PO. A PO is cancelled with its **Delete** button (status Deleted). |
 | Requirements | REQ-INV-021 |
 | Priority | P2 |
 | Tags | @regression @inv |
@@ -814,13 +813,13 @@ Source: `qa/requirements/inventory.md`, §3. Group precondition: Open **Inventor
 
 ### 03-INV-QAD-07 - Double-click on Save Products creates one product
 
-> Clarification needed: Q-INV-001 — can tests create and delete this data in the test companies, and how is cleanup done?
+> Revised 2027-01-01 per review: Q-INV-001 answered for products.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/ProductQuickAdd` |
-| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: remove/deactivate everything created. |
+| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: records cannot be deleted; make everything created inactive. |
 | Requirements | REQ-INV-020 |
 | Priority | P3 |
 | Tags | @regression @inv |
@@ -829,26 +828,25 @@ Source: `qa/requirements/inventory.md`, §3. Group precondition: Open **Inventor
 | --- | --- | --- |
 | 1 | Complete the form for `QA-AUTO-<timestamp>` and double-click **Save Products**. | The save is processed once. |
 | 2 | Search the Item Code on Products. | Exactly one product exists. |
-| 3 | Restore: remove/deactivate it. | Cleanup done. |
+| 3 | Restore: make it inactive. | Cleanup done. |
 
 ### 03-INV-QAD-08 - Length limits and Unicode in the product form
 
-> Clarification needed: Q-INV-001 — can tests create and delete this data in the test companies, and how is cleanup done?
-> Clarification needed: Q-INV-002 — maximum lengths are undefined.
+> Revised 2027-01-01 per review: limits recorded as observed baseline: Quick Add Item Description 140 (Add Product 35, candidate CD-3).
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/ProductQuickAdd` |
-| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: remove/deactivate everything created. |
+| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: records cannot be deleted; make everything created inactive. |
 | Requirements | REQ-INV-020 |
 | Priority | P3 |
 | Tags | @regression @inv |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Enter Item Description at the maximum length and one character over (`QA-AUTO-` + Unicode/emoji text). | Limits per Q-INV-002; no silent truncation. |
-| 2 | Restore: remove any product saved. | Cleanup done. |
+| 1 | Enter Item Description at the maximum length and one character over (`QA-AUTO-` + Unicode/emoji text). | The field accepts 140 characters and no more; the saved value equals the field value. |
+| 2 | Restore: make any product saved inactive. | Cleanup done. |
 
 ### 03-INV-QAD-09 - Quick Add Search Results columns sort and toggle
 
@@ -927,7 +925,7 @@ Source: `qa/requirements/inventory.md`, §4. Group precondition: Open **Inventor
 
 ### 04-INV-PRC-03 - Cancel on price edit does not change the price
 
-> Clarification needed: Q-INV-009 — Warning dialog trigger unknown. Q-INV-001 — QA-AUTO- product creation allowed?
+> Clarification needed: Q-INV-009 — Warning dialog trigger unknown.
 > Revised 2026-12-11 per review: the live price dialog **Price Check/Change** shows a single **Base Price** (no separate Cloud / POS price); its footer actions **Refresh**, **Save & Continue**, **Save**, **Cancel** have no button role (OBS-029); Cancel closed the dialog without a Warning and without a save request. Clarification needed: Q-INV-026 — is the Cloud / POS split gone?
 
 | Field | Value |
@@ -947,14 +945,14 @@ Source: `qa/requirements/inventory.md`, §4. Group precondition: Open **Inventor
 
 ### 04-INV-PRC-04 - Save a changed Cloud price
 
-> Clarification needed: Q-INV-001 — can tests create and delete this data in the test companies, and how is cleanup done?
+> Revised 2027-01-01 per review: Q-INV-001 answered for this record type (create `QA-AUTO-` data; cleanup = make inactive or the control named in the precondition).
 > Clarification needed: Q-INV-009 — Cloud vs POS price semantics and role gating (Price Change) are undefined.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/PriceCheck` |
-| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: remove/deactivate everything created. Restore: set the original price back. |
+| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: make everything created inactive. Restore: set the original price back. |
 | Requirements | REQ-INV-024 |
 | Priority | P1 |
 | Tags | @regression @inv |
@@ -985,14 +983,14 @@ Source: `qa/requirements/inventory.md`, §4. Group precondition: Open **Inventor
 
 ### 04-INV-PRC-06 - Two tabs edit the same product price
 
-> Clarification needed: Q-INV-001 — can tests create and delete this data in the test companies, and how is cleanup done?
+> Revised 2027-01-01 per review: Q-INV-001 answered for this record type (create `QA-AUTO-` data; cleanup = make inactive or the control named in the precondition).
 > Clarification needed: Q-INV-009 — conflict behaviour is undefined (last save wins or conflict message).
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/PriceCheck` |
-| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: remove/deactivate everything created. Restore: set the original price. |
+| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: make everything created inactive. Restore: set the original price. |
 | Requirements | REQ-INV-024 |
 | Priority | P3 |
 | Tags | @regression @inv |
@@ -1065,14 +1063,14 @@ Source: `qa/requirements/inventory.md`, §5. Group precondition: Open **Inventor
 
 ### 05-INV-PO-02 - Copy PO creates a copy
 
-> Clarification needed: Q-INV-001 — can tests create and delete this data in the test companies, and how is cleanup done?
+> Revised 2027-01-01 per review: Q-INV-001 answered for this record type (create `QA-AUTO-` data; cleanup = make inactive or the control named in the precondition).
 > Clarification needed: Q-INV-011 — what Copy PO copies and the status of the copy are undefined.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/PurchaseOrders` |
-| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: remove/deactivate everything created. Also clean up both POs. |
+| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: make everything created inactive. Also clean up both POs. A PO is cancelled with its **Delete** button (status Deleted). |
 | Requirements | REQ-INV-026 |
 | Priority | P2 |
 | Tags | @regression @inv |
@@ -1084,7 +1082,7 @@ Source: `qa/requirements/inventory.md`, §5. Group precondition: Open **Inventor
 
 ### 05-INV-PO-03 - Start a purchase order with Add
 
-> Clarification needed: Q-INV-001 — can tests create and delete this data in the test companies, and how is cleanup done?
+> Revised 2027-01-01 per review: Q-INV-001 answered for this record type (create `QA-AUTO-` data; cleanup = make inactive or the control named in the precondition).
 > Clarification needed: Q-INV-011 — PO deletion is undefined.
 > Revised 2026-12-11 per review: there are no **Manual** / **Help** controls on the live page; a PO is started with **Add** (a clickable text in the group "Click "Add" to create a new Purchase Order", no link/button role). Clarification needed: Q-INV-027.
 
@@ -1092,7 +1090,7 @@ Source: `qa/requirements/inventory.md`, §5. Group precondition: Open **Inventor
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/PurchaseOrders` |
-| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: remove/deactivate everything created. Also clean up the PO. |
+| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: make everything created inactive. Also clean up the PO. A PO is cancelled with its **Delete** button (status Deleted). |
 | Requirements | REQ-INV-027 |
 | Priority | P1 |
 | Tags | @regression @inv |
@@ -1200,7 +1198,7 @@ Source: `qa/requirements/inventory.md`, §6. Group precondition: Open **Inventor
 
 ### 06-INV-TRF-02 - Export Grid on Transfers starts a download
 
-> Clarification needed: Q-INV-008 — export format and content are unspecified; only the download start is asserted.
+> Revised 2027-01-01 per review: stale callout removed. Q-INV-008 answered: Transfers CSV export verified.
 
 | Field | Value |
 | --- | --- |
@@ -1314,14 +1312,14 @@ Source: `qa/requirements/inventory.md`, §7. Group precondition: Open **Inventor
 
 ### 07-INV-BDN-02 - Create and remove a buy down
 
-> Clarification needed: Q-INV-001 — can tests create and delete this data in the test companies, and how is cleanup done?
+> Revised 2027-01-01 per review: Q-INV-001 answered for this record type (create `QA-AUTO-` data; cleanup = make inactive or the control named in the precondition).
 > Clarification needed: Q-INV-013 — type options, value semantics and validation are undefined.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/BuyDown` |
-| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: remove/deactivate everything created. Use a QA-AUTO- product only; never an existing product. |
+| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: make everything created inactive. Use a QA-AUTO- product only; never an existing product. A buy down is undone with **Remove Buy Down**. |
 | Requirements | REQ-INV-032 |
 | Priority | P1 |
 | Tags | @regression @inv |
@@ -1394,7 +1392,7 @@ Source: `qa/requirements/inventory.md`, §8.1. Group precondition: CWC only: ope
 
 ### 08-INV-VND-01 - Vendors filters, Search, Clear Filter and Export Grid
 
-> Clarification needed: Q-INV-008 — export format is unspecified; only the download start is asserted.
+> Revised 2027-01-01 per review: stale callout removed. Q-INV-008 answered: Vendors CSV export verified at CWC.
 
 | Field | Value |
 | --- | --- |
@@ -1414,23 +1412,22 @@ Source: `qa/requirements/inventory.md`, §8.1. Group precondition: CWC only: ope
 
 ### 08-INV-VND-02 - Add and remove a vendor
 
-> Clarification needed: Q-INV-001 — can tests create and delete this data in the test companies, and how is cleanup done?
-> Clarification needed: Q-INV-002 — required fields and validation of the vendor form are undefined.
+> Revised 2027-01-01 per review: Q-INV-001 / -002 answered; Vendor Name and a unique Vendor Code are required.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/Vendors` |
-| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: remove/deactivate everything created. |
+| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: records cannot be deleted; make everything created inactive. |
 | Requirements | REQ-INV-034 |
 | Priority | P2 |
 | Tags | @regression @inv |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Click **Add** and create vendor `QA-AUTO-<timestamp>`. | The vendor is saved. |
+| 1 | Click **Add** and create a vendor with Vendor Name `QA-AUTO-<timestamp>` and a unique Vendor Code. | The vendor is saved. |
 | 2 | Search by **Name**. | The vendor is listed. |
-| 3 | Restore: remove/deactivate the vendor. | Cleanup done. |
+| 3 | Restore: make the vendor inactive. | Cleanup done. |
 
 ### 08-INV-VND-03 - Vendors grid columns sort and toggle
 
@@ -1553,7 +1550,7 @@ Source: `qa/requirements/inventory.md`, §8.3. Group precondition: Open **Invent
 
 ### 10-INV-DPT-02 - Add a department and associate it with a category
 
-> Clarification needed: Q-INV-001 — can tests create and delete this data in the test companies, and how is cleanup done?
+> Revised 2027-01-01 per review: Q-INV-001 answered for this record type (create `QA-AUTO-` data; cleanup = make inactive or the control named in the precondition).
 > Clarification needed: Q-INV-019 — rules of Associate with Category and deactivation are unknown.
 > Revised 2026-12-11 per review: there is no page-level **Associate with Category** button; the associate dialog is opened from the department row (not opened in the read-only run).
 
@@ -1561,7 +1558,7 @@ Source: `qa/requirements/inventory.md`, §8.3. Group precondition: Open **Invent
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Inventory/Departments` |
-| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: remove/deactivate everything created. |
+| Precondition | Data-changing; use `QA-AUTO-<timestamp>` data only. Restore: make everything created inactive. |
 | Requirements | REQ-INV-036 |
 | Priority | P2 |
 | Tags | @regression @inv |
@@ -1570,7 +1567,7 @@ Source: `qa/requirements/inventory.md`, §8.3. Group precondition: Open **Invent
 | --- | --- | --- |
 | 1 | Click **Add** and create department `QA-AUTO-<timestamp>`. | The department is listed. |
 | 2 | Open the associate dialog from the department row and associate it with a category. | The association is saved. |
-| 3 | Restore: remove/deactivate the department. | Cleanup done. |
+| 3 | Restore: make the department inactive. | Cleanup done. |
 
 ### 10-INV-DPT-03 - Departments grid columns sort and toggle
 
@@ -1707,7 +1704,7 @@ Source: `qa/requirements/inventory.md`, §9.1. Group precondition: Open **Invent
 
 ### 11-INV-SNP-04 - Snapshot with a future or empty date range
 
-> Clarification needed: Q-INV-007 — date-range rules and empty-state wording are undefined.
+> Revised 2027-01-01 per review: stale callout removed. Q-INV-007 answered: Start after End is accepted with no message (observed with dates set by script, not typed).
 
 | Field | Value |
 | --- | --- |
@@ -1721,7 +1718,7 @@ Source: `qa/requirements/inventory.md`, §9.1. Group precondition: Open **Invent
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Set **Start Date** and **End Date** in the future and click **Search**. | An empty state is shown; no error. |
-| 2 | Set **Start Date** after **End Date** and click **Search**. | Rejected or empty per the defined rule. |
+| 2 | Set **Start Date** after **End Date** and click **Search**. | The search is accepted with no message and shows "There are no Inventory Snapshots using your search."; no error page. |
 
 ### 11-INV-SNP-05 - Inventory Snapshot grid columns sort and toggle
 

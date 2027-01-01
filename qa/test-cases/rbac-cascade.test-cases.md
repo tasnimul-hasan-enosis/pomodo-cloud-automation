@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/rbac-cascade.analysis.md` · Last synced with live app: 2026-12-11 (grid retrofit, REQ-GRID-001/002; applied by QA review 2026-12-11) · Owner: QA
+Source analysis: `qa/analysis/rbac-cascade.analysis.md` · Last synced with live app: 2027-01-01 (stale clarification callouts removed after QA review) · Owner: QA
 
 ## Group 01 - Visibility matrix by role and company
 
@@ -79,7 +79,7 @@ Source: `qa/requirements/rbac-cascade.md`, §3.2. Group precondition: Cake & Wed
 
 ### 02-RBAC-CFG-03 - Tech User opens every Tech Control page and R2R Copy Products
 
-> Clarification needed: Q-RBAC-006 — route paths of the Tech Control pages are taken from live exploration.
+> Revised 2027-01-01 per review: stale callout removed. Q-RBAC-006 answered: route behaviour recorded.
 
 | Field | Value |
 | --- | --- |
@@ -130,7 +130,7 @@ Source: `qa/requirements/rbac-cascade.md`, §3.4, §5.1-§5.3. Group preconditio
 
 ### 03-RBAC-DEN-03 - Non-Tech User opens the remaining Tech Control and R2R routes by URL
 
-> Clarification needed: Q-RBAC-006 — only two routes were observed; route paths come from live exploration and the HTTP status of denial is undefined.
+> Revised 2027-01-01 per review: stale callout removed. Q-RBAC-006 answered: denied routes show the same message with HTTP 200.
 
 | Field | Value |
 | --- | --- |
@@ -706,13 +706,13 @@ Source: `qa/requirements/rbac-cascade.md`, §6.1, §6.2. Group precondition: Idl
 
 ### 06-RBAC-SES-03 - Inactivity Warning Resume keeps the session
 
-> Clarification needed: Q-RBAC-010 — idle time before the warning is unknown; not timed in the default run.
+> Revised 2027-01-01 per review: stale callout removed. Q-RBAC-010 answered: warning at 239 minutes, logout at 240.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` |
-| Precondition | Signed in; idle period TBD. |
+| Precondition | Signed in. Idle time is simulated with Playwright's fake clock (`page.clock`): the warning appears at 239 idle minutes, logout at 240. |
 | Requirements | REQ-RBAC-023 |
 | Priority | P2 |
 | Tags | @regression @rbac |
@@ -723,13 +723,13 @@ Source: `qa/requirements/rbac-cascade.md`, §6.1, §6.2. Group precondition: Idl
 
 ### 06-RBAC-SES-04 - Inactivity Warning Log Out ends the session
 
-> Clarification needed: Q-RBAC-010 — idle time before the warning is unknown; not timed in the default run.
+> Revised 2027-01-01 per review: stale callout removed. Q-RBAC-010 answered: warning at 239 minutes, logout at 240.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` |
-| Precondition | Signed in; idle period TBD. |
+| Precondition | Signed in. Idle time is simulated with Playwright's fake clock (`page.clock`): the warning appears at 239 idle minutes, logout at 240. |
 | Requirements | REQ-RBAC-023 |
 | Priority | P2 |
 | Tags | @regression @rbac |
@@ -740,13 +740,13 @@ Source: `qa/requirements/rbac-cascade.md`, §6.1, §6.2. Group precondition: Idl
 
 ### 06-RBAC-SES-05 - Inactivity Warning dialog is keyboard accessible
 
-> Clarification needed: Q-RBAC-010 — idle time before the warning is unknown.
+> Revised 2027-01-01 per review: stale callout removed. Q-RBAC-010 answered: warning at 239 minutes, logout at 240.
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` |
-| Precondition | Signed in; idle period TBD. |
+| Precondition | Signed in. Idle time is simulated with Playwright's fake clock (`page.clock`): the warning appears at 239 idle minutes, logout at 240. |
 | Requirements | REQ-RBAC-023 |
 | Priority | P3 |
 | Tags | @regression @rbac |
@@ -758,18 +758,18 @@ Source: `qa/requirements/rbac-cascade.md`, §6.1, §6.2. Group precondition: Idl
 
 ### 06-RBAC-SES-06 - Connection Issue dialog offers Wait and Log Out
 
-> Clarification needed: Q-RBAC-010 — what triggers the Connection Issue dialog and the effect of Wait are unknown.
+> Revised 2027-01-01 per review: stale callout removed. Q-HOME-017 answered: "Request Taking Too Long" offers Wait and Log Out ("Connection Problem" offers only Close).
 
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` |
-| Precondition | Signed in; connection loss is simulated (trigger TBD). |
+| Precondition | Signed in. With `page.clock` and request interception: keep the AJAX loader visible for 120 s, let `GET /Health/Ping` succeed and `GET /Account/SessionHealthCheck` fail. This trigger is from the page script and has not been run end to end. |
 | Requirements | REQ-RBAC-024 |
 | Priority | P3 |
 | Tags | @regression @rbac |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Simulate a connection loss on a page. | The Connection Issue dialog with **Wait** and **Log Out** appears. |
+| 1 | Simulate a connection loss on a page. | The **Request Taking Too Long** dialog with **Wait** and **Log Out** appears. |
 | 2 | Click **Log Out**. | The session ends. |

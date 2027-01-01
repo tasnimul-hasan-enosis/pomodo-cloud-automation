@@ -195,8 +195,8 @@ All scenarios that create/change data use unique `QA-AUTO-<timestamp>` names and
 ## 5. Ambiguities & Missing Details  ⚠️
 | Q-ID | REQ-ID | Question / gap | Why it matters (risk) | Assumption made (if any) | Owner | Status |
 |---|---|---|---|---|---|---|
-| Q-INV-001 | REQ-INV-015..039 | Can tests create and delete products / vendors / POs / transfers / buy downs / snapshots / physical inventories in the test companies, and how is cleanup done (hard delete, deactivate)? | Data-changing scenarios cannot run or leave residue in shared QA data | None; data-changing scenarios marked blocked, only read-only scenarios are runnable | QA lead / PO | Open |
-| Q-INV-002 | REQ-INV-017, 020 | Required fields, max lengths, unique Item Code rules, error and success messages for Add Product / Quick Add / Vendor / Manufacturer / Department | Negative and boundary TCs cannot have an expected result | None; expected results written as "per Q-INV-002" | PO | Open |
+| Q-INV-001 | REQ-INV-015..039 | Can tests create and delete products / vendors / POs / transfers / buy downs / snapshots / physical inventories in the test companies, and how is cleanup done (hard delete, deactivate)? | Data-changing scenarios cannot run or leave residue in shared QA data | None; data-changing scenarios marked blocked, only read-only scenarios are runnable | QA lead / PO | Partly answered 2027-01-01 (QA Lead): `QA-AUTO-` records may be created on safe tenants (CWC preferred); they cannot be deleted, cleanup is make inactive. Deactivation verified for Products and Vendors; a Delete (PO) and Remove Buy Down control exist but were not exercised; still open for Transfers, Snapshots and Physical Inventories (§5.1) |
+| Q-INV-002 | REQ-INV-017, 020 | Required fields, max lengths, unique Item Code rules, error and success messages for Add Product / Quick Add / Vendor / Manufacturer / Department | Negative and boundary TCs cannot have an expected result | None; expected results written as "per Q-INV-002" | PO | Partly answered 2027-01-01: observed baseline recorded for Add Product, Quick Add, Vendor and Department at CWC (§5.2); Manufacturer validation not probed (no module at CWC); candidate defects CD-1..CD-6 await confirmation; message wording depends on PM row 93; Manufacturer saves remain unprobed unless explicitly approved |
 | Q-INV-003 | REQ-INV-002, 005 | Why does Inventory Snapshot appear in the non_tech menu but not the tech menu, while the page opens for tech by URL? Intended per-user setting (Special/Specific Roles) or defect? | Wrong baseline could codify a defect; hidden-but-reachable page is an access-control smell | Treated as observed baseline | PO / Dev | Answered (live) 2026-12-11: opens for tech_user via menu and URL; intent now Q-INV-022 |
 | Q-INV-004 | REQ-INV-006 | sub_retailer_1 `/Inventory/Index` returns HTTP 500 with a detailed stack trace (D1, D2). Expected: access-denied message or working page? Is information disclosure (custom errors off) known/accepted in QA? | Cannot write a pass/fail expectation; security finding (no bug draft in this phase per QA decision) | Answered: Inventory is enabled for Evolve by SETUP-02; a working page is expected. | PO / Dev | Answered 2026-12-09 |
 | Q-INV-005 | REQ-INV-016 | Is the Manufacturer filter label meant to read "Manufacturer" (D3)? | Automation uses `getByLabel`; a mismatch breaks locators and a11y | Expected label "Manufacturer" (inferred, to be confirmed) | PO / Dev | Open |
@@ -212,7 +212,7 @@ All scenarios that create/change data use unique `QA-AUTO-<timestamp>` names and
 | Q-INV-015 | REQ-INV-039 | Physical Inventory: which users may Edit/Commit (Specific Roles "Edit Physical Inventory", "Commit Physical Inventory"), is Commit irreversible and does it change stock? | Commit could corrupt shared quantities | Commit never executed by tests | PO | Open |
 | Q-INV-016 | REQ-INV-038, 040 | Master retailer scope: should Location Quantities / Products show sub-retailer locations? (Observed: Distribu-HQ only; plan §5 Q4 still open) | Isolation and aggregation expectations unclear | Own company only | PO | Answered (live) 2026-12-11: HQ sees Distribu-Houston and Evolve in Inventory Snapshot (Location filter) and Location Quantities columns; data blocked by INV-D2 |
 | Q-INV-017 | REQ-INV-013 | Are Grid Options (Save) stored per user or per company? | A saved change could leak to other roles/runs in shared QA data | Per user assumed; tests restore the default | PO | Open |
-| Q-INV-018 | REQ-INV-008, 009 | Are there known, stable products (Item Codes) in CWC and Distribu-HQ that read-only tests may search for? | Search tests need deterministic seed data | Discover via exploration; record in test data | QA lead | Partly answered 2026-12-30 (QA audit): seed codes exist (2BK, 612509LCO, DCPT600, 150399; CWC 899414113020); uniqueness per company and stability still open (self-serve Item 2) |
+| Q-INV-018 | REQ-INV-008, 009 | Are there known, stable products (Item Codes) in CWC and Distribu-HQ that read-only tests may search for? | Search tests need deterministic seed data | Discover via exploration; record in test data | QA lead | Answered 2027-01-01 (QA Lead): stable seeds created in CWC and Distribu-HQ (§5.3). Products are created only at the master retailer and shared to sub-retailers by design |
 | Q-INV-019 | REQ-INV-036 | Departments & Categories: meaning/rules of **Associate with Category**, deactivation when products are linked | Data integrity rules unknown | None | PO | Open: Associate with Category dialog recorded 2026-12-30 (`drift-report-2026-12-30-audit.md`); deactivation rules unknown |
 | Q-INV-020 | REQ-INV-001..003 | Is Shared Bar Codes expected for any test company later? (QA: not enabled) | Scope change | Out of scope | PO | Answered (out of scope) |
 | Q-INV-021 | all | Is Inventory used on tablet/mobile (the `mobile` project in plan Q7)? | Responsive scenarios may be wasted or missed | Desktop only | PO | Closed 2026-12-21: duplicate of Q-HOME-015 (desktop web application; mobile/tablet not tested) |
@@ -223,6 +223,55 @@ All scenarios that create/change data use unique `QA-AUTO-<timestamp>` names and
 | Q-INV-026 | REQ-INV-024 | The Price Check/Change dialog has one Base Price. Is the Cloud / POS split gone and what triggers the Warning dialog? | Price-change expectations | Assert Base Price only; Warning dialog out of scope | PO | Open |
 | Q-INV-027 | REQ-INV-025, 027 | Purchase Orders has no Time Period Type / From / To filters and no Manual / Help buttons (only Add). Removed? | Filter and create-PO expectations | Treat as removed; align TCs to live filters and Add | PO | Open |
 | Q-INV-028 | REQ-INV-038, 040 | Should a sub-retailer (Evolve) see Location Quantities and the HQ / sibling-location columns? | Possible data-isolation issue | No TC until answered | PO | Open |
+
+### 5.1 Deactivate / cancel support (observed 2027-01-01, QA Lead decision on Q-INV-001)
+| Entity | Control | Verified by | Result |
+|---|---|---|---|
+| Products | **Active** toggle on the product page, Save | Deactivated 5 test records (CWC) | Supported |
+| Vendors | **Active** toggle on the vendor page, Save | Deactivated 4 test records (CWC) | Supported |
+| Departments | **Active** toggle on the department page, Save | Deactivated 2 test records (CWC) | Supported |
+| Purchase Orders | **Delete** button on the PO page; list Status has Deleted | Seen on an existing PO, not clicked | Control present, not exercised |
+| Buy Downs | **Remove Buy Down** | Seen, not clicked | Control present, not exercised |
+| Manufacturers | **Active** toggle on the Add form (Distribu-HQ) | Seen, nothing saved | Control present, not exercised |
+| Transfers | List Status has Deleted; no delete control found (HQ cannot open a transfer; a row click at Evolve opened nothing) | View only | **Open** |
+| Snapshots | Row actions are **Save PDF** and **Email PDF** only | View only | **Open** (none found) |
+| Physical Inventories | Page scripts reference a delete endpoint; CWC has no case to show a control | View only | **Open** |
+
+### 5.2 Observed validation baseline (CWC, `tech_user`, 2027-01-01)
+Observed behaviour, not a confirmed specification. Message wording may change with PM row 93 (audit B10).
+
+| Form | Required | Limits (field stops accepting input) | Unique | Messages |
+|---|---|---|---|---|
+| Add Product | Item Code, Item Description, Department, Category (checked one at a time) | Item Code 35, Item Description 35 | Item Code (inactive products count) | "Product Item Code required." · "Product description is required." · "Must select department and category." · "This item code is already in use by another product.  Please enter a unique item code." · create: "Successfully created product, returning to list." · update: "Successfully updated product, returning to list." |
+| Quick Add (Multiple PK Type) | Step 2: Item Code, Item Description, Department, Category; step 3: Vendor | Item Code 35, Item Description 140 | Item Code (inactive products count) | "Product ItemCode is required." · "Product Description is required." · "At least one product must have a vendor." · "Item code '<code>' is already in use by another product.  Please enter a unique item code." · "Successfully created new products." |
+| Vendor | Vendor Name, Vendor Code | Name 50, Code 50 | Code only (duplicate names accepted) | "Vendor name is required." · "Vendor code must be unique." (also shown for an empty code) · no success message seen on create or update |
+| Department | Name | Name 50 | Name | "Department name cannot be blank." (also for spaces only) · "You already have a department called <name>. Department names must be unique." · no success message seen |
+| Manufacturer | not probed | Name 100, Code 100 (HQ form, read only) | not probed | not probed |
+
+Quick Add step 3 fields: Item Code, Name, Price, Vendor, Vendor Cost, Vendor Reorder #, **Save Products** (no Manufacturer or Pkg Type at CWC; relevant to Q-INV-025). Saving with an empty Price stores $0.00.
+
+| Candidate | Observation (single run each; not drafted as bugs) |
+|---|---|
+| CD-1 | Add Product saves an Item Code and Item Description made only of spaces |
+| CD-2 | Vendor saves a Vendor Name made only of spaces |
+| CD-3 | Item Description limit is 35 in Add Product and 140 in Quick Add; an 84-character Quick Add name then shows in the 35-limit field |
+| CD-4 | Empty Vendor form or empty Vendor Code reports "Vendor code must be unique." |
+| CD-5 | After a successful product update, the redirect raised a browser "Leave site?" prompt (seen once; suppressed for the later saves) |
+| CD-6 | Vendor and Department saves gave no success message, unlike Product (relates PM row 93) |
+
+### 5.3 Seed data and test residue (2027-01-01)
+| Company | Item Code | Item Description | Department / Category | State |
+|---|---|---|---|---|
+| CWC | `QA-AUTO-SEED-001` | QA-AUTO-SEED Alpha Product | Bakery / Bakery | Active, keep |
+| CWC | `QA-AUTO-SEED-002` | QA-AUTO-SEED Bravo Product | Bakery / Bakery | Active, keep |
+| CWC | `QA-AUTO-SEED-LONG` | QA-AUTO-SEED Long 35 chars ABCDEFGH (35, the Add Product maximum) | Bakery / Bakery | Active, keep |
+| Distribu-HQ | `QA-AUTO-SEED-001` | QA-AUTO-SEED Alpha Product | Sample Department / Sample Category (existing) | Active, keep (product 1417640) |
+
+Distribu-HQ check (2027-01-01, `master_retailer`): Products search returned the seed (20 s). Location Quantities lists it with Distribu-Houston, Evolve and Distribu-HQ columns, all 0 on hand / 0 committed. No quantity was changed and Distribu-Houston was not signed in to.
+
+Catalog model (QA Lead 2027-01-01, expected design): products are created only at the master retailer and shared down to sub-retailers; sub-retailers cannot create products and can only update quantity and a few fields.
+
+Inactive residue at CWC: products 1417632-1417636 (including one with a spaces-only code), vendors 9583-9586, departments 4531-4532. The Quick Add probe product `QA-AUTO-INV002-Q1` remains linked to the existing vendor "1st Class Bridal Veils" (cost 1.00).
 
 ## 6. Out of Scope / Not Testable
 - Shared Bar Codes — not enabled for test companies (QA 2026-12-09).

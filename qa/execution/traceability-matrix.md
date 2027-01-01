@@ -10,15 +10,15 @@
 | Test cases | 533 |
 | Requirements traced | 216 |
 | Automated (spec found) | 367 |
-| Manual only / needs clarification / deprecated | 167 |
+| Manual only / needs clarification / deprecated | 133 |
 | Last result: Passed | 322 |
 | Last result: Failed | 44 |
 | Last result: Flaky | 0 |
 | Last result: Skipped | 1 |
 | Last result: Not run | 166 |
 | Verified bugs | 39 |
-| Draft bugs | 2 |
-| Test cases with a linked bug | 51 |
+| Draft bugs | 8 |
+| Test cases with a linked bug | 52 |
 
 ## By area
 
@@ -29,7 +29,7 @@
 | CUS | 66 | 62 | 55 | 7 | 0 | 0 | 4 | 11 |
 | HOME | 56 | 55 | 52 | 3 | 0 | 0 | 1 | 4 |
 | INV | 99 | 49 | 41 | 7 | 0 | 1 | 50 | 9 |
-| ORD | 52 | 21 | 15 | 6 | 0 | 0 | 31 | 5 |
+| ORD | 52 | 21 | 15 | 6 | 0 | 0 | 31 | 6 |
 | RBAC | 42 | 22 | 22 | 0 | 0 | 0 | 20 | 0 |
 | RPT | 35 | 18 | 14 | 4 | 0 | 0 | 17 | 6 |
 | RTL | 44 | 34 | 31 | 3 | 0 | 0 | 10 | 3 |
@@ -426,7 +426,7 @@
 | 02-ORD-FLT-18 | A "<" character in a filter does not cause a server error | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:117](../../tests/features/orders/filters.spec.ts#L117) | Failed | 2026-12-29 (RUN-20261229T134030) | [BUG-032](../bugs/verified/02-ORD-FLT-18__BUG-032-ord-search-markup/BUG-032.md) |
 | 03-ORD-QUE-01 | Queue tabs show counts | REQ-ORD-003 | ORD | [features/orders/queues-grid.spec.ts:12](../../tests/features/orders/queues-grid.spec.ts#L12) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 03-ORD-QUE-02 | Switch between queue tabs | REQ-ORD-004 | ORD | — | Not run | — | — |
-| 03-ORD-QUE-03 | Tab counts match the rows | REQ-ORD-003, REQ-ORD-016 | ORD | — | Not run | — | — |
+| 03-ORD-QUE-03 | Tab counts match the rows | REQ-ORD-003, REQ-ORD-016 | ORD | — | Not run | — | [BUG-DRAFT-047 (draft)](../bugs/drafts/03-ORD-QUE-03__BUG-DRAFT-047-ord-tab-count/BUG-DRAFT-047.md) |
 | 03-ORD-QUE-04 | Refresh and Back/Forward after switching tabs | REQ-ORD-004 | ORD | — | Not run | — | — |
 | 03-ORD-QUE-05 | Counts after a change in another session | REQ-ORD-016 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-01 | Grid column headers | REQ-ORD-009 | ORD | [features/orders/queues-grid.spec.ts:26](../../tests/features/orders/queues-grid.spec.ts#L26) | Passed | 2026-12-29 (RUN-20261229T134030) | — |

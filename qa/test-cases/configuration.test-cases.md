@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/configuration.analysis.md` · Last synced with live app: 2026-12-29 (corner-case exploration, 6 new TCs; 07-CFG-PIC-06 and 08-CFG-SDC-05 held) · Owner: QA
+Source analysis: `qa/analysis/configuration.analysis.md` · Last synced with live app: 2027-01-01 (stale clarification callouts removed after QA review) · Owner: QA
 
 ## Group 01 - Configuration page and accordions
 
@@ -42,7 +42,7 @@ Source: `qa/requirements/configuration.md`, §1. Group precondition: User is sig
 
 ### 01-CFG-PAG-03 - Expand and collapse each section
 
-> Clarification needed: Q-CFG-004 — default open state, single vs multi-open; the TC asserts only expand/collapse visibility of links.
+> Revised 2027-01-01 per review: stale callout removed. Q-CFG-004 answered: all sections start collapsed and several can be open.
 
 | Field | Value |
 | --- | --- |
@@ -146,7 +146,7 @@ Source: `qa/requirements/configuration.md`, §1. Group precondition: User is sig
 
 ### 01-CFG-PAG-09 - Every configuration link opens without an error page
 
-> Clarification needed: Q-CFG-003 — the complete link list is not confirmed (plan 53 vs brief 46); the TC iterates the links shown and asserts no error page rather than a count.
+> Revised 2027-01-01 per review: stale callout removed. Q-CFG-003 answered: link totals matched live (46 CWC, 45 HQ).
 
 | Field | Value |
 | --- | --- |
@@ -214,7 +214,7 @@ Source: `qa/requirements/configuration.md`, §1.1 and §3.1–§3.2. Group preco
 
 ### 02-CFG-COM-03 - Account Details search and Reset
 
-> Clarification needed: Q-CFG-008 — partial/case-insensitive matching and whitespace handling; only exact values read from the grid are used.
+> Revised 2027-01-01 per review: stale callout removed. Q-CFG-008 answered: partial, case-insensitive, trimmed.
 
 | Field | Value |
 | --- | --- |
@@ -751,7 +751,7 @@ Source: `qa/requirements/configuration.md`, §1.8. Group precondition: Signed in
 
 ### 09-CFG-POS-01 - Pomodo POS Control links
 
-> Clarification needed: Q-CFG-003 — link list baseline; page contents of the POS pages are not explored, only link presence is asserted.
+> Revised 2027-01-01 per review: stale callout removed. Q-CFG-003 answered; only link presence is asserted.
 
 | Field | Value |
 | --- | --- |

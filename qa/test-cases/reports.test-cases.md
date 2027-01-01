@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/reports.analysis.md` · Last synced with live app: 2026-12-29 · Owner: QA
+Source analysis: `qa/analysis/reports.analysis.md` · Last synced with live app: 2027-01-01 (stale clarification callouts removed after QA review) · Owner: QA
 
 ## Group 01 - Reports hub navigation
 
@@ -43,7 +43,7 @@ Source: `qa/requirements/reports.md`, §1.1, §1.3, §1.4. Group precondition: R
 
 ### 01-RPT-HUB-03 - Switch between all report categories
 
-> Clarification needed: Q-RPT-005 — whether categories are tabs or collapsible sections and whether one is preselected is unknown.
+> Revised 2027-01-01 per review: stale callout removed. Q-RPT-005 answered: collapsible sections, none open on load.
 
 | Field | Value |
 | --- | --- |

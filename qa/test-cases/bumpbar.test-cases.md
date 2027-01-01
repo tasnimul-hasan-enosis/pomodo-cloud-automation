@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/bumpbar.analysis.md` · Last synced with live app: 2026-12-30 (CFG-02, Group 04) · Owner: QA
+Source analysis: `qa/analysis/bumpbar.analysis.md` · Last synced with live app: 2027-01-01 (stale clarification callouts removed after QA review) · Owner: QA
 
 ## Group 01 - Bumpbar Configuration
 
@@ -97,7 +97,7 @@ Source: `qa/requirements/bumpbar.md`, §1 and §2.1. Group precondition: Page `/
 
 ### 01-BMP-CFG-06 - sub_retailer_1 has no Bumpbar Configuration
 
-> Clarification needed: Q-BMP-004 — expected direct-URL outcome is undefined (sub_retailer_1 Inventory returns HTTP 500, D1); asserted: no 500, no data.
+> Revised 2027-01-01 per review: stale callout removed. Q-BMP-004 answered: an on-page "modules are not activated" message is the denial.
 >
 > Revised 2026-12-10 per review (QA decision): step 1 ("no **Configuration** navbar entry") removed — Configuration is a module configured per company by the Super User (SETUP-02 enables it for Evolve); the direct-URL check is kept as step 1.
 
@@ -112,7 +112,7 @@ Source: `qa/requirements/bumpbar.md`, §1 and §2.1. Group precondition: Page `/
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Log in as Sub Retailer 1 and open `BASE_URL` + `/Configuration/BumpbarConfigure` directly. | No unhandled 500 or stack trace; a defined denial per Q-BMP-004. |
+| 1 | Log in as Sub Retailer 1 and open `BASE_URL` + `/Configuration/BumpbarConfigure` directly. | HTTP 200 with the heading **Bumpbar, Delivery Bumpbar** and "These modules are not activated. Please call for more details! (814) 288-5034, option 1;"; no settings form or values, and no HTTP 500 or stack trace. |
 
 ### 01-BMP-CFG-07 - Anonymous access to Bumpbar Configuration redirects to login
 
