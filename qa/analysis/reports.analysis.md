@@ -40,6 +40,7 @@ Company scope: **CWC** = Cake & Wedding Cottage (`tech_user`, `non_tech_user`); 
 | REQ-RPT-017 | After SETUP-02 (QA 2026-12-09) `sub_retailer_1` (Evolve) has a **Reports** navbar entry and `/MyHub/Index` opens its report hub without a server error. Observed 2026-12-09 before setup: no Reports entry (Home and Support only). | plan §4.3 | P2 | sub_retailer_1 |
 | REQ-RPT-018 | Unauthenticated access to `/MyHub/Index` or `/MyHub/ZReports` redirects to the login page (implicit; pattern observed for `/Admin/Index` with ReturnUrl) | checklist C2/C5, plan §4.4 | P1 | anonymous |
 | REQ-RPT-019 | Reports hub category navigation (tabs/sections) switches the visible report list without full data loss; control type is not specified (Q-RPT-005) | §1.2 | P2 | tech_user, non_tech_user, master_retailer |
+| REQ-RPT-020 | With the module on, **Volume Discount Pricing** is listed under Inventory Reports and filters by **Show Only Products with Volume Discount**; column options are saved | product-catalogue-features.md §5 | P2 | tech_user |
 
 ## 3. Testable Scenarios
 ### 3.1 Functional (happy path)
@@ -134,6 +135,7 @@ Company scope: **CWC** = Cake & Wedding Cottage (`tech_user`, `non_tech_user`); 
 | Q-RPT-011 | REQ-RPT-015 | Empty-result wording for reports with no data; are there test companies with sales data (HQ has 0 orders)? | Report content tests need data; HQ reports may all be empty | None | QA lead | Partly answered 2027-01-01: an empty range shows $0.00 totals and no message: candidate CD-18. Still open: a test company with verified sales data (`drift-report-2027-01-01-validation.md`) |
 | Q-RPT-012 | REQ-RPT-016 | How is company scoping verified for master_retailer: do reports include sub-retailer data (e.g. Detailed Sales)? (plan §5 Q4 still open) | Data isolation expectation | Own company only | PO | Open |
 | Q-RPT-013 | all | Is Reports used on tablet/mobile (`mobile` project, plan Q7)? | Responsive scenarios scope | Desktop only | PO | Closed 2026-12-21: duplicate of Q-HOME-015 (desktop web application; mobile/tablet not tested) |
+| Q-RPT-014 | REQ-RPT-020 | **Volume Discount Pricing** report: expected columns and values, and which company can have the module on for testing? The module is off at CWC, Distribu-HQ and Evolve. | The report cannot be verified | None; report TCs stay blocked | PO | Open |
 
 ## 6. Out of Scope / Not Testable
 - Numerical correctness of report content (sales totals, tax, tender) — no source of truth or seed data; see Q-RPT-001, Q-RPT-011.

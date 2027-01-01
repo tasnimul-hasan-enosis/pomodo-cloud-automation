@@ -56,6 +56,10 @@ import { PosStationsPage } from '../pages/pos-stations.page';
 import { ShippingCarriersPage } from '../pages/shipping-carriers.page';
 import { TaxGroupPage } from '../pages/tax-group.page';
 import { PackageTypePage } from '../pages/package-type.page';
+import { ProductConfigurationPage } from '../pages/product-configuration.page';
+import { MarkupsPage } from '../pages/markups.page';
+import { DiscountPricingPage } from '../pages/discount-pricing.page';
+import { ReceiptControlPage } from '../pages/receipt-control.page';
 import { blockMiniProfiler, trackDialogs, trackServerErrors } from './network';
 
 /**
@@ -133,6 +137,10 @@ type PageFixtures = {
   shippingCarriersPage: ShippingCarriersPage;
   taxGroupPage: TaxGroupPage;
   packageTypePage: PackageTypePage;
+  productConfigurationPage: ProductConfigurationPage;
+  markupsPage: MarkupsPage;
+  discountPricingPage: DiscountPricingPage;
+  receiptControlPage: ReceiptControlPage;
 };
 
 type RoleFixtures = {
@@ -332,6 +340,18 @@ export const test = base.extend<PageFixtures & RoleFixtures & DiagnosticFixtures
   },
   packageTypePage: async ({ page }, use) => {
     await use(new PackageTypePage(page));
+  },
+  productConfigurationPage: async ({ page }, use) => {
+    await use(new ProductConfigurationPage(page));
+  },
+  markupsPage: async ({ page }, use) => {
+    await use(new MarkupsPage(page));
+  },
+  discountPricingPage: async ({ page }, use) => {
+    await use(new DiscountPricingPage(page));
+  },
+  receiptControlPage: async ({ page }, use) => {
+    await use(new ReceiptControlPage(page));
   },
 
   serverErrors: async ({ page }, use) => {

@@ -1,4 +1,5 @@
 import { test, expect, useRole } from '../../../src/fixtures/test';
+import { R2RCopyProductTabComponent } from '../../../src/components/r2r-copy-product-tab.component';
 import { CompanyDetailPage } from '../../../src/pages/company-detail.page';
 import { COMPANIES, DIS_CODE } from './super-user.data';
 
@@ -123,6 +124,34 @@ test.describe('Group 03 - Company details', { tag: ['@regression', '@su'] }, () 
         { name: 'User Number', kind: 'number' },
       ]);
       await detail.usersGrid.expectNotSortable('Roles');
+    },
+  );
+
+  test(
+    '03-SU-DET-11: R2R Copy Product tab offers the retailer controls',
+    { annotation: { type: 'tc', description: '03-SU-DET-11' } },
+    async ({ page }) => {
+      // Read-only: no retailer is searched, added or removed.
+      const detail = new CompanyDetailPage(page, cwc.id);
+      await detail.goto();
+      await detail.expectCompany(cwc.name);
+      await detail.openTab('R2R Copy Product');
+      const { r2rCopyProduct: r2r } = detail;
+
+      // Step 1: caption and controls.
+      await expect(r2r.caption).toBeVisible();
+      await expect(r2r.availableFromToggle).toBeVisible();
+      await expect(r2r.availableToToggle).toBeVisible();
+      await expect(r2r.retailerSearchButton).toBeVisible();
+      await expect(r2r.selectAllButton).toBeVisible();
+      await expect(r2r.removeSelectedButton).toBeVisible();
+
+      // Step 2: Products Available From Retailers (GRID-SU-07); CWC has no linked retailer.
+      await expect(r2r.availableFromGridTitle).toBeVisible();
+      for (const column of R2RCopyProductTabComponent.COLUMNS) {
+        await expect(r2r.grid.columnHeader(column), column).toBeVisible();
+      }
+      await r2r.grid.expectEmptyMessage(R2RCopyProductTabComponent.EMPTY_MESSAGE);
     },
   );
 });

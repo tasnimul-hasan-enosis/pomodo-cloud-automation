@@ -32,6 +32,10 @@ export const LINKS = {
   bumpbar: 'Bumpbar Configuration',
   techUserOptions: 'Tech User Config Options',
   productImport: 'Product Import',
+  productConfigOptions: 'Additional Product Config Options',
+  markups: 'Markups',
+  discountPricing: 'Discount Pricing',
+  receiptControl: 'Receipt Control',
 } as const;
 
 export const COMPANY_CONTROL_LINKS = [
@@ -44,7 +48,7 @@ export const COMPANY_CONTROL_LINKS = [
 
 export const USER_CONTROL_LINKS = [LINKS.users, 'Custom Data Employees'] as const;
 
-export const REPORT_RECEIPT_CONTROL_LINKS = ['Receipt Control', 'Report Control'] as const;
+export const REPORT_RECEIPT_CONTROL_LINKS = [LINKS.receiptControl, 'Report Control'] as const;
 
 export const ORDER_SALES_CONTROL_LINKS = [
   'Order Custom Data',
@@ -69,8 +73,8 @@ export const CUSTOMER_CONTROL_LINKS_CWC = [
 export const PRODUCT_CONTROL_LINKS_CWC = [
   'Products Custom Data',
   'Price Levels',
-  'Additional Product Config Options',
-  'Markups',
+  LINKS.productConfigOptions,
+  LINKS.markups,
   'Purchase Order Stages',
   'Custom Transfer References',
   'Package Types',
@@ -79,7 +83,7 @@ export const PRODUCT_CONTROL_LINKS_CWC = [
   'Product Quick Add Config',
   'Unit of Measure',
   'Product Wizards',
-  'Discount Pricing',
+  LINKS.discountPricing,
   LINKS.r2r,
 ] as const;
 
@@ -141,6 +145,13 @@ export const MARKUP_FILTER = { value: '<b>x</b>', renderedText: 'x' } as const;
 export const UNKNOWN_RECORD_ID = 999_999_999;
 /** Package type of another company, not in the CWC grid (07-CFG-PIC-05, verified 2026-12-29). */
 export const OTHER_COMPANY_PACKAGE_TYPE_ID = 100;
+
+/** Volume Discounts → Wizard Action: the placeholder and the two wizards (07-CFG-PIC-08). */
+export const VOLUME_DISCOUNT_WIZARD_OPTIONS = [
+  'Select Wizard Action',
+  'Create Volume Discounts for Products',
+  'Remove Volume Discounts from Products',
+] as const;
 
 /** Customer Loyalty options checked by 06-CFG-CCT-03. */
 export const LOYALTY_OPTIONS = [

@@ -46,6 +46,12 @@ QA data, automation is read-only unless a test defines a restore step or a sandb
 | REQ-CFG-025 | "Bumpbar Configuration" (CWC) opens with the heading "Bumpbar, Delivery Bumpbar". (Content: see the Bumpbar analysis.) | §3.9 | P2 | tech_user (CWC) |
 | REQ-CFG-026 | Saving any configuration changes shared QA data: automated tests may save only when the test case defines a restore step. Imports and tender / credit-card settings are not automated without a sandbox company. | §4.1 | P1 | all roles with Configuration |
 | REQ-CFG-027 | (Implicit, checklist A/B series) Configuration forms validate input and give feedback on Save / Cancel. Rules and messages are not specified (Q-CFG-002, Q-CFG-007). | §5.2 | P2 | tech_user, master_retailer |
+| REQ-CFG-028 | Additional Product Config Options turns **Kit Feature**, **Assembly Feature** and **Enable Modifier Groups/Shared Bar Codes** on or off and saves them | product-catalogue-features.md §2, §3 | P1 | tech_user |
+| REQ-CFG-029 | R2R Copy Products copies selected products (with **Copy Price** / **Copy Cost**) from a source retailer after a **Yes** confirmation | product-catalogue-features.md §1 | P1 | tech_user |
+| REQ-CFG-030 | R2R Copy Products **History** lists copy jobs; a job can be cancelled while its status is **Pending** | product-catalogue-features.md §1 | P2 | tech_user |
+| REQ-CFG-031 | The volume discount wizard creates quantity tiers for the selected products after a preview and a **Yes** confirmation | product-catalogue-features.md §5 | P1 | tech_user |
+| REQ-CFG-032 | The volume discount remove wizard removes volume discounts from the selected products after a preview and a **Yes** confirmation | product-catalogue-features.md §5 | P2 | tech_user |
+| REQ-CFG-033 | Receipt Control (Orders) has **Print the Line-item Discount Name on Receipts** and **Print Line-item Dollar Amounts on Receipts**, saved with **Save** | product-catalogue-features.md §5 | P2 | tech_user |
 
 ## 3. Testable Scenarios
 ### 3.1 Functional (happy path)
@@ -178,6 +184,8 @@ QA data, automation is read-only unless a test defines a restore step or a sandb
 | Q-CFG-016 | REQ-CFG-018 | Company Details no longer shows Company Name, Company Logo or API Info (Web Info), yet Tech User Config Options → API refers to "Company Details > Web Info > API Info". Removed, module-gated, or a defect (CFG-D1)? | Decides whether 02-CFG-COM-08 steps are restored. | Only the four tabs are asserted. | PO | Open (raised 2026-12-11) |
 | Q-CFG-017 | REQ-CFG-020 | Were the Gift Card and Requisition Printing Group sections of Tech User Config Options intentionally removed (page now has 5 tabs)? | 10-CFG-TEC-03 scope. | Only the five tabs are asserted. | PO | Open (raised 2026-12-11) |
 | Q-CFG-018 | REQ-CFG-022 | Which company/source retailer can be used so R2R Copy Products shows its copy options (none is offered at CWC or Distribu-HQ)? | 07-CFG-PIC-03 step 3 and 07-CFG-PIC-04 cannot be completed. | Only the retailer selector is asserted. | PO / QA | Open (raised 2026-12-11) |
+| Q-CFG-019 | REQ-CFG-029, 030 | R2R copy job: what do **Copy Price** / **Copy Cost** overwrite, what happens to an item code that already exists, what does **Cancel** undo, and how are copied products removed? | A copy job cannot be tested without a clean-up rule | None; copy TCs stay blocked | PO | Open |
+| Q-CFG-020 | REQ-CFG-031, 032 | Volume discount wizard: tier validation (duplicate or descending quantities, discount type and limits), does Remove delete every tier, and can a run be undone? Live label is "Remove Volume Discounts **from** Products", the brief says "for Products". | Bulk price change on many products | Live label is asserted | PO | Open |
 
 ## 6. Out of Scope / Not Testable
 - Executing any import (Product, Product Pricing, Product Markup, Vendor, Customer, Gift Card numbers) and R2R copy operations — change shared data; not automated without a sandbox (Q-CFG-001).

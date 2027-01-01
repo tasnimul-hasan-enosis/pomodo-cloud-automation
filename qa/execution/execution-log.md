@@ -2237,3 +2237,53 @@ qa-setup (07-SU-SET-01..03), 01-RTL-ENA-11 and 01-RTL-ENA-12 were not run.
 **Flaky (timeouts, passed on retry):** 02-INV-PRD-02, 02-INV-PRD-22, 06-RBAC-SES-01, 01-SU-NAV-01, 01-SU-NAV-03.
 **Self-heal changes:** none.
 **Follow-ups:** approve the 03-CUS-GRD-09 file-name change. No new bug drafts. BUG-DRAFT-033 stays held (01-ORD-ADD-19 is `@cascade`, not run).
+
+## RUN-20270101T123326 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2027-01-01T12:33:26.057Z |
+| Duration | 589.2s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 97 / 10 / 3 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/configuration/control-sections.spec.ts:307` — chromium › features\configuration\control-sections.spec.ts › Group 07 - Product & Inventory Control › Non-Tech User (Cake & Wedding Cottage) › 07-CFG-PIC-05: A package type of another company cannot be opened by changing the address (chromium) [07-CFG-PIC-05]
+- [x] `tests/features/configuration/control-sections.spec.ts:359` — chromium › features\configuration\control-sections.spec.ts › Group 08 - Shipping & Delivery Control › Tech User (Cake & Wedding Cottage) › 08-CFG-SDC-04: Shipping Carriers search with markup is handled cleanly (chromium) [08-CFG-SDC-04]
+- [x] `tests/features/configuration/tech-visibility.spec.ts:129` — chromium › features\configuration\tech-visibility.spec.ts › Group 11 - Tech versus Non-Tech visibility › 11-CFG-VIS-09: Non-Tech User cannot read Tech User Config Options data (chromium) [11-CFG-VIS-09]
+- [x] `tests/features/configuration/company-control.spec.ts:144` — chromium › features\configuration\company-control.spec.ts › Group 02 - Company Control › Tech User › 02-CFG-COM-10: Payment Types grid columns sort and toggle (chromium) [02-CFG-COM-10]
+- [x] `tests/features/configuration/control-sections.spec.ts:415` — chromium › features\configuration\control-sections.spec.ts › Group 09 - Pomodo POS Control › 09-CFG-POS-02: POS Registers grid columns sort and toggle (chromium) [09-CFG-POS-02]
+- [x] `tests/features/inventory/product-catalogue.spec.ts:12` — chromium › features\inventory\product-catalogue.spec.ts › Group 14 - Assembly products › 14-INV-ASM-01: Add Product offers the Assembly item type (chromium) [14-INV-ASM-01]
+- [x] `tests/features/inventory/products.spec.ts:344` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-13: Search with an Item Code that matches nothing (chromium) [02-INV-PRD-13]
+- [x] `tests/features/inventory/products.spec.ts:214` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-18: Network failure during Search shows a recoverable error (chromium) [02-INV-PRD-18]
+- [x] `tests/features/inventory/products.spec.ts:379` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-25: A "<" character in a filter does not cause a server error (chromium) [02-INV-PRD-25]
+- [x] `tests/features/super-user/modules-tab.spec.ts:52` — chromium › features\super-user\modules-tab.spec.ts › Group 04 - Modules tab › Distribu-HQ (read only) › 04-SU-MOD-06: Module items are keyboard operable and expose their checked state (chromium) [04-SU-MOD-06]
+
+**Flaky** (passed on retry):
+
+- `tests/features/inventory/products.spec.ts:57` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-01: Products page shows all filters and buttons
+- `tests/features/inventory/products.spec.ts:243` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-22: Refresh and Back after a Search
+- `tests/features/inventory/products.spec.ts:572` — chromium › features\inventory\products.spec.ts › Group 02 - Products search and grid › 02-INV-PRD-23: Very long Description in the grid
+
+### Triage — RUN-20270101T123326 (2027-01-01)
+
+Scope: `--project chromium --no-deps`, specs sharing the pages changed for the catalogue automation; `sub_retailer_2`
+removed from TEST_ROLES; Master Retailer groups, `@cascade`, 01-HOME-SIN-12 and 01-RTL-ENA-11/12 were not run.
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/configuration/control-sections.spec.ts:307` | 07-CFG-PIC-05 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-024 (existing, run linked) | Open |
+| `tests/features/configuration/control-sections.spec.ts:359` | 08-CFG-SDC-04 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-025 (existing, run linked) | Open |
+| `tests/features/configuration/tech-visibility.spec.ts:129` | 11-CFG-VIS-09 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-026 (existing, run linked) | Open |
+| `tests/features/configuration/company-control.spec.ts:144` | 02-CFG-COM-10 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-027 (existing, run linked) | Open |
+| `tests/features/configuration/control-sections.spec.ts:415` | 09-CFG-POS-02 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-028 (existing, run linked) | Open |
+| `tests/features/inventory/product-catalogue.spec.ts:12` | 14-INV-ASM-01 | REQUIREMENT_DRIFT | Assembly is hidden in Item Type while Enable Assembly Feature is off at CWC; the TC has no such precondition (Q-INV-029) | No TC or spec change; fix proposed to QA | Open |
+| `tests/features/inventory/products.spec.ts:344` | 02-INV-PRD-13 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-007 (existing, run linked) | Open |
+| `tests/features/inventory/products.spec.ts:214` | 02-INV-PRD-18 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-019 (existing, run linked) | Open |
+| `tests/features/inventory/products.spec.ts:379` | 02-INV-PRD-25 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-031 (existing, run linked) | Open |
+| `tests/features/super-user/modules-tab.spec.ts:52` | 04-SU-MOD-06 | PRODUCT_DEFECT (known) | Failed incl. retry with the bug's symptom | BUG-004 (existing, run linked) | Open |
+
+**Flaky (timeouts in `products.page.ts` or a filter click, passed on retry):** 02-INV-PRD-01, 02-INV-PRD-22, 02-INV-PRD-23.
+**Self-heal changes:** none. **New bug drafts:** none. BUG-DRAFT-033 stays held.

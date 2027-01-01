@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/inventory.analysis.md` · Last synced with live app: 2027-01-01 (stale clarification callouts removed after QA review) · Owner: QA
+Source analysis: `qa/analysis/inventory.analysis.md` · Last synced with live app: 2027-01-01 (product catalogue test cases applied after QA approval) · Owner: QA
 
 ## Group 01 - Inventory landing page and access
 
@@ -1927,3 +1927,174 @@ Source: `qa/requirements/inventory.md`, §9.3. Group precondition: CWC only: ope
 | --- | --- | --- |
 | 1 | Open the page. | No data rows are shown; one message row shows **There are no physical inventory in the system yet.** |
 | 2 | Click **Search** with the default filters. | The same message row is shown; no "Showing X - Y of N" label; no error. |
+
+## Group 14 - Assembly products
+
+Source: `qa/requirements/product-catalogue-features.md`, §2. Group precondition: Signed in as the CWC tech user. Read-only unless stated.
+
+### 14-INV-ASM-01 - Add Product offers the Assembly item type
+
+> Revised 2027-01-01 per review: Assembly is hidden in Item Type while Enable Assembly Feature is off, so the feature is now a precondition (test-drift fix approved by QA).
+>
+> Clarification needed: Q-INV-029. Enable Assembly Feature is off at CWC and turning it on changes company data.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Inventory/Product/0` |
+| Precondition | Signed in; **Enable Assembly Feature** is ON for the company. Read-only: do not save. |
+| Requirements | REQ-INV-042 |
+| Priority | P2 |
+| Tags | @regression @inv |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Add** product and inspect **Item Type**. | **Assembly** is one of the options. Do not save. |
+
+### 14-INV-ASM-02 - Create an assembly and check its summed Base Price
+
+> Clarification needed: Q-INV-029, Q-INV-030. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Inventory/Product/0` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Use QA-AUTO- codes and deactivate the product and the feature change afterwards. |
+| Requirements | REQ-INV-042, REQ-INV-043 |
+| Priority | P1 |
+| Tags | @regression @inv @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Create a QA-AUTO- product with Item Type **Assembly** and click **Save & Continue**. | The **Assembly** tab is available. |
+| 2 | Click **Add Products**, **Include** two QA-AUTO- parts, **Add Selected to Assembly**. | Both parts are listed. |
+| 3 | Open **Pricing**. | Base Price is read-only and equals the sum of the parts. |
+
+### 14-INV-ASM-03 - A fixed Assembly Package Price replaces the summed price
+
+> Clarification needed: Q-INV-030. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Inventory/Product/{assembly}` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Use the assembly of 14-INV-ASM-02 and deactivate it. |
+| Requirements | REQ-INV-044 |
+| Priority | P1 |
+| Tags | @regression @inv @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Turn on **Assembly Package**, enter **Assembly Package Price**, click **Save & Continue**. | The entered price is the selling price after a reload. |
+
+## Group 15 - Modifier Groups
+
+Source: `qa/requirements/product-catalogue-features.md`, §3. Group precondition: Signed in as the CWC tech user. Read-only unless stated.
+
+### 15-INV-MDG-01 - Create a modifier group with an existing product
+
+> Clarification needed: Q-INV-031. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Inventory` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Turn Enable Modifier Groups back off; use a QA-AUTO- group. |
+| Requirements | REQ-INV-045 |
+| Priority | P1 |
+| Tags | @regression @inv @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Enable **Modifier Groups/Shared Bar Codes**, then **Inventory > Modifier Groups > Add**. | The form has **Code** and **Description**. |
+| 2 | Click **Add Existing Product**, turn on **Only Show Modifiers**, **Search**, **Include**, **Add Selected to Modifier Group**, **Save**. | The group is saved with the product. |
+
+### 15-INV-MDG-02 - Add a modifier group to a product with minimum and maximum
+
+> Clarification needed: Q-INV-031. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Inventory/Product/{id}` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Use a QA-AUTO- product and group. |
+| Requirements | REQ-INV-046 |
+| Priority | P2 |
+| Tags | @regression @inv @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open the **Modifier Groups** tab and click **Add Modifier Group**. | **Code**, **Minimum** and **Maximum** can be entered. |
+| 2 | Enter values and click **Save**. | The group and limits are shown after a reload. |
+
+## Group 16 - Product pricing, markup and discounts
+
+Source: `qa/requirements/product-catalogue-features.md`, §4–§6. Group precondition: Signed in as the CWC tech user. Read-only unless stated.
+
+### 16-INV-PPR-01 - Pricing tab offers the markup and discount controls
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Inventory/Product/{id}` |
+| Precondition | Signed in, any standard CWC product. Read-only; block POST requests because the tab sends one on opening (Q-INV-034). |
+| Requirements | REQ-INV-047, REQ-INV-048, REQ-INV-049, REQ-INV-050 |
+| Priority | P2 |
+| Tags | @regression @inv |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open a product and the **Pricing** tab. | **Change Automatic Discount**, **Remove Automatic Discount**, **Edit Markup Settings**, **Use Product Specific Markup**, **Apply Discounts to Price Levels** and **Add Volume Discount** are shown. |
+
+### 16-INV-PPR-02 - Product specific markup recalculates Base Price
+
+> Clarification needed: Q-INV-032. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Inventory/Product/{id}` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Use a QA-AUTO- product and deactivate it. |
+| Requirements | REQ-INV-047 |
+| Priority | P1 |
+| Tags | @regression @inv @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Turn on **Edit Markup Settings** and **Use Product Specific Markup**, set **Mark Up Type** and **Mark Up Value**, click **Save & Continue**. | **Base Price** and price level prices match the markup applied to the cost. |
+
+### 16-INV-PPR-03 - Add a volume discount and apply it to price levels
+
+> Clarification needed: Q-INV-033. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Inventory/Product/{id}` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Use a QA-AUTO- product and deactivate it. |
+| Requirements | REQ-INV-048, REQ-INV-049 |
+| Priority | P1 |
+| Tags | @regression @inv @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Click **Add Volume Discount**, enter quantity and discount, **Save**. | The row is kept after a reload. |
+| 2 | Turn on **Apply Discounts to Price Levels**. | Price level prices for the discount are shown. |
+
+### 16-INV-PPR-04 - Change and remove a product automatic discount
+
+> Clarification needed: Q-INV-033. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Inventory/Product/{id}` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Use a QA-AUTO- product; end with the discount removed. |
+| Requirements | REQ-INV-050 |
+| Priority | P2 |
+| Tags | @regression @inv @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Click **Change Automatic Discount**, select a discount, **Save**. | It is shown as **Current Automatic Discount**. |
+| 2 | Click **Remove Automatic Discount**. | No current automatic discount is shown. |

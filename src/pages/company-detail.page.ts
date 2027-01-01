@@ -1,6 +1,7 @@
 import { expect, type Locator, type Page, type Response, type Route } from '@playwright/test';
 import { DataGridComponent } from '../components/data-grid.component';
 import { ModulesTabComponent } from '../components/modules-tab.component';
+import { R2RCopyProductTabComponent } from '../components/r2r-copy-product-tab.component';
 import { SubRetailersComponent } from '../components/sub-retailers.component';
 import { BasePage, checkAccess, type AccessResult } from './base.page';
 
@@ -77,6 +78,8 @@ export class CompanyDetailPage extends BasePage {
   readonly detailsSaveButton: Locator;
   // Modules tab
   readonly modules: ModulesTabComponent;
+  // R2R Copy Product tab
+  readonly r2rCopyProduct: R2RCopyProductTabComponent;
   /** Users tab grid (Last Name, First Name, User Name, User Number, Roles). */
   readonly usersGrid: DataGridComponent;
 
@@ -112,6 +115,7 @@ export class CompanyDetailPage extends BasePage {
     // (su-hq-sub-retailers.locators.md). Exact text excludes "Save & Continue".
     this.detailsSaveButton = this.activePanel.getByText('Save', { exact: true });
     this.modules = new ModulesTabComponent(page);
+    this.r2rCopyProduct = new R2RCopyProductTabComponent(page);
     // Only the shown tab's table is exposed to role queries.
     this.usersGrid = new DataGridComponent(
       page,

@@ -12,12 +12,15 @@ export interface NewProduct {
 /**
  * Product form: `/Inventory/Product/0` (Add) and `/Inventory/Product/<id>` (record), title "Product". Tests save only
  * `QA-AUTO-` products at Cake & Wedding Cottage; products cannot be deleted, so cleanup is `deactivate()`.
- * Locators: qa/exploration/inventory.locators.md → "Product record by ID (2026-12-29)" and "Add Product" (2027-01-01).
+ * Locators: qa/exploration/inventory.locators.md → "Product record by ID (2026-12-29)" and "Add Product" (2027-01-01);
+ * Pricing tab: qa/exploration/product-catalogue.locators.md.
  */
 export class ProductEditPage extends BasePage {
   static readonly TITLE = 'Product';
   static readonly REQUEST_TIMEOUT = 60_000;
   static readonly SAVE_REQUEST = '/Inventory/SaveProductData';
+  /** Sent by the first click on the Pricing tab (CD-19, Q-INV-034). */
+  static readonly VOLUME_DISCOUNT_REQUEST = '/Inventory/ApplyVolumeDiscountToPriceLevel';
   /** Observed baseline at CWC (Q-INV-002); the wording may change with PM row 93. */
   static readonly MESSAGES = {
     itemCodeRequired: 'Product Item Code required.',
@@ -42,6 +45,15 @@ export class ProductEditPage extends BasePage {
   readonly saveAction: Locator;
   readonly saveAndContinueAction: Locator;
   readonly cancelAction: Locator;
+  // Pricing tab
+  readonly pricingTab: Locator;
+  readonly changeAutomaticDiscountButton: Locator;
+  readonly removeAutomaticDiscountButton: Locator;
+  /** An `<a class="btn">` without href, so it has no button role. */
+  readonly editMarkupSettingsAction: Locator;
+  readonly productSpecificMarkupCheckbox: Locator;
+  readonly applyDiscountsToPriceLevelsButton: Locator;
+  readonly addVolumeDiscountButton: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -63,6 +75,21 @@ export class ProductEditPage extends BasePage {
     this.saveAction = actions.filter({ hasText: /^Save$/ });
     this.saveAndContinueAction = actions.filter({ hasText: /^Save & Continue$/ });
     this.cancelAction = actions.filter({ hasText: /^Cancel$/ });
+    this.pricingTab = page.getByRole('tab', { name: 'Pricing', exact: true });
+    this.changeAutomaticDiscountButton = panel.getByRole('button', {
+      name: 'Change Automatic Discount',
+    });
+    this.removeAutomaticDiscountButton = panel.getByRole('button', {
+      name: 'Remove Automatic Discount',
+    });
+    this.editMarkupSettingsAction = panel.getByText('Edit Markup Settings', { exact: true });
+    this.productSpecificMarkupCheckbox = panel.getByRole('checkbox', {
+      name: 'Use Product Specific Markup',
+    });
+    this.applyDiscountsToPriceLevelsButton = panel.getByRole('button', {
+      name: 'Apply Discounts to Price Levels',
+    });
+    this.addVolumeDiscountButton = panel.getByRole('button', { name: 'Add Volume Discount' });
     this.notFoundToast = page.getByRole('alert').getByText('Failed to find product by ID');
   }
 
@@ -93,6 +120,29 @@ export class ProductEditPage extends BasePage {
       timeout: 30_000,
     });
     await this.waitForIdle();
+  }
+
+  /**
+   * Answers the request the Pricing tab sends on opening (CD-19, Q-INV-034) with a success, so it never reaches the
+   * server. Call before `openPricingTab()`. The returned array grows with every request answered here.
+   */
+  async stubVolumeDiscountSave(): Promise<string[]> {
+    const answered: string[] = [];
+    await this.page.route(
+      (url) => url.pathname === ProductEditPage.VOLUME_DISCOUNT_REQUEST,
+      async (route) => {
+        answered.push(route.request().method());
+        await route.fulfill({ status: 200, json: { Success: true } });
+      },
+    );
+    return answered;
+  }
+
+  /** Opens the Pricing tab of a record. Call `stubVolumeDiscountSave()` first: opening it sends a save request. */
+  async openPricingTab(): Promise<void> {
+    await this.waitForIdle();
+    await this.pricingTab.click();
+    await expect(this.changeAutomaticDiscountButton).toBeVisible({ timeout: 30_000 });
   }
 
   async fillNewProduct(product: NewProduct): Promise<void> {

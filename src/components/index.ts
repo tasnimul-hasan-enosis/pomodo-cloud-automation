@@ -18,3 +18,4 @@ export { SelectCategoriesDialogComponent } from './select-categories-dialog.comp
 export type { SortableColumn, SortToggleOptions, SortToggleResult } from './data-grid.component';
 export type { ObservedOrder, SortKind, SortOrder } from './grid-sort';
 export { SelectCustomerDialogComponent } from './select-customer-dialog.component';
+export { R2RCopyProductTabComponent } from './r2r-copy-product-tab.component';

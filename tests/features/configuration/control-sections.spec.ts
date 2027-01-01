@@ -1,6 +1,7 @@
 import { test, expect, useRole } from '../../../src/fixtures/test';
 import { AccountReceivablePage } from '../../../src/pages/account-receivable.page';
 import { CustomerLoyaltyPage } from '../../../src/pages/customer-loyalty.page';
+import { DiscountPricingPage } from '../../../src/pages/discount-pricing.page';
 import { R2RCopyProductsPage } from '../../../src/pages/r2r-copy-products.page';
 import { PosStationsPage } from '../../../src/pages/pos-stations.page';
 import { ShippingCarriersPage } from '../../../src/pages/shipping-carriers.page';
@@ -16,6 +17,7 @@ import {
   REPORT_RECEIPT_CONTROL_LINKS,
   SECTIONS,
   SHIPPING_CONTROL_LINKS,
+  VOLUME_DISCOUNT_WIZARD_OPTIONS,
   linkTexts,
 } from './configuration.data';
 
@@ -210,6 +212,54 @@ test.describe('Group 07 - Product & Inventory Control', { tag: ['@regression', '
         await expect(configurationPage.sidebar.links).toHaveText(
           linkTexts(PRODUCT_CONTROL_LINKS_CWC),
         );
+      },
+    );
+
+    test(
+      '07-CFG-PIC-07: Kit, Assembly and Modifier Groups feature toggles are offered',
+      { annotation: { type: 'tc', description: '07-CFG-PIC-07' } },
+      async ({ configurationPage, productConfigurationPage: options }) => {
+        // Step 1: open Additional Product Config Options.
+        await configurationPage.goto();
+        await configurationPage.openLink(SECTIONS.product, LINKS.productConfigOptions);
+        await options.expectLoaded();
+        await expect(options.heading).toBeVisible();
+
+        // Step 2: the three feature toggles; none is clicked.
+        await expect(options.kitFeatureToggle).toBeVisible();
+        await expect(options.assemblyFeatureToggle).toBeVisible();
+        await expect(options.modifierGroupsToggle).toBeVisible();
+      },
+    );
+
+    test(
+      '07-CFG-PIC-08: Discount Pricing offers the two volume discount wizards',
+      { annotation: { type: 'tc', description: '07-CFG-PIC-08' } },
+      async ({ configurationPage, discountPricingPage: discounts }) => {
+        // Step 1: open Discount Pricing.
+        await configurationPage.goto();
+        await configurationPage.openLink(SECTIONS.product, LINKS.discountPricing);
+        await discounts.expectLoaded();
+        for (const tab of DiscountPricingPage.TABS) {
+          await expect(discounts.tab(tab), tab).toBeVisible();
+        }
+
+        // Step 2: Volume Discounts → Wizard Action; no wizard is selected or run.
+        await discounts.openTab('Volume Discounts');
+        await expect(discounts.wizardActionOptions).toHaveText([...VOLUME_DISCOUNT_WIZARD_OPTIONS]);
+      },
+    );
+
+    test(
+      '07-CFG-PIC-09: Receipt Control offers the line-item discount settings',
+      { annotation: { type: 'tc', description: '07-CFG-PIC-09' } },
+      async ({ configurationPage, receiptControlPage: receipts }) => {
+        await configurationPage.goto();
+        await configurationPage.openLink(SECTIONS.reportReceipt, LINKS.receiptControl);
+        await receipts.expectLoaded();
+        await receipts.openOrdersTab();
+        await expect(receipts.lineItemDiscountNameToggle).toBeVisible();
+        await expect(receipts.lineItemDollarAmountsToggle).toBeVisible();
       },
     );
   });

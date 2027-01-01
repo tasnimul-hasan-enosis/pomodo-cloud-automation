@@ -64,6 +64,15 @@ Company scope: **CWC** = Cake & Wedding Cottage (`tech_user`, `non_tech_user`); 
 | REQ-INV-039 | CWC: Physical Inventory (`/Inventory/PhysicalInventories`) filters Physical Inventory #, Description, Status, Open/Close Date Search Range; **Add**, **Search**, **Reset**, **Export Grid** | §9.3 | P1 | tech_user, non_tech_user |
 | REQ-INV-040 | Inventory grids and lookups show only the signed-in company's data (implicit; observed: Location Quantities shows Distribu-HQ columns only) | plan §4.5, checklist C3 | P1 | master_retailer, tech_user, non_tech_user |
 | REQ-INV-041 | Unauthenticated access to any `/Inventory/*` URL redirects to the login page (implicit; pattern observed for `/Admin/Index` with `ReturnUrl`) | checklist C2/C5, plan §4.4 | P1 | anonymous |
+| REQ-INV-042 | A product with Item Type **Assembly** is filled with component products on its **Assembly** tab | product-catalogue-features.md §2 | P1 | tech_user |
+| REQ-INV-043 | An assembly Base Price is read-only and equals the sum of its components | product-catalogue-features.md §2 | P1 | tech_user |
+| REQ-INV-044 | With **Assembly Package** on, the entered **Assembly Package Price** is used | product-catalogue-features.md §2 | P1 | tech_user |
+| REQ-INV-045 | A modifier group is created with **Code**, **Description** and existing products | product-catalogue-features.md §3 | P1 | tech_user |
+| REQ-INV-046 | A product **Modifier Groups** tab adds a group with **Minimum** and **Maximum** | product-catalogue-features.md §3 | P2 | tech_user |
+| REQ-INV-047 | **Use Product Specific Markup** with **Mark Up Type** and **Value** recalculates **Base Price** and price levels on save | product-catalogue-features.md §4 | P1 | tech_user |
+| REQ-INV-048 | A volume discount can be added on the product **Pricing** tab | product-catalogue-features.md §5 | P1 | tech_user |
+| REQ-INV-049 | **Apply Discounts to Price Levels** applies the product volume discounts to price level prices | product-catalogue-features.md §5 | P2 | tech_user |
+| REQ-INV-050 | An automatic discount can be changed and removed on the product **Pricing** tab | product-catalogue-features.md §6 | P2 | tech_user |
 
 ## 3. Testable Scenarios
 All scenarios that create/change data use unique `QA-AUTO-<timestamp>` names and clean up (see §7); they are **blocked** until Q-INV-001 is answered.
@@ -268,6 +277,12 @@ Quick Add step 3 fields: Item Code, Name, Price, Vendor, Vendor Cost, Vendor Reo
 | CWC | `QA-AUTO-SEED-002` | QA-AUTO-SEED Bravo Product | Bakery / Bakery | Active, keep |
 | CWC | `QA-AUTO-SEED-LONG` | QA-AUTO-SEED Long 35 chars ABCDEFGH (35, the Add Product maximum) | Bakery / Bakery | Active, keep |
 | Distribu-HQ | `QA-AUTO-SEED-001` | QA-AUTO-SEED Alpha Product | Sample Department / Sample Category (existing) | Active, keep (product 1417640) |
+| Q-INV-029 | REQ-INV-042 | CWC has the **Assemblies** module on and **Enable Assembly Feature** off, and on Add Product **Assembly** is hidden in **Item Type** while **Kit** (flag on) is offered. Is hiding it the intended behaviour, and should testing turn the feature on? The brief lists the Kit toggle but no Kit product flow. | `14-INV-ASM-01` is blocked while the flag is off | Corrected 2027-01-01: the earlier reading came from hidden markup. Not treated as a defect | PO | Open |
+| Q-INV-030 | REQ-INV-042, 043, 044 | Assembly rules: component quantities, nesting, rounding of the summed price, and how is a test assembly removed? | Creating assemblies leaves permanent products | None; creation TCs stay blocked | PO | Open |
+| Q-INV-031 | REQ-INV-045, 046 | Modifier groups: **Code** / **Description** limits and uniqueness, **Minimum** greater than **Maximum**, and can a group be deleted or detached? | Validation and clean-up unknown | None | PO | Open |
+| Q-INV-032 | REQ-INV-047 | Product markup: allowed **Mark Up Type** values and limits, and how **Price will never Decrease** affects restoring the old price. | A saved markup may not be reversible | None | PO | Open |
+| Q-INV-033 | REQ-INV-048, 049, 050 | When volume discount, automatic discount and price level all apply, which wins, and what are the discount limits? | Expected order prices cannot be calculated | None | PO | Open |
+| Q-INV-034 | REQ-INV-049 | Opening a product **Pricing** tab sends `POST /Inventory/ApplyVolumeDiscountToPriceLevel` without any user action. Intended? | Viewing a product may write data | Captured 2027-01-01: fires on the Pricing tab click, body `productId=479800&applyVolumeDiscountToPriceLevels=false` (equals the stored value). Blocked; server effect unknown; candidate CD-19, not drafted | PO | Open |
 
 Distribu-HQ check (2027-01-01, `master_retailer`): Products search returned the seed (20 s). Location Quantities lists it with Distribu-Houston, Evolve and Distribu-HQ columns, all 0 on hand / 0 committed. No quantity was changed and Distribu-Houston was not signed in to.
 

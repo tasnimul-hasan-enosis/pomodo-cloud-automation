@@ -40,6 +40,9 @@ Stage 3 has explored the New Order form (Q-ORD-001).
 | REQ-ORD-018 | After SETUP-01, Cake & Wedding Cottage `tech_user` sees **Orders** in the navbar and `/Orders/Index` opens with the four queue tabs; after SETUP-02 the same applies to Evolve (`sub_retailer_1`). Page structure is expected to match Distribu-HQ (confirmed in Stage 3). | plan §2.4, §7.7 | P1 | tech_user, sub_retailer_1 |
 | REQ-ORD-019 | A company with the Shipping & Delivery Control modules offers **Add Shipment** and an **In Bump Bar** tab on Orders (live 2027-01-01: CWC yes; Distribu-HQ and Evolve no). | `orders-shipment.md` pre-requisite; live | P1 | tech_user (CWC), master_retailer, sub_retailer_1 |
 | REQ-ORD-020 | **Add Shipment** → customer Account Number → **Product Search** → **Include** → **Add Selected to Order** → **Save & Send to Bump Bar** creates a shipment listed under **In Bump Bar**. | `orders-shipment.md` | P1 | tech_user (CWC) |
+| REQ-ORD-021 | An order line that reaches a volume discount quantity shows the discounted price and a **D** badge | product-catalogue-features.md §5 | P1 | tech_user |
+| REQ-ORD-022 | Printing an order with **Print With Total Discounts** shows the discounts allowed by the Receipt Control settings | product-catalogue-features.md §5 | P2 | tech_user |
+| REQ-ORD-023 | An order for a customer with a price level uses that level’s price | product-catalogue-features.md §5 | P1 | tech_user |
 
 ## 3. Testable Scenarios
 ### 3.1 Functional (happy path)
@@ -162,6 +165,7 @@ Stage 3 has explored the New Order form (Q-ORD-001).
 | Q-ORD-017 | REQ-ORD-001 | Is "Orders" visibility on the user record (Special Permissions: Orders) separate from company enablement? Does `master_retailer` have it by user or by company? | Per-user baseline; tests may break when RBAC TCs change users. | Baseline per named user. | PO | Open |
 | Q-ORD-018 | REQ-ORD-020 | Shipment creation rules: which fields are required, what happens with no customer, no products, zero/over-stock quantity, is stock reserved, and (the record is created as soon as **Add Shipment** is clicked: `POST /Orders/CreateOrder`, client code 2027-01-01) how is a test shipment voided or deleted afterwards? | The source gives a happy path only; no negative cases or cleanup can be written. | Happy path only; run only with approval and log residue. | PO | Open |
 | Q-ORD-019 | REQ-ORD-019 | Which modules gate the entry points? Evolve has **Shipping** on, **Bumpbar** off and has no **Add Shipment**. Is **Mobile Packing Slip\*** (starred) needed for this flow, given the banner says all modules are accessible? | Expected results of the module-off case. | Shipping + Bumpbar are needed (observed per company). | PO + Dev | Open |
+| Q-ORD-020 | REQ-ORD-021, 022, 023 | **Add Order** creates the order on click. How is a test order voided, and what must the PDF show for line and total discounts? | Every run leaves an order behind | None; order TCs stay blocked | PO | Open |
 
 ## 6. Out of Scope / Not Testable
 - Add Quote and Add Return flows — no written requirement (buttons live at CWC and Evolve, 2027-01-01). Add Shipment moved into scope 2027-01-01 (REQ-ORD-019/020).

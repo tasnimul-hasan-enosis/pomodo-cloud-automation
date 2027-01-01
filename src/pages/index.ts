@@ -61,3 +61,7 @@ export type { OrderField, QuickAddItem } from './order-edit.page';
 export { ProductEditPage } from './product-edit.page';
 export type { NewProduct } from './product-edit.page';
 export { VendorEditPage } from './vendor-edit.page';
+export { ProductConfigurationPage } from './product-configuration.page';
+export { MarkupsPage } from './markups.page';
+export { DiscountPricingPage } from './discount-pricing.page';
+export { ReceiptControlPage } from './receipt-control.page';

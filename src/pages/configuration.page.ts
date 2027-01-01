@@ -43,6 +43,8 @@ export class ConfigurationPage extends BasePage {
 
   /** Expands a section and opens one of its links, e.g. ('Product & Inventory Control', 'R2R Copy Products'). */
   async openLink(section: string, link: string): Promise<void> {
-    await this.sidebar.open(section, link);
+    await this.sidebar.expand(section);
+    // The click also waits for the navigation it starts, which can exceed the 10 s action timeout on a slow QA server.
+    await this.sidebar.link(link).click({ timeout: 30_000 });
   }
 }

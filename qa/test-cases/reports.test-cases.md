@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/reports.analysis.md` · Last synced with live app: 2027-01-01 (stale clarification callouts removed after QA review) · Owner: QA
+Source analysis: `qa/analysis/reports.analysis.md` · Last synced with live app: 2027-01-01 (product catalogue test cases applied after QA approval) · Owner: QA
 
 ## Group 01 - Reports hub navigation
 
@@ -598,3 +598,21 @@ Source: `qa/requirements/reports.md`, §2. Group precondition: Reports are read-
 | --- | --- | --- |
 | 1 | Run **Product List** with default filters and find the product. | The row shows quantity on hand, committed, on order and base price. |
 | 2 | Search the same item code in **Inventory** → **Products**. | The values equal the report row. |
+
+### 03-RPT-EXE-21 - Run the Volume Discount Pricing report and save column options
+
+> Clarification needed: Q-RPT-014, Q-SU-018. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/MyHub/VolumeDiscountPricing` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Needs the module on (04-SU-MOD-09). Restore the column options. |
+| Requirements | REQ-RPT-020 |
+| Priority | P2 |
+| Tags | @regression @rpt @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Turn on **Show Only Products with Volume Discount** and click **Show Report**. | Only products with a volume discount are listed. |
+| 2 | Expand **Show Column Options**, choose price levels, **Save**. | The chosen columns are shown. |

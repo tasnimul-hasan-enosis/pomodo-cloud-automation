@@ -6,7 +6,7 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 
 | Summary | Count |
 |---|---|
-| New | 41 |
+| New | 58 |
 | Shared with team | 0 |
 | Accepted / Rejected | 0 / 0 |
 
@@ -1196,3 +1196,41 @@ Drafts from 2026-12-30 Super User exploration: BUG-035, was draft 036 (06-SU-ACC
 **Why it matters:** Testers and support cannot trust the banner when choosing a test company.
 
 **Suggestion:** Correct or remove the banner, or make it true.
+
+### OBS-060: Opening the product Pricing tab sends a save request (2027-01-01)
+
+| Field | Value |
+|---|---|
+| Date | 2027-01-01 |
+| Page / URL | /Inventory/Product/<id> (Pricing tab) |
+| Category | Performance / data integrity |
+| Impact | Medium |
+| Role | tech_user |
+| Related REQ / TC | REQ-INV-049, 16-INV-PPR-01, Q-INV-034, CD-19 |
+| Status | New |
+| Evidence | live read-only check 2027-01-01 |
+
+**What we observed:** The first click on **Pricing** sends `POST /Inventory/ApplyVolumeDiscountToPriceLevel` with the value just loaded (`applyVolumeDiscountToPriceLevels=false`). The request was blocked or stubbed every time.
+
+**Why it matters:** Viewing a page should not write data; a change made by another user in between could be overwritten.
+
+**Suggestion:** Send the request only when the user changes the setting.
+
+### OBS-061: The volume discount grid says "There are no price levels For this Product" (2027-01-01)
+
+| Field | Value |
+|---|---|
+| Date | 2027-01-01 |
+| Page / URL | /Inventory/Product/<id> (Pricing tab) |
+| Category | Copy issue |
+| Impact | Low |
+| Role | tech_user |
+| Related REQ / TC | REQ-INV-048, GRID-INV-13; see also BUG-047 |
+| Status | New |
+| Evidence | live read-only check 2027-01-01 |
+
+**What we observed:** The grid with columns Active, Qty Needed for Discount, Discount and Base Price shows "There are no price levels For this Product" when empty.
+
+**Why it matters:** The grid lists volume discounts, and "For" is capitalised mid-sentence. Same family as the wording errors in BUG-047.
+
+**Suggestion:** For example "There are no volume discounts for this product."

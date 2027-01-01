@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/super-user-portal.analysis.md` · Last synced with live app: 2026-12-30 (5 additive TCs from exploration; advance approval) · Owner: QA
+Source analysis: `qa/analysis/super-user-portal.analysis.md` · Last synced with live app: 2027-01-01 (product catalogue test cases applied after QA approval) · Owner: QA
 
 ## Group 01 - Login and portal navigation
 
@@ -583,6 +583,40 @@ Source: `qa/requirements/super-user-portal.md`, §3.8, §4.1-§4.3. Group precon
 | --- | --- | --- |
 | 1 | Open **Distribu-HQ** from the listing and inspect the company data received by the page. | No user record holds a password hash, security stamp or point-of-sale password. |
 
+### 03-SU-DET-11 - R2R Copy Product tab offers the retailer controls
+
+| Field | Value |
+| --- | --- |
+| Role | Super User (`super_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Admin/Details/{CWC id}` |
+| Precondition | Signed in. Read-only: do not save. |
+| Requirements | REQ-SU-027, REQ-GRID-002 |
+| Priority | P2 |
+| Tags | @regression @su |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open the Cake & Wedding Cottage details and the **R2R Copy Product** tab. | The heading **Copy Products Configuration** is shown with **Products Available From**, **Products Available To**, **Retailer Search**, **Select All (Selected: 0)** and **Remove Selected**. |
+| 2 | Inspect **Products Available From Retailers**. | Columns **Name**, **Account Number**, **Type**, **Company Code**; with no retailer the text "There are no retailers in the system yet." is shown. |
+
+### 03-SU-DET-12 - Add and remove an R2R source retailer
+
+> Clarification needed: Q-SU-019. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Super User (`super_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Admin/Details/{CWC id}` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Remove the added retailer. Never add or select Distribu-Houston. |
+| Requirements | REQ-SU-027 |
+| Priority | P1 |
+| Tags | @regression @su @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Click **Retailer Search**, search by ID, **Select** a safe retailer and click **Add selected retailers**. | The retailer is listed under **Products Available From**. |
+| 2 | Select it and click **Remove Selected**. | The list is as before. |
+
 ## Group 04 - Modules tab
 
 Source: `qa/requirements/super-user-portal.md`, §5.1-§5.5. Group precondition: Signed in as Super User on a company detail page, Modules tab. State-changing TCs use Cake & Wedding Cottage (QA-safe, QA 2026-12-09), run serially in `serial-state`, never remove the SETUP-01 selection (Orders) and restore the original selection.
@@ -715,6 +749,40 @@ Source: `qa/requirements/super-user-portal.md`, §5.1-§5.5. Group precondition:
 | 1 | As Super User search **Cake & Wedding Cottage**, open the **Modules** tab, de-select one module and click **Save Modules**. | The selection is saved. |
 | 2 | As the Tech User of Cake & Wedding Cottage sign in (fresh session) and read the navbar. | The module entry for the disabled module is not shown. |
 | 3 | As Super User re-select the module and click **Save Modules**; sign in again as the Tech User. | The module entry is shown again. |
+
+### 04-SU-MOD-08 - Discount modules are listed on the Modules tab
+
+| Field | Value |
+| --- | --- |
+| Role | Super User (`super_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Admin/Details/{CWC id}` |
+| Precondition | Signed in. Read-only: do not save. |
+| Requirements | REQ-SU-028 |
+| Priority | P2 |
+| Tags | @regression @su |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open the CWC **Modules** tab. | **Discount Pricing** is listed under Products & Inventory and **Volume Discount Pricing** under Reports. Do not save. |
+
+### 04-SU-MOD-09 - Enabling Volume Discount Pricing adds the report
+
+> Clarification needed: Q-SU-018. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Super User (`super_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Admin/Details/{CWC id}` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Record every module state first; Save Modules writes all of them. |
+| Requirements | REQ-SU-028, REQ-RPT-020 |
+| Priority | P2 |
+| Tags | @regression @su @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Turn on **Volume Discount Pricing** and click **Save Modules & Continue**. | The module stays on. |
+| 2 | Sign in as the CWC tech user and open Inventory Reports. | **Volume Discount Pricing** is listed. |
+| 3 | Restore the recorded module states. | The report is no longer listed. |
 
 ## Group 05 - Options and Global Settings
 

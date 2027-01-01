@@ -84,6 +84,21 @@ test.describe('Group 04 - Modules tab', { tag: ['@regression', '@su'] }, () => {
     );
   });
 
+  test.describe('Cake & Wedding Cottage (read only)', () => {
+    test(
+      '04-SU-MOD-08: Discount modules are listed on the Modules tab',
+      { annotation: { type: 'tc', description: '04-SU-MOD-08' } },
+      async ({ page }) => {
+        // Nothing is toggled or saved.
+        const detail = new CompanyDetailPage(page, cwc.id);
+        await detail.goto();
+        const modules = await detail.openModulesTab();
+        await expect(modules.item('Products & Inventory', 'Discount Pricing')).toBeVisible();
+        await expect(modules.item('Reports', 'Volume Discount Pricing')).toBeVisible();
+      },
+    );
+  });
+
   test.describe('Cake & Wedding Cottage (QA-safe, state-changing)', () => {
     test.describe('Save Modules persistence', () => {
       /** Any item other than Core Modules → Orders (SETUP-01). Warehouse is off for CWC. */

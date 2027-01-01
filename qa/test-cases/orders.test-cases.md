@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/orders.analysis.md` · Last synced with live app: 2027-01-01 (Shipment test cases applied after QA approval) · Owner: QA
+Source analysis: `qa/analysis/orders.analysis.md` · Last synced with live app: 2027-01-01 (product catalogue test cases applied after QA approval) · Owner: QA
 
 ## Group 01 - Orders access and New Order
 
@@ -335,6 +335,58 @@ Source: `qa/requirements/orders.md`, §1 and §3. Group precondition: Orders is 
 | --- | --- | --- |
 | 1 | Add one item with more than its stock on hand and a second item within stock. | Both lines are added; **Subtotal** and **Total** equal the sum of the lines; **Qty Committed** rises per item. |
 | 2 | Delete the order and confirm **YES**. | **Qty Committed** of both items returns to the start value; On Hand is unchanged. |
+
+### 01-ORD-ADD-21 - Volume discount applies to an order line
+
+> Clarification needed: Q-ORD-020, Q-INV-033. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Add Order creates a permanent order; no void rule is known. |
+| Requirements | REQ-ORD-021 |
+| Priority | P1 |
+| Tags | @regression @ord @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Click **Add Order**, enter the item code, press Enter and click the item. | The item is selected. |
+| 2 | Enter **Quantity to Order** at the discount quantity and click **Save**. | The line shows the discounted price and a **D** badge. |
+
+### 01-ORD-ADD-22 - Print an order with total discounts
+
+> Clarification needed: Q-ORD-020. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Uses the order of 01-ORD-ADD-21. |
+| Requirements | REQ-ORD-022 |
+| Priority | P2 |
+| Tags | @regression @ord @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Print Options**, choose **Print With Total Discounts**, **Print to PDF**. | The PDF shows the discounts allowed by Receipt Control. |
+
+### 01-ORD-ADD-23 - Customer price level sets the order price
+
+> Clarification needed: Q-CUS-026, Q-ORD-020. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Use the QA-AUTO- customer of 02-CUS-FLT-23; the order stays. |
+| Requirements | REQ-ORD-023, REQ-CUS-017 |
+| Priority | P1 |
+| Tags | @regression @ord @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | On **Orders**, enter the Account Number and confirm **Yes**, then add a product. | The price is the customer’s price level price. |
 
 ## Group 02 - Filters and search
 

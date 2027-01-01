@@ -143,5 +143,35 @@ test.describe(
         await expectSessionValid(configurationPage);
       },
     );
+
+    test(
+      '11-CFG-VIS-10: Non-Tech User keeps the product configuration pages',
+      { tag: ['@rbac'], annotation: { type: 'tc', description: '11-CFG-VIS-10' } },
+      async ({ configurationPage, productConfigurationPage, markupsPage, discountPricingPage }) => {
+        const pages = [
+          { link: LINKS.productConfigOptions, target: productConfigurationPage },
+          { link: LINKS.markups, target: markupsPage },
+          { link: LINKS.discountPricing, target: discountPricingPage },
+        ];
+
+        // Step 1: the three links are listed, R2R Copy Products is not.
+        await configurationPage.goto();
+        await configurationPage.sidebar.expand(SECTIONS.product);
+        for (const { link } of pages) {
+          await expect(configurationPage.sidebar.link(link), link).toBeVisible();
+        }
+        await expect(configurationPage.sidebar.link(LINKS.r2r)).toHaveCount(0);
+
+        // Step 2: each page opens with its heading.
+        for (const { link, target } of pages) {
+          await test.step(`open "${link}"`, async () => {
+            await configurationPage.goto();
+            await configurationPage.openLink(SECTIONS.product, link);
+            await target.expectLoaded();
+            await expect(target.heading).toBeVisible();
+          });
+        }
+      },
+    );
   },
 );

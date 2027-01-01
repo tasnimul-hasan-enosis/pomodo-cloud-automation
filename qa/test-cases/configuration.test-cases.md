@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/configuration.analysis.md` · Last synced with live app: 2027-01-01 (stale clarification callouts removed after QA review) · Owner: QA
+Source analysis: `qa/analysis/configuration.analysis.md` · Last synced with live app: 2027-01-01 (product catalogue test cases applied after QA approval) · Owner: QA
 
 ## Group 01 - Configuration page and accordions
 
@@ -680,6 +680,163 @@ Source: `qa/requirements/configuration.md`, §1.6 and §3.6. Group precondition:
 | --- | --- | --- |
 | 1 | Open `/Configuration/PackageType/100` directly. | A not-found or "not valid" message is shown; the response of the page's data request holds no record of another company; no package data is filled in. |
 
+### 07-CFG-PIC-07 - Kit, Assembly and Modifier Groups feature toggles are offered
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/Products` |
+| Precondition | Signed in. Read-only: do not save. |
+| Requirements | REQ-CFG-028 |
+| Priority | P2 |
+| Tags | @regression @cfg |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Additional Product Config Options**. | The heading **Product Configuration** is shown. |
+| 2 | Inspect the feature sections. | The buttons **Enable Kit Feature**, **Enable Assembly Feature** and **Enable Modifier Groups/Shared Bar Codes** are shown. |
+
+### 07-CFG-PIC-08 - Discount Pricing offers the two volume discount wizards
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/DiscountPricing` |
+| Precondition | Signed in. Read-only: do not save. |
+| Requirements | REQ-CFG-031, REQ-CFG-032 |
+| Priority | P2 |
+| Tags | @regression @cfg |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Discount Pricing**. | The tabs **Automatic Discounts** and **Volume Discounts** are shown. |
+| 2 | Open **Volume Discounts** and inspect **Wizard Action**. | The options are **Create Volume Discounts for Products** and **Remove Volume Discounts from Products**. Do not run either. |
+
+### 07-CFG-PIC-09 - Receipt Control offers the line-item discount settings
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/Receipts` |
+| Precondition | Signed in. Read-only: do not save. |
+| Requirements | REQ-CFG-033 |
+| Priority | P2 |
+| Tags | @regression @cfg |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Receipt Control** and the **Orders** tab. | The buttons **Print the Line-item Discount Name on Receipts** and **Print Line-item Dollar Amounts on Receipts** are shown. Do not click them. |
+
+### 07-CFG-PIC-10 - Saving a product feature toggle persists it
+
+> Clarification needed: Q-INV-029. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/Products` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Record all three toggles first and set them back. |
+| Requirements | REQ-CFG-028 |
+| Priority | P2 |
+| Tags | @regression @cfg @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Turn on **Enable Assembly Feature** and click **Save**. | The page is saved. |
+| 2 | Reload. | The toggle is still on. |
+| 3 | Restore the recorded value and save. | The recorded value is shown after a reload. |
+
+### 07-CFG-PIC-11 - Copy selected products from another retailer
+
+> Clarification needed: Q-CFG-018, Q-CFG-019. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/R2RCopyProducts` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. No clean-up for copied products is known. |
+| Requirements | REQ-CFG-029 |
+| Priority | P1 |
+| Tags | @regression @cfg @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Select a source retailer and search by **Item Code**. | Matching source products are listed. |
+| 2 | Turn on **Copy Price** and **Copy Cost**, select one product, click **Copy Product**, then **Yes**. | A copy job is created. |
+| 3 | Open **History** and click **Search**. | The job is listed with its status. |
+
+### 07-CFG-PIC-12 - A pending copy job can be cancelled
+
+> Clarification needed: Q-CFG-018, Q-CFG-019. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/R2RCopyProducts` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Needs a job in status Pending. |
+| Requirements | REQ-CFG-030 |
+| Priority | P2 |
+| Tags | @regression @cfg @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **History**, click **Search** and click **Cancel** on a **Pending** job. | The job is no longer pending and no product is copied. |
+
+### 07-CFG-PIC-13 - Create volume discounts for selected products with the wizard
+
+> Clarification needed: Q-CFG-020. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/DiscountPricing` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Use QA-AUTO- products only and remove the discounts with 07-CFG-PIC-14. |
+| Requirements | REQ-CFG-031 |
+| Priority | P1 |
+| Tags | @regression @cfg @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Choose **Create Volume Discounts for Products** and enter two **Qty Needed For Discount** + **Discount** rows. | Both rows are accepted. |
+| 2 | Click **Select Products**, search by Item Code, **Select**, then **Preview Volume Discount for Selected Products**. | The preview lists only the selected products. |
+| 3 | Click **Run Wizard**, then **Yes**. | Each selected product has both discount rows on its **Pricing** tab. |
+
+### 07-CFG-PIC-14 - Remove volume discounts from selected products with the wizard
+
+> Clarification needed: Q-CFG-020. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/DiscountPricing` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Select only products whose discounts this test created. |
+| Requirements | REQ-CFG-032 |
+| Priority | P2 |
+| Tags | @regression @cfg @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Choose **Remove Volume Discounts from Products**, select the products and click **Preview Selected Products**. | The preview lists only the selected products. |
+| 2 | Click **Run Remove Wizard**, then **Yes**. | The selected products have no volume discount rows. |
+
+### 07-CFG-PIC-15 - Saving the line-item discount receipt settings persists them
+
+> Clarification needed: Q-CFG-007. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/Receipts` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Record both settings first and set them back. |
+| Requirements | REQ-CFG-033 |
+| Priority | P2 |
+| Tags | @regression @cfg @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Turn on both line-item settings and click **Save & Continue**. | The settings are saved and still on after a reload. |
+| 2 | Restore the recorded values and save. | The recorded values are shown. |
+
 ## Group 08 - Shipping & Delivery Control
 
 Source: `qa/requirements/configuration.md`, §1.7, §2.2 and §3.9. Group precondition: Signed in on `/Configuration/Index`. Read-only. Bumpbar behaviour is owned by the Bumpbar test cases.
@@ -1027,6 +1184,22 @@ Source: `qa/requirements/configuration.md`, §2.1. Group precondition: Signed in
 | --- | --- | --- |
 | 1 | Open `/Configuration/TechUserOptions`. | "This option is not valid for current user." is shown. |
 | 2 | Send the page's settings request `POST /Configuration/GetTechUserConfigOptions` with the same session. | The request is refused (`Success` is false or an error status); no settings values are returned. |
+
+### 11-CFG-VIS-10 - Non-Tech User keeps the product configuration pages
+
+| Field | Value |
+| --- | --- |
+| Role | Non-Tech User — Cake & Wedding Cottage (`non_tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/Index` |
+| Precondition | Signed in. Read-only: do not save. |
+| Requirements | REQ-CFG-013 |
+| Priority | P2 |
+| Tags | @regression @cfg @rbac |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Expand **Product & Inventory Control**. | **Additional Product Config Options**, **Markups** and **Discount Pricing** are listed; **R2R Copy Products** is not. |
+| 2 | Open each of the three listed pages. | Headings **Product Configuration**, **Markups from Cost** and **Discount Pricing** are shown. |
 
 ## Group 12 - Saving, validation and restore
 

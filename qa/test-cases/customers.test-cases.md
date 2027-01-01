@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/customers.analysis.md` · Last synced with live app: 2027-01-01 (Shipment test cases applied after QA approval) · Owner: QA
+Source analysis: `qa/analysis/customers.analysis.md` · Last synced with live app: 2027-01-01 (product catalogue test cases applied after QA approval) · Owner: QA
 
 ## Group 01 - Customers landing and list page
 
@@ -667,6 +667,24 @@ Source: `qa/requirements/customers.md`, §2.1 and §2.4. Group precondition: Use
 | 3 | Click **Reset**, select **Status** **Both**, enter the domain fragment `example.com` in **Email** and click **Search**. | The customer is among the returned rows. |
 | 4 | Click **Reset**, select **Status** **Both**, enter `qa-auto-zz<id>@example.com` (a different e-mail) in **Email** and click **Search**. | "There are no customers matching your search." |
 | 5 | Teardown: open the customer, switch **Active** off and click **Save & Continue**. | The toast "Successfully updated customer." is shown; the customer is Inactive. |
+
+### 02-CUS-FLT-23 - Assign a price level to a customer
+
+> Clarification needed: Q-CUS-026. Steps use the labels of the brief where they were not seen live.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Customers/CustomerList` |
+| Precondition | Changes data. CWC only, never Distribu-HQ. Needs approval for each run; ALLOW_HOUSTON_MUTATION does not cover it and no other gate exists yet. Use a QA-AUTO- customer, set it back to Base Price and deactivate it. |
+| Requirements | REQ-CUS-017 |
+| Priority | P1 |
+| Tags | @regression @cus @cascade |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open the customer, choose the **Price Level**, click **Save & Continue**. | The level is kept after a reload. |
+| 2 | Filter the Customer List by that **Price Level**. | The customer is listed. |
 
 ## Group 03 - Grid options and export
 
