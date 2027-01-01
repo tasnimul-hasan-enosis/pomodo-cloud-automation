@@ -808,11 +808,13 @@ Source: `qa/requirements/orders.md`, §2.4 and §2.5. Group precondition: Signed
 
 > Revised 2027-01-01 per review: Q-ORD-001 — seed orders can be created (flow in 01-ORD-ADD-08).
 
+> Revised 2027-01-01 per review: re-targeted to Evolve (read-only), as Distribu-HQ's queues are empty. With more than one page, Select All asks "Select orders from all pages?"; NO selects the shown rows. The selected count is shown on the batch buttons.
+
 | Field | Value |
 | --- | --- |
-| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
 | Environment | `BASE_URL` + `/Orders/Index` |
-| Precondition | At least one seeded order is listed. Read-only. |
+| Precondition | Evolve's **Complete** queue holds more than one page of orders (271 on 2027-01-01). Read-only. |
 | Requirements | REQ-ORD-010 |
 | Priority | P2 |
 | Tags | @regression @ord |
@@ -917,11 +919,13 @@ Source: `qa/requirements/orders.md`, §2.4 and §2.5. Group precondition: Signed
 
 > Revised 2027-01-01 per review: Q-ORD-001 — seed orders can be created; only "no error" is asserted.
 
+> Revised 2027-01-01 per review: re-targeted to Evolve (read-only). Observed scope: YES selects every order and keeps it while paging, NO selects the current page; sorting clears the selection.
+
 | Field | Value |
 | --- | --- |
-| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
 | Environment | `BASE_URL` + `/Orders/Index` |
-| Precondition | More orders than one page (seed data). Read-only. |
+| Precondition | Evolve's **Complete** queue holds more than one page of orders (271 on 2027-01-01). Read-only. |
 | Requirements | REQ-ORD-017 |
 | Priority | P3 |
 | Tags | @regression @ord |
@@ -933,6 +937,8 @@ Source: `qa/requirements/orders.md`, §2.4 and §2.5. Group precondition: Signed
 ### 04-ORD-BAT-09 - Long text in the grid
 
 > Revised 2027-01-01 per review: Q-ORD-001 — seed orders can be created; Reference is limited to 50 characters, the order note to 1024.
+
+> Clarification needed: blocked on test data. Checked 2027-01-01: Evolve (all Complete, Quotes and Deleted rows; Open is empty) has no Reference or note of 25 characters or more, and Distribu-HQ has none either. Needed: one order with a 50-character Reference Number on Evolve or Distribu-HQ (creating it is a write that needs approval).
 
 | Field | Value |
 | --- | --- |

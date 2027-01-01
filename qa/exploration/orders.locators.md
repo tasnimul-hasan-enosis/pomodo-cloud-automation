@@ -145,3 +145,14 @@ then `/Orders/Edit/{id}`, or `/Orders/Return/{id}` for a return), and the return
 
 Behaviour: an Item Code search on Deleted (73 orders) answers after about 34 s with "Unexpected error occurred while searching for
 orders" for a matching and a non-matching code (CD-7). Clear resets the filters without a new search.
+
+## Batch selection on Evolve (2027-01-01, `sub_retailer_1`, read-only)
+
+| Element | Recommended Playwright locator | Evidence | Notes |
+|---|---|---|---|
+| Select All scope dialog | getByRole('dialog', { includeHidden: true }) filtered by "Select orders from" → button "YES" / "NO" (`includeHidden`) | "Select orders from all pages? Clicking No selects the current page only." | YES = every order of the queue, kept while paging; NO = current page |
+| Selected count | Print button caption, e.g. "Print (271)" | "Print Both (271)", "Print (271)", "Select All (271)" | rows get no selected class or checkbox |
+| Uncheck Selected Items | getByRole('tabpanel').getByRole('button', { name: 'Uncheck Selected Items' }) | disabled with nothing selected | |
+| Sort / next page | `DataGridComponent` column header link / pager | `POST /Orders/SearchOrders` only | sorting clears the selection |
+
+Queues seen: Open Orders 0, Complete 271, Quotes 29, Deleted 57. No Reference or customer note of 25+ characters.

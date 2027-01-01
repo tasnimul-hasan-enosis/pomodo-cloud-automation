@@ -9,13 +9,13 @@
 |---|---|
 | Test cases | 578 |
 | Requirements traced | 244 |
-| Automated (spec found) | 438 |
-| Manual only / needs clarification / deprecated | 138 |
-| Last result: Passed | 366 |
+| Automated (spec found) | 440 |
+| Manual only / needs clarification / deprecated | 139 |
+| Last result: Passed | 368 |
 | Last result: Failed | 56 |
 | Last result: Flaky | 10 |
 | Last result: Skipped | 1 |
-| Last result: Not run | 145 |
+| Last result: Not run | 143 |
 | Verified bugs | 47 |
 | Draft bugs | 1 |
 | Test cases with a linked bug | 59 |
@@ -29,7 +29,7 @@
 | CUS | 73 | 66 | 56 | 10 | 0 | 0 | 7 | 14 |
 | HOME | 56 | 55 | 50 | 3 | 2 | 0 | 1 | 4 |
 | INV | 110 | 73 | 56 | 12 | 4 | 1 | 37 | 11 |
-| ORD | 58 | 37 | 23 | 9 | 2 | 0 | 24 | 8 |
+| ORD | 58 | 39 | 25 | 9 | 2 | 0 | 22 | 8 |
 | RBAC | 42 | 28 | 28 | 0 | 0 | 0 | 14 | 0 |
 | RPT | 36 | 23 | 17 | 6 | 0 | 0 | 13 | 6 |
 | RTL | 44 | 35 | 30 | 3 | 1 | 0 | 10 | 3 |
@@ -467,13 +467,13 @@
 | 03-ORD-QUE-04 | Refresh and Back/Forward after switching tabs | REQ-ORD-004 | ORD | — | Not run | — | — |
 | 03-ORD-QUE-05 | Counts after a change in another session | REQ-ORD-016 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-01 | Grid column headers | REQ-ORD-009 | ORD | [features/orders/queues-grid.spec.ts:82](../../tests/features/orders/queues-grid.spec.ts#L82) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
-| 04-ORD-BAT-02 | Select All and Uncheck Selected Items | REQ-ORD-010 | ORD | — | Not run | — | — |
+| 04-ORD-BAT-02 | Select All and Uncheck Selected Items | REQ-ORD-010 | ORD | [features/orders/queues-grid.spec.ts:154](../../tests/features/orders/queues-grid.spec.ts#L154) | Passed | 2027-01-01 (RUN-20270101T154922) | — |
 | 04-ORD-BAT-03 | Export actions download files | REQ-ORD-011 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-04 | Print actions open their output | REQ-ORD-012 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-05 | Copy Order to each target type | REQ-ORD-013 | ORD | [features/orders/order-editor.spec.ts:139](../../tests/features/orders/order-editor.spec.ts#L139) | Not run | — | — |
 | 04-ORD-BAT-06 | Batch actions with nothing selected | REQ-ORD-010, REQ-ORD-011, REQ-ORD-012, REQ-ORD-013 | ORD | [features/orders/queues-grid.spec.ts:103](../../tests/features/orders/queues-grid.spec.ts#L103) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
 | 04-ORD-BAT-07 | Copy Order with several orders selected | REQ-ORD-013 | ORD | — | Not run | — | — |
-| 04-ORD-BAT-08 | Paging, sorting and Select All across pages | REQ-ORD-017 | ORD | — | Not run | — | — |
+| 04-ORD-BAT-08 | Paging, sorting and Select All across pages | REQ-ORD-017 | ORD | [features/orders/queues-grid.spec.ts:180](../../tests/features/orders/queues-grid.spec.ts#L180) | Passed | 2027-01-01 (RUN-20270101T154922) | — |
 | 04-ORD-BAT-09 | Long text in the grid | REQ-ORD-009 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-10 | Double-click Export Grid | REQ-ORD-011 | ORD | [features/orders/queues-grid.spec.ts:131](../../tests/features/orders/queues-grid.spec.ts#L131) | Passed | 2027-01-01 (RUN-20270101T145405) | — |
 | 05-ORD-SHP-01 | Add Shipment and In Bump Bar are offered when the shipping modules are on | REQ-ORD-019 | ORD | [features/orders/shipment.spec.ts:13](../../tests/features/orders/shipment.spec.ts#L13) | Passed | 2027-01-01 (RUN-20270101T145405) | — |

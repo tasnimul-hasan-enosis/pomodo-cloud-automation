@@ -1781,11 +1781,23 @@
     "kind": "run",
     "at": "2027-01-01T15:31:40.055Z"
   },
+  "04-ORD-BAT-02": {
+    "result": "passed",
+    "runId": "RUN-20270101T154922",
+    "kind": "verify",
+    "at": "2027-01-01T15:50:35.630Z"
+  },
   "04-ORD-BAT-06": {
     "result": "passed",
     "runId": "RUN-20270101T145405",
     "kind": "run",
     "at": "2027-01-01T15:31:40.055Z"
+  },
+  "04-ORD-BAT-08": {
+    "result": "passed",
+    "runId": "RUN-20270101T154922",
+    "kind": "verify",
+    "at": "2027-01-01T15:50:35.630Z"
   },
   "04-ORD-BAT-10": {
     "result": "passed",

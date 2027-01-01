@@ -57,8 +57,11 @@ export class OrdersPage extends BasePage {
   readonly printButton: Locator;
   readonly copyOrderButton: Locator;
   readonly copyTypeSelect: Locator;
-  /** Not offered on the Deleted tab. */
+  /** Not offered on the Deleted tab. Gains a " (n)" suffix while rows are selected. */
   readonly selectAllButton: Locator;
+  readonly uncheckSelectedButton: Locator;
+  /** "Select orders from all pages?", asked by Select All when the queue has more than one page. */
+  readonly selectAllScopeDialog: Locator;
   readonly customerPopUpButton: Locator;
   /** Replaces the Customer textbox while "Use Customer Selection Pop Up" is on. */
   readonly selectCustomerButton: Locator;
@@ -99,6 +102,13 @@ export class OrdersPage extends BasePage {
     this.copyOrderButton = selectedOrders.getByRole('button', { name: 'Copy Order' });
     this.copyTypeSelect = selectedOrders.getByRole('combobox');
     this.selectAllButton = page.getByRole('tabpanel').getByRole('button', { name: 'Select All' });
+    this.uncheckSelectedButton = page
+      .getByRole('tabpanel')
+      .getByRole('button', { name: 'Uncheck Selected Items' });
+    // Located with includeHidden, like the other dialogs of this app that keep aria-hidden while shown.
+    this.selectAllScopeDialog = page
+      .getByRole('dialog', { includeHidden: true })
+      .filter({ hasText: 'Select orders from' });
     this.customerPopUpButton = page.getByRole('button', {
       name: 'Use Customer Selection Pop Up',
     });
@@ -337,6 +347,37 @@ export class OrdersPage extends BasePage {
     if (typeof id !== 'number')
       throw new Error(`Copy as ${type} returned no order: ${result?.message ?? 'no answer'}`);
     return id;
+  }
+
+  /** Select All on a queue with more than one page: `all` answers YES, `page` answers NO (current page only). */
+  async selectAll(scope: 'all' | 'page'): Promise<void> {
+    await this.selectAllButton.click();
+    await this.selectAllScopeDialog
+      .getByRole('button', { name: scope === 'all' ? 'YES' : 'NO', includeHidden: true })
+      .click();
+    await expect(this.selectAllScopeDialog).toBeHidden();
+  }
+
+  /** Sorts the active queue by a column header; resolves once the answer is shown. */
+  async sortBy(column: string): Promise<ServiceResult> {
+    return this.reloadGrid(() => this.grid.columnHeader(column).getByRole('link').click());
+  }
+
+  /** Opens the next page of the active queue; resolves once the answer is shown. */
+  async goToNextPage(): Promise<ServiceResult> {
+    return this.reloadGrid(() => this.grid.nextPageLink.filter({ visible: true }).click());
+  }
+
+  private async reloadGrid(action: () => Promise<void>): Promise<ServiceResult> {
+    const response = this.page.waitForResponse(
+      (r) => new URL(r.url()).pathname === OrdersPage.SEARCH_REQUEST,
+      { timeout: OrdersPage.SEARCH_TIMEOUT },
+    );
+    await action();
+    const result = await readServiceResult(await response);
+    await this.grid.waitUntilIdle();
+    await this.waitForIdle();
+    return result;
   }
 
   /** Searches the active queue by Ref; resolves once the answer is shown. */

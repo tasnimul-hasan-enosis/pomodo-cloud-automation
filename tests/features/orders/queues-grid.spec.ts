@@ -3,11 +3,11 @@ import { trackRequests } from '../../../src/fixtures/network';
 import { GRID_COLUMNS, QUEUE_TABS, SEEDED_ORDER } from './orders.data';
 
 /**
- * qa/test-cases/orders.test-cases.md — Group 03 - Queues and Group 04 - Batch actions and grid (read-only, Distribu-HQ).
+ * qa/test-cases/orders.test-cases.md — Group 03 - Queues and Group 04 - Batch actions and grid (read-only). Distribu-HQ,
+ * except 04-ORD-BAT-02 and -08, which need a queue with more than one page and run on Evolve.
  * The saved Grid Options hide eight columns; 04-ORD-BAT-01 shows them for the page view only (never Save).
  * 04-ORD-BAT-05 changes data: see order-editor.spec.ts.
- * Not automated: -02 and -08 (Select All exists only on Open Orders, Complete and Quotes, which are all empty at
- * Distribu-HQ; -08 needs more than one page there) and -09 (no order with a long text).
+ * Not automated: -09 (blocked: no order with a long text).
  */
 test.describe('Orders queues and grid', { tag: ['@regression', '@ord'] }, () => {
   test.use(useRole('master_retailer'));
@@ -140,6 +140,76 @@ test.describe('Orders queues and grid', { tag: ['@regression', '@ord'] }, () => 
       const { requests, fileNames } = await ordersPage.exportGridWithDoubleClick();
       expect.soft(requests, 'export requests').toBe(1);
       expect(fileNames, 'downloads').toEqual([expect.stringMatching(/\.csv$/)]);
+    },
+  );
+});
+
+test.describe('Orders batch selection (Evolve)', { tag: ['@regression', '@ord'] }, () => {
+  test.use(useRole('sub_retailer_1'));
+
+  /** Complete is Evolve's largest queue (271 orders on 2027-01-01). */
+  const QUEUE = 'Complete';
+
+  test(
+    '04-ORD-BAT-02: Select All and Uncheck Selected Items',
+    { annotation: { type: 'tc', description: '04-ORD-BAT-02' } },
+    async ({ page, ordersPage }) => {
+      // This slow QA page can take most of the default timeout to load.
+      test.slow();
+      await ordersPage.goto();
+      await ordersPage.openQueue(QUEUE);
+      expect((await ordersPage.searchAndSettle()).success).toBe(true);
+      await expect(ordersPage.grid.rows.first()).toBeVisible();
+      const shown = await ordersPage.grid.rows.count();
+      const writes = trackRequests(page, 'POST', /^\/Orders\/(?!Search|Get|OrderDataCount)/);
+
+      // Step 1: Select All, current page only → every row of the grid is selected. Rows carry no selected state; the
+      // batch buttons show how many orders are selected.
+      await ordersPage.selectAll('page');
+      await expect(ordersPage.printButton).toHaveText(new RegExp(`Print \\(${shown}\\)`));
+
+      // Step 2: Uncheck Selected Items → nothing is selected.
+      await ordersPage.uncheckSelectedButton.click();
+      await expect(ordersPage.printButton).toBeDisabled();
+      await expect(ordersPage.uncheckSelectedButton).toBeDisabled();
+      expect(writes, 'nothing is written').toEqual([]);
+    },
+  );
+
+  test(
+    '04-ORD-BAT-08: Paging, sorting and Select All across pages',
+    { annotation: { type: 'tc', description: '04-ORD-BAT-08' } },
+    async ({ page, ordersPage, serverErrors }) => {
+      test.slow();
+      await ordersPage.goto();
+      await ordersPage.openQueue(QUEUE);
+      expect((await ordersPage.searchAndSettle()).success).toBe(true);
+      await expect(ordersPage.grid.rows.first()).toBeVisible();
+      const total = await ordersPage.queueCount(QUEUE);
+      const pageSize = await ordersPage.grid.rows.count();
+      expect(total, 'more than one page').toBeGreaterThan(pageSize);
+      const writes = trackRequests(page, 'POST', /^\/Orders\/(?!Search|Get|OrderDataCount)/);
+      const selected = (count: number): RegExp => new RegExp(`Print \\(${count}\\)`);
+
+      // Step 1: sort, page and select: no error.
+      expect((await ordersPage.sortBy('Order #')).success, 'sort').toBe(true);
+      expect(['asc', 'desc']).toContain(await ordersPage.grid.sortIndicator('Order #'));
+      expect((await ordersPage.goToNextPage()).success, 'next page').toBe(true);
+      await expect.poll(async () => (await ordersPage.grid.range())?.from).toBe(pageSize + 1);
+
+      // Select-all scope: YES covers every page and survives paging, NO covers the current page.
+      await ordersPage.selectAll('all');
+      await expect(ordersPage.printButton).toHaveText(selected(total));
+      expect((await ordersPage.goToNextPage()).success, 'next page, selected').toBe(true);
+      await expect(ordersPage.printButton).toHaveText(selected(total));
+      await ordersPage.uncheckSelectedButton.click();
+      await expect(ordersPage.printButton).toBeDisabled();
+      await ordersPage.selectAll('page');
+      await expect(ordersPage.printButton).toHaveText(selected(pageSize));
+
+      await expect(ordersPage.serverFailureToast).toHaveCount(0);
+      expect(serverErrors, 'no HTTP >= 500').toEqual([]);
+      expect(writes, 'nothing is written').toEqual([]);
     },
   );
 });
