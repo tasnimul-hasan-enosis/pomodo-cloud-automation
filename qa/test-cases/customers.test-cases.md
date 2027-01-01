@@ -691,7 +691,7 @@ Source: `qa/requirements/customers.md`, §2.2 and §2.3. Group precondition: Use
 
 ### 03-CUS-GRD-02 - Hide a column through Grid Options
 
-> Clarification needed: Q-CUS-008 — scope (per user/company) and save feedback.
+> Clarification needed: Q-CUS-008 — scope (per user or per company).
 >
 > Revised 2026-12-14 per review: a toggle hides the column immediately; **Save** makes it persistent (Q-CUS-008 "when" part).
 
@@ -1293,7 +1293,7 @@ Source: `qa/bugs/verified/` BUG-047 (no requirement document). Group preconditio
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` |
 | Precondition | Signed in. CWC has no units of measure and no physical inventory. Read-only: do not click **Add**, **Apply**, **Print Statements** or **Email Statements**. |
-| Requirements | REQ-CUS-011, REQ-GRID-002 |
+| Requirements | REQ-CUS-011 |
 | Priority | P3 |
 | Tags | @regression @cus |
 

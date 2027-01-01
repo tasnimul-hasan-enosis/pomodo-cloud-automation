@@ -10,7 +10,7 @@
 | Test cases | 537 |
 | Requirements traced | 216 |
 | Automated (spec found) | 401 |
-| Manual only / needs clarification / deprecated | 133 |
+| Manual only / needs clarification / deprecated | 108 |
 | Last result: Passed | 353 |
 | Last result: Failed | 47 |
 | Last result: Flaky | 0 |
@@ -189,7 +189,7 @@
 | 07-CUS-PAY-02 | Customer Payments columns sort | REQ-CUS-001, REQ-GRID-001 | CUS | [features/customers/payments-ar-summary.spec.ts:59](../../tests/features/customers/payments-ar-summary.spec.ts#L59) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 08-CUS-ARS-01 | Accounts Receivable Summary columns sort | REQ-CUS-001, REQ-GRID-001 | CUS | [features/customers/payments-ar-summary.spec.ts:89](../../tests/features/customers/payments-ar-summary.spec.ts#L89) | Passed | 2026-12-29 (RUN-20261229T134030) | [BUG-012](../bugs/verified/08-CUS-ARS-01__BUG-012-cus-empty-before-search/BUG-012.md) |
 | 09-CUS-ARC-01 | Lists do not claim there are no records before a search | REQ-CUS-011, REQ-GRID-002 | CUS | — | Not run | — | [BUG-046](../bugs/verified/09-CUS-ARC-01__BUG-046-cus-false-empty/BUG-046.md) |
-| 10-CUS-CPY-01 | Button, report header and empty-list messages are spelled correctly | REQ-CUS-011, REQ-GRID-002 | CUS | — | Not run | — | [BUG-047](../bugs/verified/10-CUS-CPY-01__BUG-047-cus-copy-errors/BUG-047.md) |
+| 10-CUS-CPY-01 | Button, report header and empty-list messages are spelled correctly | REQ-CUS-011 | CUS | — | Not run | — | [BUG-047](../bugs/verified/10-CUS-CPY-01__BUG-047-cus-copy-errors/BUG-047.md) |
 | 01-HOME-SIN-01 | Sign-in page shows all elements | REQ-HOME-001 | HOME | [features/home-navigation/sign-in.spec.ts:31](../../tests/features/home-navigation/sign-in.spec.ts#L31) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-HOME-SIN-02 | Sign in as Tech User lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:51](../../tests/features/home-navigation/sign-in.spec.ts#L51) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-HOME-SIN-03 | Sign in as Non-Tech User lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:70](../../tests/features/home-navigation/sign-in.spec.ts#L70) | Passed | 2026-12-29 (RUN-20261229T134030) | — |

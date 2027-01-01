@@ -300,7 +300,7 @@ Source: `qa/requirements/reports.md`, §2. Group precondition: Reports are read-
 
 ### 03-RPT-EXE-01 - Every report opens its parameter page
 
-> Clarification needed: Q-RPT-001 — parameter pages are unexplored; Q-RPT-007 — same tab, new tab or popup is unknown.
+> Clarification needed: Q-RPT-007 — same tab, new tab or popup is confirmed for four reports only.
 
 | Field | Value |
 | --- | --- |
@@ -317,7 +317,7 @@ Source: `qa/requirements/reports.md`, §2. Group precondition: Reports are read-
 
 ### 03-RPT-EXE-02 - Run one report per category with default parameters
 
-> Clarification needed: Q-RPT-001 — parameters, defaults and output formats are undefined; Q-RPT-011 — HQ may have no data.
+> Revised 2027-01-01 per review: Q-RPT-001 — default parameters recorded; any clear result or empty state is accepted.
 
 | Field | Value |
 | --- | --- |
@@ -370,7 +370,7 @@ Source: `qa/requirements/reports.md`, §2. Group precondition: Reports are read-
 
 ### 03-RPT-EXE-05 - Date report with start date after end date
 
-> Clarification needed: Q-RPT-001 — validation rule and message wording are undefined.
+> Revised 2027-01-01 per review: Q-RPT-001 — a clear validation message is expected; the report currently generates silently (candidate CD-17).
 
 > Revised 2026-12-30 per review: current behaviour observed 2026-12-29 (not confirmed as intended): a start date after the end date, applied in the calendar on Product Sales By Date, is accepted and the report is generated with no validation message.
 
@@ -385,11 +385,11 @@ Source: `qa/requirements/reports.md`, §2. Group precondition: Reports are read-
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open a date-based report (e.g. **Product Sales By Date**), set start date after end date and run. | Rejected or an empty result with a defined message; no error page. |
+| 1 | Open a date-based report (e.g. **Product Sales By Date**), set start date after end date and run. | A clear message says the date range is invalid; no report is produced and no error page. |
 
 ### 03-RPT-EXE-06 - Report with a required parameter blank or invalid
 
-> Clarification needed: Q-RPT-001 — mandatory parameters and messages are undefined.
+> Revised 2027-01-01 per review: Q-RPT-001 — the only enforced parameter found is **Year** on Customer Sales Totals By Month/Year.
 
 | Field | Value |
 | --- | --- |
@@ -402,7 +402,7 @@ Source: `qa/requirements/reports.md`, §2. Group precondition: Reports are read-
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Leave a required parameter blank (or enter an invalid date format) and run the report. | A validation message is shown; no report is produced. |
+| 1 | Open **Customer Sales Totals By Month/Year**, clear **Year** and click **Show Report**. | A clear message asks for a valid year; no report is produced. |
 
 ### 03-RPT-EXE-07 - Em@il Reports without a recipient
 
@@ -439,7 +439,7 @@ Source: `qa/requirements/reports.md`, §2. Group precondition: Reports are read-
 
 ### 03-RPT-EXE-09 - Report over a date range with no data
 
-> Clarification needed: Q-RPT-011 — empty-result wording is undefined.
+> Revised 2027-01-01 per review: Q-RPT-011 — any clear empty-state message is accepted; $0.00 totals with no message is candidate CD-18.
 
 | Field | Value |
 | --- | --- |

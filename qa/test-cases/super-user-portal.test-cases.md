@@ -480,7 +480,7 @@ Source: `qa/requirements/super-user-portal.md`, §3.8, §4.1-§4.3. Group precon
 
 ### 03-SU-DET-05 - Add form blocks saving with empty required fields
 
-> Clarification needed: Q-SU-009 — validation rules and messages are unknown, and no sandbox exists to guarantee no company is created.
+> Revised 2027-01-01 per review: Q-SU-009 — required fields observed; the browser blocks the save, so no company is created.
 
 | Field | Value |
 | --- | --- |
@@ -493,11 +493,11 @@ Source: `qa/requirements/super-user-portal.md`, §3.8, §4.1-§4.3. Group precon
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Leave **Name**, **Company Code** and **Company Type** empty and click save. | Per-field required messages are shown and no company is created. |
+| 1 | Leave **Name**, **Company Code** and **Company Type** empty and click **Save**; then fill them one at a time, saving after each of the first two. | Each time a clear message names a missing required field and no company is created. |
 
 ### 03-SU-DET-06 - Non-existent company id is handled without a stack trace
 
-> Clarification needed: Q-SU-012 — observed 2026-12-09: an **empty detail form** (blank heading, all tabs) is rendered with no not-found message (OBS-008); confirm whether this is intended.
+> Revised 2027-01-01 per review: Q-SU-012 — a not-found message is now shown.
 
 | Field | Value |
 | --- | --- |
@@ -510,7 +510,7 @@ Source: `qa/requirements/super-user-portal.md`, §3.8, §4.1-§4.3. Group precon
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open `/Admin/Details/999999999` (do not save). | No company name is shown as heading, no stack trace or server paths are disclosed; the observed response (empty form vs not-found message) is recorded. |
+| 1 | Open `/Admin/Details/999999999` (do not save). | A clear "company not found" message is shown; no company data, stack trace or server path. |
 
 ### 03-SU-DET-07 - Reload of the detail page keeps the same company
 
@@ -758,7 +758,7 @@ Source: `qa/requirements/super-user-portal.md`, §6.1, §6.2. Group precondition
 
 ### 05-SU-OPT-03 - Options Messages tab opens
 
-> Clarification needed: Q-SU-011 — content and behaviour of the Messages tab are undescribed; only opening is asserted.
+> Revised 2027-01-01 per review: Q-SU-011 — the tab shows message filters and a grid; only opening is asserted.
 
 | Field | Value |
 | --- | --- |

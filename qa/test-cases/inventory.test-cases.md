@@ -196,7 +196,7 @@ Source: `qa/requirements/inventory.md`, §1 and §11. Group precondition: Test u
 
 ### 01-INV-NAV-11 - master_retailer cannot read another company record by editing an ID in the URL
 
-> Clarification needed: Q-INV-006 — expected denial wording for another company record is undefined. Q-INV-018 is answered (2027-01-01): Distribu-HQ seed product 1417640 and CWC product 1417637 (both `QA-AUTO-SEED-001`).
+> Revised 2027-01-01 per review: Q-INV-006 — another company's record shows no data and a "Failed to find/retrieve" message (CWC product 1417637 may be used).
 
 | Field | Value |
 | --- | --- |
@@ -210,7 +210,7 @@ Source: `qa/requirements/inventory.md`, §1 and §11. Group precondition: Test u
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Log in as Master Retailer and open a product or vendor of Distribu-HQ; note the ID in the URL. | The record opens. |
-| 2 | Replace the ID in the URL with the ID of a CWC record and load it. | The CWC record is not displayed; an access-denied or not-found outcome is shown, no server error. |
+| 2 | Replace the ID in the URL with the ID of a CWC record and load it. | The CWC record's data is not shown; a clear message says it could not be found or is not available; no server error. |
 
 ### 01-INV-NAV-12 - master_retailer opens Buy Down/Price Changes from the HQ menu
 
@@ -968,7 +968,7 @@ Source: `qa/requirements/inventory.md`, §4. Group precondition: Open **Inventor
 
 ### 04-INV-PRC-05 - Invalid price values are rejected
 
-> Clarification needed: Q-INV-009 — validation rules and wording are undefined.
+> Revised 2027-01-01 per review: Q-INV-009 — any clear rejection message is accepted. The dialog shows one **Base Price**; `-1` is currently saved (candidate CD-11).
 
 | Field | Value |
 | --- | --- |
@@ -981,7 +981,7 @@ Source: `qa/requirements/inventory.md`, §4. Group precondition: Open **Inventor
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Enter `abc` as Cloud price and click **Save**. | Rejected with a message; price unchanged. |
+| 1 | Type `abc` as **Base Price** and click **Save**. | The letters are not accepted or the value is rejected with a message; price unchanged. |
 | 2 | Enter `-1` and click **Save**. | Rejected with a message; price unchanged. |
 
 ### 04-INV-PRC-06 - Two tabs edit the same product price

@@ -93,7 +93,7 @@ Source: `qa/requirements/orders.md`, §1 and §3. Group precondition: Orders is 
 
 ### 01-ORD-ADD-07 - New Order tile opens a new order
 
-> Clarification needed: Q-ORD-001 — form fields and flow are unspecified; only that the page opens is asserted.
+> Clarification needed: Q-ORD-001 — New Order creates the order at once (orders.locators.md), which conflicts with the expected "no order is created"; whether that is intended is open (PM row 40, OBS-019).
 
 | Field | Value |
 | --- | --- |
@@ -111,7 +111,7 @@ Source: `qa/requirements/orders.md`, §1 and §3. Group precondition: Orders is 
 
 ### 01-ORD-ADD-08 - Create an order and see it under Open Orders
 
-> Clarification needed: Q-ORD-001 — New Order form fields/flow (explored in Stage 3).
+> Revised 2027-01-01 per review: Q-ORD-001 — flow recorded (New Order, Set Customer, quick add by Item Code, Save & Continue).
 >
 > Revised 2026-12-09 per review: Q-ORD-002 answered — Distribu-HQ is QA-safe for `QA-AUTO-` orders with cleanup.
 
@@ -126,12 +126,12 @@ Source: `qa/requirements/orders.md`, §1 and §3. Group precondition: Orders is 
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Note the **Open Orders (n)** count, create an order with the QA-AUTO product/customer, reference `QA-AUTO-<timestamp>` [fields TBD — verify in exploration]. | The order is saved (flow per Q-ORD-001). |
+| 1 | Note the **Open Orders (n)** count. Click **New Order**, **Set Customer** and pick the QA-AUTO customer, add the QA-AUTO product by **Item Code** and Enter, enter **Reference Number** `QA-AUTO-<timestamp>` (up to 50 characters) and click **Save & Continue**. | The order is saved and a clear success message is shown. |
 | 2 | Open **Orders**, search **Ref** for `QA-AUTO-<timestamp>` under **Open Orders**. | The order is listed and the tab count is n+1. |
 
 ### 01-ORD-ADD-09 - Delete a test order moves it to Deleted
 
-> Clarification needed: Q-ORD-001 — depends on 01-ORD-ADD-08 (New Order form explored in Stage 3); the delete control label is not yet known.
+> Revised 2027-01-01 per review: Q-ORD-001 — the control is **Delete** with a YES/NO confirmation.
 >
 > Revised 2026-12-09 per review: Q-ORD-002 answered — deleting `QA-AUTO-` orders in Distribu-HQ is allowed.
 
@@ -146,7 +146,7 @@ Source: `qa/requirements/orders.md`, §1 and §3. Group precondition: Orders is 
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Delete the test order [control label TBD — verify in exploration]. | The order leaves **Open Orders**. |
+| 1 | Open the test order, click **Delete** and confirm with **YES**. | The order leaves **Open Orders**. |
 | 2 | Open the **Deleted** tab and search **Ref** for `QA-AUTO-<timestamp>`. | The order appears under **Deleted** and the counts update. |
 
 ### 01-ORD-ADD-10 - Orders is available for the CWC Tech User after SETUP-01
@@ -460,7 +460,7 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 
 ### 02-ORD-FLT-08 - Search by Order Number, Customer and Item Code
 
-> Clarification needed: Q-ORD-001 — the `QA-AUTO-` seed order is created by the test (Q-ORD-004 answered 2026-12-09) once the New Order form is explored.
+> Revised 2027-01-01 per review: Q-ORD-001 — the seed order can be created (flow in 01-ORD-ADD-08). Item Code search at Distribu-HQ is slow and has timed out with a search error (candidate CD-7).
 
 | Field | Value |
 | --- | --- |
@@ -478,7 +478,7 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 
 ### 02-ORD-FLT-09 - Search for a non-existing order
 
-> Clarification needed: Q-ORD-010 — empty-state wording; only "empty grid, no error page" is asserted.
+> Revised 2027-01-01 per review: Q-ORD-010 — any clear empty-state message is accepted. Item Code search is slow and has timed out (candidate CD-7).
 
 | Field | Value |
 | --- | --- |
@@ -491,12 +491,12 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Enter `QA-NOPE-99999` in **Order Number** and click **Search**. | The grid is empty and no error page is shown. |
-| 2 | Click **Clear**, enter `QA-NOPE-99999` in **Item Code** and click **Search**. | The grid is empty and no error page is shown. |
+| 1 | Enter `999999999` in **Order Number** and click **Search**. | A clear "no matching orders" message is shown and no error page. |
+| 2 | Click **Clear**, enter `QA-NOPE-99999` in **Item Code** and click **Search**. | A clear "no matching orders" message is shown, not a search error. |
 
 ### 02-ORD-FLT-10 - Non-numeric text in Total
 
-> Clarification needed: Q-ORD-010 — validation behaviour for non-numeric amounts.
+> Revised 2027-01-01 per review: Q-ORD-010 — the Total box is a number input.
 
 | Field | Value |
 | --- | --- |
@@ -509,11 +509,11 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Enter `abc` in the **Total** amount and click **Search**. | Behaviour per Q-ORD-010 (not asserted); no error page. |
+| 1 | Type `abc` in the **Total** amount and click **Search**. | The letters are not accepted; the search runs without an error page. |
 
 ### 02-ORD-FLT-11 - Amount boundaries
 
-> Clarification needed: Q-ORD-010 — limits and handling of boundary values.
+> Revised 2027-01-01 per review: Q-ORD-010 — out-of-range amounts are accepted as filter values; any clear empty state is fine.
 
 | Field | Value |
 | --- | --- |
@@ -526,8 +526,8 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | For **Total** use `0`, `-1`, `0.01` and `999999999999` with each operator and click **Search**. | Behaviour per Q-ORD-010 (not asserted); no error page. |
-| 2 | For **Quantity of Items** and **Quantity Back Ordered** use `0` with each operator. | Behaviour per Q-ORD-010 (not asserted); no error page. |
+| 1 | For **Total** use `0`, `-1`, `0.01` and `999999999999` with each operator and click **Search**. | Matching rows or a clear empty-state message; no error message or error page. |
+| 2 | If shown by Grid Options, use `0` with each operator for **Quantity of Items** and **Quantity Back Ordered**. | Matching rows or a clear empty-state message; no error. |
 
 ### 02-ORD-FLT-12 - Script text in text filters
 
@@ -563,7 +563,7 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 
 ### 02-ORD-FLT-14 - Combined filters then Clear
 
-> Clarification needed: Q-ORD-001 — the `QA-AUTO-` seed order used to verify matching rows is created by the test (Q-ORD-004 answered 2026-12-09) once the New Order form is explored.
+> Revised 2027-01-01 per review: Q-ORD-001 — the seed order can be created (flow in 01-ORD-ADD-08).
 
 | Field | Value |
 | --- | --- |
@@ -581,7 +581,7 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 
 ### 02-ORD-FLT-15 - Whitespace in Order Number and Ref
 
-> Clarification needed: Q-ORD-010 — whitespace handling.
+> Revised 2027-01-01 per review: Q-ORD-010 — trimming is not asserted; untrimmed matching is candidate CD-9.
 
 | Field | Value |
 | --- | --- |
@@ -594,7 +594,7 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Enter only spaces, then a padded value, in **Order Number** and **Ref** and click **Search**. | Behaviour per Q-ORD-010 (not asserted); no error page. |
+| 1 | Enter only spaces, then a padded value, in **Order Number** and **Ref** and click **Search**. | Matching rows or a clear empty-state message; no error. |
 
 ### 02-ORD-FLT-16 - Double-click Search and Search All Tabs
 
@@ -684,7 +684,7 @@ Source: `qa/requirements/orders.md`, §2.1. Group precondition: Signed in as `ma
 
 ### 03-ORD-QUE-03 - Tab counts match the rows
 
-> Clarification needed: Q-ORD-010 — empty-state wording when a queue has 0 orders.
+> Revised 2027-01-01 per review: Q-ORD-010 — empty queue message is "There are no orders in this queue." (any clear message accepted).
 
 | Field | Value |
 | --- | --- |
@@ -754,7 +754,7 @@ Source: `qa/requirements/orders.md`, §2.4 and §2.5. Group precondition: Signed
 
 ### 04-ORD-BAT-02 - Select All and Uncheck Selected Items
 
-> Clarification needed: Q-ORD-001 — `QA-AUTO-` seed orders are created by the test (Q-ORD-004 answered 2026-12-09) once the New Order form is explored.
+> Revised 2027-01-01 per review: Q-ORD-001 — seed orders can be created (flow in 01-ORD-ADD-08).
 
 | Field | Value |
 | --- | --- |
@@ -772,7 +772,7 @@ Source: `qa/requirements/orders.md`, §2.4 and §2.5. Group precondition: Signed
 
 ### 04-ORD-BAT-03 - Export actions download files
 
-> Clarification needed: Q-ORD-001 — `QA-AUTO-` seed orders are created by the test (Q-ORD-004 answered 2026-12-09) once the New Order form is explored; Q-ORD-008 — format/content of the exports (only "a file is downloaded" is asserted).
+> Clarification needed: Q-ORD-008 — format/content of the exports (only "a file is downloaded" is asserted).
 
 | Field | Value |
 | --- | --- |
@@ -791,7 +791,7 @@ Source: `qa/requirements/orders.md`, §2.4 and §2.5. Group precondition: Signed
 
 ### 04-ORD-BAT-04 - Print actions open their output
 
-> Clarification needed: Q-ORD-001 — `QA-AUTO-` seed orders are created by the test (Q-ORD-004 answered 2026-12-09) once the New Order form is explored; Q-ORD-007 — what Print, Print Both and Print Packing List produce.
+> Clarification needed: Q-ORD-007 — what Print, Print Both and Print Packing List produce.
 
 | Field | Value |
 | --- | --- |
@@ -809,7 +809,7 @@ Source: `qa/requirements/orders.md`, §2.4 and §2.5. Group precondition: Signed
 
 ### 04-ORD-BAT-05 - Copy Order to each target type
 
-> Clarification needed: Q-ORD-001 — `QA-AUTO-` seed orders are created by the test once the New Order form is explored.
+> Revised 2027-01-01 per review: Q-ORD-001 — seed orders can be created (flow in 01-ORD-ADD-08).
 >
 > Revised 2026-12-09 per review: Q-ORD-002 and Q-ORD-004 answered — copying and deleting `QA-AUTO-` orders is allowed in Distribu-HQ; seed orders are created by the test.
 
@@ -829,7 +829,7 @@ Source: `qa/requirements/orders.md`, §2.4 and §2.5. Group precondition: Signed
 
 ### 04-ORD-BAT-06 - Batch actions with nothing selected
 
-> Clarification needed: Q-ORD-012 — behaviour with no selection (disabled, message, error); not asserted.
+> Revised 2027-01-01 per review: Q-ORD-012 — batch buttons stay disabled with nothing selected (observed 2026-12-30).
 
 | Field | Value |
 | --- | --- |
@@ -842,7 +842,7 @@ Source: `qa/requirements/orders.md`, §2.4 and §2.5. Group precondition: Signed
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Click **Print**, **Export Order Bill to Address** and **Copy Order** with nothing selected. | Behaviour per Q-ORD-012; no error page and no data is created. |
+| 1 | Check **Print**, **Export Order Bill to Address** and **Copy Order** with nothing selected. | Print and Copy Order are disabled; no error page and no data is created. |
 
 ### 04-ORD-BAT-07 - Copy Order with several orders selected
 
@@ -863,7 +863,7 @@ Source: `qa/requirements/orders.md`, §2.4 and §2.5. Group precondition: Signed
 
 ### 04-ORD-BAT-08 - Paging, sorting and Select All across pages
 
-> Clarification needed: Q-ORD-001 — a large `QA-AUTO-` seed set is created by the test (Q-ORD-004 answered 2026-12-09) once the New Order form is explored; paging/select-all scope is unspecified.
+> Revised 2027-01-01 per review: Q-ORD-001 — seed orders can be created; only "no error" is asserted.
 
 | Field | Value |
 | --- | --- |
@@ -880,7 +880,7 @@ Source: `qa/requirements/orders.md`, §2.4 and §2.5. Group precondition: Signed
 
 ### 04-ORD-BAT-09 - Long text in the grid
 
-> Clarification needed: Q-ORD-001 — the `QA-AUTO-` seed order with a very long Customer Note/customer name is created by the test (Q-ORD-004 answered 2026-12-09) once the New Order form is explored.
+> Revised 2027-01-01 per review: Q-ORD-001 — seed orders can be created; Reference is limited to 50 characters, the order note to 1024.
 
 | Field | Value |
 | --- | --- |
@@ -897,7 +897,7 @@ Source: `qa/requirements/orders.md`, §2.4 and §2.5. Group precondition: Signed
 
 ### 04-ORD-BAT-10 - Double-click Export Grid
 
-> Clarification needed: Q-ORD-001 — `QA-AUTO-` seed orders for a non-empty export are created by the test (Q-ORD-004 answered 2026-12-09) once the New Order form is explored.
+> Revised 2027-01-01 per review: Q-ORD-001 — seed orders can be created (flow in 01-ORD-ADD-08).
 
 | Field | Value |
 | --- | --- |

@@ -53,7 +53,7 @@ Source: `qa/requirements/multi-retailer.md`, §2. Group precondition: **QA decis
 
 ### 01-RTL-ENA-03 - Inactive-account message does not appear for a wrong password
 
-> Clarification needed: Q-RTL-008 — whether the message should reveal that a company exists or is inactive, and what wrong-password and unknown-user attempts show.
+> Revised 2027-01-01 per review: Q-RTL-008 — any clear message is accepted for the wrong-password attempt.
 >
 > Revised 2026-12-10 per review: precondition now uses the state probe `01-RTL-ENA-12` (was: "inactive (default)"); Q-RTL-015.
 >

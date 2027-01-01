@@ -178,7 +178,7 @@ the Virtual Terminal is out of scope.
 | Q-HOME-019 | REQ-HOME-017 | What does the "Dashboard" tile / `/Home/Dashboard` page show, and does "Show Dashboard / Show Quick Links on home page" (user record) change the Home tiles? | Dashboard content is not described in the brief, and the tile set may be user-configurable. | Tile set asserted per company as observed. | PO | Decided 2026-12-10 (QA): assert only that the Dashboard tile opens the widget dashboard |
 | Q-HOME-020 | REQ-HOME-014 | Which user/company record with a very long name may be used as test data for the user-menu label? | Long names can break the navbar layout; no safe record is known | None | QA | Open (QA): 02-HOME-NAV-20 stays blocked |
 | Q-HOME-021 | REQ-HOME-018 | May automation click the **New Order** tile (it creates a real order) and how is the order removed? | No clean-up exists. | Never clicked. | QA / PO | Decided 2026-12-10 (QA): never click; assert tile presence only (03-HOME-TIL-08) |
-| Q-HOME-022 | NFR | Are Firefox and WebKit in scope for any module, or is the suite Chromium only? | Cross-browser scope for every module. | Desktop Chromium only. | PO | Open |
+| Q-HOME-022 | NFR | Are Firefox and WebKit in scope for any module, or is the suite Chromium only? | Cross-browser scope for every module. | Desktop Chromium only. | PO | Closed 2027-01-01: out of scope for now; Desktop Chromium only, Firefox and WebKit are skipped |
 
 ## 6. Out of Scope / Not Testable
 - Processing a card in the Virtual Terminal (Process, Swipe, Manual submit, Override Duplicate) — real payment gateway; not automated.

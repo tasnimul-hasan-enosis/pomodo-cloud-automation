@@ -1034,22 +1034,24 @@ Source: `qa/requirements/configuration.md`, §4 and §5.2. Group precondition: S
 
 ### 12-CFG-SAV-01 - Save Company Email persists and is restored
 
-> Clarification needed: Q-CFG-007 — feedback after **Save Company Email**.
+> Clarification needed: Q-CFG-007 — needs explicit approval to save and restore the Cake & Wedding Cottage **Company Email**. Distribu-HQ Company Details propagation to its sub-retailers is unsafe to test.
+>
+> Revised 2027-01-01 per review: Q-CFG-007 — any clear success message is accepted (not yet observed for this button). Re-targeted from Distribu-HQ to Cake & Wedding Cottage.
 >
 > Revised 2026-12-09 per review: Q-CFG-001 answered — Distribu-HQ configuration may be changed and restored.
 
 | Field | Value |
 | --- | --- |
-| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Configuration/Index` |
-| Precondition | Original Company Email noted before the test. Restore: set Company Email back to the original value and click **Save Company Email**, then verify after reload. |
+| Precondition | Cake & Wedding Cottage, with approval to change Company Email. Note the original first. Restore: set it back and click **Save Company Email**, then verify after reload. |
 | Requirements | REQ-CFG-018, REQ-CFG-026 |
 | Priority | P1 |
 | Tags | @regression @cfg |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Open **Company Details**, note **Company Email**, enter `qa-auto-<timestamp>@example.invalid` and click **Save Company Email**. | The save succeeds (feedback per Q-CFG-007). |
+| 1 | Open **Company Details**, note **Company Email**, enter `qa-auto-<timestamp>@example.invalid` and click **Save Company Email**. | A clear success message is shown. |
 | 2 | Reload the page. | The new e-mail persists. |
 | 3 | Restore the original e-mail and click **Save Company Email**; reload. | The original value is back. |
 
@@ -1073,13 +1075,15 @@ Source: `qa/requirements/configuration.md`, §4 and §5.2. Group precondition: S
 
 ### 12-CFG-SAV-03 - Empty Company Email is validated
 
-> Clarification needed: Q-CFG-002 — validation rules and message for required fields.
+> Clarification needed: Q-CFG-002 — Company Email is not marked required; server behaviour for an empty value was skipped. Needs explicit approval to save and restore the Cake & Wedding Cottage **Company Email**. Distribu-HQ Company Details propagation to its sub-retailers is unsafe to test.
+>
+> Revised 2027-01-01 per review: re-targeted from Distribu-HQ to Cake & Wedding Cottage.
 
 | Field | Value |
 | --- | --- |
-| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Configuration/Index` |
-| Precondition | Distribu-HQ (QA-safe). Restore: re-enter the original Company Email and save. |
+| Precondition | Cake & Wedding Cottage, with approval to change Company Email. Note the original first. Restore: re-enter it and save, then verify after reload. |
 | Requirements | REQ-CFG-027 |
 | Priority | P2 |
 | Tags | @regression @cfg |
@@ -1090,20 +1094,22 @@ Source: `qa/requirements/configuration.md`, §4 and §5.2. Group precondition: S
 
 ### 12-CFG-SAV-04 - Invalid Company Email format is validated
 
-> Clarification needed: Q-CFG-002 — format rules and message.
+> Clarification needed: Q-CFG-002 — needs explicit approval to save and restore the Cake & Wedding Cottage **Company Email**. Distribu-HQ Company Details propagation to its sub-retailers is unsafe to test.
+>
+> Revised 2027-01-01 per review: Q-CFG-002 — the field is an e-mail input; an invalid address must be rejected with a clear message (no client check today). Re-targeted from Distribu-HQ to Cake & Wedding Cottage.
 
 | Field | Value |
 | --- | --- |
-| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
 | Environment | `BASE_URL` + `/Configuration/Index` |
-| Precondition | Distribu-HQ (QA-safe). Restore: re-enter the original Company Email and save. |
+| Precondition | Cake & Wedding Cottage, with approval to change Company Email. Note the original first. Restore: re-enter it and save, then verify after reload. |
 | Requirements | REQ-CFG-027 |
 | Priority | P2 |
 | Tags | @regression @cfg |
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Enter `not-an-email` in **Company Email** and click **Save Company Email**. | Validation behaviour per Q-CFG-002; an invalid format must not be silently saved (message not asserted). |
+| 1 | Enter `not-an-email` in **Company Email** and click **Save Company Email**. | A clear message rejects the address and it is not saved. |
 
 ### 12-CFG-SAV-05 - Double-click Save & Continue saves once
 
