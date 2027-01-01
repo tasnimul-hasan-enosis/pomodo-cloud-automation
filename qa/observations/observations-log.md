@@ -1177,3 +1177,22 @@ Drafts from 2026-12-30 Super User exploration: BUG-035, was draft 036 (06-SU-ACC
 
 ### OBS-058: Pressing Enter in a filter sends the search request twice (2026-12-30)
 **What we observed:** On Users and on Products (Item Code), one press of Enter sends two identical search requests (CWC, tech_user). No wrong result was seen. Related: BUG-018 (repeated requests).
+
+### OBS-059: The Super User Modules banner says every company can access all modules, but module-off companies are blocked (2027-01-01)
+
+| Field | Value |
+|---|---|
+| Date | 2027-01-01 |
+| Page / URL | /Admin/Details/<id> (Modules tab); /Bumpbar/ShippingBumpBar; /Customers/PendingInvoices; /Orders/Index |
+| Category | Misleading text |
+| Impact | Medium |
+| Role | super_user, master_retailer, sub_retailer_1 |
+| Related REQ / TC | REQ-ORD-019, 05-ORD-SHP-02, Q-ORD-019 |
+| Status | New |
+| Evidence | live read-only check 2027-01-01 |
+
+**What we observed:** The banner reads "For testing purposes, the system is configured to allow access to all modules… no matter what is set, the company can access all modules." Yet Distribu-HQ (Shipping and Bumpbar off) and Evolve (Bumpbar off) get "This module is not activated" on Bumpbar and Pending Shipment Invoices, and Orders has no Add Shipment or In Bump Bar.
+
+**Why it matters:** Testers and support cannot trust the banner when choosing a test company.
+
+**Suggestion:** Correct or remove the banner, or make it true.

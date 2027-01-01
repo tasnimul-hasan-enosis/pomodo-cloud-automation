@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/customers.analysis.md` · Last synced with live app: 2026-12-29 (`qa/exploration/drift-report-2026-12-29-cus-inv-ord.md`) · Owner: QA
+Source analysis: `qa/analysis/customers.analysis.md` · Last synced with live app: 2027-01-01 (Shipment test cases applied after QA approval) · Owner: QA
 
 ## Group 01 - Customers landing and list page
 
@@ -1304,3 +1304,81 @@ Source: `qa/bugs/verified/` BUG-047 (no requirement document). Group preconditio
 | 3 | Configuration → **Unit of Measure**: read the list. | The empty message does not read "There are no unit of measure in the system yet."; it says "units of measure". |
 | 4 | Inventory → **Physical Inventory**: read the list. | The empty message does not read "There are no physical inventory in the system yet."; it is grammatically correct (preferred, not required wording: "physical inventory records"). |
 | 5 | Reports → Customer Reports → **Customer List**, click **Show Report**: read the report header. | The header reads **Generated On:** (not "Generatd On:"). |
+
+## Group 11 - Pending Shipment Invoices
+
+Source: `qa/requirements/orders-shipment.md`.
+
+### 11-CUS-PSI-01 - Pending Shipment Invoices shows its columns and actions
+
+> Revised 2027-01-01 per review: new TC from `orders-shipment.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Customers/PendingInvoices` |
+| Precondition | CWC. Read-only. |
+| Requirements | REQ-CUS-016 |
+| Priority | P2 |
+| Tags | @regression @cus |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Customers → Pending Shipment Invoices**. | Heading **Pending Shipment Invoices**; columns Shipped Date, Order #, Shipment #, Customer, Ref, Carrier, Method, Auto Tender Method, Tracking #, Payment Terms, Tendered, Status; **Select All** and **Move to Complete** are present. |
+
+### 11-CUS-PSI-02 - Move to Complete with nothing selected is refused
+
+> Revised 2027-01-01 per review: new TC from `orders-shipment.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Customers/PendingInvoices` |
+| Precondition | CWC, nothing selected. Read-only (the check is client-side). |
+| Requirements | REQ-CUS-016 |
+| Priority | P2 |
+| Tags | @regression @cus |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Click **Move to Complete** without selecting a shipment. | The warning **No shipments selected** is shown and nothing changes. |
+
+### 11-CUS-PSI-03 - Tender a shipment from Pending Shipment Invoices
+
+> Clarification needed: Q-CUS-025 and Q-BMP-008 — which shipments are listed and whether the Bumpbar setting matters here.
+>
+> Revised 2027-01-01 per review: new TC from `orders-shipment.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Customers/PendingInvoices` |
+| Precondition | **CWC only: leaves permanent records that cannot be removed.** Needs explicit approval for each run, gated by `ALLOW_SHIPMENT_MUTATION=1` (separate from `ALLOW_HOUSTON_MUTATION`; gate not yet implemented, so add it before automating; `@cascade` alone is not enough). An untendered shipped shipment exists. Alternative to 05-BMP-FUL-05 on a second shipment. |
+| Requirements | REQ-CUS-016, REQ-BMP-012 |
+| Priority | P2 |
+| Tags | @regression @cus @cascade @shipment-flow |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open the shipment and click **Tender**. | **Tender Shipment** opens. |
+| 2 | Click the `$` icon beside **Cash**, then **Submit**. | An invoice is created and the row shows it as tendered. |
+
+### 11-CUS-PSI-04 - Select a shipment and move it to Complete
+
+> Clarification needed: Q-CUS-025 — eligibility and reversibility.
+>
+> Revised 2027-01-01 per review: new TC from `orders-shipment.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Customers/PendingInvoices` |
+| Precondition | **CWC only: leaves permanent records that cannot be removed.** Needs explicit approval for each run, gated by `ALLOW_SHIPMENT_MUTATION=1` (separate from `ALLOW_HOUSTON_MUTATION`; gate not yet implemented, so add it before automating; `@cascade` alone is not enough). The shipment from the fulfilment flow is listed. |
+| Requirements | REQ-CUS-016 |
+| Priority | P1 |
+| Tags | @regression @cus @cascade @shipment-flow |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Select the shipment and click **Move to Complete**; confirm if asked about e-mail or print. | The shipment leaves the list. |
+| 2 | Open **Orders → Complete**. | The order is listed. |

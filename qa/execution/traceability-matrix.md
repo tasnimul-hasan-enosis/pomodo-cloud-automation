@@ -7,15 +7,15 @@
 
 | KPI | Count |
 |---|---|
-| Test cases | 537 |
-| Requirements traced | 216 |
+| Test cases | 550 |
+| Requirements traced | 222 |
 | Automated (spec found) | 401 |
-| Manual only / needs clarification / deprecated | 108 |
+| Manual only / needs clarification / deprecated | 117 |
 | Last result: Passed | 353 |
 | Last result: Failed | 47 |
 | Last result: Flaky | 0 |
 | Last result: Skipped | 1 |
-| Last result: Not run | 136 |
+| Last result: Not run | 149 |
 | Verified bugs | 47 |
 | Draft bugs | 1 |
 | Test cases with a linked bug | 59 |
@@ -24,12 +24,12 @@
 
 | Area | Test cases | Automated | Passed | Failed | Flaky | Skipped | Not run | With linked bug |
 |---|---|---|---|---|---|---|---|---|
-| BMP | 18 | 12 | 11 | 1 | 0 | 0 | 6 | 1 |
+| BMP | 24 | 12 | 11 | 1 | 0 | 0 | 12 | 1 |
 | CFG | 65 | 55 | 50 | 5 | 0 | 0 | 10 | 5 |
-| CUS | 68 | 62 | 54 | 8 | 0 | 0 | 6 | 14 |
+| CUS | 72 | 62 | 54 | 8 | 0 | 0 | 10 | 14 |
 | HOME | 56 | 55 | 52 | 3 | 0 | 0 | 1 | 4 |
 | INV | 101 | 68 | 59 | 8 | 0 | 1 | 33 | 11 |
-| ORD | 52 | 24 | 16 | 8 | 0 | 0 | 28 | 8 |
+| ORD | 55 | 24 | 16 | 8 | 0 | 0 | 31 | 8 |
 | RBAC | 42 | 28 | 28 | 0 | 0 | 0 | 14 | 0 |
 | RPT | 35 | 19 | 15 | 4 | 0 | 0 | 16 | 6 |
 | RTL | 44 | 34 | 31 | 3 | 0 | 0 | 10 | 3 |
@@ -48,6 +48,7 @@
 | 01-BMP-CFG-07 | Anonymous access to Bumpbar Configuration redirects to login | REQ-BMP-008 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:118](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L118) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
 | 01-BMP-CFG-08 | Refresh and Back/Forward on Bumpbar Configuration | REQ-BMP-001 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:32](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L32) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
 | 01-BMP-CFG-09 | Network failure while opening Bumpbar Configuration | REQ-BMP-001 | BMP | [features/bumpbar/bumpbar-configuration.spec.ts:59](../../tests/features/bumpbar/bumpbar-configuration.spec.ts#L59) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
+| 01-BMP-CFG-10 | Bumpbar Configuration lists the Bumpbar options | REQ-BMP-001, REQ-BMP-011 | BMP | — | Not run | — | — |
 | 02-BMP-DLV-01 | Delivery Bumpbar category lists its three reports | REQ-BMP-003 | BMP | [features/bumpbar/delivery-reports.spec.ts:15](../../tests/features/bumpbar/delivery-reports.spec.ts#L15) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
 | 02-BMP-DLV-02 | Each Delivery Bumpbar report opens without error | REQ-BMP-003 | BMP | — | Not run | — | — |
 | 03-BMP-NAV-01 | Bumpbar navbar entry is shown only for roles with Bumpbar access | REQ-BMP-004 | BMP | [features/bumpbar/entry-points.spec.ts:18](../../tests/features/bumpbar/entry-points.spec.ts#L18) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
@@ -57,6 +58,11 @@
 | 04-BMP-SCR-03 | Sort the Shipped grid | REQ-BMP-009, REQ-GRID-001 | BMP | — | Not run | — | — |
 | 04-BMP-SCR-04 | Empty queue message | REQ-BMP-009, REQ-GRID-002 | BMP | [features/bumpbar/queue-screen.spec.ts:60](../../tests/features/bumpbar/queue-screen.spec.ts#L60) | Passed | 2026-12-30 (RUN-20261230T054056) | — |
 | 04-BMP-SCR-05 | Markup in Customer Name search | REQ-BMP-009 | BMP | [features/bumpbar/queue-screen.spec.ts:77](../../tests/features/bumpbar/queue-screen.spec.ts#L77) | Failed | 2026-12-30 (RUN-20261230T054648) | [BUG-039](../bugs/verified/04-BMP-SCR-05__BUG-039-bmp-search-markup/BUG-039.md) |
+| 05-BMP-FUL-01 | Bump moves a pending shipment to In Process | REQ-BMP-010 | BMP | — | Not run | — | — |
+| 05-BMP-FUL-02 | Complete Shipment needs a Tracking Number and moves it to Shipped | REQ-BMP-010 | BMP | — | Not run | — | — |
+| 05-BMP-FUL-03 | No Tender on a Shipped shipment while Allow Tender in Shipped Tab is off | REQ-BMP-011 | BMP | — | Not run | — | — |
+| 05-BMP-FUL-04 | Enabling Allow Tender in Shipped Tab offers Tender | REQ-BMP-011 | BMP | — | Not run | — | — |
+| 05-BMP-FUL-05 | Tender a shipped shipment and print the invoice | REQ-BMP-012 | BMP | — | Not run | — | — |
 | 01-CFG-PAG-01 | Open Configuration as Tech User | REQ-CFG-001 | CFG | [features/configuration/configuration-page.spec.ts:26](../../tests/features/configuration/configuration-page.spec.ts#L26) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-CFG-PAG-02 | Open Configuration as Master Retailer | REQ-CFG-001, REQ-CFG-016 | CFG | [features/configuration/configuration-page.spec.ts:209](../../tests/features/configuration/configuration-page.spec.ts#L209) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-CFG-PAG-03 | Expand and collapse each section | REQ-CFG-002 | CFG | [features/configuration/configuration-page.spec.ts:50](../../tests/features/configuration/configuration-page.spec.ts#L50) | Passed | 2027-01-01 (RUN-20270101T073604) | — |
@@ -190,6 +196,10 @@
 | 08-CUS-ARS-01 | Accounts Receivable Summary columns sort | REQ-CUS-001, REQ-GRID-001 | CUS | [features/customers/payments-ar-summary.spec.ts:89](../../tests/features/customers/payments-ar-summary.spec.ts#L89) | Passed | 2026-12-29 (RUN-20261229T134030) | [BUG-012](../bugs/verified/08-CUS-ARS-01__BUG-012-cus-empty-before-search/BUG-012.md) |
 | 09-CUS-ARC-01 | Lists do not claim there are no records before a search | REQ-CUS-011, REQ-GRID-002 | CUS | — | Not run | — | [BUG-046](../bugs/verified/09-CUS-ARC-01__BUG-046-cus-false-empty/BUG-046.md) |
 | 10-CUS-CPY-01 | Button, report header and empty-list messages are spelled correctly | REQ-CUS-011 | CUS | — | Not run | — | [BUG-047](../bugs/verified/10-CUS-CPY-01__BUG-047-cus-copy-errors/BUG-047.md) |
+| 11-CUS-PSI-01 | Pending Shipment Invoices shows its columns and actions | REQ-CUS-016 | CUS | — | Not run | — | — |
+| 11-CUS-PSI-02 | Move to Complete with nothing selected is refused | REQ-CUS-016 | CUS | — | Not run | — | — |
+| 11-CUS-PSI-03 | Tender a shipment from Pending Shipment Invoices | REQ-CUS-016, REQ-BMP-012 | CUS | — | Not run | — | — |
+| 11-CUS-PSI-04 | Select a shipment and move it to Complete | REQ-CUS-016 | CUS | — | Not run | — | — |
 | 01-HOME-SIN-01 | Sign-in page shows all elements | REQ-HOME-001 | HOME | [features/home-navigation/sign-in.spec.ts:31](../../tests/features/home-navigation/sign-in.spec.ts#L31) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-HOME-SIN-02 | Sign in as Tech User lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:51](../../tests/features/home-navigation/sign-in.spec.ts#L51) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-HOME-SIN-03 | Sign in as Non-Tech User lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:70](../../tests/features/home-navigation/sign-in.spec.ts#L70) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
@@ -443,6 +453,9 @@
 | 04-ORD-BAT-08 | Paging, sorting and Select All across pages | REQ-ORD-017 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-09 | Long text in the grid | REQ-ORD-009 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-10 | Double-click Export Grid | REQ-ORD-011 | ORD | — | Not run | — | — |
+| 05-ORD-SHP-01 | Add Shipment and In Bump Bar are offered when the shipping modules are on | REQ-ORD-019 | ORD | — | Not run | — | — |
+| 05-ORD-SHP-02 | Add Shipment and In Bump Bar are absent without the Bumpbar module | REQ-ORD-019 | ORD | — | Not run | — | — |
+| 05-ORD-SHP-03 | Create a shipment and send it to the Bump Bar | REQ-ORD-020 | ORD | — | Not run | — | — |
 | 01-RBAC-VIS-05 | Tech and Non-Tech Users see the same CWC navbar, tiles, Reports and Customers | REQ-RBAC-006 | RBAC | [features/rbac/visibility-matrix.spec.ts:66](../../tests/features/rbac/visibility-matrix.spec.ts#L66) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-RBAC-VIS-06 | Inventory Snapshot menu entry differs per user | REQ-RBAC-008 | RBAC | — | Not run | — | — |
 | 02-RBAC-CFG-01 | Tech User Configuration shows 9 sections including Tech Control | REQ-RBAC-007 | RBAC | [features/rbac/configuration-access.spec.ts:25](../../tests/features/rbac/configuration-access.spec.ts#L25) | Passed | 2026-12-29 (RUN-20261229T134030) | — |

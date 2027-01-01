@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/bumpbar.analysis.md` · Last synced with live app: 2027-01-01 (stale clarification callouts removed after QA review) · Owner: QA
+Source analysis: `qa/analysis/bumpbar.analysis.md` · Last synced with live app: 2027-01-01 (Shipment test cases applied after QA approval) · Owner: QA
 
 ## Group 01 - Bumpbar Configuration
 
@@ -160,6 +160,23 @@ Source: `qa/requirements/bumpbar.md`, §1 and §2.1. Group precondition: Page `/
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Abort the request when opening the page. | A friendly error is shown; no half-rendered page. |
+
+### 01-BMP-CFG-10 - Bumpbar Configuration lists the Bumpbar options
+
+> Revised 2027-01-01 per review: new TC from `orders-shipment.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Configuration/BumpbarConfigure` |
+| Precondition | Read-only: never click **Save**. |
+| Requirements | REQ-BMP-001, REQ-BMP-011 |
+| Priority | P2 |
+| Tags | @regression @bmp |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open Bumpbar Configuration. | **Bumpbar options** lists **Show Reference in Bumpbar**, **Show Move to Complete**, **Allow Tender in Shipped Tab** and **Auto Move to Complete**, with a **Save** control. |
 
 ## Group 02 - Delivery Bumpbar reports
 
@@ -332,3 +349,109 @@ Source: live exploration 2026-12-30 (no written requirement; Q-BMP-006).
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | On **Shipped**, search `<b>x</b>`. | No error; the text is treated as plain text (currently fails: BUG-039). |
+
+## Group 05 - Shipment fulfilment
+
+Source: `qa/requirements/orders-shipment.md`.
+
+### 05-BMP-FUL-01 - Bump moves a pending shipment to In Process
+
+> Clarification needed: Q-BMP-007 — validation and void rules; needs an approved run that creates a CWC shipment.
+>
+> Revised 2027-01-01 per review: new TC from `orders-shipment.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Bumpbar/ShippingBumpBar` |
+| Precondition | **CWC only: leaves permanent records that cannot be removed.** Needs explicit approval for each run, gated by `ALLOW_SHIPMENT_MUTATION=1` (separate from `ALLOW_HOUSTON_MUTATION`; gate not yet implemented, so add it before automating; `@cascade` alone is not enough). Uses the shipment created by 05-ORD-SHP-03. |
+| Requirements | REQ-BMP-010 |
+| Priority | P1 |
+| Tags | @regression @bmp @cascade @shipment-flow |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | On **Pending**, click the shipment. | **Shipment Details** opens with a **Bump** button. |
+| 2 | Click **Bump**, then open **In Process**. | The shipment is in In Process and no longer in Pending. |
+
+### 05-BMP-FUL-02 - Complete Shipment needs a Tracking Number and moves it to Shipped
+
+> Clarification needed: Q-BMP-007 — validation and void rules; needs an approved run that creates a CWC shipment.
+>
+> Revised 2027-01-01 per review: new TC from `orders-shipment.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Bumpbar/ShippingBumpBar` |
+| Precondition | **CWC only: leaves permanent records that cannot be removed.** Needs explicit approval for each run, gated by `ALLOW_SHIPMENT_MUTATION=1` (separate from `ALLOW_HOUSTON_MUTATION`; gate not yet implemented, so add it before automating; `@cascade` alone is not enough). Uses the shipment created by 05-ORD-SHP-03. |
+| Requirements | REQ-BMP-010 |
+| Priority | P1 |
+| Tags | @regression @bmp @cascade @shipment-flow |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | On **In Process**, click the shipment and leave **Tracking Number** empty. | **Complete Shipment** is disabled. |
+| 2 | Enter `TN-001`. | **Complete Shipment** is enabled. |
+| 3 | Click **Complete Shipment**, then open **Shipped**. | The shipment is listed with tracking number `TN-001`. |
+
+### 05-BMP-FUL-03 - No Tender on a Shipped shipment while Allow Tender in Shipped Tab is off
+
+> Clarification needed: Q-BMP-007 — validation and void rules; needs an approved run that creates a CWC shipment.
+>
+> Revised 2027-01-01 per review: new TC from `orders-shipment.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Bumpbar/ShippingBumpBar` |
+| Precondition | **CWC only: leaves permanent records that cannot be removed.** Needs explicit approval for each run, gated by `ALLOW_SHIPMENT_MUTATION=1` (separate from `ALLOW_HOUSTON_MUTATION`; gate not yet implemented, so add it before automating; `@cascade` alone is not enough). Uses the shipment created by 05-ORD-SHP-03. **Allow Tender in Shipped Tab** is off (CWC state on 2027-01-01). |
+| Requirements | REQ-BMP-011 |
+| Priority | P1 |
+| Tags | @regression @bmp @cascade @shipment-flow |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | On **Shipped**, click the shipment. | **Shipment Details** opens with no **Tender** button. |
+
+### 05-BMP-FUL-04 - Enabling Allow Tender in Shipped Tab offers Tender
+
+> Clarification needed: Q-BMP-007 — validation and void rules; needs an approved run that creates a CWC shipment.
+>
+> Revised 2027-01-01 per review: new TC from `orders-shipment.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Bumpbar/ShippingBumpBar` |
+| Precondition | **CWC only: leaves permanent records that cannot be removed.** Needs explicit approval for each run, gated by `ALLOW_SHIPMENT_MUTATION=1` (separate from `ALLOW_HOUSTON_MUTATION`; gate not yet implemented, so add it before automating; `@cascade` alone is not enough). Uses the shipment created by 05-ORD-SHP-03. Record the setting first. Restore: set it back and **Save**, also when the test fails. |
+| Requirements | REQ-BMP-011 |
+| Priority | P1 |
+| Tags | @regression @bmp @cascade @shipment-flow |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Configuration → Shipping & Delivery Control → Bumpbar Configuration**, enable **Allow Tender in Shipped Tab** and click **Save**. | The setting is still on after reload. |
+| 2 | Open Bumpbar **Shipped** and click the shipment. | A **Tender** button is shown. |
+
+### 05-BMP-FUL-05 - Tender a shipped shipment and print the invoice
+
+> Clarification needed: Q-BMP-007 — validation and void rules; needs an approved run that creates a CWC shipment.
+>
+> Revised 2027-01-01 per review: new TC from `orders-shipment.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Bumpbar/ShippingBumpBar` |
+| Precondition | **CWC only: leaves permanent records that cannot be removed.** Needs explicit approval for each run, gated by `ALLOW_SHIPMENT_MUTATION=1` (separate from `ALLOW_HOUSTON_MUTATION`; gate not yet implemented, so add it before automating; `@cascade` alone is not enough). Uses the shipment created by 05-ORD-SHP-03. **Allow Tender in Shipped Tab** on (restore afterwards). The invoice cannot be edited or undone. No card or gift-card tender. |
+| Requirements | REQ-BMP-012 |
+| Priority | P1 |
+| Tags | @regression @bmp @cascade @shipment-flow |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | On the shipment, click **Tender**. | **Tender Shipment** shows Sub Total, Tax, Shipping and Total Due. |
+| 2 | Click the `$` icon beside **Cash**. | Total Tendered equals Total Due and Balance is 0. |
+| 3 | Click **Submit**. | An invoice is created and a print option is offered. |
+| 4 | Click **Print**. | The invoice opens for printing. |

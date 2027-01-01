@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/orders.analysis.md` · Last synced with live app: 2027-01-01 (stale clarification callouts removed after QA review) · Owner: QA
+Source analysis: `qa/analysis/orders.analysis.md` · Last synced with live app: 2027-01-01 (Shipment test cases applied after QA approval) · Owner: QA
 
 ## Group 01 - Orders access and New Order
 
@@ -911,3 +911,65 @@ Source: `qa/requirements/orders.md`, §2.4 and §2.5. Group precondition: Signed
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Double-click **Export Grid**. | One download is produced; no duplicate-effect. |
+
+## Group 05 - Add Shipment
+
+Source: `qa/requirements/orders-shipment.md`.
+
+### 05-ORD-SHP-01 - Add Shipment and In Bump Bar are offered when the shipping modules are on
+
+> Revised 2027-01-01 per review: new TC from `orders-shipment.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | CWC has Shipping and Bumpbar modules on. Read-only: never click **Add Shipment**. |
+| Requirements | REQ-ORD-019 |
+| Priority | P1 |
+| Tags | @regression @orders |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Orders**. | **Add Shipment** is listed and an **In Bump Bar (n)** tab is shown. |
+
+### 05-ORD-SHP-02 - Add Shipment and In Bump Bar are absent without the Bumpbar module
+
+> Clarification needed: Q-ORD-019 — which module removes the entry points (Evolve has Shipping on, Bumpbar off).
+>
+> Revised 2027-01-01 per review: new TC from `orders-shipment.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Sub Retailer 1 — Evolve (`sub_retailer_1`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | Evolve has the Bumpbar module off. Read-only. |
+| Requirements | REQ-ORD-019 |
+| Priority | P2 |
+| Tags | @regression @orders |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Orders**. | No **Add Shipment** button and no **In Bump Bar** tab. |
+
+### 05-ORD-SHP-03 - Create a shipment and send it to the Bump Bar
+
+> Clarification needed: Q-ORD-018 — validation and cleanup rules; the editor labels below come from the source document and are not yet verified live. **Add Shipment** itself creates the record (`POST /Orders/CreateOrder`, client code 2027-01-01).
+>
+> Revised 2027-01-01 per review: new TC from `orders-shipment.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | **CWC only: leaves permanent records that cannot be removed.** Needs explicit approval for each run, gated by `ALLOW_SHIPMENT_MUTATION=1` (separate from `ALLOW_HOUSTON_MUTATION`; gate not yet implemented, so add it before automating; `@cascade` alone is not enough). A known CWC customer Account Number and in-stock product exist. |
+| Requirements | REQ-ORD-020 |
+| Priority | P1 |
+| Tags | @regression @orders @cascade @shipment-flow |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Click **Add Shipment** (this creates the shipment record at once) and enter the customer Account Number. | The shipment editor shows the customer. |
+| 2 | Click **Product Search**, **Include** one product, then **Add Selected to Order**. | The product is on the shipment. |
+| 3 | Click **Save & Send to Bump Bar**. | The shipment is saved. |
+| 4 | Open the **In Bump Bar** tab. | The new shipment is listed. |
