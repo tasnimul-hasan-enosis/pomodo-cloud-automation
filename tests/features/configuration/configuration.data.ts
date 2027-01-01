@@ -53,13 +53,14 @@ export const ORDER_SALES_CONTROL_LINKS = [
   'Cloud POS',
 ] as const;
 
-/** Customer Control at Cake & Wedding Cottage (no Account Receivable Options). */
+/** Customer Control at Cake & Wedding Cottage (not assumed for other companies, Q-CFG-014). */
 export const CUSTOMER_CONTROL_LINKS_CWC = [
   'Customer Custom Data',
   'Additional Contact Custom Roles',
   'Customer Portal',
   'Recurring Billing',
   'Additional Customer Config Options',
+  LINKS.accountReceivable,
   'Customer Wizards',
   LINKS.customerLoyalty,
 ] as const;
@@ -94,6 +95,26 @@ export const SHIPPING_CONTROL_LINKS = [
 ] as const;
 
 export const TECH_CONTROL_LINKS = ConfigurationPage.TECH_CONTROL_LINKS;
+
+export const POS_CONTROL_LINKS = [
+  'POS Registers & Sync Options',
+  'POS Register Options',
+  'POS Home Screen',
+] as const;
+
+/** Every section of the CWC Tech User with its links: 46 links in 9 sections (Q-CFG-003). */
+export const SECTION_LINKS_CWC: readonly (readonly [section: string, links: readonly string[]])[] =
+  [
+    [SECTIONS.company, COMPANY_CONTROL_LINKS],
+    [SECTIONS.user, USER_CONTROL_LINKS],
+    [SECTIONS.reportReceipt, REPORT_RECEIPT_CONTROL_LINKS],
+    [SECTIONS.orderSales, ORDER_SALES_CONTROL_LINKS],
+    [SECTIONS.customer, CUSTOMER_CONTROL_LINKS_CWC],
+    [SECTIONS.product, PRODUCT_CONTROL_LINKS_CWC],
+    [SECTIONS.shipping, SHIPPING_CONTROL_LINKS],
+    [SECTIONS.pos, POS_CONTROL_LINKS],
+    [SECTIONS.tech, TECH_CONTROL_LINKS],
+  ];
 
 /** Target route of a side-list link (href ends with it). */
 export const ROUTES = {

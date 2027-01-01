@@ -23,6 +23,38 @@ test.describe('Orders queues and grid', { tag: ['@regression', '@ord'] }, () => 
   );
 
   test(
+    '03-ORD-QUE-02: Switch between queue tabs',
+    {
+      tag: ['@smoke'],
+      annotation: [
+        { type: 'tc', description: '03-ORD-QUE-02' },
+        {
+          type: 'issue',
+          description:
+            'BUG-DRAFT-047: a tab click does not load the queue, so "Deleted (n)" says it is empty until Search is clicked',
+        },
+      ],
+    },
+    async ({ ordersPage, serverErrors }) => {
+      await ordersPage.goto();
+
+      // Step 1: Complete, Quotes, Deleted, Open Orders → the tab becomes active and the grid shows that queue.
+      for (const name of ['Complete', 'Quotes', 'Deleted', 'Open Orders'] as const) {
+        const tab = ordersPage.queueTab(name);
+        await tab.click();
+        await expect(tab, `${name} is active`).toHaveAttribute('aria-expanded', 'true');
+        await ordersPage.waitForIdle();
+        const count = await ordersPage.queueCount(name);
+        await expect
+          .soft(ordersPage.emptyMessage, `"${name} (${count})" says it is empty only when it is`)
+          .toHaveCount(count === 0 ? 1 : 0, { timeout: 15_000 });
+        await expect(ordersPage.serverFailureToast).toHaveCount(0);
+      }
+      expect(serverErrors, 'no HTTP >= 500').toEqual([]);
+    },
+  );
+
+  test(
     '04-ORD-BAT-01: Grid column headers',
     { tag: ['@smoke'], annotation: { type: 'tc', description: '04-ORD-BAT-01' } },
     async ({ ordersPage }) => {

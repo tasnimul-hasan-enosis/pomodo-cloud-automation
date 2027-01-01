@@ -59,6 +59,13 @@ export class SidebarMenuComponent extends BaseComponent {
     await this.waitForTransition();
   }
 
+  async collapse(name: string): Promise<void> {
+    const button = this.section(name);
+    if ((await button.getAttribute('aria-expanded')) === 'true') await button.click();
+    await expect(button).toHaveAttribute('aria-expanded', 'false');
+    await this.waitForTransition();
+  }
+
   /** Expands every section (several can be open at the same time). */
   async expandAll(): Promise<void> {
     for (const name of await this.sectionNames()) await this.expand(name);

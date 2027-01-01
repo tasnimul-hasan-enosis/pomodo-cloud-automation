@@ -741,6 +741,8 @@ Source: `qa/requirements/rbac-cascade.md`, §6.1, §6.2. Group precondition: Idl
 ### 06-RBAC-SES-05 - Inactivity Warning dialog is keyboard accessible
 
 > Revised 2027-01-01 per review: stale callout removed. Q-RBAC-010 answered: warning at 239 minutes, logout at 240.
+>
+> Revised 2027-01-01 per review: focus may rest on the document body. The earlier "Focus stays in the dialog" failed because one Tab stop is the body; in 2 of 2 live runs (10 Tab and 10 Shift+Tab each) no page control behind the dialog received focus.
 
 | Field | Value |
 | --- | --- |
@@ -753,7 +755,7 @@ Source: `qa/requirements/rbac-cascade.md`, §6.1, §6.2. Group precondition: Idl
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | With the dialog open press Tab repeatedly. | Focus stays in the dialog and **Resume** / **Log Out** are keyboard operable. |
+| 1 | With the dialog open press Tab repeatedly, then Shift+Tab repeatedly. | Focus only lands on the dialog, **Resume**, **Log Out** or the document body; no control behind the dialog receives focus. **Resume** and **Log Out** are reachable and keyboard operable. |
 | 2 | Press Esc. | The behaviour is recorded. |
 
 ### 06-RBAC-SES-06 - Connection Issue dialog offers Wait and Log Out

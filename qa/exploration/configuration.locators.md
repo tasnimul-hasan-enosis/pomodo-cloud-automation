@@ -304,3 +304,9 @@ Tax Groups (1 row; "Taxes in Group" not sortable), Price Levels (1), Custom Prod
 | Shipping Carriers | Grid | getByRole('table').filter({ has: getByRole('columnheader', { name: 'Method Count' }) }) | one match, empty-message cell | Search and Reset → `POST /Configuration/GetShippingCarriers`; Reset clears Carrier |
 | Tax Group (`/Configuration/TaxGroup/999999999`) | Name, toast | getByRole('textbox', { name: 'Name', exact: true }); getByRole('alert') "An unexpected error occurred." | textbox "Name" empty, alert | title "Configure Tax Group"; `POST /Configuration/GetTaxGroup/{id}` |
 | Package Type (`/Configuration/PackageType/100`) | Record fields | getByRole('textbox') | exactly three, unnamed: "3", "18-Pack-(3X6)", "18" | Package Contents Count, Package Type Name, Total Each Count; `POST /Configuration/PackageTypeData/{id}`; an unknown ID answers `Success:false`, `Entity:null` |
+
+## Tech Control import pages · automation-stage verification 2027-01-01 (tech_user CWC)
+
+| Page | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Product Pricing / Product Markup / Vendor / Customer Import | getByRole('heading', { name: <link name>, level: 3 }); getByRole('button', { name: /import/i }) | heading [level=3]; group "Microsoft Excel File Upload" → button " Import Local File" | title = link name; not clicked |

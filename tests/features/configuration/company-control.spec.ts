@@ -20,7 +20,7 @@ const { cakeAndWeddingCottage: cwc, distribuHq, distribuHouston, evolve } = COMP
 /**
  * qa/test-cases/configuration.test-cases.md — Group 02 - Company Control.
  * Read-only: filters are typed and searched, the Update Company dialog is closed without saving.
- * Not automated ("Clarification needed"): 02-CFG-COM-03 (Q-CFG-008), 02-CFG-COM-08 (Q-CFG-016).
+ * Not automated ("Clarification needed"): 02-CFG-COM-08 (Q-CFG-016).
  */
 test.describe('Group 02 - Company Control', { tag: ['@regression', '@cfg'] }, () => {
   test.describe('Tech User', () => {
@@ -63,6 +63,32 @@ test.describe('Group 02 - Company Control', { tag: ['@regression', '@cfg'] }, ()
 
         // Step 2: only the user's own company is listed.
         expect(await accountDetailsPage.companyNames()).toEqual([cwc.name]);
+      },
+    );
+
+    test(
+      '02-CFG-COM-03: Account Details search and Reset',
+      { annotation: { type: 'tc', description: '02-CFG-COM-03' } },
+      async ({ accountDetailsPage: details }) => {
+        await details.goto();
+        const [code] = await details.companyCodes();
+        const [name] = await details.companyNames();
+        expect(name).toBe(cwc.name);
+
+        // Step 1: Company Code from the grid + Search → the own company.
+        await details.search({ companyCode: code });
+        expect(await details.companyCodes()).toEqual([code]);
+
+        // Step 2: Reset, Company Name from the grid + Search → the own company.
+        await details.reset();
+        await expect(details.companyCodeFilter).toHaveValue('');
+        await details.search({ companyName: name });
+        expect(await details.companyNames()).toEqual([name]);
+
+        // Step 3: Reset → both filters are cleared.
+        await details.reset();
+        await expect(details.companyCodeFilter).toHaveValue('');
+        await expect(details.companyNameFilter).toHaveValue('');
       },
     );
 

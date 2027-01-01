@@ -78,3 +78,7 @@ Flow: click Show Report → `POST /Report/ProductSalesByDateReport` (JSON `{Succ
 - Requests: `POST /Report/ProductSalesByDateReport` (`StartDate`/`EndDate`), `POST /Report/DetailedSalesReport` (`FromDate`/`ToDate`), `POST /Report/ProductList`; viewer page content = `GET /DXXRDV.axd?actionKey=getPage&arg={pageIndex,documentId,…}`.
 - Both date reports print "From Date/Time" and "To Date/Time" on page 1.
 - Without cookies, `/MyHub/DevExpressReportViewer` redirects to `/Account/Login`; `/DXXRDV.axd` does not (BUG-DRAFT-035).
+
+## Report categories at Distribu-HQ · automation-stage verification 2027-01-01 (`master_retailer`)
+All nine sections expand. Accounting Reports and Custom Reports are empty; Delivery Bumpbar lists My Trips, Activity Log,
+Status Report; the other sections list the REQ-RPT names without the CWC extras.

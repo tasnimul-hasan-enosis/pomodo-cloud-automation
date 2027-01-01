@@ -470,6 +470,9 @@ Source: `qa/requirements/configuration.md`, §1.5, §3.7 and §3.8. Group precon
 
 ### 06-CFG-CCT-01 - Customer Control links at CWC
 
+> Revised 2027-01-01 per review: eight links, adding **Account Receivable Options**. Checked live 2027-01-01 at Cake & Wedding Cottage (`tech_user`) only; Distribu-HQ was not re-checked.
+> Q-CFG-014 (open): **Customer Loyalty** and **Account Receivable Options** now both appear at CWC, while REQ-CFG-016 says HQ shows the latter instead of the former and the eight-link list is confirmed for CWC only.
+
 | Field | Value |
 | --- | --- |
 | Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
@@ -481,8 +484,7 @@ Source: `qa/requirements/configuration.md`, §1.5, §3.7 and §3.8. Group precon
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Expand **Customer Control**. | The links **Customer Custom Data**, **Additional Contact Custom Roles**, **Customer Portal**, **Recurring Billing**, **Additional Customer Config Options**, **Customer Wizards**, **Customer Loyalty** are listed. |
-| 2 | Look for **Account Receivable Options**. | It is not listed. |
+| 1 | Expand **Customer Control**. | Exactly these eight links are listed: **Customer Custom Data**, **Additional Contact Custom Roles**, **Customer Portal**, **Recurring Billing**, **Additional Customer Config Options**, **Account Receivable Options**, **Customer Wizards**, **Customer Loyalty**. |
 
 ### 06-CFG-CCT-02 - Customer Control links at Distribu-HQ
 

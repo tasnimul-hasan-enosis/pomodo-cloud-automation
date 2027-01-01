@@ -1,8 +1,18 @@
+import type { Page } from '@playwright/test';
 import { test, expect, useAnonymous, useRole } from '../../../src/fixtures/test';
 import { LoginPage } from '../../../src/pages/login.page';
 import { ReportsPage } from '../../../src/pages/reports.page';
 import { pathIs } from '../home-navigation/navigation-helpers';
-import { CATEGORIES, HUB_ROLES, HUB_TITLE, ROUTES } from './reports.data';
+import { CATEGORIES, HUB_CATALOGUES, HUB_ROLES, HUB_TITLE, ROUTES } from './reports.data';
+
+/** The hub page for a role: `tech_user` keeps the test's own page, other roles get their own session. */
+async function hubPageFor(
+  role: (typeof HUB_ROLES)[number],
+  ownPage: ReportsPage,
+  asRole: (role: (typeof HUB_ROLES)[number]) => Promise<Page>,
+): Promise<ReportsPage> {
+  return role === 'tech_user' ? ownPage : new ReportsPage(await asRole(role));
+}
 
 /**
  * qa/test-cases/reports.test-cases.md — Group 01 - Reports hub navigation.
@@ -34,6 +44,28 @@ test.describe('Group 01 - Reports hub navigation', { tag: ['@regression', '@rpt'
 
           // Step 2: the title is "Pomodo Reports".
           await expect(reports.page, `${role}: title`).toHaveTitle(HUB_TITLE);
+        }
+      },
+    );
+
+    test(
+      '01-RPT-HUB-03: Switch between all report categories',
+      { annotation: { type: 'tc', description: '01-RPT-HUB-03' } },
+      async ({ reportsPage, asRole }) => {
+        test.setTimeout(180_000);
+
+        // Precondition: run for all three roles; tech_user on this test's page.
+        for (const role of HUB_ROLES) {
+          const reports = await hubPageFor(role, reportsPage, asRole);
+          await reports.goto();
+
+          // Step 1: each category in turn → its own report list, no error page; the other categories stay listed.
+          for (const category of CATEGORIES) {
+            await reports.expectCategoryReports(category, HUB_CATALOGUES[role][category]);
+            await reports.categories.collapse(category);
+          }
+          expect(await reports.categoryNames(), role).toEqual([...CATEGORIES]);
+          await expect(reports.serverErrorPage, role).toHaveCount(0);
         }
       },
     );

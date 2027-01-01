@@ -102,7 +102,7 @@ export abstract class CustomerSearchPage extends InventoryModulePage {
    */
   readonly stateSelect: Locator;
   readonly createdAtLocationSelect: Locator;
-  readonly exportGridButton: Locator;
+  override readonly exportGridButton: Locator;
 
   readonly gridOptionsToggle: Locator;
   readonly gridOptionsGroup: Locator;
@@ -460,7 +460,7 @@ export abstract class CustomerSearchPage extends InventoryModulePage {
   // ---- Export Grid ---------------------------------------------------------------------------
 
   /** Clicks Export Grid and returns the download. Delete it after reading (customer data). */
-  async exportGrid(): Promise<Download> {
+  override async exportGrid(): Promise<Download> {
     const download = this.page.waitForEvent('download', { timeout: 60_000 });
     await this.exportGridButton.click();
     return download;

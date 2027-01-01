@@ -47,6 +47,25 @@ test.describe('Group 02 - Filters and search', { tag: ['@regression', '@ord'] },
   );
 
   test(
+    '02-ORD-FLT-02: Customer Selection Pop Up opens',
+    { annotation: { type: 'tc', description: '02-ORD-FLT-02' } },
+    async ({ ordersPage }) => {
+      await ordersPage.goto();
+
+      // Step 1: the button switches the Customer filter to a Select Customer button, which opens the picker
+      // (one click more than the TC says; orders.locators.md, 2027-01-01).
+      const dialog = await ordersPage.openCustomerPopUp();
+      await expect(dialog.title).toHaveText('Select Customer');
+
+      // Step 2: Cancel → the pop-up closes, the page is usable again and no customer was chosen.
+      await dialog.cancelSelection();
+      await expect(ordersPage.selectCustomerButton).toBeVisible();
+      await ordersPage.refInput.click();
+      await expect(ordersPage.refInput).toBeFocused();
+    },
+  );
+
+  test(
     '02-ORD-FLT-04: Comparison operators for amounts',
     { annotation: { type: 'tc', description: '02-ORD-FLT-04' } },
     async ({ ordersPage }) => {
@@ -107,6 +126,53 @@ test.describe('Group 02 - Filters and search', { tag: ['@regression', '@ord'] },
       );
       for (const tab of QUEUE_TABS) await expect(ordersPage.queueTab(tab), tab).toBeVisible();
       expect(serverErrors, 'no HTTP >= 500').toEqual([]);
+    },
+  );
+
+  test(
+    '02-ORD-FLT-17: Filters and tabs are keyboard-operable and labelled',
+    { annotation: { type: 'tc', description: '02-ORD-FLT-17' } },
+    async ({ ordersPage }) => {
+      test.setTimeout(180_000);
+      await ordersPage.goto();
+
+      // Step 1a: Tab reaches the filters and the three buttons.
+      for (const [name, control] of Object.entries({
+        Customer: ordersPage.customerInput,
+        'Order Source': ordersPage.orderSourceSelect,
+        'Order Number': ordersPage.orderNumberInput,
+        'Order Date': ordersPage.orderDateSelect,
+        Ref: ordersPage.refInput,
+        'Item Code': ordersPage.itemCodeInput,
+        'Item Description': ordersPage.itemDescriptionInput,
+        Search: ordersPage.searchButton,
+        Clear: ordersPage.clearButton,
+        'Search All Tabs': ordersPage.searchAllTabsButton,
+      })) {
+        await ordersPage.tabUntilFocused(control, 60);
+        await expect.soft(control, `${name} is reached with Tab`).toBeFocused();
+      }
+
+      // Step 1b: each queue tab is reached with Tab and opened with Enter.
+      for (const name of ['Complete', 'Quotes', 'Deleted', 'Open Orders'] as const) {
+        const tab = ordersPage.queueTab(name);
+        await ordersPage.tabUntilFocused(tab, 80);
+        await expect.soft(tab, `${name} is reached with Tab`).toBeFocused();
+        await ordersPage.pressKey('Enter');
+        await expect.soft(tab, `${name} opens with Enter`).toHaveAttribute('aria-expanded', 'true');
+      }
+
+      // Step 1c: every control of every filter has a programmatic label.
+      await ordersPage.showAllColumns();
+      for (const label of FILTER_LABELS) {
+        const controls = await ordersPage.filterControls(label).all();
+        expect(controls.length, `controls of filter ${label}`).toBeGreaterThan(0);
+        for (const control of controls) {
+          await expect.soft(control, `filter ${label} has a label`).toHaveAccessibleName(/\S/, {
+            timeout: 1_000,
+          });
+        }
+      }
     },
   );
 

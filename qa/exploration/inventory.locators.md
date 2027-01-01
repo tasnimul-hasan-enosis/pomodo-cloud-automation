@@ -497,3 +497,37 @@ Added by `/write-automation` for locators the exploration did not record.
 | Same PO as Distribu-HQ | getByRole('heading', { name: 'This option is not valid for HQ', level: 2 }) | title "Support" | HQ lists POs of its retailers but cannot open them |
 | Same PO as Evolve (owner, PO # 2011) | getByRole('heading', { name: 'Purchase Order', exact: true, level: 2 }) | heading + filled form | title "Purchase Orders" |
 | Products → Description `a<b` (CWC) | getByRole('alert').getByText(/Unexpected error/i) | toast "Unexpected error while fetching product data." | BUG-DRAFT-031 |
+
+## Automation-stage verification (2027-01-01, tech_user CWC, Playwright MCP; nothing saved)
+
+### Add Product (`/Inventory/Product/0`, title "Product")
+
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Item Code / Item Description | getByRole('textbox', { name: 'Item Code*' / 'Item Description', exact: true }) | textbox "Item Code*", textbox "Item Description" | `maxlength="35"` each |
+| Department | getByRole('combobox', { name: 'Department', exact: true }) | combobox "Department" | options load late: Choose Department, Bakery, Cake, … |
+| Category | getByRole('combobox', { name: /^Category/ }) | combobox "Category Tax Group" | name polluted by the Tax Group label; filled after a Department is chosen |
+| Active | getByRole('tabpanel').getByRole('button', { name: /Active$/ }) | button " Active" | on: class `active toggle-active`, off: `toggle-inactive` (no aria-pressed) |
+| Save & Continue / Save / Cancel | getByRole('tabpanel').locator('a').filter({ hasText: /^Save$/ }) … | generic "Save & Continue", "Save", "Cancel" | CSS `a` justified: `<a>` without href has no role and the hint text repeats the words in `<strong>`. Save and Cancel go to `/Inventory/Products` |
+| Unsaved-change prompt | — | `window.onbeforeunload` while `ko.trackedItems.IsDirty()` | native "Leave site?" dialog (CD-5) |
+
+### Vendor (`/Inventory/Vendor/0` and `/Inventory/Vendor/<id>`, title "Vendor")
+
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Heading | getByRole('heading', { name: /^Vendor:/, level: 3 }) | heading "Vendor:" (new) / "Vendor: QA-AUTO-INV002-V2" (record) | |
+| Vendor Name / Vendor Code | getByRole('textbox', { name: 'Vendor Name' / 'Vendor Code' }) | textbox | `maxlength="50"` |
+| Active | getByRole('tabpanel').locator('a').filter({ hasText: /^\W*Active$/ }) | generic " Active" | CSS `a` justified: `<a>` without href; same toggle classes as Product |
+| Save & Continue / Save / Cancel | as on Product | generic | `POST /Inventory/SaveVendorData`; Save shows no message (CD-6) |
+| Vendors → row link | grid.getByRole('link', { name: <vendor name>, exact: true }) | link → `/Inventory/Vendor/<id>` | |
+| Vendors → Code / Account # / Active? / Export Grid | getByRole('textbox', { name: 'Code', exact: true }), getByRole('spinbutton', { name: 'Account #' }), getByRole('combobox', { name: 'Active?' }), getByRole('button', { name: /^\W*Export Grid\W*$/ }) | same roles / names | |
+
+### Product Quick Add, "Multiple PK Type"
+
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Step 2 Department / Category | getByRole('combobox').filter({ has: page.getByRole('option', { name: 'Select Department' / 'Select Category' }) }).filter({ visible: true }) | combobox (no name) with that placeholder option | |
+| Step 2 Item Description | getByRole('textbox', { name: 'Item Description', exact: true }) | textbox | `maxlength="140"` (code units); 141 typed → 140 kept |
+| Step 2 Next | getByRole('button', { name: /^\W*Next\W*$/ }) | button " Next" | sends `ValidateQuickAddProductData` and `QuickAddProductsData`; creates nothing |
+| Step 3 row | getByRole('table').filter({ has: page.getByRole('columnheader', { name: 'Base Price' }) }).getByRole('row') | columnheaders Item Code (Bar Code), Item Description, Base Price, Vendor, Vendor Cost, Vendor Reorder Number | cells hold unnamed inputs: 2 textboxes (code, name), spinbutton Base Price, combobox Vendor, spinbutton Vendor Cost, textbox |
+| Step 3 Save Products | getByRole('button', { name: 'Save Products' }) | button "Save Products" | `SaveQuickAddProductData`, then `AddQuickAddProductsToVendor`; Vendor needs a Vendor Cost |

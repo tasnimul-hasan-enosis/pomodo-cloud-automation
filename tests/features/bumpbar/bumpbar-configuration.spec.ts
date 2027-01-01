@@ -5,8 +5,7 @@ import { LINKS, SECTIONS } from './bumpbar.data';
  * qa/test-cases/bumpbar.test-cases.md — Group 01 - Bumpbar Configuration.
  * Read-only: the page is opened and read, never saved (Q-BMP-001). The network-failure test aborts the
  * document request client-side only and always removes the route again (BumpbarConfigurationPage).
- * Not automated ("Clarification needed"): 01-BMP-CFG-02 (Q-BMP-003), 01-BMP-CFG-04 / -05 (Q-BMP-001),
- * 01-BMP-CFG-06 (Q-BMP-004).
+ * Not automated ("Clarification needed"): 01-BMP-CFG-02 (Q-BMP-003), 01-BMP-CFG-04 / -05 (Q-BMP-001).
  */
 test.describe('Group 01 - Bumpbar Configuration', { tag: ['@regression', '@bmp'] }, () => {
   test.describe('Tech User', () => {
@@ -88,6 +87,26 @@ test.describe('Group 01 - Bumpbar Configuration', { tag: ['@regression', '@bmp']
         await expect(bumpbarConfigurationPage.heading).toHaveCount(0);
         await expect(bumpbarConfigurationPage.moduleOnHeading).toHaveCount(0);
         await expect(bumpbarConfigurationPage.formControls).toHaveCount(0);
+      },
+    );
+  });
+
+  test.describe('Sub Retailer 1 (Evolve)', () => {
+    test.use(useRole('sub_retailer_1'));
+
+    test(
+      '01-BMP-CFG-06: sub_retailer_1 has no Bumpbar Configuration',
+      { annotation: { type: 'tc', description: '01-BMP-CFG-06' } },
+      async ({ bumpbarConfigurationPage }) => {
+        // Step 1: direct URL → HTTP 200, the "not activated" message, no settings form, no error page.
+        expect(await bumpbarConfigurationPage.visitForStatus()).toBe(200);
+        await expect(bumpbarConfigurationPage.heading).toBeVisible();
+        await expect(bumpbarConfigurationPage.notActivatedText).toBeVisible();
+        await expect(bumpbarConfigurationPage.supportPhoneText).toBeVisible();
+        await expect(bumpbarConfigurationPage.moduleOnHeading).toHaveCount(0);
+        await expect(bumpbarConfigurationPage.formControls).toHaveCount(0);
+        await expect(bumpbarConfigurationPage.serverErrorPage).toHaveCount(0);
+        await expect(bumpbarConfigurationPage.stackTraceText).toHaveCount(0);
       },
     );
   });

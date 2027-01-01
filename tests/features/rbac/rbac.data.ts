@@ -52,6 +52,14 @@ export const CONFIGURATION_SECTIONS_NON_TECH = CONFIGURATION_SECTIONS_TECH.slice
 export const PRODUCT_SECTION = 'Product & Inventory Control';
 export const R2R_LINK = 'R2R Copy Products';
 
+/** Tech-only import routes besides Product Import (03-RBAC-DEN-03); each page's h3 is its link name. */
+export const IMPORT_PAGES = {
+  'Product Pricing Import': '/Configuration/ProductPricingImport',
+  'Product Markup Import': '/Configuration/ProductMarkupImport',
+  'Vendor Import': '/Configuration/VendorImport',
+  'Customer Import': '/Configuration/CustomerImport',
+} as const;
+
 /** Tabs of the working Tech User Config Options page (hq-sub-retailer-controls.locators.md). */
 export const TECH_USER_OPTIONS_TABS = [
   'Payment Types & Credit Cards',

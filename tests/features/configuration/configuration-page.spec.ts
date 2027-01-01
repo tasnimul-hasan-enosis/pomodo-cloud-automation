@@ -3,11 +3,17 @@ import { AccountDetailsPage } from '../../../src/pages/account-details.page';
 import { BumpbarConfigurationPage } from '../../../src/pages/bumpbar-configuration.page';
 import { ConfigurationPage } from '../../../src/pages/configuration.page';
 import { UsersPage } from '../../../src/pages/users.page';
-import { CONFIGURATION_SECTIONS_TECH, LINKS, ROUTES, SECTIONS } from './configuration.data';
+import {
+  CONFIGURATION_SECTIONS_TECH,
+  LINKS,
+  ROUTES,
+  SECTIONS,
+  SECTION_LINKS_CWC,
+} from './configuration.data';
 
 /**
  * qa/test-cases/configuration.test-cases.md — Group 01 - Configuration page and accordions.
- * Read-only. Not automated ("Clarification needed"): 01-CFG-PAG-03 (Q-CFG-004), 01-CFG-PAG-09 (Q-CFG-003).
+ * Read-only: links are opened, nothing is saved, imported or copied.
  */
 test.describe(
   'Group 01 - Configuration page and accordions',
@@ -36,6 +42,26 @@ test.describe(
               'aria-expanded',
               'false',
             );
+          }
+        },
+      );
+
+      test(
+        '01-CFG-PAG-03: Expand and collapse each section',
+        { tag: ['@smoke'], annotation: { type: 'tc', description: '01-CFG-PAG-03' } },
+        async ({ configurationPage }) => {
+          const { sidebar } = configurationPage;
+          await configurationPage.goto();
+
+          for (const [section, links] of SECTION_LINKS_CWC) {
+            // Step 1: click the header → the section's links become visible.
+            // (Only visibility: the exact list of each section has its own TC, e.g. 06-CFG-CCT-01.)
+            await sidebar.expand(section);
+            for (const link of links) await expect(sidebar.link(link), link).toBeVisible();
+
+            // Step 2: click it again → the links are hidden.
+            await sidebar.collapse(section);
+            await expect(sidebar.links, `${section} collapsed`).toHaveCount(0);
           }
         },
       );
@@ -110,6 +136,37 @@ test.describe(
           await expect(companyControl).toBeFocused();
           await configurationPage.pressKey('Enter');
           await expect(companyControl).toHaveAttribute('aria-expanded', 'false');
+        },
+      );
+
+      test(
+        '01-CFG-PAG-09: Every configuration link opens without an error page',
+        { annotation: { type: 'tc', description: '01-CFG-PAG-09' } },
+        async ({ page, configurationPage, serverErrors }) => {
+          test.setTimeout(900_000);
+
+          // Step 1: each link of each section → its page under the layout, no error page; then back.
+          // The links are read live, so one that CWC gained after the baseline is opened too.
+          for (const [section, baseline] of SECTION_LINKS_CWC) {
+            await configurationPage.goto();
+            await configurationPage.sidebar.expand(section);
+            const links = await configurationPage.sidebar.linkNames();
+            expect(links.length, `links of ${section}`).toBeGreaterThanOrEqual(baseline.length);
+            for (const link of links) {
+              await configurationPage.goto();
+              await configurationPage.sidebar.expand(section);
+              const route = await configurationPage.linkRoute(link);
+              await configurationPage.sidebar.link(link).click();
+              await expect(page, link).toHaveURL((url) => url.pathname === route, {
+                timeout: 30_000,
+              });
+              await expect.soft(configurationPage.navbar.root, `${link}: navbar`).toBeVisible();
+              await expect.soft(configurationPage.sidebar.root, `${link}: side list`).toBeVisible();
+              await expect.soft(configurationPage.serverErrorPage, link).toHaveCount(0);
+              await expect.soft(configurationPage.stackTraceText, link).toHaveCount(0);
+            }
+          }
+          expect(serverErrors, 'no HTTP >= 500').toEqual([]);
         },
       );
 

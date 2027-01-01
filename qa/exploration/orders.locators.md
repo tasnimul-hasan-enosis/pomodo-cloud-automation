@@ -108,3 +108,13 @@ Snapshots taken on own order 189157 (customer `QA-AUTO-900001`), deleted afterwa
 - **Use Customer Selection Pop Up** is a toggle that swaps the Customer text box for a **Select Customer** button, which opens a "Select Customer" modal (Cancel closes it). Snapshot the modal before adding locators for it.
 - Export Order Bill to Address / Ship to Address are toggles that add columns to Export Grid.
 - The selected tab does not survive reload; Clear keeps the active tab.
+
+## Automation-stage verification 2027-01-01 (`master_retailer`, Distribu-HQ)
+
+| Element | Recommended Playwright locator | Snapshot evidence | Notes |
+|---|---|---|---|
+| Select Customer (after Use Customer Selection Pop Up) | getByRole('button', { name: 'Select Customer', exact: true }) | button "Select Customer" replaces the Customer textbox | opens the dialog; the pop-up toggle alone opens nothing |
+| Select Customer dialog | getByRole('dialog').filter({ has: page.getByRole('heading', { name: 'Select Customer', level: 4 }) }) | dialog, heading "Select Customer", buttons "Close" (×) and "Cancel" | Cancel closes it |
+| Queue tab state | tab `aria-expanded` | `aria-expanded="true"` on the clicked tab | no `aria-selected` |
+| Queue after a tab click | — | Deleted (73) → "There are no orders in this queue.", no request sent | BUG-DRAFT-047 |
+| Total Order Price controls | filter group → combobox, spinbutton | both without an accessible name | label not associated |

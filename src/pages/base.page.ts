@@ -1,4 +1,11 @@
-import { expect, type APIResponse, type Locator, type Page, type Response } from '@playwright/test';
+import {
+  expect,
+  type APIResponse,
+  type Locator,
+  type Page,
+  type Response,
+  type Route,
+} from '@playwright/test';
 import { env } from '../config/env';
 import { NavbarComponent } from '../components/navbar.component';
 import {
@@ -221,6 +228,46 @@ function countRecords(node: unknown): number {
   if (Array.isArray(node))
     return node.filter((item) => item !== null && typeof item === 'object').length;
   return Object.values(node).reduce<number>((sum, value) => sum + countRecords(value), 0);
+}
+
+/**
+ * Clicks a save action and returns the verdict of the `POST` it sends, or null when no request was sent within 10 s
+ * (client-side validation).
+ *
+ * The body is read with `route.fetch()` before the page receives it: a successful save navigates at once, after which
+ * `response.json()` fails ("navigated away"). The answer is passed on unchanged.
+ */
+export async function submitForResult(
+  page: Page,
+  pathPrefix: string,
+  action: () => Promise<void>,
+  timeout = 60_000,
+): Promise<ServiceResult | null> {
+  const isSave = (url: URL): boolean => url.pathname.startsWith(pathPrefix);
+  const results: Promise<ServiceResult>[] = [];
+  const handler = async (route: Route): Promise<void> => {
+    const fetched = route.fetch({ timeout });
+    const result = fetched.then(readServiceResult);
+    result.catch(() => undefined); // reported by the caller through `results`
+    results.push(result);
+    try {
+      await route.fulfill({ response: await fetched });
+    } catch {
+      await route.abort().catch(() => undefined);
+    }
+  };
+  await page.route(isSave, handler);
+  try {
+    const request = page
+      .waitForRequest((r) => isSave(new URL(r.url())), { timeout: 10_000 })
+      .catch(() => null);
+    await action();
+    if ((await request) === null) return null;
+    await expect.poll(() => results.length).toBeGreaterThan(0);
+    return await results[0];
+  } finally {
+    await page.unroute(isSave, handler);
+  }
 }
 
 export async function readServiceResult(response: Response | APIResponse): Promise<ServiceResult> {

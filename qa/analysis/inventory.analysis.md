@@ -124,7 +124,7 @@ All scenarios that create/change data use unique `QA-AUTO-<timestamp>` names and
 | SC-INV-047 | REQ-INV-017, 020 | Add a product with an Item Code that already exists | Rejected or handled per Q-INV-002 (no duplicate created) |
 | SC-INV-048 | REQ-INV-024 | Price edit with non-numeric / negative price | Rejected with message (wording and rules per Q-INV-009) |
 | SC-INV-049 | REQ-INV-009, 025 | Enter `<script>` and `' OR 1=1` in Description / Reference filters, Search | Rendered escaped; no error, no script execution |
-| SC-INV-050 | REQ-INV-017 | Enter `<script>` in new product Description, save, view in grid (QA-AUTO- prefix) | Stored and rendered escaped; cleanup |
+| SC-INV-050 | REQ-INV-017 | Enter `<script>` in new product Description and save; search the code (QA-AUTO- prefix) | Save rejected cleanly (`Success:false`, "Input is not valid", no server or console error, no script runs); nothing is created |
 | SC-INV-051 | REQ-INV-009 | Server error / network drop during Search (route abort) | Friendly error, controls re-enabled, no half-rendered grid |
 | SC-INV-052 | REQ-INV-040 | master_retailer changes a product/vendor ID in a URL to another company's record (IDOR) | Other company's data is not shown (outcome wording per Q-INV-006) |
 

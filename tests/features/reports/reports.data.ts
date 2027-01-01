@@ -106,6 +106,28 @@ export const REQUIRED_REPORTS: Record<keyof typeof CWC_REPORTS, readonly string[
   'Accounting Reports': CWC_REPORTS['Accounting Reports'],
 };
 
+const DELIVERY_REPORTS = ['My Trips', 'Activity Log', 'Status Report'] as const;
+const CWC_CATALOGUE: Record<(typeof CATEGORIES)[number], readonly string[]> = {
+  ...CWC_REPORTS,
+  'Delivery Bumpbar': DELIVERY_REPORTS,
+  'Custom Reports': [],
+};
+
+/** Full report list per role of 01-RPT-HUB-03; Distribu-HQ has no Accounting Reports (live 2027-01-01). */
+export const HUB_CATALOGUES: Record<
+  (typeof HUB_ROLES)[number],
+  Record<(typeof CATEGORIES)[number], readonly string[]>
+> = {
+  tech_user: CWC_CATALOGUE,
+  non_tech_user: CWC_CATALOGUE,
+  master_retailer: {
+    ...REQUIRED_REPORTS,
+    'Accounting Reports': [],
+    'Delivery Bumpbar': DELIVERY_REPORTS,
+    'Custom Reports': [],
+  },
+};
+
 /** Stock and price figures of one product, as numbers. */
 export interface ProductFigures {
   onHand: number;

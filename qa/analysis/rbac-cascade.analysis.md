@@ -101,7 +101,7 @@ Scenarios that change state are marked **[stateful]** and need a restore step (s
 | SC-RBAC-036 | REQ-RBAC-007, REQ-RBAC-009 | As `tech_user`, open each of the 6 Tech Control links and R2R Copy Products (open only, no submit). | Each page renders its own controls and never "This option is not valid for current user." (positive counterpart of SC-RBAC-019..021). |
 | SC-RBAC-037 | REQ-RBAC-010 | (implicit C4) Sign out from a retailer user; press browser Back. | Sign out lands on the **Welcome** page (`/`, **Login** link top-right; QA decision 2026-12-10); Back does not reveal the protected page. |
 | SC-RBAC-038 | REQ-RBAC-022 | (implicit C8) Change a permission as tech_user in tab 1; in tab 2 as the same tech_user keep using the app. | No logout; no data corruption; recorded. |
-| SC-RBAC-039 | REQ-RBAC-023 | (implicit F5) Inactivity Warning dialog: keyboard focus, Esc, Tab trap. | Dialog traps focus; buttons keyboard operable; Esc behaviour recorded. |
+| SC-RBAC-039 | REQ-RBAC-023 | (implicit F5) Inactivity Warning dialog: keyboard focus, Esc, Tab trap. | Focus stays on the dialog, its buttons or the document body and never reaches a control behind the dialog; buttons keyboard operable; Esc behaviour recorded. |
 | SC-RBAC-040 | REQ-RBAC-019 | (implicit A10) Change a field in the user dialog and press Esc/click outside. | Unsaved-change behaviour recorded (silent discard or warning). |
 | SC-RBAC-041 | REQ-RBAC-019 | (implicit A8) **[stateful]** Double-click **Save** on a `QA-AUTO-` user in CWC. | One save; no duplicate; state restored afterwards. |
 

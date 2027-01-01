@@ -1,7 +1,9 @@
 import { test, expect, useRole } from '../../../src/fixtures/test';
+import { trackRequests } from '../../../src/fixtures/network';
 import { ProductsPage } from '../../../src/pages/products.page';
 import {
   ACTIVE_OPTIONS,
+  HQ_ONLY_ITEM_CODE,
   MARKUP_FILTER,
   MULTI_CATEGORY,
   NO_MATCH,
@@ -9,6 +11,7 @@ import {
   PRODUCTS_COLUMNS_HQ,
   PRODUCTS_CORE_COLUMNS_CWC,
   PRODUCTS_SORT_COLUMNS,
+  SEEDS,
   SPECIAL_INPUT,
 } from './inventory.data';
 
@@ -16,10 +19,38 @@ import {
  * qa/test-cases/inventory.test-cases.md — Group 02 - Products search and grid (read-only).
  * Signed in as Tech User (CWC); the Distribu-HQ steps use a second, already signed-in Master Retailer page.
  * Every Products search / sort is a `POST /Inventory/ProductsData` of ≈11 s at CWC.
- * Automated here: 02-INV-PRD-01, -02, -05, -07, -10, -13, -16, -18, -22, -24, -25 (fails until BUG-DRAFT-031 is fixed).
- * Not automated (callout "Clarification needed"): 02-INV-PRD-08 (Q-INV-017), 02-INV-PRD-11 (Q-INV-005),
- * 02-INV-PRD-21 (Q-INV-007).
+ * Automated here: 01-INV-NAV-10 and 02-INV-PRD-01 … -07, -09, -10, -12, -13, -16, -18 … -25 (-25 fails until BUG-031
+ * is fixed). The TCs that save a product (-14, -15, -17) are in product-vendor-creation.spec.ts.
+ * Not automated (callout "Clarification needed"): 02-INV-PRD-08 (Q-INV-017), 02-INV-PRD-11 (Q-INV-005).
  */
+test.describe('Group 01 - Inventory data scope', { tag: ['@regression', '@inv'] }, () => {
+  test.use(useRole('tech_user'));
+
+  test(
+    '01-INV-NAV-10: tech_user sees only Cake & Wedding Cottage inventory data',
+    { annotation: { type: 'tc', description: '01-INV-NAV-10' } },
+    async ({ productsPage }) => {
+      test.setTimeout(300_000);
+
+      // Step 1: Search with no filters → rows are displayed.
+      await productsPage.goto();
+      await productsPage.search();
+      await expect(productsPage.grid.rows.first()).toBeVisible();
+      const departments = await productsPage.optionLabels(productsPage.departmentSelect);
+      expect(departments).toContain(SEEDS.department);
+
+      // Step 2: the grid has no company column, so the rows are checked by department, and by two products of
+      // Distribu-HQ: one that only HQ has, and the seed code that both companies have in different departments.
+      for (const department of await productsPage.grid.columnValues('Department')) {
+        expect(departments, 'department of a listed product').toContain(department);
+      }
+      expect(await productsPage.findProductIds(HQ_ONLY_ITEM_CODE), 'HQ-only product').toEqual([]);
+      const seed = await productsPage.readProductRow(SEEDS.first);
+      expect(seed['Department'], 'the CWC seed, not its Distribu-HQ twin').toBe(SEEDS.department);
+    },
+  );
+});
+
 test.describe('Group 02 - Products search and grid', { tag: ['@regression', '@inv'] }, () => {
   test.use(useRole('tech_user'));
 
@@ -361,6 +392,200 @@ test.describe('Group 02 - Products search and grid', { tag: ['@regression', '@in
       await expect(productsPage.serverFailureToast).toHaveCount(0);
       await expect(productsPage.refusedInputToast.or(productsPage.noMatchMessage)).toBeVisible();
       expect(serverErrors, 'no HTTP >= 500').toEqual([]);
+    },
+  );
+
+  test(
+    '02-INV-PRD-03: Search by Item Code returns only the matching product',
+    { tag: ['@smoke'], annotation: { type: 'tc', description: '02-INV-PRD-03' } },
+    async ({ productsPage }) => {
+      test.setTimeout(180_000);
+      await productsPage.goto();
+
+      // Steps 1-2: the seed's Item Code + Search → only that product.
+      await productsPage.searchByItemCode(SEEDS.first);
+      await expect(productsPage.itemCodeInput).toHaveValue(SEEDS.first);
+      await expect(productsPage.grid.rows).toHaveCount(1);
+      expect(await productsPage.grid.columnValues('Item Code')).toEqual([SEEDS.first]);
+    },
+  );
+
+  test(
+    '02-INV-PRD-04: Search with combined Description and Department filters',
+    { annotation: { type: 'tc', description: '02-INV-PRD-04' } },
+    async ({ productsPage }) => {
+      test.setTimeout(180_000);
+      await productsPage.goto();
+
+      // Step 1: both filters hold the values.
+      await productsPage.selectDepartment(SEEDS.department);
+      await productsPage.descriptionInput.fill(SEEDS.descriptionPart);
+      await expect(productsPage.descriptionInput).toHaveValue(SEEDS.descriptionPart);
+      expect(await productsPage.selectedLabel(productsPage.departmentSelect)).toBe(
+        SEEDS.department,
+      );
+
+      // Step 2: every listed product satisfies both filters.
+      await productsPage.search();
+      await expect(productsPage.grid.rowContaining(SEEDS.first)).toBeVisible();
+      for (const description of await productsPage.grid.columnValues('Description')) {
+        expect(description.toLowerCase()).toContain(SEEDS.descriptionPart.toLowerCase());
+      }
+      expect(new Set(await productsPage.grid.columnValues('Department'))).toEqual(
+        new Set([SEEDS.department]),
+      );
+    },
+  );
+
+  test(
+    '02-INV-PRD-06: Clear Filter resets all filter inputs',
+    { annotation: { type: 'tc', description: '02-INV-PRD-06' } },
+    async ({ productsPage }) => {
+      await productsPage.goto();
+      const defaultDepartment = await productsPage.selectedLabel(productsPage.departmentSelect);
+
+      // Step 1: fill Item Code, Description, Department and Active? = Inactive.
+      await productsPage.itemCodeInput.fill(SEEDS.first);
+      await productsPage.descriptionInput.fill(SEEDS.descriptionPart);
+      await productsPage.selectDepartment(SEEDS.department);
+      await productsPage.activeSelect.selectOption({ label: 'Inactive' });
+      await expect(productsPage.itemCodeInput).toHaveValue(SEEDS.first);
+      expect(await productsPage.selectedLabel(productsPage.activeSelect)).toBe('Inactive');
+
+      // Step 2: Clear Filter → defaults. What happens to the grid is not asserted (Q-INV-007).
+      await productsPage.clearFilter();
+      await expect(productsPage.itemCodeInput).toHaveValue('');
+      await expect(productsPage.descriptionInput).toHaveValue('');
+      await expect
+        .poll(() => productsPage.selectedLabel(productsPage.departmentSelect))
+        .toBe(defaultDepartment);
+      expect(await productsPage.selectedLabel(productsPage.activeSelect)).toBe('Active');
+    },
+  );
+
+  test(
+    '02-INV-PRD-09: Export Grid starts a download',
+    { annotation: { type: 'tc', description: '02-INV-PRD-09' } },
+    async ({ productsPage }) => {
+      test.setTimeout(300_000);
+      await productsPage.goto();
+
+      // Step 1: Search, then Export Grid → a file download starts and completes.
+      await productsPage.search();
+      await expect(productsPage.grid.rows.first()).toBeVisible();
+      const download = await productsPage.exportGrid();
+      expect(await download.failure()).toBeNull();
+      expect(download.suggestedFilename()).toMatch(/\.csv$/i);
+      await download.delete();
+    },
+  );
+
+  test(
+    '02-INV-PRD-12: Add opens the new product form',
+    { annotation: { type: 'tc', description: '02-INV-PRD-12' } },
+    async ({ page, productsPage, productEditPage: form }) => {
+      test.setTimeout(120_000);
+      const saves = trackRequests(page, 'POST', /^\/Inventory\/Save/);
+      await productsPage.goto();
+
+      // Step 1: Add → a new, empty product form.
+      await productsPage.openAddForm();
+      await form.expectAddFormReady();
+      await expect(form.itemCodeInput).toHaveValue('');
+      await expect(form.descriptionInput).toHaveValue('');
+
+      // Step 2: Cancel → back on Products; no save request was sent, so no product was created.
+      await form.cancel();
+      await expect(page).toHaveURL((url) => url.pathname === productsPage.path, {
+        timeout: 30_000,
+      });
+      expect(saves).toEqual([]);
+    },
+  );
+
+  test(
+    '02-INV-PRD-19: Item Code whitespace and letter case in Search',
+    { annotation: { type: 'tc', description: '02-INV-PRD-19' } },
+    async ({ productsPage }) => {
+      test.setTimeout(240_000);
+
+      // Step 1: spaces around the code are ignored. Step 2: lower case finds the same product.
+      for (const entered of [`  ${SEEDS.first}  `, SEEDS.first.toLowerCase()]) {
+        await productsPage.goto(); // fresh page: no row of the previous search is left
+        await productsPage.searchByItemCode(entered);
+        await expect(productsPage.grid.rows, `search for "${entered}"`).toHaveCount(1);
+        expect(await productsPage.grid.columnValues('Item Code')).toEqual([SEEDS.first]);
+      }
+    },
+  );
+
+  test(
+    '02-INV-PRD-20: Search without any filter',
+    { annotation: { type: 'tc', description: '02-INV-PRD-20' } },
+    async ({ productsPage, serverErrors }) => {
+      test.setTimeout(180_000);
+      await productsPage.goto();
+
+      // Step 1: Search with all filters at default → rows, no error.
+      await productsPage.search();
+      await expect(productsPage.grid.rows.first()).toBeVisible();
+      await expect(productsPage.searchErrorText).toBeHidden();
+      expect(serverErrors).toEqual([]);
+    },
+  );
+
+  test(
+    '02-INV-PRD-21: Grid pagination on a large result set',
+    { annotation: { type: 'tc', description: '02-INV-PRD-21' } },
+    async ({ productsPage }) => {
+      test.setTimeout(300_000);
+      const { grid } = productsPage;
+      const loaded = { timeout: ProductsPage.REQUEST_TIMEOUT };
+      await productsPage.goto();
+
+      // Step 1: Search with no filters → "Showing 1 - 10 of N", N larger than one page.
+      await productsPage.search();
+      await expect(grid.rangeLabel).toHaveText(/Showing\s+1\s+-\s+10\s+of\s+\d+/, loaded);
+      const total = await grid.total();
+      expect(total).toBeGreaterThan(20);
+      const firstPage = await grid.columnValues('Item Code');
+
+      // Step 2: next page and back → the range moves, the rows change, N stays the same.
+      await grid.nextPageLink.click();
+      await expect(grid.rangeLabel).toHaveText(
+        new RegExp(`Showing\\s+11\\s+-\\s+20\\s+of\\s+${total}`),
+        loaded,
+      );
+      await grid.waitUntilIdle(ProductsPage.REQUEST_TIMEOUT);
+      const secondPage = await grid.columnValues('Item Code');
+      expect(secondPage).toHaveLength(10);
+      expect(secondPage).not.toEqual(firstPage);
+      await grid.previousPageLink.click();
+      await expect(grid.rangeLabel).toHaveText(
+        new RegExp(`Showing\\s+1\\s+-\\s+10\\s+of\\s+${total}`),
+        loaded,
+      );
+      await expect.poll(() => grid.columnValues('Item Code'), loaded).toEqual(firstPage);
+    },
+  );
+
+  test(
+    '02-INV-PRD-23: Very long Description in the grid',
+    { annotation: { type: 'tc', description: '02-INV-PRD-23' } },
+    async ({ productsPage }) => {
+      test.setTimeout(180_000);
+      await productsPage.goto();
+
+      // Step 1: the 35-character Description wraps or truncates inside its cell; headers and cells stay aligned.
+      await productsPage.searchByItemCode(SEEDS.longDescription);
+      await expect(productsPage.grid.rows).toHaveCount(1);
+      const [description] = await productsPage.grid.columnValues('Description');
+      expect(description).toHaveLength(35);
+      const layout = await productsPage.grid.firstRowLayout();
+      expect(layout.misalignment, 'header / cell offset in px').toBeLessThanOrEqual(1);
+      expect(layout.overflowing, 'columns whose text leaves the cell').toEqual([]);
+      const { scrollWidth, clientWidth } = await productsPage.horizontalOverflow();
+      expect(scrollWidth, 'page width').toBeLessThanOrEqual(clientWidth);
     },
   );
 });

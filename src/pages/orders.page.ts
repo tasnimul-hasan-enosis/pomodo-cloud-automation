@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page } from '@playwright/test';
 import { cleanText } from '../components/data-grid.component';
+import { SelectCustomerDialogComponent } from '../components/select-customer-dialog.component';
 import { BasePage, escapeRegExp, readServiceResult, type ServiceResult } from './base.page';
 
 /**
@@ -33,6 +34,9 @@ export class OrdersPage extends BasePage {
   readonly clearButton: Locator;
   readonly searchAllTabsButton: Locator;
   readonly customerPopUpButton: Locator;
+  /** Replaces the Customer textbox while "Use Customer Selection Pop Up" is on. */
+  readonly selectCustomerButton: Locator;
+  readonly selectCustomerDialog: SelectCustomerDialogComponent;
   readonly gridOptionsButton: Locator;
   readonly showAllColumnsButton: Locator;
   readonly queueTabs: Locator;
@@ -60,6 +64,8 @@ export class OrdersPage extends BasePage {
     this.customerPopUpButton = page.getByRole('button', {
       name: 'Use Customer Selection Pop Up',
     });
+    this.selectCustomerButton = page.getByRole('button', { name: 'Select Customer', exact: true });
+    this.selectCustomerDialog = new SelectCustomerDialogComponent(page);
     this.gridOptionsButton = page.getByRole('button', { name: /Grid Options for Open Orders/ });
     this.showAllColumnsButton = page.getByRole('button', { name: 'Show All Columns' });
     this.queueTabs = page.getByRole('tab');
@@ -152,6 +158,28 @@ export class OrdersPage extends BasePage {
     await this.refInput.fill(value);
     await this.customerNoteInput.fill(value);
     await this.itemDescriptionInput.fill(value);
+  }
+
+  /** Every visible input / dropdown of one filter (some have no accessible name). */
+  filterControls(label: string): Locator {
+    const group = this.filterGroup(label);
+    return group
+      .getByRole('textbox')
+      .or(group.getByRole('combobox'))
+      .or(group.getByRole('spinbutton'));
+  }
+
+  /** Switches the Customer filter to the pop-up mode and opens the customer picker. */
+  async openCustomerPopUp(): Promise<SelectCustomerDialogComponent> {
+    await this.customerPopUpButton.click();
+    await this.selectCustomerButton.click();
+    await expect(this.selectCustomerDialog.root).toBeVisible();
+    return this.selectCustomerDialog;
+  }
+
+  /** Number in a queue tab's caption, e.g. 73 for "Deleted (73)". */
+  async queueCount(name: string): Promise<number> {
+    return Number(/\((\d+)\)/.exec(cleanText(await this.queueTab(name).innerText()))?.[1]);
   }
 
   /** Clicks Search, waits for the search response and returns the server's verdict. */

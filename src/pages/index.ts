@@ -58,3 +58,5 @@ export { PackageTypePage } from './package-type.page';
 export { OrderEditPage, parseMoney } from './order-edit.page';
 export type { OrderField, QuickAddItem } from './order-edit.page';
 export { ProductEditPage } from './product-edit.page';
+export type { NewProduct } from './product-edit.page';
+export { VendorEditPage } from './vendor-edit.page';

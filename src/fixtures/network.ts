@@ -24,6 +24,16 @@ export function trackServerErrors(page: Page): string[] {
   return errors;
 }
 
+/** Collects console error messages and uncaught page errors (for "no console error" checks). */
+export function trackConsoleErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('console', (message) => {
+    if (message.type() === 'error') errors.push(message.text());
+  });
+  page.on('pageerror', (error) => errors.push(error.message));
+  return errors;
+}
+
 /** Records (and dismisses) native dialogs such as alert(), e.g. to prove an injected script did not run. */
 export function trackDialogs(page: Page): string[] {
   const messages: string[] = [];

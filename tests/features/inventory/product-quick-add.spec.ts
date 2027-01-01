@@ -4,8 +4,8 @@ import { ProductsPage } from '../../../src/pages/products.page';
 import { NO_MATCH, QUICK_ADD_SORT_COLUMNS } from './inventory.data';
 
 /**
- * qa/test-cases/inventory.test-cases.md — Group 03 - Product Quick Add (read-only: nothing is saved).
- * Automated here: 03-INV-QAD-01, -09, -10.
+ * qa/test-cases/inventory.test-cases.md — Group 03 - Product Quick Add (read-only part: nothing is saved).
+ * Automated here: 03-INV-QAD-01, -09, -10; -07 and -08 save a product: product-vendor-creation.spec.ts.
  * Not automated (callout "Clarification needed"): 03-INV-QAD-02 (Q-INV-025), 03-INV-QAD-04 (Q-INV-001/-002/-025),
  * 03-INV-QAD-06 (Q-INV-010/-025).
  */

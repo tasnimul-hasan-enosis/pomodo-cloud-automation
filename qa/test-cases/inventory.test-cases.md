@@ -532,9 +532,12 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 | 1 | Enter `<script>alert(1)</script>` in **Description** and click **Search**. | No script executes and no dialog appears; no error page. |
 | 2 | Enter `' OR 1=1` in **Description** and click **Search**. | No error; no unrelated rows are returned (no matches or only legitimate matches). |
 
-### 02-INV-PRD-17 - Script text in a new product description is stored escaped
+### 02-INV-PRD-17 - Script text in a new product description is rejected
 
 > Revised 2027-01-01 per review: Q-INV-001 / -002 answered.
+>
+> Revised 2027-01-01 per review: the app rejects the save (HTTP 200, `Success:false`) instead of storing the text escaped. REQ-INV-017 does not require the text to be saved; SC-INV-050 was updated to match.
+> Minor observation, not asserted: the toast "Input is not valid" appeared twice.
 
 | Field | Value |
 | --- | --- |
@@ -547,9 +550,9 @@ Source: `qa/requirements/inventory.md`, §2. Group precondition: Open **Inventor
 
 | # | Steps | Expected result |
 | --- | --- | --- |
-| 1 | Add product `QA-AUTO-<timestamp>` with Description `<script>alert(1)</script>` and save. | The product is saved. |
-| 2 | Search it on Products. | The Description is rendered as text; no script executes. |
-| 3 | Restore: make the product inactive. | Cleanup done. |
+| 1 | Add product `QA-AUTO-<timestamp>` with Description `<script>alert(1)</script>` and save. | The save is rejected cleanly: the response has `Success:false` (no 500), the message "Input is not valid" is shown, the new-product form stays open, no script runs and there is no console error. |
+| 2 | Search the code on Products. | No product is found: nothing was created. |
+| 3 | Restore: if a product was created, make it inactive. | Nothing left active. |
 
 ### 02-INV-PRD-18 - Network failure during Search shows a recoverable error
 

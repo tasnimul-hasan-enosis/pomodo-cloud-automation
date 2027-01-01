@@ -1,7 +1,7 @@
 /**
  * Reference data for qa/test-cases/inventory.test-cases.md (live values recorded 2026-12-11 in
  * qa/exploration/inventory.locators.md and qa/standards/grid-register.md, GRID-INV-01 … GRID-INV-12).
- * Every Inventory test is read-only.
+ * Every Inventory test is read-only, except product-vendor-creation.spec.ts.
  */
 import type { SortableColumn } from '../../../src/components';
 
@@ -276,3 +276,49 @@ export const SNAPSHOT_LOCATIONS = [
 
 /** Filter text of 02-INV-PRD-25. */
 export const MARKUP_FILTER = 'a<b';
+
+// ---- Seeds and created records at Cake & Wedding Cottage (inventory.analysis.md §5.3) ---------------
+
+/** Stable, active products; never change them. All are in Bakery / Bakery. */
+export const SEEDS = {
+  first: 'QA-AUTO-SEED-001',
+  second: 'QA-AUTO-SEED-002',
+  /** Its Description has 35 characters, the Add Product maximum. */
+  longDescription: 'QA-AUTO-SEED-LONG',
+  department: 'Bakery',
+  descriptionPart: 'QA-AUTO-SEED',
+} as const;
+
+/** Item Code of a Distribu-HQ product (orders.data.ts → HQ_RECORDS) that Cake & Wedding Cottage does not have. */
+export const HQ_ONLY_ITEM_CODE = 'DCPT600';
+
+export const QA_AUTO_PREFIX = 'QA-AUTO-';
+
+/** Required values of a created product; the Item Code is added per test. */
+export const QA_PRODUCT = {
+  description: 'QA-AUTO created by automation',
+  department: 'Bakery',
+  category: 'Bakery',
+} as const;
+
+/** Quick Add needs a vendor with a cost; an existing one is linked, nothing on the vendor changes. */
+export const QUICK_ADD_VENDOR = { name: '1st Class Bridal Veils', cost: '1' } as const;
+
+/** Observed Item Description limit of Quick Add (03-INV-QAD-08). */
+export const QUICK_ADD_DESCRIPTION_MAX = 140;
+
+/** `QA-AUTO-` text with accents, CJK and an emoji, padded to `length` characters (UTF-16 units, like `maxlength`). */
+export function textOfLength(length: number): string {
+  return 'QA-AUTO- ünï 漢字 🎂 '.padEnd(length, 'x');
+}
+
+/** 11-INV-SNP-04: a future range, and a range whose start lies after its end. */
+const SNAPSHOT_FUTURE_YEAR = new Date().getFullYear() + 2;
+export const SNAPSHOT_FUTURE_RANGE = {
+  start: { year: SNAPSHOT_FUTURE_YEAR, month: 1, day: 15 },
+  end: { year: SNAPSHOT_FUTURE_YEAR, month: 2, day: 15 },
+} as const;
+export const SNAPSHOT_REVERSED_RANGE = {
+  start: SNAPSHOT_RANGE.end,
+  end: SNAPSHOT_RANGE.start,
+} as const;

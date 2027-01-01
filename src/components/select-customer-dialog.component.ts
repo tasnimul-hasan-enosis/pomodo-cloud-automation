@@ -37,6 +37,12 @@ export class SelectCustomerDialogComponent extends ModalComponent {
     });
   }
 
+  /** Closes the dialog without choosing a customer. */
+  async cancelSelection(): Promise<void> {
+    await this.root.getByRole('button', { name: 'Cancel', exact: true }).click();
+    await expect(this.root).toBeHidden();
+  }
+
   /** Searches by company / last name and waits for the answer. */
   async searchByName(name: string): Promise<void> {
     await this.nameInput.fill(name);

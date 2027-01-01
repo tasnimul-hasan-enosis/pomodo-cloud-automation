@@ -35,6 +35,12 @@ export class ConfigurationPage extends BasePage {
     await expect(this.sidebar.sectionButtons.first()).toBeVisible();
   }
 
+  /** Route a side-list link points to; its section must be expanded. */
+  async linkRoute(link: string): Promise<string> {
+    const href = await this.sidebar.link(link).getAttribute('href');
+    return new URL(href ?? '', this.page.url()).pathname;
+  }
+
   /** Expands a section and opens one of its links, e.g. ('Product & Inventory Control', 'R2R Copy Products'). */
   async openLink(section: string, link: string): Promise<void> {
     await this.sidebar.open(section, link);

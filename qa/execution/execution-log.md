@@ -2109,3 +2109,16 @@ Targeted pass: 7 specs only; every other failure (including `06-CFG-CCT-01`) is 
 
 **Self-heal changes:** none
 **Follow-ups:** run `/finalize-bug-report` for BUG-DRAFT-041. No written requirement covers this expectation in the draft (Q-BMP-006). The stage had been marked skipped by the run step although one failure was pending.
+
+### Triage — verify runs 2027-01-01 (no RUN-ID; not listed as run failures above, so nothing to tick)
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/orders/queues-grid.spec.ts:26` | 03-ORD-QUE-02 | PRODUCT_DEFECT (draft on file) | dishq: tab "Deleted (73)" while the grid shows the empty message; same root cause as BUG-DRAFT-047 | BUG-DRAFT-047: TC and spec linked; no new draft | Awaiting verification |
+| `tests/features/orders/filters.spec.ts:133` | 02-ORD-FLT-17 | PRODUCT_DEFECT | Date Created, Date Last Updated, Total Order Price, QTY of Items and QTY Back Ordered controls have no accessible name (dishq; CWC for the default columns); TC requires a label for every filter | New draft BUG-DRAFT-049 (95%) | Awaiting verification |
+| `tests/features/rbac/sessions.spec.ts:84` | 06-RBAC-SES-05 | REQUIREMENT_DRIFT | CWC tech_user, 2/2 live, 10 Tab + 10 Shift+Tab: focus only on the dialog, Resume, Log Out and `body`; no page control reached; focusing a background link by script is pulled back into the dialog; Esc leaves it open. The spec counts `body` as outside | No draft, no code change. For `sync-test-cases`: expected result "no page control behind the dialog receives focus"; the spec assertion changes only after that is approved | Fails until the TC is decided |
+| `tests/features/inventory/product-vendor-creation.spec.ts:102` | 02-INV-PRD-17 | REQUIREMENT_DRIFT | SaveProductData with `<script>` in Description: HTTP 200, Success false, "Input is not valid"; toast shown, nothing created, no console error or dialog. REQ-INV-017 does not require the text to be saved | No draft, no code change. For `sync-test-cases`: expected result is rejection with a validation message | Fails until the TC is decided |
+| (configuration) | 06-CFG-CCT-01 | REQUIREMENT_DRIFT | 8 Customer Control links live; the new one is Account Receivable Options (`/Configuration/AccountReceivable`) | For `sync-test-cases`; not changed | Awaiting TC decision |
+
+**Self-heal changes:** none.
+**Follow-ups:** `/finalize-bug-report` for BUG-DRAFT-047 and BUG-DRAFT-049; `sync-test-cases` for 06-RBAC-SES-05, 02-INV-PRD-17 and 06-CFG-CCT-01.

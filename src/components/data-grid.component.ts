@@ -174,6 +174,32 @@ export class DataGridComponent extends BaseComponent {
     );
   }
 
+  /**
+   * Layout of the first data row: the largest horizontal offset between a header and its cell (0 = aligned), and the
+   * captions of cells whose text is wider than the cell.
+   */
+  async firstRowLayout(): Promise<{ misalignment: number; overflowing: string[] }> {
+    const box = (elements: (HTMLElement | SVGElement)[]) =>
+      elements
+        .filter((el) => el.getBoundingClientRect().width > 0)
+        .map((el) => {
+          const { left, width } = el.getBoundingClientRect();
+          return { left, width, overflows: el.scrollWidth > el.clientWidth + 1 };
+        });
+    const headers = await this.root.getByRole('columnheader').evaluateAll(box);
+    const cells = await this.rows.first().getByRole('cell').evaluateAll(box);
+    expect(cells, 'one cell per column').toHaveLength(headers.length);
+    const names = await this.headerNames();
+    return {
+      misalignment: Math.max(
+        ...headers.map((h, i) =>
+          Math.max(Math.abs(h.left - cells[i].left), Math.abs(h.width - cells[i].width)),
+        ),
+      ),
+      overflowing: names.filter((_, i) => cells[i]?.overflows),
+    };
+  }
+
   // ---- REQ-GRID-001 (column sorting) — qa/standards/grid-standards.md -------------------------
 
   /** Header cell of a column, found by its cleaned caption (exact, so "Name" never matches "Company Name"). */

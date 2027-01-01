@@ -26,7 +26,7 @@ QA data, automation is read-only unless a test defines a restore step or a sandb
 | REQ-CFG-005 | Section "User Control" lists: Users (`/Configuration/Employees`), Custom Data Employees. | §1.2 | P1 | tech_user (CWC) |
 | REQ-CFG-006 | Section "Report & Receipt Control" lists: Receipt Control, Report Control. | §1.3 | P2 | tech_user (CWC) |
 | REQ-CFG-007 | Section "Order/Sales Control" lists: Order Custom Data, Order Entry, Auto Process, Cloud POS. | §1.4 | P2 | tech_user (CWC) |
-| REQ-CFG-008 | Section "Customer Control" lists: Customer Custom Data, Additional Contact Custom Roles, Customer Portal, Recurring Billing, Additional Customer Config Options, Customer Wizards, Customer Loyalty (CWC). | §1.5 | P2 | tech_user (CWC) |
+| REQ-CFG-008 | At Cake & Wedding Cottage, section "Customer Control" lists eight links: Customer Custom Data, Additional Contact Custom Roles, Customer Portal, Recurring Billing, Additional Customer Config Options, Account Receivable Options, Customer Wizards, Customer Loyalty (checked 2027-01-01, `tech_user`; revised by QA Lead). Distribu-HQ and Evolve are not assumed to match. | §1.5 | P2 | tech_user (CWC) |
 | REQ-CFG-009 | Section "Product & Inventory Control" lists: Products Custom Data, Price Levels, Additional Product Config Options, Markups, Purchase Order Stages, Custom Transfer References, Package Types, Product Low Stock Email Notification, Physical Inventory (CWC), Product Quick Add Config, Unit of Measure, Product Wizards, Discount Pricing, R2R Copy Products (tech users only). | §1.6 | P2 | tech_user (CWC) |
 | REQ-CFG-010 | Section "Shipping & Delivery Control" lists: Shipping Configuration, Bumpbar Configuration, Shipping Carriers & Methods. | §1.7 | P2 | tech_user (CWC) |
 | REQ-CFG-011 | Section "Pomodo POS Control" lists: POS Registers & Sync Options, POS Register Options, POS Home Screen. | §1.8 | P2 | tech_user (CWC) |
@@ -34,7 +34,7 @@ QA data, automation is read-only unless a test defines a restore step or a sandb
 | REQ-CFG-013 | `non_tech_user` (CWC) sees eight sections: the Tech Control section and the R2R Copy Products link are not shown; all other sections and links match the tech user's. | §2.1; plan §4.3 | P0 | non_tech_user (CWC) |
 | REQ-CFG-014 | Opening a tech-only route directly as `non_tech_user` (e.g. `/Configuration/TechUserOptions`, `/Configuration/ProductImport`) shows the page layout with the message "This option is not valid for current user." and renders no controls; the session stays valid. | §2.1; plan §4.4 | P1 | non_tech_user (CWC) |
 | REQ-CFG-015 | For Distribu-HQ, opening Bumpbar Configuration shows the message "This option is not valid for HQ". | §2.2 | P2 | master_retailer |
-| REQ-CFG-016 | Company-dependent items: Customer Loyalty and Physical Inventory appear for CWC; Account Receivable Options appears in Customer Control at Distribu-HQ instead of Customer Loyalty. Distribu-HQ's Configuration shows nine sections (Tech Control present). | §1.5, §1.6; plan §4.3 | P2 | tech_user (CWC), master_retailer (Distribu-HQ) |
+| REQ-CFG-016 | Company-dependent items: Customer Loyalty and Physical Inventory appear for CWC; at Cake & Wedding Cottage Account Receivable Options now appears together with Customer Loyalty (2027-01-01, see Q-CFG-014). Account Receivable Options appears in Customer Control at Distribu-HQ instead of Customer Loyalty (as observed earlier, not re-checked). Distribu-HQ's Configuration shows nine sections (Tech Control present). | §1.5, §1.6; plan §4.3 | P2 | tech_user (CWC), master_retailer (Distribu-HQ) |
 | REQ-CFG-017 | "Your Pomodo Account Details" has the filters Company Code and Company Name, buttons Search and Reset, a grid with columns Code, Name, Address, City, State, # of Registers, and an "Update Company" dialog. For a single retailer the grid lists only its own company. | §3.1; plan §4.5 | P2 | tech_user (CWC), master_retailer |
 | REQ-CFG-018 | "Company Details" (Distribu-HQ) shows a heading with the company name; tabs Contact Info, Data Usage, Time Zone, Barcode Printing; Company Email with "Save Company Email"; Company Name; Company Logo; API Info (API Status, Enabled Endpoints, "View the Partner API documentation"). | §3.2 | P2 | master_retailer |
 | REQ-CFG-019 | "Users" lists users and opens a user record (detail owned by the RBAC analysis). From CFG: the link opens `/Configuration/Employees`, which the "User Configuration" Home tile also targets. | §3.3 | P2 | tech_user, non_tech_user, master_retailer |
@@ -59,7 +59,7 @@ QA data, automation is read-only unless a test defines a restore step or a sandb
 | SC-CFG-006 | REQ-CFG-005 | Expand User Control. | Links Users (`/Configuration/Employees`) and Custom Data Employees. |
 | SC-CFG-007 | REQ-CFG-006 | Expand Report & Receipt Control. | Links Receipt Control, Report Control. |
 | SC-CFG-008 | REQ-CFG-007 | Expand Order/Sales Control. | Links Order Custom Data, Order Entry, Auto Process, Cloud POS. |
-| SC-CFG-009 | REQ-CFG-008, REQ-CFG-016 | Expand Customer Control as `tech_user` (CWC). | The seven links listed in REQ-CFG-008 including Customer Loyalty. |
+| SC-CFG-009 | REQ-CFG-008, REQ-CFG-016 | Expand Customer Control as `tech_user` (CWC). | The eight links listed in REQ-CFG-008, including Account Receivable Options and Customer Loyalty. |
 | SC-CFG-010 | REQ-CFG-009 | Expand Product & Inventory Control as `tech_user`. | The fourteen links listed in REQ-CFG-009 including Physical Inventory and R2R Copy Products. |
 | SC-CFG-011 | REQ-CFG-010 | Expand Shipping & Delivery Control. | Links Shipping Configuration, Bumpbar Configuration, Shipping Carriers & Methods. |
 | SC-CFG-012 | REQ-CFG-011 | Expand Pomodo POS Control. | Links POS Registers & Sync Options, POS Register Options, POS Home Screen. |
@@ -92,7 +92,7 @@ QA data, automation is read-only unless a test defines a restore step or a sandb
 | SC-CFG-044 | REQ-CFG-014 | As `non_tech_user`, open the R2R Copy Products route directly. | Expected same denial; route not captured in the brief (Q-CFG-005) so the scenario is blocked until it is. |
 | SC-CFG-045 | REQ-CFG-015 | As `master_retailer`, open Bumpbar Configuration. | The message "This option is not valid for HQ" is shown. |
 | SC-CFG-046 | REQ-CFG-016 | As `master_retailer`, check Customer Control and Product & Inventory Control. | No Customer Loyalty link; no Physical Inventory link (CWC only). |
-| SC-CFG-047 | REQ-CFG-016 | As `tech_user` (CWC), check Customer Control. | No "Account Receivable Options" link. |
+| SC-CFG-047 | REQ-CFG-016 | As `tech_user` (CWC), check Customer Control. | "Account Receivable Options" is listed together with "Customer Loyalty" (Q-CFG-014). |
 | SC-CFG-048 | REQ-CFG-001 | Unauthenticated, open `/Configuration/Index` directly (C2). | Not shown; redirect to sign-in. |
 | SC-CFG-049 | REQ-CFG-001 | As `sub_retailer_1` (Evolve), open `/Configuration/Index` directly. | Evolve has no Configuration in its navbar. Direct-URL behaviour not specified (Q-CFG-009); not asserted. |
 | SC-CFG-050 | REQ-CFG-017 | Search "Your Pomodo Account Details" with a Company Code that does not exist. | Empty result. Empty-state wording not specified (Q-CFG-008). |

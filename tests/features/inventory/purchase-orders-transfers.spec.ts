@@ -10,8 +10,8 @@ import {
 
 /**
  * qa/test-cases/inventory.test-cases.md — Group 05 - Purchase Orders and Group 06 - Inventory Transfers
- * (read-only: no PO or transfer is created, copied or exported).
- * Automated here: 05-INV-PO-05, -06, -07 and 06-INV-TRF-05, -06.
+ * (read-only: no PO or transfer is created or copied).
+ * Automated here: 05-INV-PO-05, -06, -07 and 06-INV-TRF-02, -05, -06.
  * Not automated (callout "Clarification needed"): 05-INV-PO-01, -03, -04 (Q-INV-007/-011/-027),
  * 06-INV-TRF-01 (Q-INV-007).
  */
@@ -94,6 +94,22 @@ test.describe('Group 06 - Inventory Transfers', { tag: ['@regression', '@inv'] }
 
   test.describe('Tech User (Cake & Wedding Cottage)', () => {
     test.use(useRole('tech_user'));
+
+    test(
+      '06-INV-TRF-02: Export Grid on Transfers starts a download',
+      { annotation: { type: 'tc', description: '06-INV-TRF-02' } },
+      async ({ inventoryTransfersPage }) => {
+        test.setTimeout(180_000);
+        await inventoryTransfersPage.gotoAndWaitForGrid();
+
+        // Step 1: Search, then Export Grid → a file download starts (header row only: CWC has no transfers).
+        await inventoryTransfersPage.search();
+        const download = await inventoryTransfersPage.exportGrid();
+        expect(await download.failure()).toBeNull();
+        expect(download.suggestedFilename()).toMatch(/\.csv$/i);
+        await download.delete();
+      },
+    );
 
     test(
       '06-INV-TRF-06: Transfers grid without transfers shows an informational message',

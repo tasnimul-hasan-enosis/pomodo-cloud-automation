@@ -1,11 +1,14 @@
 import type { Locator } from '@playwright/test';
 import { test, expect, useRole } from '../../../src/fixtures/test';
+import { DatePickerComponent } from '../../../src/components/date-picker.component';
 import { InventorySnapshotPage } from '../../../src/pages/inventory-snapshot.page';
 import {
   COMPANIES,
   NO_MATCH,
+  SNAPSHOT_FUTURE_RANGE,
   SNAPSHOT_LOCATIONS,
   SNAPSHOT_RANGE,
+  SNAPSHOT_REVERSED_RANGE,
   SNAPSHOT_SORT_COLUMNS,
 } from './inventory.data';
 
@@ -15,7 +18,7 @@ const SORT_WAIT = { timeout: 90_000 };
 /**
  * qa/test-cases/inventory.test-cases.md — Group 11 - Inventory Snapshot (read-only: Create Snapshot, Save PDF
  * and Email PDF are never clicked).
- * Automated here: 11-INV-SNP-01, -05, -06, -07.
+ * Automated here: 11-INV-SNP-01, -04, -05, -06, -07.
  * Not automated: 11-INV-SNP-02 (Clarification needed: Q-INV-001/-014), 11-INV-SNP-03 (Manual only).
  */
 test.describe('Group 11 - Inventory Snapshot', { tag: ['@regression', '@inv'] }, () => {
@@ -102,6 +105,31 @@ test.describe('Group 11 - Inventory Snapshot', { tag: ['@regression', '@inv'] },
         await checkSnapshotPage(inventorySnapshotPage, 'non_tech_user');
         const hq = new InventorySnapshotPage(await asRole('master_retailer'));
         await checkSnapshotPage(hq, 'master_retailer', { Location: hq.locationSelect });
+      },
+    );
+
+    test(
+      '11-INV-SNP-04: Snapshot with a future or empty date range',
+      { annotation: { type: 'tc', description: '11-INV-SNP-04' } },
+      async ({ inventorySnapshotPage: snapshot, serverErrors }) => {
+        test.setTimeout(180_000);
+
+        // Step 1: a future range. Step 2: Start Date after End Date, which is accepted without a message.
+        // Both show "There are no Inventory Snapshots using your search." and no error.
+        for (const range of [SNAPSHOT_FUTURE_RANGE, SNAPSHOT_REVERSED_RANGE]) {
+          await snapshot.gotoAndWaitForGrid(); // fresh page: the date picker keeps its last view
+          await expect(snapshot.grid.rows.first()).toBeVisible();
+          await snapshot.setDateRange(range.start, range.end);
+          await expect(snapshot.startDateInput).toHaveValue(
+            DatePickerComponent.format(range.start),
+          );
+          await expect(snapshot.endDateInput).toHaveValue(DatePickerComponent.format(range.end));
+          await snapshot.search();
+          await snapshot.grid.expectEmptyMessage(InventorySnapshotPage.NO_MATCH);
+          await expect(snapshot.serverFailureToast).toHaveCount(0);
+          await expect(snapshot.serverErrorPage).toHaveCount(0);
+        }
+        expect(serverErrors).toEqual([]);
       },
     );
   });

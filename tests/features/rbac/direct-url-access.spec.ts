@@ -3,12 +3,12 @@ import { LoginPage } from '../../../src/pages/login.page';
 import { RestrictedRoutePage } from '../../../src/pages/restricted-route.page';
 import { UsersPage } from '../../../src/pages/users.page';
 import { WelcomePage } from '../../../src/pages/welcome.page';
-import { TECH_USER_OPTIONS_TABS } from './rbac.data';
+import { IMPORT_PAGES, TECH_USER_OPTIONS_TABS } from './rbac.data';
 
 /**
  * qa/test-cases/rbac-cascade.test-cases.md — Group 03 - Direct URL denial and access.
  * Routes are opened by typing the URL; denials must render without the page controls.
- * Not automated: 03-RBAC-DEN-03, -05, -08, -11, -12 ("Clarification needed").
+ * Not automated: 03-RBAC-DEN-05, -08, -11, -12 ("Clarification needed").
  */
 test.describe('Group 03 - Direct URL denial and access', { tag: ['@regression', '@rbac'] }, () => {
   test.describe('Non-Tech User', () => {
@@ -35,6 +35,22 @@ test.describe('Group 03 - Direct URL denial and access', { tag: ['@regression', 
         await expect(route.notValidForUser).toBeVisible();
         await expect(route.importControls()).toHaveCount(0);
         await expect(route.formControls).toHaveCount(0);
+      },
+    );
+
+    test(
+      '03-RBAC-DEN-03: Non-Tech User opens the remaining Tech Control and R2R routes by URL',
+      { annotation: { type: 'tc', description: '03-RBAC-DEN-03' } },
+      async ({ page, r2rCopyProductsPage }) => {
+        // Step 1: each route → "This option is not valid for current user." and no controls.
+        for (const path of [...Object.values(IMPORT_PAGES), r2rCopyProductsPage.path]) {
+          const route = new RestrictedRoutePage(page, path);
+          await route.goto();
+          await expect(route.notValidForUser, path).toBeVisible();
+          await expect(route.importControls(), path).toHaveCount(0);
+          await expect(route.formControls, path).toHaveCount(0);
+          await expect(route.tables, path).toHaveCount(0);
+        }
       },
     );
   });

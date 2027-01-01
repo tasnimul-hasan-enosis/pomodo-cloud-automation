@@ -63,7 +63,6 @@ export class ProductsPage extends InventoryModulePage {
   // Buttons.
   readonly addLink: Locator;
   readonly clearFilterButton: Locator;
-  readonly exportGridButton: Locator;
   readonly multiCategoryButton: Locator;
   readonly gridOptionsToggle: Locator;
   readonly gridOptionsGroup: Locator;
@@ -113,7 +112,6 @@ export class ProductsPage extends InventoryModulePage {
 
     this.addLink = page.getByRole('link', { name: glyphName('Add') });
     this.clearFilterButton = page.getByRole('button', { name: glyphName('Clear Filter') });
-    this.exportGridButton = page.getByRole('button', { name: glyphName('Export Grid') });
     this.multiCategoryButton = page.getByRole('button', { name: glyphName('Multi-Category') });
     this.gridOptionsToggle = page.getByRole('button', { name: 'Product Search Grid Options' });
     this.gridOptionsGroup = page.getByRole('group', {
@@ -158,6 +156,31 @@ export class ProductsPage extends InventoryModulePage {
   async searchByItemCode(itemCode: string): Promise<void> {
     await this.itemCodeInput.fill(itemCode);
     await this.search();
+  }
+
+  /** Clicks Clear Filter (the grid keeps its last result). */
+  async clearFilter(): Promise<void> {
+    await this.clearFilterButton.click({ timeout: this.requestTimeout });
+  }
+
+  /** Clicks Add, which opens `/Inventory/Product/0`. The loader of the filter lists covers the button at first. */
+  async openAddForm(): Promise<void> {
+    await this.grid.waitUntilIdle(this.requestTimeout);
+    await this.addLink.click({ timeout: this.requestTimeout });
+    await expect(this.page).toHaveURL((url) => url.pathname === '/Inventory/Product/0', {
+      timeout: 30_000,
+    });
+  }
+
+  /**
+   * Record IDs of every product (active or not) whose Item Code is exactly `itemCode`. Whether rows must appear is
+   * decided from the server's answer, because the grid renders them a moment after the response.
+   */
+  async findProductIds(itemCode: string): Promise<number[]> {
+    await this.goto();
+    await this.activeSelect.selectOption({ label: 'Both' });
+    await this.itemCodeInput.fill(itemCode);
+    return this.findRecordIds(this.grid, itemCode);
   }
 
   /** Opens the page, searches one item and returns its grid row as column caption → cell text. */

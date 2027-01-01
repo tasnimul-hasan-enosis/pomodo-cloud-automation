@@ -1,6 +1,7 @@
-import { expect, type Locator, type Page, type Response } from '@playwright/test';
+import { expect, type Download, type Locator, type Page, type Response } from '@playwright/test';
+import type { DataGridComponent } from '../components/data-grid.component';
 import { glyphName } from '../components/sidebar-menu.component';
-import { BasePage, escapeRegExp } from './base.page';
+import { BasePage, escapeRegExp, readServiceResult } from './base.page';
 
 export interface InventoryModuleOptions {
   /** Document title of the page. */
@@ -37,6 +38,8 @@ export abstract class InventoryModulePage extends BasePage {
   readonly filterGroup: Locator;
   readonly searchButton: Locator;
   readonly resetButton: Locator;
+  /** Products, Transfers and Vendors (Departments calls it "Export Data"). */
+  readonly exportGridButton: Locator;
 
   protected readonly options: InventoryModuleOptions;
 
@@ -48,6 +51,7 @@ export abstract class InventoryModulePage extends BasePage {
     const buttons = options.buttonsInFilterGroup ? this.filterGroup : page;
     this.searchButton = buttons.getByRole('button', { name: glyphName('Search') });
     this.resetButton = buttons.getByRole('button', { name: glyphName('Reset') });
+    this.exportGridButton = page.getByRole('button', { name: glyphName('Export Grid') });
   }
 
   get requestTimeout(): number {
@@ -102,6 +106,34 @@ export abstract class InventoryModulePage extends BasePage {
   /** Clicks Search and waits for the grid request to finish. */
   async search(): Promise<void> {
     await this.refreshGrid(() => this.searchButton.click({ timeout: this.requestTimeout }));
+  }
+
+  /** Clicks Search and returns the IDs behind the row links named exactly `name` (`/Inventory/…/<id>`). */
+  protected async findRecordIds(grid: DataGridComponent, name: string): Promise<number[]> {
+    const answer = this.waitForGridResponse();
+    await this.searchButton.click({ timeout: this.requestTimeout });
+    const response = await answer;
+    const result = await readServiceResult(response);
+    expect(result.success, `search for ${name}: ${result.message ?? ''}`).toBe(true);
+    if (!(await response.text()).includes(JSON.stringify(name))) return [];
+    const links = grid.rows.getByRole('link', { name, exact: true });
+    await expect(links.first(), `row of ${name}`).toBeVisible({ timeout: this.requestTimeout });
+    const hrefs = await links.evaluateAll((all) => all.map((a) => a.getAttribute('href') ?? ''));
+    return hrefs.map((href) => Number(href.split('/').pop()));
+  }
+
+  /** Clicks Export Grid and returns the download (delete it after reading). */
+  async exportGrid(timeout = 120_000): Promise<Download> {
+    const download = this.page.waitForEvent('download', { timeout });
+    await this.exportGridButton.click({ timeout: this.requestTimeout });
+    return download;
+  }
+
+  /** Label of the selected option of a filter. */
+  async selectedLabel(select: Locator): Promise<string> {
+    return select.evaluate(
+      (el) => (el as HTMLSelectElement).selectedOptions[0]?.textContent?.trim() ?? '',
+    );
   }
 
   async reset(): Promise<void> {

@@ -38,6 +38,7 @@ import { PurchaseOrdersPage } from '../pages/purchase-orders.page';
 import { InventoryTransfersPage } from '../pages/inventory-transfers.page';
 import { BuyDownPage } from '../pages/buy-down.page';
 import { VendorsPage } from '../pages/vendors.page';
+import { VendorEditPage } from '../pages/vendor-edit.page';
 import { ManufacturersPage } from '../pages/manufacturers.page';
 import { DepartmentsPage } from '../pages/departments.page';
 import { InventorySnapshotPage } from '../pages/inventory-snapshot.page';
@@ -113,6 +114,7 @@ type PageFixtures = {
   inventoryTransfersPage: InventoryTransfersPage;
   buyDownPage: BuyDownPage;
   vendorsPage: VendorsPage;
+  vendorEditPage: VendorEditPage;
   manufacturersPage: ManufacturersPage;
   departmentsPage: DepartmentsPage;
   inventorySnapshotPage: InventorySnapshotPage;
@@ -274,6 +276,9 @@ export const test = base.extend<PageFixtures & RoleFixtures & DiagnosticFixtures
   },
   vendorsPage: async ({ page }, use) => {
     await use(new VendorsPage(page));
+  },
+  vendorEditPage: async ({ page }, use) => {
+    await use(new VendorEditPage(page));
   },
   manufacturersPage: async ({ page }, use) => {
     await use(new ManufacturersPage(page));

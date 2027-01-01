@@ -45,6 +45,17 @@ export class InactivityWarningComponent extends BaseComponent {
     await expect(this.logOutButton).toBeVisible();
   }
 
+  /** Where the keyboard focus is: `inside` the dialog, `body`, or a description of the focused element behind it. */
+  async focusLocation(): Promise<string> {
+    return this.root.evaluate((el) => {
+      const active = el.ownerDocument.activeElement;
+      if (el.contains(active)) return 'inside';
+      if (active === el.ownerDocument.body) return 'body';
+      const text = (active?.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 40);
+      return `outside: ${active?.tagName.toLowerCase()}${active?.id ? `#${active.id}` : ''} "${text}"`;
+    });
+  }
+
   async resume(): Promise<void> {
     await this.resumeButton.click();
     await this.page.clock.runFor(1_000); // let the Bootstrap fade-out timers run on the fake clock
@@ -87,6 +98,8 @@ export class ConnectionIssueComponent extends BaseComponent {
   readonly connectionProblemTitle: Locator;
   readonly takingLongerText: Locator;
   readonly cannotReachServerText: Locator;
+  /** The global AJAX loader while it is shown; the page hides it together with this dialog. */
+  readonly visibleLoader: Locator;
   readonly recoveryText: Locator;
   readonly waitButton: Locator;
   /** Same element as Wait, relabelled "Close" in the Connection Problem state. */
@@ -108,6 +121,9 @@ export class ConnectionIssueComponent extends BaseComponent {
     this.cannotReachServerText = this.root.getByText(
       'PomodoCloud cannot reach the server right now.',
     );
+    // CSS justified: the loader has no role or text; its panel has no height, the spinner fills the page (overlays.locators.md).
+    // eslint-disable-next-line playwright/no-raw-locators
+    this.visibleLoader = page.locator('.ajax-loader .loading').filter({ visible: true });
     this.recoveryText = this.root.getByText(
       'To recover: clear PomodoCloud site cookies and sign in again.',
     );
@@ -153,6 +169,16 @@ export class ConnectionIssueComponent extends BaseComponent {
 
   async wait(): Promise<void> {
     await this.waitButton.click();
+  }
+
+  /** Log Out (Request Taking Too Long only): `POST /Health/LogOff`, then the page moves to `/Health`. */
+  async logOut(): Promise<void> {
+    const loggedOff = this.page.waitForResponse(
+      (r) => new URL(r.url()).pathname === '/Health/LogOff' && r.request().method() === 'POST',
+      { timeout: 30_000 },
+    );
+    await this.logOutButton.click();
+    await loggedOff;
   }
 
   async close(): Promise<void> {

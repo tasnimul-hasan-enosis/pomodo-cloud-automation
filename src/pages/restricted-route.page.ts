@@ -63,6 +63,11 @@ export class RestrictedRoutePage extends BasePage {
     return this.page.getByRole('heading', { name, exact: true, level: 2 });
   }
 
+  /** h3 heading of a working Configuration page, e.g. "Vendor Import" (configuration.locators.md). */
+  pageHeading(name: string): Locator {
+    return this.page.getByRole('heading', { name, exact: true, level: 3 });
+  }
+
   /** Buttons whose name suggests an import / upload control (absent on a denied import page). */
   importControls(): Locator {
     return this.page.getByRole('button', { name: /import|upload|choose file/i });

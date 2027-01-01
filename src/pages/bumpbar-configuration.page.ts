@@ -21,6 +21,9 @@ export class BumpbarConfigurationPage extends BasePage {
   readonly heading: Locator;
   readonly moduleOnHeading: Locator;
   readonly notValidForHq: Locator;
+  /** Banner of a company without the Bumpbar modules, and the phone line below it. */
+  readonly notActivatedText: Locator;
+  readonly supportPhoneText: Locator;
   /** Page form inputs (textbox / combobox / spinbutton) — absent when only a denial renders. */
   readonly formControls: Locator;
   /** Configuration side list (Shipping & Delivery Control opens automatically here). */
@@ -37,6 +40,10 @@ export class BumpbarConfigurationPage extends BasePage {
       name: RestrictedRoutePage.NOT_VALID_FOR_HQ,
       level: 2,
     });
+    this.notActivatedText = page.getByText(
+      'These modules are not activated. Please call for more details!',
+    );
+    this.supportPhoneText = page.getByText('(814) 288-5034, option 1;');
     this.formControls = page
       .getByRole('textbox')
       .or(page.getByRole('combobox'))

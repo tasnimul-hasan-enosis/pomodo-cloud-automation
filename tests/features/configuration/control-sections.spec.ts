@@ -11,6 +11,7 @@ import {
   MARKUP_FILTER,
   ORDER_SALES_CONTROL_LINKS,
   OTHER_COMPANY_PACKAGE_TYPE_ID,
+  POS_CONTROL_LINKS,
   PRODUCT_CONTROL_LINKS_CWC,
   REPORT_RECEIPT_CONTROL_LINKS,
   SECTIONS,
@@ -21,7 +22,7 @@ import {
 /**
  * qa/test-cases/configuration.test-cases.md — Groups 04 to 09 (Report & Receipt, Order/Sales, Customer,
  * Product & Inventory, Shipping & Delivery, Pomodo POS Control). Read-only: nothing is saved or copied.
- * Not automated ("Clarification needed"): 07-CFG-PIC-03 (Q-CFG-018), 09-CFG-POS-01 (Q-CFG-003).
+ * Not automated ("Clarification needed"): 07-CFG-PIC-03 (Q-CFG-018).
  */
 test.describe('Group 04 - Report & Receipt Control', { tag: ['@regression', '@cfg'] }, () => {
   test.use(useRole('tech_user'));
@@ -65,13 +66,10 @@ test.describe('Group 06 - Customer Control', { tag: ['@regression', '@cfg'] }, (
       async ({ configurationPage }) => {
         const { sidebar } = configurationPage;
 
-        // Step 1: the seven CWC links.
+        // Step 1: exactly the eight CWC links.
         await configurationPage.goto();
         await sidebar.expand(SECTIONS.customer);
         await expect(sidebar.links).toHaveText(linkTexts(CUSTOMER_CONTROL_LINKS_CWC));
-
-        // Step 2: Account Receivable Options is not listed.
-        await expect(sidebar.link(LINKS.accountReceivable)).toHaveCount(0);
       },
     );
 
@@ -352,6 +350,17 @@ test.describe('Group 08 - Shipping & Delivery Control', { tag: ['@regression', '
 
 test.describe('Group 09 - Pomodo POS Control', { tag: ['@regression', '@cfg'] }, () => {
   test.use(useRole('tech_user'));
+
+  test(
+    '09-CFG-POS-01: Pomodo POS Control links',
+    { annotation: { type: 'tc', description: '09-CFG-POS-01' } },
+    async ({ configurationPage }) => {
+      // Step 1: expand Pomodo POS Control → its 3 links; the section header opens no page itself.
+      await configurationPage.goto();
+      await configurationPage.sidebar.expand(SECTIONS.pos);
+      await expect(configurationPage.sidebar.links).toHaveText(linkTexts(POS_CONTROL_LINKS));
+    },
+  );
 
   test(
     '09-CFG-POS-02: POS Registers grid columns sort and toggle',

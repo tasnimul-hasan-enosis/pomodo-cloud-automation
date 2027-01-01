@@ -12,7 +12,8 @@ import {
 /**
  * qa/test-cases/inventory.test-cases.md — Group 07 - Buy Down and Price Changes, Group 08 - Vendors and
  * Group 09 - Manufacturers (read-only: no buy down, vendor or manufacturer is created or removed).
- * Automated here: 07-INV-BDN-04, -05; 08-INV-VND-03, -04; 09-INV-MFR-01, -02, -03.
+ * Automated here: 07-INV-BDN-04, -05; 08-INV-VND-01, -03, -04; 09-INV-MFR-01, -02, -03.
+ * 08-INV-VND-02 creates a vendor: product-vendor-creation.spec.ts.
  * Not automated (callout "Clarification needed"): 07-INV-BDN-01 (Q-INV-013), 07-INV-BDN-03 (Q-INV-013).
  */
 test.describe('Group 07 - Buy Down and Price Changes', { tag: ['@regression', '@inv'] }, () => {
@@ -55,6 +56,54 @@ test.describe('Group 07 - Buy Down and Price Changes', { tag: ['@regression', '@
 
 test.describe('Group 08 - Vendors', { tag: ['@regression', '@inv'] }, () => {
   test.use(useRole('tech_user'));
+
+  test(
+    '08-INV-VND-01: Vendors filters, Search, Clear Filter and Export Grid',
+    { tag: ['@smoke'], annotation: { type: 'tc', description: '08-INV-VND-01' } },
+    async ({ vendorsPage }) => {
+      test.setTimeout(180_000);
+
+      // Step 1: filters Code, Name, Account #, Active? and buttons Add, Search, Clear Filter, Export Grid.
+      await vendorsPage.goto();
+      for (const [name, control] of Object.entries({
+        Code: vendorsPage.codeInput,
+        Name: vendorsPage.nameInput,
+        'Account #': vendorsPage.accountNumberInput,
+        'Active?': vendorsPage.activeSelect,
+        Add: vendorsPage.addLink,
+        Search: vendorsPage.searchButton,
+        'Clear Filter': vendorsPage.clearFilterButton,
+        'Export Grid': vendorsPage.exportGridButton,
+      })) {
+        await expect(control, name).toBeVisible();
+      }
+
+      // Step 2: filter by Name and Active? → only matching vendors, fewer than without the filter.
+      await vendorsPage.search();
+      await expect(vendorsPage.grid.rows.first()).toBeVisible();
+      const unfiltered = await vendorsPage.grid.total();
+      const [name] = await vendorsPage.grid.columnValues('Name');
+      expect(name, 'a vendor name to filter by').toBeTruthy();
+      await vendorsPage.selectActive('Active');
+      await vendorsPage.searchByName(name);
+      await expect.poll(() => vendorsPage.grid.total()).toBeLessThan(unfiltered);
+      const names = await vendorsPage.grid.columnValues('Name');
+      expect(names).toContain(name);
+      for (const listed of names) expect(listed.toLowerCase()).toContain(name.toLowerCase());
+
+      // Step 3: Clear Filter → the filters are back to their defaults.
+      await vendorsPage.selectActive('Inactive');
+      await vendorsPage.clearFilter();
+      await expect(vendorsPage.nameInput).toHaveValue('');
+      await expect.poll(() => vendorsPage.selectedLabel(vendorsPage.activeSelect)).toBe('Active');
+
+      // Step 4: Export Grid → a file download starts and completes.
+      const download = await vendorsPage.exportGrid();
+      expect(await download.failure()).toBeNull();
+      expect(download.suggestedFilename()).toMatch(/\.csv$/i);
+      await download.delete();
+    },
+  );
 
   test(
     '08-INV-VND-03: Vendors grid columns sort and toggle',
