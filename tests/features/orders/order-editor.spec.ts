@@ -155,7 +155,7 @@ test.describe('Group 01 - Order editor', { tag: ['@regression', '@ord'] }, () =>
           await expect(ordersPage.grid.rows).toHaveCount(1);
           await expect(ordersPage.orderRow(reference)).toHaveCount(1);
           await ordersPage.selectAllButton.click();
-          // TODO: selector unverified against live HQ DOM (Copy Order result; return editor and its Delete button).
+          // TODO: selector unverified against live HQ DOM (Copy Order result; Delete on a real return).
           const copyId = await ordersPage.copySelectedOrder(type);
           orders.add(copyId, kind);
           expect(copyId, 'the copy is a new record').not.toBe(sourceId);

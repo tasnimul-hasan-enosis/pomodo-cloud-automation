@@ -198,6 +198,7 @@ QA data, automation is read-only unless a test defines a restore step or a sandb
 - Contents of Configuration pages not opened in discovery (e.g. Tax Groups, Receipt Control, Report Control, Order Entry, Shipping Carriers & Methods, POS pages): only link presence is in scope until they are explored.
 
 ## 7. Risks & Test Approach Notes
+- **Returns (2027-01-01):** Receipt Control has a **Footer Return** text; its printed effect is unverified (no return record; `qa/requirements/orders-return.md` §5).
 - **Shared data:** configuration saves, imports and tender / credit-card settings change shared QA data. Saving tests need a restore step in `finally`/`afterEach` and a sandbox company ideally (Q-CFG-001); imports and tender/credit-card settings are Manual only or sandbox only.
 - **Baseline fragility:** the link lists are a snapshot of one day's observation (plan lists 53 links, the brief 46 — Q-CFG-003). Prefer asserting the differences (Tech Control, R2R, Customer Loyalty vs AR Options, Physical Inventory, Bumpbar message) over full link counts, or drive the list from a data file.
 - **Company scoping:** CWC (`tech_user`, `non_tech_user`) is the main target; Distribu-HQ (`master_retailer`) for Company Details, Account Receivable Options and the "not valid for HQ" message. Evolve has no Configuration (navbar shows Home and Support only; suspected defects D1/D6 are risks only).

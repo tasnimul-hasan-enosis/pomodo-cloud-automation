@@ -60,6 +60,11 @@ export class OrderEditPage extends BasePage {
   readonly emailMessage: Locator;
   readonly emailAttachment: Locator;
   readonly emailCancel: Locator;
+  /** Lines of the return editor, which has "Qty Returned" instead of the order columns. */
+  readonly returnLinesTable: Locator;
+  readonly emptyReturnLinesMessage: Locator;
+  /** Quick add of the return editor. Never press Enter there: the line is saved at once. */
+  readonly quantityReturnedInput: Locator;
 
   constructor(page: Page) {
     super(page);
@@ -101,6 +106,13 @@ export class OrderEditPage extends BasePage {
     });
     this.emailAttachment = this.emailDialog.getByText(/Attachment File:/);
     this.emailCancel = this.emailDialog.getByText('Cancel', { exact: true });
+    this.returnLinesTable = page
+      .getByRole('table')
+      .filter({ has: page.getByRole('columnheader', { name: /^Qty Returned/ }) });
+    this.emptyReturnLinesMessage = this.returnLinesTable.getByText(OrderEditPage.EMPTY_MESSAGE);
+    this.quantityReturnedInput = this.returnLinesTable.getByRole('spinbutton', {
+      name: 'Quantity Returned',
+    });
   }
 
   override async expectLoaded(): Promise<void> {
@@ -121,11 +133,37 @@ export class OrderEditPage extends BasePage {
   }
 
   /** Opens a return order, which has its own route. */
-  // TODO: selector unverified against live HQ DOM (return route and its Delete button).
+  // Route and Delete button seen live with an unknown ID (orders.locators.md → "Returns"); no real return has been opened.
   async openReturn(id: number): Promise<void> {
     await this.page.goto(`/Orders/Return/${id}`);
     await expect(this.deleteButton).toBeVisible({ timeout: OrderEditPage.REQUEST_TIMEOUT });
     await this.waitForIdle(OrderEditPage.REQUEST_TIMEOUT);
+  }
+
+  /**
+   * Opens the return route and waits until the lines have been requested. Read-only; also works for an ID that does not
+   * exist. A record of another type is sent on to `/Orders/Edit/<id>`.
+   */
+  async visitReturn(id: number): Promise<void> {
+    await this.loadLines(id, () => this.page.goto(`/Orders/Return/${id}`));
+  }
+
+  /** Header textbox of the return editor, which has no tab panel around its header. */
+  returnField(label: OrderField): Locator {
+    // CSS justified: as in `labelledGroup`, the Bootstrap wrapper is all that ties a label to its textbox. The
+    // editor's hidden dialogs repeat some labels, hence the visibility filter.
+    // eslint-disable-next-line playwright/no-raw-locators
+    return this.page
+      .locator('.form-group')
+      .filter({ has: this.page.getByText(new RegExp(`^\\s*${escapeRegExp(label)}\\s*$`)) })
+      .filter({ visible: true })
+      .getByRole('textbox');
+  }
+
+  /** Column names of the return lines, without the two unnamed columns. */
+  async returnColumnNames(): Promise<string[]> {
+    const headers = await this.returnLinesTable.getByRole('columnheader').allInnerTexts();
+    return headers.map(cleanText).filter((name) => name !== '');
   }
 
   /** Reloads the saved order (an unsaved change is dropped). */

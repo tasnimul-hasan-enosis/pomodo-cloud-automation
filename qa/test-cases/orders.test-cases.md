@@ -1,6 +1,6 @@
 # Pomodo Cloud test cases
 
-Source analysis: `qa/analysis/orders.analysis.md` · Last synced with live app: 2027-01-01 (Quote test cases applied after QA approval) · Owner: QA
+Source analysis: `qa/analysis/orders.analysis.md` · Last synced with live app: 2027-01-01 (Quote and Return test cases applied after QA approval) · Owner: QA
 
 ## Group 01 - Orders access and New Order
 
@@ -1293,3 +1293,254 @@ Source: `qa/requirements/orders-quote.md`. Group precondition: Orders is enabled
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Compare the quote actions offered to each role. | They match the permission rules. |
+
+## Group 07 - Returns
+
+Source: `qa/requirements/orders-return.md`. Group precondition: Orders is enabled for the company. Read-only cases never click **Add Return**, **Copy Order**, **Return Order**, **Delete**, **Save** or **Submit**.
+
+### 07-ORD-RET-01 - Add Return is offered at CWC and Evolve
+
+> Revised 2027-01-01 per review: new TC from `orders-return.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User and Non-Tech User — Cake & Wedding Cottage (`tech_user`, `non_tech_user`, credentials from .env); Sub Retailer 1 — Evolve (`sub_retailer_1`) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | Read-only: never click **Add Return**. |
+| Requirements | REQ-ORD-030 |
+| Priority | P1 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Orders** as each role. | **Add Return** is listed. No request creating an order is sent. |
+
+### 07-ORD-RET-02 - Distribu-HQ offers no Add Return
+
+> Clarification needed: Q-ORD-030 — is a Master Retailer meant to create returns only through Copy Order?
+>
+> Revised 2027-01-01 per review: new TC from `orders-return.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | Read-only. |
+| Requirements | REQ-ORD-030 |
+| Priority | P2 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Orders**. | No **Add Return** is listed; the **Copy Order** type list includes **Return**. |
+
+### 07-ORD-RET-03 - The return editor records returned quantities and offers no Email
+
+> Revised 2027-01-01 per review: new TC from `orders-return.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Return/{id}` |
+| Precondition | Read-only: open an ID that does not exist (for example `100000`); click nothing. |
+| Requirements | REQ-ORD-032 |
+| Priority | P2 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open `/Orders/Return/100000`. | No record data is shown; the lines table is empty and **Total** is `$0.00`. |
+| 2 | Read the lines table and the quick add row. | Columns are **Item Code**, **Description**, **Unit of Measure**, **Qty Returned**, **Price**, **Extended Price**, **Tax Amt**, **Tax Code**, **Sort Order**; no **Qty Available**; the quantity field is **Quantity Returned**. |
+| 3 | Look for an **Email** action. | No **Email** button is shown. |
+
+### 07-ORD-RET-04 - The return route shows a normal order in the order editor
+
+> Revised 2027-01-01 per review: new TC from `orders-return.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Return/{id}` |
+| Precondition | A deleted Distribu-HQ order exists (ID `189155`). Read-only. |
+| Requirements | REQ-ORD-031 |
+| Priority | P2 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open `/Orders/Return/189155`. | The browser lands on `/Orders/Edit/189155` with **Order Type** `Order`. |
+
+### 07-ORD-RET-05 - An existing return opens in the return editor
+
+> Clarification needed: Q-ORD-031 — no return record exists in any safe company; which queue lists returns?
+>
+> Revised 2027-01-01 per review: new TC from `orders-return.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | A return exists (none on 2027-01-01). Read-only. |
+| Requirements | REQ-ORD-031, REQ-ORD-032 |
+| Priority | P1 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Search the queue that lists returns and click a row of Type **Return**. | `/Orders/Return/{id}` opens with **Order Type** `Return` and its Order Number; totals are shown with the sign defined by Q-ORD-032. |
+
+### 07-ORD-RET-06 - Create a return and find it in the Orders list
+
+> Clarification needed: Q-ORD-031, Q-ORD-037 — **Add Return** saves a record on click; queue and cleanup unverified.
+>
+> Revised 2027-01-01 per review: new TC from `orders-return.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | Cake & Wedding Cottage only; `QA-AUTO-` customer and product. Writes: needs explicit approval per run; gate `ALLOW_RETURN_MUTATION=1` (proposed, not implemented). Restore: **Delete** the return. |
+| Requirements | REQ-ORD-030, REQ-ORD-031 |
+| Priority | P1 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Click **Add Return**, **Set Customer**, add one product with **Quantity Returned** `1`, click **Save & Continue**. | A success message is shown and the record is saved. |
+| 2 | Open **Orders** and search the queue. | The record is listed with Type **Return**. |
+
+### 07-ORD-RET-07 - Delete an unprocessed return
+
+> Clarification needed: Q-ORD-037 — can it be deleted, and does anything remain?
+>
+> Revised 2027-01-01 per review: new TC from `orders-return.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Return/{id}` |
+| Precondition | Cake & Wedding Cottage only; `QA-AUTO-` customer and product. Writes: needs explicit approval per run; gate `ALLOW_RETURN_MUTATION=1` (proposed, not implemented). Note stock and customer balance first. |
+| Requirements | REQ-ORD-031 |
+| Priority | P1 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Create and save a return, then click **Delete** and **YES**. | The return moves to **Deleted**. |
+| 2 | Read the product stock and the customer balance. | Both equal the noted values. |
+
+### 07-ORD-RET-08 - Return quantities are validated
+
+> Clarification needed: Q-ORD-035 — limits for zero, negative, decimal and over-returned quantities are unknown.
+>
+> Revised 2027-01-01 per review: new TC from `orders-return.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Return/{id}` |
+| Precondition | Cake & Wedding Cottage only; `QA-AUTO-` customer and product. Writes: needs explicit approval per run; gate `ALLOW_RETURN_MUTATION=1` (proposed, not implemented). Restore: delete the return. |
+| Requirements | REQ-ORD-032 |
+| Priority | P2 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | On a new return add a product with **Quantity Returned** `0`, `-1`, `1.5` and `999999999` in turn. | Each is rejected with a clear message or handled as Q-ORD-035 defines; no silent change of the value. |
+| 2 | Add a gift card item. | "Cannot add gift card item in Return." and no line is added. |
+
+### 07-ORD-RET-09 - Processing a return creates an invoice with the return amounts
+
+> Clarification needed: Q-ORD-032, Q-ORD-034 — sign, tax and tenders are unknown. Permanent: a processed return cannot be edited.
+>
+> Revised 2027-01-01 per review: new TC from `orders-return.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Return/{id}` |
+| Precondition | Cake & Wedding Cottage only; `QA-AUTO-` customer and product. Writes: needs explicit approval per run; gate `ALLOW_RETURN_MUTATION=1` (proposed, not implemented). No restore known. |
+| Requirements | REQ-ORD-033 |
+| Priority | P1 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Save a return with one product, click **Return Order**. | The tender dialog shows the amount due for the return. |
+| 2 | Choose a tender and click **Submit** once. | The return is completed once; the invoice amounts match the editor. |
+
+### 07-ORD-RET-10 - A processed return puts stock back
+
+> Clarification needed: Q-ORD-033 — when stock returns, and whether damaged goods can be excluded.
+>
+> Revised 2027-01-01 per review: new TC from `orders-return.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Return/{id}` |
+| Precondition | Cake & Wedding Cottage only; `QA-AUTO-` customer and product. Writes: needs explicit approval per run; gate `ALLOW_RETURN_MUTATION=1` (proposed, not implemented). Permanent stock change. |
+| Requirements | REQ-ORD-034 |
+| Priority | P1 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Note the product quantity on hand, process a return of quantity `1`, then read it again. | Quantity on hand changes as Q-ORD-033 defines (expected `+1`). |
+
+### 07-ORD-RET-11 - A return on account credits the customer
+
+> Clarification needed: Q-ORD-034 — whether a return creates AR credit and how it is shown.
+>
+> Revised 2027-01-01 per review: new TC from `orders-return.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Return/{id}` |
+| Precondition | Cake & Wedding Cottage only; `QA-AUTO-` customer and product. Writes: needs explicit approval per run; gate `ALLOW_RETURN_MUTATION=1` (proposed, not implemented). Permanent AR change. |
+| Requirements | REQ-ORD-034 |
+| Priority | P1 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Process a return to the customer account, then open the customer statement. | The credit appears once, with the return amount. |
+
+### 07-ORD-RET-12 - A printed return is titled as a return
+
+> Clarification needed: Q-ORD-038 — expected document title; no return record to print.
+>
+> Revised 2027-01-01 per review: new TC from `orders-return.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Orders/Return/{id}` |
+| Precondition | A processed return exists. Read-only: **Print** only. |
+| Requirements | REQ-ORD-033 |
+| Priority | P3 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Click **Print**. | The document names itself a return (wording per Q-ORD-038) and shows the return amounts. |
+
+### 07-ORD-RET-13 - Who may create and process returns
+
+> Clarification needed: Q-ORD-036 — permission rules, including the POS **Returns** permission.
+>
+> Revised 2027-01-01 per review: new TC from `orders-return.md`.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User and Non-Tech User — Cake & Wedding Cottage (`tech_user`, `non_tech_user`, credentials from .env); Sub Retailer 1 — Evolve (`sub_retailer_1`) |
+| Environment | `BASE_URL` + `/Orders/Index` |
+| Precondition | Read-only until the rule is known. |
+| Requirements | REQ-ORD-030 |
+| Priority | P2 |
+| Tags | @regression @ord |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Compare the return actions of each role with the rule of Q-ORD-036. | Each role sees only what the rule allows. |

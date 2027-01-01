@@ -49,6 +49,11 @@ Stage 3 has explored the New Order form (Q-ORD-001).
 | REQ-ORD-027 | A quote cannot be tendered until **Convert to Order** turns it into an order. | in-app help, `orders-quote.md` §1 | P1 | tech_user |
 | REQ-ORD-028 | Documents and messages for a quote call it a quote; "Invoice" applies only to a tendered order or shipment. | in-app help, `orders-quote.md` §1 | P2 | sub_retailer_1 |
 | REQ-ORD-029 | **Enable Print Price List Button On Quotes** controls Print Price List on quotes. | `orders-quote.md` §5 (observed) | P3 | tech_user |
+| REQ-ORD-030 | **Add Return** is offered on Orders at Cake & Wedding Cottage (`tech_user`, `non_tech_user`) and Evolve, not at Distribu-HQ, where Return is a **Copy Order** target type. Add Return creates the record on click. | `orders-return.md` §1-2 (observed) | P1 | tech_user, non_tech_user, sub_retailer_1, master_retailer |
+| REQ-ORD-031 | Orders has no Returns queue tab; a record of type Return opens at `/Orders/Return/{id}`, and that route sends any other order type to `/Orders/Edit/{id}`. | `orders-return.md` §3 (observed) | P2 | all Orders users |
+| REQ-ORD-032 | The return editor shows quantities as **Qty Returned** / **Quantity Returned**, has no Qty Available column, and offers Print, Return Order, Delete and Save but no Email. | `orders-return.md` §4 (observed) | P1 | tech_user, non_tech_user, master_retailer |
+| REQ-ORD-033 | **Return Order** saves the return and opens the tender dialog; submitting creates an invoice that cannot be edited. | `orders-return.md` §2 (page code and dialog text) | P1 | tech_user (CWC) |
+| REQ-ORD-034 | A processed return puts stock back and returns money or credit to the customer. (Rules unknown: Q-ORD-033, Q-ORD-034.) | assumed from the feature name | P1 | tech_user (CWC) |
 
 ## 3. Testable Scenarios
 ### 3.1 Functional (happy path)
@@ -75,6 +80,14 @@ Stage 3 has explored the New Order form (Q-ORD-001).
 | SC-ORD-019 | REQ-ORD-015 | Delete the test order created in SC-ORD-018. | The order leaves Open Orders and appears in the Deleted tab; counts update. **Blocked (same).** |
 | SC-ORD-020 | REQ-ORD-016 | Compare each tab's count with the number of rows after Search. | Counts equal the number of rows (all 0 on 2026-12-09). |
 | SC-ORD-021 | REQ-ORD-008 | With seeded orders, search by Order Number, by Customer and by Item Code. | Only matching orders are listed. **Data-dependent.** |
+| SC-ORD-070 | REQ-ORD-030 | As `tech_user`, `non_tech_user` (CWC) and `sub_retailer_1`, open Orders; click nothing. | **Add Return** is listed. |
+| SC-ORD-071 | REQ-ORD-030 | As `master_retailer`, open Orders. | No **Add Return**; the Copy Order type list includes **Return** (Q-ORD-030). |
+| SC-ORD-072 | REQ-ORD-032 | Open `/Orders/Return/<unknown ID>` (read-only). | No record data; lines use **Qty Returned**; no Qty Available; no Email. |
+| SC-ORD-073 | REQ-ORD-031 | Open `/Orders/Return/<ID of a normal order>`. | The order editor opens at `/Orders/Edit/<ID>`. |
+| SC-ORD-074 | REQ-ORD-030, REQ-ORD-031 | **[stateful]** Add Return on CWC, add an item, save. | The return is listed with Type Return (queue per Q-ORD-031). |
+| SC-ORD-075 | REQ-ORD-033, REQ-ORD-034 | **[stateful, permanent]** Process a return with Return Order and a tender. | An invoice with negative totals; stock and credit per Q-ORD-033 / Q-ORD-034. |
+| SC-ORD-076 | REQ-ORD-031 | **[stateful]** Delete an unprocessed return. | It moves to Deleted; stock and balances unchanged (Q-ORD-037). |
+| SC-ORD-077 | REQ-ORD-032 | **[stateful]** Enter zero, negative, decimal and very large return quantities; add a gift card item. | Rejected with a message (limits per Q-ORD-035); gift card refused. |
 
 ### 3.2 Negative
 | Scenario ID | REQ-ID(s) | Scenario | Expected outcome |
@@ -154,7 +167,7 @@ Stage 3 has explored the New Order form (Q-ORD-001).
 |---|---|---|---|---|---|---|
 | Q-ORD-001 | REQ-ORD-014 | What are the New Order form fields, required fields, validation messages, save flow and resulting status (Open Order)? | The core create-order flow cannot be specified or tested; A-series, B6 and G1 are blocked. | None; only "page opens" is asserted. | PO | Partly answered 2027-01-01: New Order creates the order at once and lines save immediately; field limits recorded (Reference 50, note 1024). Validation messages on save: Skipped—needs approval (permanent order records) (`drift-report-2027-01-01-validation.md`) |
 | Q-ORD-002 | REQ-ORD-015 | May tests create, copy and delete orders in Distribu-HQ? Are dedicated test products and customers available? Does deleting restore inventory quantities? | Orders change shared data and inventory quantities and may affect reports. | Answered: Distribu-HQ, CWC and Evolve are safe; create/copy/delete `QA-AUTO-` orders with cleanup. | PO / DevOps | Answered 2026-12-09 |
-| Q-ORD-003 | REQ-ORD-002 | Are Quotes, Returns and Shipments (Add Quote / Return / Shipment) expected to be enabled for a test company? (Only the New Order tile was found.) | Add Quote/Return/Shipment stay out of scope. | Shipment in scope (REQ-ORD-019/020); Quote/Return still out of scope. | PO | Answered for Shipments 2027-01-01: enabled per company through the Shipping & Delivery Control modules (`orders-shipment.md`); live at CWC. Quote/Return: not covered by that document, although their buttons are live at CWC and Evolve |
+| Q-ORD-003 | REQ-ORD-002 | Are Quotes, Returns and Shipments (Add Quote / Return / Shipment) expected to be enabled for a test company? (Only the New Order tile was found.) | Add Quote/Return/Shipment stay out of scope. | Shipment in scope (REQ-ORD-019/020); Quote and Return in scope from observation (2027-01-01). | PO | Answered for Shipments 2027-01-01: enabled per company through the Shipping & Delivery Control modules (`orders-shipment.md`); live at CWC. Quote/Return: not covered by that document, although their buttons are live at CWC and Evolve |
 | Q-ORD-004 | REQ-ORD-010..013 | Can seed orders (non-sensitive, deletable) be provided in Distribu-HQ? All four tabs are 0 today. | Grid, batch action, search and paging checks cannot run without data. | Answered: tests create their own `QA-AUTO-` seed orders and delete them; blocked only by Q-ORD-001 (New Order form, Stage 3). | PO / DevOps | Answered 2026-12-09 |
 | Q-ORD-005 | REQ-ORD-004, REQ-ORD-008 | What does each queue contain (Open Orders, Complete, Quotes, Deleted), what does "Search" apply to, how does "Search All Tabs" present results, and does the selected tab persist? | Expected results for tab and search tests. | None. | PO | Open |
 | Q-ORD-006 | REQ-ORD-008 | What exactly does "Clear" reset (filters only, or also the grid), and what are the default filter values (e.g. date period)? | Reset expectations. | Defaults from the observed labels. | PO | Partly answered 2026-12-30 (QA audit): Clear reset Order Source, Order Number, Order Date, Ref, Item Code and Item Description; Customer filter and Total Order Price not exercised (`drift-report-2026-12-30-audit.md`) |
@@ -178,9 +191,18 @@ Stage 3 has explored the New Order form (Q-ORD-001).
 | Q-ORD-027 | REQ-ORD-027 | Conversion: are price, price level and tax kept from the quote or recalculated; is stock checked or reserved; does the number change; can it be reversed; why no confirmation? | Conversion cases. | None. | PO | Open |
 | Q-ORD-028 | REQ-ORD-024, 027 | Who may create, convert, delete and email quotes, and what does the "Open Quotes*" module control? | Permission cases. | Tech and Non-Tech see the same actions at CWC. | PO | Open |
 | Q-ORD-029 | REQ-ORD-029 | What do the quote print settings show (Print Price List, Footer Quote, optional dates)? | Print cases. | None. | PO | Open |
+| Q-ORD-030 | REQ-ORD-030 | Which setting or company type offers **Add Return**? Is Distribu-HQ meant to lack it while Copy Order → Return works? | Entry-point expectations. | Observed only. | PO | Open |
+| Q-ORD-031 | REQ-ORD-030, REQ-ORD-031 | Add Return creates a record on click: intended? What statuses does a return pass through and which queue lists each? | Create, list and cleanup cases. | Treat records as permanent. | PO + Dev | Open |
+| Q-ORD-032 | REQ-ORD-032 | Should return totals and tax be negative everywhere (editor, queue, print, reports), and is tax refunded at the rate of the original sale? | Money and tax cases. | None. | PO | Open |
+| Q-ORD-033 | REQ-ORD-034 | When does stock come back (on save or on Return Order)? Can damaged goods be returned without restocking? No reason or restock control was seen. | Inventory cases. | None. | PO | Open |
+| Q-ORD-034 | REQ-ORD-034 | Which tenders refund a return? Does it create customer credit ("Cloud Return Credit") on the AR account, and can that be reversed? | AR, statement and refund cases. | None. | PO | Open |
+| Q-ORD-035 | REQ-ORD-032, REQ-ORD-034 | Partial or full return: must a return refer to the original invoice, and may the quantity or price exceed what was sold? No link to an original order was seen. | Over-return and misuse cases. | None. | PO | Open |
+| Q-ORD-036 | REQ-ORD-030, REQ-ORD-033 | Who may create and process returns? Does the POS **Returns** permission also apply in the cloud? | Permission cases. | Tech and Non-Tech see the same actions at CWC. | PO | Open |
+| Q-ORD-037 | REQ-ORD-031, REQ-ORD-033 | Can an unprocessed return be deleted, and can a processed one be voided? What is undone? | Cleanup and permanence of test data. | Processed returns are permanent. | PO + Dev | Open |
+| Q-ORD-038 | REQ-ORD-033 | For a return the tender dialog says "Tender Invoice … Clicking submit will create an invoice", and Email is switched off with a text naming "the configuration". What should the dialog, printout and Email option say? | Wording cases. | None; not seen on a real return. | PO | Open |
 
 ## 6. Out of Scope / Not Testable
-- Add Return flow — no written requirement (button live at CWC and Evolve, 2027-01-01). Quote moved into scope 2027-01-01 from observation (`orders-quote.md`, REQ-ORD-024 to 029); its write flows stay blocked. Add Shipment in scope (REQ-ORD-019/020).
+- Return write flows (create, process, delete) — observed only, blocked (`orders-return.md`, REQ-ORD-030 to 034, Q-ORD-030 to 038). Quote moved into scope 2027-01-01 from observation (`orders-quote.md`, REQ-ORD-024 to 029); its write flows stay blocked. Add Shipment in scope (REQ-ORD-019/020).
 - Virtual Terminal card processing — real payment gateway; not automated (see HOME).
 - Payments on orders, shipping carrier integration and printing to physical printers — external systems / shared devices.
 - Order reports (Reports module) — covered by the Reports analysis.
@@ -188,6 +210,7 @@ Stage 3 has explored the New Order form (Q-ORD-001).
 - New Order validation and save rules (Q-ORD-001). Creating and deleting `QA-AUTO-` orders is permitted (Q-ORD-002) and the form was explored 2026-12-29.
 
 ## 7. Risks & Test Approach Notes
+- **Returns:** **Add Return** creates a record on click, like Add Order, Quote and Shipment. No safe company holds a return record, so editor checks use an unknown ID. Returns have no queue of their own; related surfaces (receipt footer, Sales Tax, customer credit, stock) are listed in `orders-return.md` §5.
 - **No data:** all four queues showed 0 orders (2026-12-09). Data-dependent TCs create their own seed orders (`QA-AUTO-<runId>`) in `beforeAll` and delete them in teardown (Q-ORD-004 answered); the New Order form was explored 2026-12-29, so seeding is possible.
 - **Shared data and inventory:** creating or copying orders changes shared QA data and may change inventory quantities. Use dedicated `QA-AUTO-` products/customers, clean up (delete → Deleted tab) in teardown, and keep order TCs serial where they share records. QA 2026-12-09: Distribu-HQ, Cake & Wedding Cottage and Evolve are safe for this.
 - **Companies:** Orders runs primarily as `master_retailer` (Distribu-HQ) and, after SETUP-01, as `tech_user` (CWC). Each company sees its own data only; no retailer switcher exists (company chosen at login). Absence of Orders is checked by temporarily disabling it for CWC (serial `@cascade`, restore).

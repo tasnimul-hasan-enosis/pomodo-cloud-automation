@@ -213,6 +213,7 @@ Observations (not bugs; for the PO / test design):
 - Customers module for `sub_retailer_1` (Evolve) beyond navbar absence and for `sub_retailer_2` (inactive company) — covered by RBAC/RTL.
 
 ## 7. Risks & Test Approach Notes
+- **Returns (2027-01-01):** client code lists the payment statuses "Cloud Return Credit" / "POS Return Credit"; the AR and statement effect of a return is unknown (Q-ORD-034).
 - **Data dependency:** search scenarios need known customers. Read the expected values from the grid at run time (e.g. first row) instead of hard-coding customer data; if CWC or Distribu-HQ has no customers, search/export scenarios become empty-state tests.
 - **Shared data:** saving Grid Options changes persistent settings, and creating customers changes shared data. Each saving TC carries a `Restore:` rule. Since 2026-12-14 (user authorisation for this dedicated QA environment) every group-04 TC and the TCs 01-CUS-LST-12/-15, 02-CUS-FLT-05/-21/-22 create exactly ONE `QA-AUTO-<6-digit run id>` customer (Account Number max 14 chars) and end by **deactivating** it; customers cannot be deleted, so Inactive `QA-AUTO-` rows accumulate and used Account Numbers stay taken (a new run id is needed per run). A first `SaveCustomer` can take ~15 s (allow 30 s).
 - **Company scoping:** run as `tech_user`/`non_tech_user` (CWC: Loyalty Points column) and `master_retailer` (Distribu-HQ: Created At Location filter, Show Location). Tests must not assume CWC-only controls at HQ and vice versa.

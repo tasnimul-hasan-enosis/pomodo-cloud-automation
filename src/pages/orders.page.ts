@@ -74,6 +74,8 @@ export class OrdersPage extends BasePage {
   readonly addShipmentButton: Locator;
   /** Never click: creates a quote on click (`POST /Orders/CreateOrder`, type 2). */
   readonly addQuoteButton: Locator;
+  /** Never click: creates a return on click (`POST /Orders/CreateOrder`, type 3). */
+  readonly addReturnButton: Locator;
   readonly queueTabs: Locator;
   readonly activeGrid: Locator;
   /** Active queue as a data grid (rows, pager, empty state). */
@@ -125,6 +127,8 @@ export class OrdersPage extends BasePage {
     this.addShipmentButton = page.getByText('Add Shipment', { exact: true });
     // Also an `<a>` without href.
     this.addQuoteButton = page.getByText('Add Quote', { exact: true });
+    // Also an `<a>` without href.
+    this.addReturnButton = page.getByText('Add Return', { exact: true });
     this.queueTabs = page.getByRole('tab');
     this.activeGrid = page.getByRole('tabpanel').getByRole('table');
     this.grid = new DataGridComponent(page, this.activeGrid, OrdersPage.ANY_EMPTY_MESSAGE);

@@ -2510,3 +2510,81 @@ Result: 27 passed, 7 failed, 1 flaky, 0 skipped. Before it, the seven Quote spec
 S M Tasnimul Hasan. Re-run of 06-ORD-QTE-08 failed 3/3 with the invoice wording; the steps were walked as written for
 quote 2007 on Evolve (read-only, dialog cancelled, nothing sent). The video is still named `video.mp4`.
 BUG-DRAFT-033 stays held.
+
+## RUN-20270101T170859 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2027-01-01T17:08:59.222Z |
+| Duration | 279.7s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 29 / 5 / 1 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/orders/filters.spec.ts:323` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › 02-ORD-FLT-16: Double-click Search and Search All Tabs (chromium) [02-ORD-FLT-16]
+- [x] `tests/features/orders/filters.spec.ts:410` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › Cake & Wedding Cottage › 02-ORD-FLT-18: A "<" character in a filter does not cause a server error (chromium) [02-ORD-FLT-18]
+- [x] `tests/features/orders/filters.spec.ts:348` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › 02-ORD-FLT-17: Filters and tabs are keyboard-operable and labelled (chromium) [02-ORD-FLT-17]
+- [x] `tests/features/orders/queues-grid.spec.ts:29` — chromium › features\orders\queues-grid.spec.ts › Orders queues and grid › 03-ORD-QUE-02: Switch between queue tabs (chromium) [03-ORD-QUE-02]
+- [x] `tests/features/orders/quotes.spec.ts:188` — chromium › features\orders\quotes.spec.ts › Quotes › Evolve › 06-ORD-QTE-08: Emailing a quote does not call it an invoice (chromium) [06-ORD-QTE-08]
+
+**Flaky** (passed on retry):
+
+- `tests/features/orders/filters.spec.ts:185` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › 02-ORD-FLT-11: Amount boundaries
+
+### Triage — RUN-20270101T170859 (2027-01-01)
+
+Scope: `tests/features/orders`, `--project chromium --no-deps`, no write flags (Return review). 29 passed, 5 failed,
+1 flaky, 0 skipped. No Return test case has an automated read-only spec yet.
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/orders/filters.spec.ts:323` | 02-ORD-FLT-16 | PRODUCT_DEFECT (known) | 2 SearchOrders requests for a double-click | BUG-018 (run linked) | Open |
+| `tests/features/orders/filters.spec.ts:410` | 02-ORD-FLT-18 | PRODUCT_DEFECT (known) | "Unexpected error occurred while searching for orders" | BUG-032 (run linked) | Open |
+| `tests/features/orders/filters.spec.ts:348` | 02-ORD-FLT-17 | PRODUCT_DEFECT (known) | Date Created filter has no accessible label | BUG-042 (run linked) | Open |
+| `tests/features/orders/queues-grid.spec.ts:29` | 03-ORD-QUE-02 | PRODUCT_DEFECT (known) | "Deleted (73)" says the queue is empty | BUG-040 (run linked) | Open |
+| `tests/features/orders/quotes.spec.ts:188` | 06-ORD-QTE-08 | PRODUCT_DEFECT (known) | Email subject "Report of Invoice No. 2007" | BUG-048 (report not edited, by request) | Open |
+| `tests/features/orders/filters.spec.ts:185` | 02-ORD-FLT-11 | FLAKY_TIMING | Date Created filter stayed hidden after Show All Columns; passed on retry | None | Passed on retry |
+
+**Self-heal changes:** none. **New bug drafts:** none. BUG-DRAFT-033 stays held.
+
+## RUN-20270101T172039 — FAILED
+
+| Field | Value |
+|---|---|
+| Started | 2027-01-01T17:20:39.552Z |
+| Duration | 443.9s |
+| Suite / grep | `/.*/` |
+| Environment | qa |
+| Passed / Failed / Flaky / Skipped / Did not run | 31 / 5 / 2 / 0 / 0 |
+
+**Failures** (pending triage):
+
+- [x] `tests/features/orders/filters.spec.ts:323` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › 02-ORD-FLT-16: Double-click Search and Search All Tabs (chromium) [02-ORD-FLT-16]
+- [x] `tests/features/orders/filters.spec.ts:348` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › 02-ORD-FLT-17: Filters and tabs are keyboard-operable and labelled (chromium) [02-ORD-FLT-17]
+- [x] `tests/features/orders/filters.spec.ts:410` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › Cake & Wedding Cottage › 02-ORD-FLT-18: A "<" character in a filter does not cause a server error (chromium) [02-ORD-FLT-18]
+- [x] `tests/features/orders/queues-grid.spec.ts:29` — chromium › features\orders\queues-grid.spec.ts › Orders queues and grid › 03-ORD-QUE-02: Switch between queue tabs (chromium) [03-ORD-QUE-02]
+- [x] `tests/features/orders/quotes.spec.ts:188` — chromium › features\orders\quotes.spec.ts › Quotes › Evolve › 06-ORD-QTE-08: Emailing a quote does not call it an invoice (chromium) [06-ORD-QTE-08]
+
+**Flaky** (passed on retry):
+
+- `tests/features/orders/filters.spec.ts:165` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › 02-ORD-FLT-10: Non-numeric text in Total
+- `tests/features/orders/filters.spec.ts:140` — chromium › features\orders\filters.spec.ts › Group 02 - Filters and search › 02-ORD-FLT-09: Search for a non-existing order
+
+### Triage — RUN-20270101T172039 (2027-01-01)
+
+Scope: `tests/features/orders` including the new `returns.spec.ts`, `--project chromium --no-deps`, no write flags.
+31 passed, 5 failed, 2 flaky, 0 skipped. 07-ORD-RET-01, -03 and -04 passed (verify-run before it: 9/9).
+
+| Test | TC-ID | Classification | Evidence | Action taken | Result |
+|---|---|---|---|---|---|
+| `tests/features/orders/filters.spec.ts:323` | 02-ORD-FLT-16 | PRODUCT_DEFECT (known) | 2 SearchOrders requests for a double-click | BUG-018 (run linked) | Open |
+| `tests/features/orders/filters.spec.ts:410` | 02-ORD-FLT-18 | PRODUCT_DEFECT (known) | "Unexpected error occurred while searching for orders" | BUG-032 (run linked) | Open |
+| `tests/features/orders/filters.spec.ts:348` | 02-ORD-FLT-17 | PRODUCT_DEFECT (known) | Date Created filter has no accessible label | BUG-042 (run linked) | Open |
+| `tests/features/orders/queues-grid.spec.ts:29` | 03-ORD-QUE-02 | PRODUCT_DEFECT (known) | "Deleted (73)" says the queue is empty | BUG-040 (run linked) | Open |
+| `tests/features/orders/quotes.spec.ts:188` | 06-ORD-QTE-08 | PRODUCT_DEFECT (known) | Email subject "Report of Invoice No. 2007" | BUG-048 (report not edited, by request) | Open |
+| `tests/features/orders/filters.spec.ts:140` | 02-ORD-FLT-09 | PRODUCT_DEFECT (candidate) / timing | Item Code search answered with an error; passed on retry | CD-7; no draft | Passed on retry |
+| `tests/features/orders/filters.spec.ts:165` | 02-ORD-FLT-10 | FLAKY_TIMING | Loading spinner still shown at the 60 s test timeout; passed on retry | None | Passed on retry |
+
+**Self-heal changes:** none. **New bug drafts:** none. BUG-DRAFT-033 stays held.

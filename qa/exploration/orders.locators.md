@@ -141,7 +141,7 @@ Snapshots taken on own order 189157 (customer `QA-AUTO-900001`), deleted afterwa
 | Order editor: Reference Number, Order Type | `.form-group` by exact label → getByRole('textbox') | text "Reference Number" + textbox (`maxlength` 50) | seen disabled on deleted order 189226 |
 
 Not live-verified (they need a write): the success message of Save & Continue, the result of Copy Order (page code: "Successfully copied.",
-then `/Orders/Edit/{id}`, or `/Orders/Return/{id}` for a return), and the return editor with its Delete button.
+then `/Orders/Edit/{id}`, or `/Orders/Return/{id}` for a return), and Delete on a real return (route and button seen 2027-01-01, see "Returns").
 
 Behaviour: an Item Code search on Deleted (73 orders) answers after about 34 s with "Unexpected error occurred while searching for
 orders" for a matching and a non-matching code (CD-7). Clear resets the filters without a new search.
@@ -183,3 +183,27 @@ Not seen: the Add Quote form itself, the converted and deleted states, print out
 | Email dialog | getByRole('dialog', { includeHidden: true }) filtered by "Attachment File:" | one match; heading "Email Report" |
 | Subject / Message | dialog → getByRole('textbox', { name, includeHidden: true }) | textbox "Subject", textbox "Message" (corrects "no accessible name" above) |
 | Cancel | dialog → getByText('Cancel', { exact: true }) | text "Send Cancel" |
+
+## Returns (2027-01-01, read-only: CWC `tech_user`/`non_tech_user`, Distribu-HQ `master_retailer`, Evolve `sub_retailer_1`)
+
+Every request that was not a known read was blocked. No safe company has a return record, so the editor was seen with an
+ID that does not exist (`/Orders/Return/100000`). Behaviour: `qa/requirements/orders-return.md`.
+
+| Element | Recommended Playwright locator | Evidence | Notes |
+|---|---|---|---|
+| Add Return (list) | getByText('Add Return', { exact: true }) | DOM only: `<a class="btn btn-add">`, no href, `click: AddReturn`; snapshot generic "Add Return" | **never click**: `POST /Orders/CreateOrder` `type=3` at once. CWC, Evolve; not Distribu-HQ |
+| Quantity Returned | getByRole('spinbutton', { name: 'Quantity Returned' }) | spinbutton "Quantity Returned" (CWC, HQ) | quick add; Enter writes |
+| Comments | getByRole('textbox', { name: 'Comments' }) | textbox "Comments" | quick add |
+| Item Code / Price | getByRole('textbox', { name: 'Item Code' }) / getByRole('spinbutton', { name: 'Price' }) | same roles/names | as the order editor |
+| Lines table | getByRole('table').filter({ has: columnheader "Qty Returned" }) | table | `OrderEditPage.linesTable` filters on Qty Ordered and does **not** match here |
+| Header fields | visible `.form-group` with the exact label → getByRole('textbox') | Order Type, Order Number, Account Number | CSS justified: labels not linked; no tab panel around the header, and hidden dialogs repeat labels |
+| Empty lines | lines table → getByText('There are no products on this order.') | cell | |
+| Column headers | getByRole('columnheader', { name }) | Item Code, Description, Unit of Measure, Qty Returned, Price, Extended Price, Tax Amt, Tax Code, Sort Order | |
+| Return Order | getByRole('button', { name: 'Return Order', exact: true }) | button "Return Order" | **never click**: `POST /Orders/SaveOrder`, then the tender dialog |
+| Delete | getByRole('button', { name: 'Delete', exact: true }) | button "Delete" (CWC, HQ) | **never click** read-only |
+| Print / Print Both / Print Packing List | getByRole('button', { name, exact: true }) | buttons | not clicked |
+| Save & Continue / Save & Add | getByRole('button', { name, exact: true }) | buttons | write |
+| Email | (none) | DOM only: `click: EmailReport, visible: … && false` | not offered on returns |
+
+Not verified (no record, or needs a write): Order Type value `Return`, the delete confirmation on a return, the tender
+dialog of a real return (DOM only, `#tender-shipment-dialog`), the "Print or Email?" dialog, negative totals, print output.

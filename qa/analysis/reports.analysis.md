@@ -145,6 +145,7 @@ Company scope: **CWC** = Cake & Wedding Cottage (`tech_user`, `non_tech_user`); 
 - Reports not available for the test companies: any additional Custom Reports for other companies (e.g. Williamsburg Beverage) — not enabled for test companies (QA 2026-12-09).
 
 ## 7. Risks & Test Approach Notes
+- **Returns (2027-01-01):** Sales Tax help states taxable sales are "less returns", and Vendor Reorder has a **Show Returns** column option; neither is verifiable without a return record (`qa/requirements/orders-return.md` §5).
 - **Catalogue vs company:** brief says the list was captured for Distribu-HQ and CWC "sees the same 9 categories"; make the expected report list data-driven per company and confirm in Stage 3 (Q-RPT-004).
 - **Read-only feature:** reports do not change data, so tests are safe in shared QA; Em@il Reports and any "Save/Schedule" action must be excluded.
 - **Report execution is the highest uncertainty:** with parameters unknown, only catalogue/navigation/open-page tests are P0/P1; execution tests wait for exploration.
