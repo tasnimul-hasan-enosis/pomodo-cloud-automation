@@ -53,7 +53,7 @@ export class CompanyListingPage extends BasePage {
   readonly addLink: Locator;
   readonly resetCacheButton: Locator;
   readonly caption: Locator;
-  /** Any alert saying that something failed; the app shows none today (BUG-DRAFT-039), so the wording is open. */
+  /** Any alert saying that something failed; the app shows none today (BUG-041), so the wording is open. */
   readonly searchErrorMessage: Locator;
   readonly letterBar: LetterBarComponent;
   readonly grid: DataGridComponent;

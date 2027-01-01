@@ -291,9 +291,14 @@ export abstract class CustomerSearchPage extends InventoryModulePage {
     await expect(this.datePicker.root).toBeHidden();
   }
 
-  /** Types into Customer Since and leaves the field with Tab (02-CUS-FLT-14 step 2). */
+  /**
+   * Types into Customer Since key by key, as a user does, and leaves the field with Tab (02-CUS-FLT-14). Do not use
+   * `fill()` here: setting the whole value at once hides what the key handler does (BUG-044).
+   */
   async typeCustomerSince(text: string): Promise<void> {
-    await this.customerSinceInput.fill(text);
+    await this.customerSinceInput.click();
+    await this.customerSinceInput.press('Control+a');
+    await this.customerSinceInput.pressSequentially(text, { delay: 100 });
     await this.customerSinceInput.press('Tab');
   }
 

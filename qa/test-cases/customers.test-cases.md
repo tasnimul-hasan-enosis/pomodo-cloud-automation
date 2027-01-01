@@ -501,6 +501,8 @@ Source: `qa/requirements/customers.md`, §2.1 and §2.4. Group precondition: Use
 > Revised 2026-12-14 per review: Q-CUS-009 answered by exploration — single date chosen in the calendar popup; filter = created on or after the date (inclusive); typed or invalid dates are discarded (OBS-034).
 >
 > Revised 2026-12-14 per review (triage RUN-20261214T072956, approved): discarded text restores the **previous** value — after step 1 the field keeps D (live: picked 12/10/2026, typed `99/99/9999` + Tab → 12/10/2026; empty field + `99/99/9999` + Tab → empty). Step 2 now expects D to stay; the "runs without a date filter" check moves to a new step 3 that starts from **Reset**.
+>
+> Revised 2027-01-01 per review: dates are typed **key by key**. Setting the whole value at once (`fill()`) hid BUG-044, where the first key turns the box into today's date (PM row 91).
 
 | Field | Value |
 | --- | --- |
@@ -514,8 +516,9 @@ Source: `qa/requirements/customers.md`, §2.1 and §2.4. Group precondition: Use
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Sort by **Customer Since** descending, note the newest date D; pick D in the **Customer Since** calendar and click **Search**. | Every row has Customer Since = D (on/after D, inclusive). |
-| 2 | Type `99/99/9999` into **Customer Since** (it still shows D), press Tab. | The typed text is discarded; the field still shows D. |
-| 3 | Click **Reset**, type `99/99/9999` into the empty **Customer Since**, press Tab, click **Search**. | The field is empty after Tab and the search runs without a date filter (same total as an unfiltered search); no error page. |
+| 2 | Type `99/99/9999` **key by key** into **Customer Since** (it still shows D), press Tab. | The typed text is discarded; the field still shows D. |
+| 3 | Click **Reset**, type `99/99/9999` **key by key** into the empty **Customer Since**, press Tab, click **Search**. | The field never changes to today's date and is empty after Tab; the search runs without a date filter (same total as an unfiltered search); no error page. |
+| 4 | Click **Reset**, type `01/01/2020` **key by key** into the empty **Customer Since**, press Tab, click **Search**. | The field does not change to today's date: after Tab it is empty (discarded) or shows `01/01/2020`. The search is not filtered to today. |
 
 ### 02-CUS-FLT-15 - Filters are keyboard-operable and labelled
 
@@ -1253,3 +1256,51 @@ Source: live exploration 2026-12-14 (grid register row GRID-CUS-04). Group preco
 | --- | --- | --- |
 | 1 | On **My Customers** click **Accounts Receivable Summary**, then click **Search** (wait for `GetAccountsReceivableSummary`). | The title **Accounts Receivable Summary** is shown with a grid "Showing 1 - 10 of N". |
 | 2 | Click each of **Account #**, **Company**, **Billing First Name**, **Billing Last Name**, **Current Customer Payment Terms**, **Credit**, **Current**, **1-30**, **31-60**, **61-90**, **90+**, **Total Balance** twice (wait for the grid request each time). | Each click flips the column to the opposite order; the total N does not change. |
+
+## Group 09 - Auto Apply AR Credits and Customer Statements
+
+Source: `qa/requirements/customers.md`. Group precondition: Signed in as Master Retailer with Distribu-HQ selected.
+
+### 09-CUS-ARC-01 - Lists do not claim there are no records before a search
+
+> Revised 2027-01-01 per review: new TC from BUG-046. No message wording is asserted (PM row 86). Both screens were listed on the Customers landing page at Distribu-HQ and CWC on 2027-01-01 (REQ-CUS-011 updated).
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + Customers → **Auto Apply AR Credits**, **Customer Statements** |
+| Precondition | Signed in; Distribu-HQ selected. Customers exist. Read-only: do not click **Apply**, **Print Statements** or **Email Statements**. |
+| Requirements | REQ-CUS-011, REQ-GRID-002 |
+| Priority | P2 |
+| Tags | @regression @cus |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Open **Auto Apply AR Credits** and read the list before searching. | The list does not state that there are no records in the system. |
+| 2 | Click **Search** with empty filters. | The matching customers are listed. |
+| 3 | Repeat steps 1 and 2 on **Customer Statements**. | The same results. |
+
+## Group 10 - UI copy
+
+Source: `qa/bugs/verified/` BUG-047 (no requirement document). Group precondition: Signed in. Read-only.
+
+### 10-CUS-CPY-01 - Button, report header and empty-list messages are spelled correctly
+
+> Revised 2027-01-01 per review: new TC from BUG-047; the five faulty strings are approved as defects (S4). It spans Customers, Configuration, Inventory and Reports.
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` |
+| Precondition | Signed in. CWC has no units of measure and no physical inventory. Read-only: do not click **Add**, **Apply**, **Print Statements** or **Email Statements**. |
+| Requirements | REQ-CUS-011, REQ-GRID-002 |
+| Priority | P3 |
+| Tags | @regression @cus |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Customers → **Auto Apply AR Credits**: read the buttons above the list. | The button reads **Uncheck All Customers** (not "Uncheck All Customeres"). |
+| 2 | Customers → **Customer Statements**: read the list before searching. | No message reads "There are no customers statements yet." |
+| 3 | Configuration → **Unit of Measure**: read the list. | The empty message does not read "There are no unit of measure in the system yet."; it says "units of measure". |
+| 4 | Inventory → **Physical Inventory**: read the list. | The empty message does not read "There are no physical inventory in the system yet."; it is grammatically correct (preferred, not required wording: "physical inventory records"). |
+| 5 | Reports → Customer Reports → **Customer List**, click **Show Report**: read the report header. | The header reads **Generated On:** (not "Generatd On:"). |

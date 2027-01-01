@@ -145,6 +145,8 @@ All scenarios that create/change data use unique `QA-AUTO-<timestamp>` names and
 | SC-INV-064 | REQ-INV-037 | Snapshot with future date range / empty range | Empty state shown |
 | SC-INV-065 | REQ-INV-005 | tech_user opens `/Inventory/InventoryValueBatch` by URL | Page opens (observed); confirm intended (Q-INV-003) |
 | SC-INV-066 | REQ-INV-012 | Product with very long Description in grid | Wraps/truncates without breaking layout |
+| SC-INV-067 | REQ-INV-034 | Make the Vendors data request fail and click Search. | Spinner stops, an error is shown, no "no vendors" text, Search usable again (08-INV-VND-05, BUG-043). |
+| SC-INV-068 | REQ-INV-037 | Type letters in the Inventory Snapshot BatchId filter and Search. | Reported as invalid or no matches, never the unfiltered list (11-INV-SNP-08, BUG-045). |
 
 ## 4. Coverage Checklist Cross-Check
 | Checklist item | Applies? | Covered by requirement? | Added scenario / question |

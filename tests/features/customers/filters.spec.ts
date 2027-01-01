@@ -1,6 +1,7 @@
 import { test, expect, useRole } from '../../../src/fixtures/test';
 import { trackRequests } from '../../../src/fixtures/network';
 import { CustomerListPage } from '../../../src/pages/customer-list.page';
+import { DatePickerComponent } from '../../../src/components/date-picker.component';
 import {
   CREATED_AT_LOCATION_OPTIONS,
   CreatedCustomers,
@@ -19,6 +20,8 @@ import {
   STATUS_OPTIONS,
   newQaCustomer,
   parseUsDate,
+  toCalendarDay,
+  TYPED_DATE,
   qaEmail,
   qaStreet,
 } from './customers.data';
@@ -400,15 +403,29 @@ test.describe('Group 02 - Filters and search', { tag: ['@regression', '@cus'] },
 
         // Step 2: `99/99/9999` + Tab while the field shows D → the typed text is discarded; the field still shows D.
         await list.typeCustomerSince(INVALID_DATE);
-        await expect(list.customerSinceInput).toHaveValue(picked);
+        await expect.soft(list.customerSinceInput, 'field still shows D').toHaveValue(picked);
 
-        // Step 3: Reset, `99/99/9999` + Tab into the empty field → empty; Search runs without a date filter (same total
-        // as the unfiltered search); no error page.
+        // Step 3: Reset, type `99/99/9999` key by key into the empty field → never today's date, empty after Tab; Search
+        // runs without a date filter (same total as the unfiltered search); no error page.
+        const today = DatePickerComponent.format(toCalendarDay(new Date()));
         await list.reset();
         await list.typeCustomerSince(INVALID_DATE);
-        await expect(list.customerSinceInput).toHaveValue('');
+        await expect.soft(list.customerSinceInput, 'after typing an invalid date').toHaveValue('');
         await list.search();
-        expect(await list.grid.total(), 'search without a date filter').toBe(total);
+        expect.soft(await list.grid.total(), 'search without a date filter').toBe(total);
+
+        // Step 4: Reset, type a valid date key by key → empty or the typed date, and the search is not filtered to today.
+        await list.reset();
+        await list.typeCustomerSince(TYPED_DATE);
+        expect
+          .soft(['', TYPED_DATE], 'field after typing a valid date (not today)')
+          .toContain(await list.customerSinceInput.inputValue());
+        await list.search();
+        const shown = await list.grid.columnValues('Customer Since');
+        expect(
+          shown.some((value) => value !== today),
+          'the search is not filtered to today',
+        ).toBe(true);
         await expect(list.serverErrorPage).toHaveCount(0);
         expect(serverErrors).toEqual([]);
       },

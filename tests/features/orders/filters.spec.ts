@@ -5,6 +5,7 @@ import {
   AMOUNT_FILTERS,
   COMPARISON_OPERATORS,
   FILTER_DEFAULTS,
+  CWC_ONLY_FILTER_LABEL,
   FILTER_LABELS,
   MARKUP_FILTER,
   QUEUE_TABS,
@@ -132,7 +133,7 @@ test.describe('Group 02 - Filters and search', { tag: ['@regression', '@ord'] },
   test(
     '02-ORD-FLT-17: Filters and tabs are keyboard-operable and labelled',
     { annotation: { type: 'tc', description: '02-ORD-FLT-17' } },
-    async ({ ordersPage }) => {
+    async ({ ordersPage, asRole }) => {
       test.setTimeout(180_000);
       await ordersPage.goto();
 
@@ -172,6 +173,18 @@ test.describe('Group 02 - Filters and search', { tag: ['@regression', '@ord'] },
             timeout: 1_000,
           });
         }
+      }
+
+      // Step 2: the CWC-only filter, as tech_user.
+      const cwcOrders = new OrdersPage(await asRole('tech_user'));
+      await cwcOrders.goto();
+      await cwcOrders.showAllColumns();
+      const cwcControls = await cwcOrders.filterControls(CWC_ONLY_FILTER_LABEL).all();
+      expect(cwcControls.length, `controls of filter ${CWC_ONLY_FILTER_LABEL}`).toBeGreaterThan(0);
+      for (const control of cwcControls) {
+        await expect
+          .soft(control, `filter ${CWC_ONLY_FILTER_LABEL} has a label`)
+          .toHaveAccessibleName(/\S/, { timeout: 1_000 });
       }
     },
   );

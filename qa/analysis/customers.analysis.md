@@ -28,7 +28,7 @@ Location filter and Show Location column). The new-customer form, its required f
 | REQ-CUS-008 | "Customer Search Grid Options" lets the user choose the name display (Company Name / First Name / Last Name) and toggle the columns Show Account Number, Show Company Name, Show First Name, Show Last Name, Show State, Show Customer Since, Show Phone Number, Show Email, Show Price Level; "Save" stores the choice. | §2.3 | P2 | tech_user, non_tech_user, master_retailer |
 | REQ-CUS-009 | CWC additionally offers the column toggle "Show Loyalty Points"; Distribu-HQ additionally offers "Show Location". | §2.3 | P2 | tech_user, non_tech_user (CWC); master_retailer (HQ) |
 | REQ-CUS-010 | "Add" opens the new-customer form (`/Customers/Edit/0?customerType=1`); a valid customer can be saved, found in the Customer List, edited and deactivated. Details of the rules: REQ-CUS-015. | §2.5, live exploration 2026-12-14 | P1 | tech_user, non_tech_user, master_retailer |
-| REQ-CUS-011 | The customer sub-modules Pending Shipment Invoices, Payments, Statements, AR Summary, Auto Apply AR Credits and Age Verification are not listed on the Customers landing page for CWC or Distribu-HQ (baseline; they are not enabled for test companies). | §1.2 | P3 | tech_user, non_tech_user, master_retailer |
+| REQ-CUS-011 | Revised 2027-01-01 (live): Customer Statements, Accounts Receivable Summary and Auto Apply AR Credits are listed on the Customers landing page at CWC and Distribu-HQ; Pending Shipment Invoices and Customer Payments at CWC only (of the two); Age Verification was not seen at either. | §1.2 | P3 | tech_user, non_tech_user, master_retailer |
 | REQ-CUS-012 | After SETUP-02 (QA 2026-12-09) `sub_retailer_1` (Evolve) has **Customers** in its navbar and `/Customers/Index` opens without a server error. Observed 2026-12-09 before setup: Customers absent. | plan §4.3 | P2 | sub_retailer_1 (Evolve) |
 | REQ-CUS-013 | (Implicit, checklist A/G/B series) The Customer List handles empty results, special characters, large result sets (sort/paging), and keeps Grid Options after refresh. Rules not specified (Q-CUS-004, Q-CUS-006, Q-CUS-008). | checklist | P2 | tech_user, non_tech_user, master_retailer |
 | REQ-CUS-014 | Prospect List (`/Customers/ProspectList`, title **Prospects**) lists prospects with the Customer List filters, letter bar and grid. Added 2026-12-14 from live exploration (HQ, Evolve); scope per Q-CUS-015. | live exploration 2026-12-14 | P3 | master_retailer, sub_retailer_1 |
@@ -67,7 +67,7 @@ Location filter and Show Location column). The new-customer form, its required f
 ### 3.2 Negative
 | Scenario ID | REQ-ID(s) | Scenario | Expected outcome |
 |---|---|---|---|
-| SC-CUS-030 | REQ-CUS-011 | On the Customers landing page (CWC and HQ) verify the out-of-scope sub-modules are not listed. | Only "Customer List" is shown. |
+| SC-CUS-030 | REQ-CUS-011 | On the Customers landing page (CWC and HQ) check the listed sub-modules. | The link set of REQ-CUS-011 for that company; Age Verification is not listed (Q-CUS-015). |
 | SC-CUS-031 | REQ-CUS-005, REQ-CUS-013 | Search for a value that matches no customer (e.g. unique string). | Empty grid; empty-state wording per Q-CUS-004. No error page. |
 | SC-CUS-032 | REQ-CUS-005 | Enter `<script>`/HTML and quote characters in the name filter (A6). | No script execution; grid shows no match or a literal match; page stays usable. |
 | SC-CUS-033 | REQ-CUS-005 | Enter text in the Phone Number / an invalid e-mail format in Email (A2). | Behaviour not specified (Q-CUS-005); scenario is exploratory, no message asserted. |
@@ -101,6 +101,7 @@ Location filter and Show Location column). The new-customer form, its required f
 | SC-CUS-063 | REQ-CUS-001, REQ-CUS-002 | Responsive layout of the Customer List filters/grid at 768 px / 375 px (E1, E2). | Only if mobile is in scope (Q-CUS-012). |
 | SC-CUS-064 | REQ-CUS-015 | Type more characters than allowed into Account Number (15), Company/First/Last Name (101), State (3), Zip (11), Phone/Fax/Email (129) (A3). | Values are truncated to 14 / 100 / 2 / 10 / 128 characters; nothing is saved. |
 | SC-CUS-065 | REQ-CUS-010, REQ-CUS-013 | Open the Edit page of a customer with a 100-char unbroken Company Name (B4). | The heading `Customer: <company> (<account #>)` is fully visible. Live: clipped (suspected CUS-D9, S4). |
+| SC-CUS-066 | REQ-CUS-011, REQ-GRID-002 | Open Auto Apply AR Credits and Customer Statements at Distribu-HQ and read the list before searching, then Search. | No statement that there are no records while records exist (09-CUS-ARC-01, BUG-046, PM row 86). |
 
 ## 4. Coverage Checklist Cross-Check
 | Checklist item | Applies? | Covered by requirement? | Added scenario / question |

@@ -32,6 +32,9 @@ export const FILTER_LABELS = [
   'Item Description',
 ] as const;
 
+/** Offered at Cake & Wedding Cottage, not at Distribu-HQ (02-ORD-FLT-17 step 2). */
+export const CWC_ONLY_FILTER_LABEL = '# of Shipments';
+
 /** Filter defaults (02-ORD-FLT-01 step 2). */
 export const FILTER_DEFAULTS = {
   orderSource: 'All',

@@ -614,10 +614,12 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 ### 02-ORD-FLT-17 - Filters and tabs are keyboard-operable and labelled
 
 > Revised 2027-01-01 per review: stale callout removed. Q-ORD-014 answered: tablist/tab roles are exposed (`aria-selected` not recorded).
+>
+> Revised 2027-01-01 per review: BUG-042 approved. Controls found without a label: Date Created, Date Last Updated, Total Order Price, QTY of Items, QTY Back Ordered and (CWC only) # of Shipments; step 2 added.
 
 | Field | Value |
 | --- | --- |
-| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env); step 2: Tech User — Cake & Wedding Cottage (`tech_user`) |
 | Environment | `BASE_URL` + `/Orders/Index` |
 | Precondition | Signed in. Read-only. |
 | Requirements | REQ-ORD-005, REQ-ORD-008 |
@@ -627,6 +629,7 @@ Source: `qa/requirements/orders.md`, §2.2 and §2.3. Group precondition: Signed
 | # | Steps | Expected result |
 | --- | --- | --- |
 | 1 | Tab through the filters, tabs and the buttons **Search**, **Clear**, **Search All Tabs**. | Every filter has a programmatic label; tabs and actions are keyboard-operable. |
+| 2 | As `tech_user`, show all columns in **Grid Options for Open Orders** and inspect **# of Shipments**. | The comparison list and the number box each have a programmatic label. |
 
 ### 02-ORD-FLT-18 - A "<" character in a filter does not cause a server error
 

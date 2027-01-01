@@ -1469,6 +1469,24 @@ Source: `qa/requirements/inventory.md`, §8.1. Group precondition: CWC only: ope
 | --- | --- | --- |
 | 1 | After the precondition search, enter `zzzz-no-such` in **Name** and click **Search**. | No data rows are shown; one message row shows **There are no vendors matching your search.**; no "Showing X - Y of N" label is shown. |
 
+### 08-INV-VND-05 - A failed Vendors search stops the spinner and shows an error
+
+> Revised 2027-01-01 per review: new TC from BUG-043. No written requirement; exact wording is not asserted (Q-CUS-011, PM rows 60 and 84). Vendors stands for the other lists named in the draft. Related: BUG-041 (Company Listing), BUG-019 (Products), BUG-021 (report).
+
+| Field | Value |
+| --- | --- |
+| Role | Tech User — Cake & Wedding Cottage (`tech_user`, credentials from .env) |
+| Environment | `BASE_URL` + `/Inventory/Vendors` |
+| Precondition | Signed in; the page has finished loading. The search request is made to fail by request interception; no data is changed. |
+| Requirements | REQ-INV-034 |
+| Priority | P2 |
+| Tags | @regression @inv |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Make the next Vendors data request fail and click **Search**. | The loading spinner stops and an error message tells the user that loading failed. No message says that there are no vendors. |
+| 2 | Let requests succeed again and click **Search**. | **Search** can be clicked and the list loads. |
+
 ## Group 09 - Manufacturers
 
 Source: `qa/requirements/inventory.md`, §8.2. Group precondition: HQ only: open **Inventory → Manufacturers** (`/Inventory/Manufacturers`) as `master_retailer`.
@@ -1777,6 +1795,23 @@ Source: `qa/requirements/inventory.md`, §9.1. Group precondition: Open **Invent
 | 2 | Select **Location** = Evolve and click **Search**. | Rows are listed and every **Location** cell reads Evolve. |
 | 3 | Select **Location** = Distribu-Houston and click **Search**. | Rows are listed and every **Location** cell reads Distribu-Houston. |
 | 4 | Select **Select Location** (no filter) and click **Search**. | Batches of Distribu-HQ, Distribu-Houston and Evolve are listed together; no Cake & Wedding Cottage batch appears. |
+
+### 11-INV-SNP-08 - A non-numeric BatchId is not silently ignored
+
+> Revised 2027-01-01 per review: new TC from BUG-045. No written requirement; no message wording is asserted (PM row 89).
+
+| Field | Value |
+| --- | --- |
+| Role | Master Retailer — Distribu-HQ (`master_retailer`, credentials from .env) |
+| Environment | `BASE_URL` + `/Inventory/InventoryValueBatch` |
+| Precondition | Signed in; Distribu-HQ selected. Snapshots exist. Read-only. |
+| Requirements | REQ-INV-037 |
+| Priority | P2 |
+| Tags | @regression @inv |
+
+| # | Steps | Expected result |
+| --- | --- | --- |
+| 1 | Type `abc` in **BatchId** and click **Search**. | The value is not silently ignored: the user is told that it is not a valid BatchId, or the search reports no matches. The unfiltered list is not shown. |
 
 ## Group 12 - Location Quantities
 

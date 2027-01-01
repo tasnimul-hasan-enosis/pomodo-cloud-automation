@@ -1108,7 +1108,7 @@ Real defects go through the bug flow (`qa/bugs/`), not here.
 
 **Suggestion:** Confirm with the PO that hiding is intended.
 
-Drafts from 2026-12-30 Super User exploration: BUG-035, was draft 036 (06-SU-ACC-07), BUG-036, was draft 037 (06-SU-ACC-08), BUG-037, was draft 038 (03-SU-DET-10), BUG-DRAFT-039 (02-SU-LST-22).
+Drafts from 2026-12-30 Super User exploration: BUG-035, was draft 036 (06-SU-ACC-07), BUG-036, was draft 037 (06-SU-ACC-08), BUG-037, was draft 038 (03-SU-DET-10), BUG-041, was draft 039 (02-SU-LST-22).
 
 ### OBS-053: A failed company list leaves every role on a dead-end Select a Company page
 

@@ -298,3 +298,11 @@ export class CreatedCustomers {
     if (failures.length > 0) throw new Error(`QA-AUTO cleanup failed:\n${failures.join('\n')}`);
   }
 }
+
+/** A valid date typed by hand into Customer Since (02-CUS-FLT-14 step 4). */
+export const TYPED_DATE = '01/01/2020';
+
+/** A JavaScript date as the local calendar day that the date picker helpers take. */
+export function toCalendarDay(date: Date): ReturnType<typeof parseUsDate> {
+  return { year: date.getFullYear(), month: date.getMonth() + 1, day: date.getDate() };
+}

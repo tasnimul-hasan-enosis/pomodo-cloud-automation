@@ -31,7 +31,7 @@ test.describe('Orders queues and grid', { tag: ['@regression', '@ord'] }, () => 
         {
           type: 'issue',
           description:
-            'BUG-DRAFT-047: a tab click does not load the queue, so "Deleted (n)" says it is empty until Search is clicked',
+            'BUG-040: a tab click does not load the queue, so "Deleted (n)" says it is empty until Search is clicked',
         },
       ],
     },

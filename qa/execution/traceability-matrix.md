@@ -7,18 +7,18 @@
 
 | KPI | Count |
 |---|---|
-| Test cases | 533 |
+| Test cases | 537 |
 | Requirements traced | 216 |
 | Automated (spec found) | 401 |
 | Manual only / needs clarification / deprecated | 133 |
-| Last result: Passed | 354 |
-| Last result: Failed | 46 |
+| Last result: Passed | 353 |
+| Last result: Failed | 47 |
 | Last result: Flaky | 0 |
 | Last result: Skipped | 1 |
-| Last result: Not run | 132 |
-| Verified bugs | 39 |
-| Draft bugs | 9 |
-| Test cases with a linked bug | 54 |
+| Last result: Not run | 136 |
+| Verified bugs | 47 |
+| Draft bugs | 1 |
+| Test cases with a linked bug | 59 |
 
 ## By area
 
@@ -26,9 +26,9 @@
 |---|---|---|---|---|---|---|---|---|
 | BMP | 18 | 12 | 11 | 1 | 0 | 0 | 6 | 1 |
 | CFG | 65 | 55 | 50 | 5 | 0 | 0 | 10 | 5 |
-| CUS | 66 | 62 | 55 | 7 | 0 | 0 | 4 | 11 |
+| CUS | 68 | 62 | 54 | 8 | 0 | 0 | 6 | 14 |
 | HOME | 56 | 55 | 52 | 3 | 0 | 0 | 1 | 4 |
-| INV | 99 | 68 | 59 | 8 | 0 | 1 | 31 | 9 |
+| INV | 101 | 68 | 59 | 8 | 0 | 1 | 33 | 11 |
 | ORD | 52 | 24 | 16 | 8 | 0 | 0 | 28 | 8 |
 | RBAC | 42 | 28 | 28 | 0 | 0 | 0 | 14 | 0 |
 | RPT | 35 | 19 | 15 | 4 | 0 | 0 | 16 | 6 |
@@ -136,28 +136,28 @@
 | 01-CUS-LST-13 | Customers is available for Sub Retailer 1 after SETUP-02 | REQ-CUS-012 | CUS | [features/customers/landing-list.spec.ts:340](../../tests/features/customers/landing-list.spec.ts#L340) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-CUS-LST-14 | Account # opens the customer record in a new tab | REQ-CUS-013 | CUS | [features/customers/landing-list.spec.ts:132](../../tests/features/customers/landing-list.spec.ts#L132) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-CUS-LST-15 | Long company name does not clip the Edit page heading | REQ-CUS-010, REQ-CUS-013 | CUS | [features/customers/landing-list.spec.ts:225](../../tests/features/customers/landing-list.spec.ts#L225) | Failed | 2026-12-29 (RUN-20261229T134030) | [BUG-015](../bugs/verified/01-CUS-LST-12__BUG-015-cus-long-name-overflow/BUG-015.md) |
-| 02-CUS-FLT-01 | Filter panel at CWC | REQ-CUS-003 | CUS | [features/customers/filters.spec.ts:50](../../tests/features/customers/filters.spec.ts#L50) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-02 | Filter panel at Distribu-HQ | REQ-CUS-003 | CUS | [features/customers/filters.spec.ts:640](../../tests/features/customers/filters.spec.ts#L640) | Passed | 2026-12-29 (RUN-20261229T134030) | [BUG-011](../bugs/verified/02-CUS-FLT-02__BUG-011-cus-state-label-clash/BUG-011.md) |
-| 02-CUS-FLT-03 | Search by Account # | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:81](../../tests/features/customers/filters.spec.ts#L81) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-04 | Search by name fragment | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:113](../../tests/features/customers/filters.spec.ts#L113) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-05 | Search by Phone Number and Email | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:139](../../tests/features/customers/filters.spec.ts#L139) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-06 | Filter by Status and Price Level | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:185](../../tests/features/customers/filters.spec.ts#L185) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-07 | Combine two filters | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:215](../../tests/features/customers/filters.spec.ts#L215) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-08 | Filter by Created At Location at Distribu-HQ | REQ-CUS-003, REQ-CUS-005, REQ-CUS-009 | CUS | [features/customers/filters.spec.ts:675](../../tests/features/customers/filters.spec.ts#L675) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-09 | Reset clears the filters | REQ-CUS-006 | CUS | [features/customers/filters.spec.ts:247](../../tests/features/customers/filters.spec.ts#L247) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-10 | Search with no match | REQ-CUS-005, REQ-CUS-013, REQ-GRID-002 | CUS | [features/customers/filters.spec.ts:279](../../tests/features/customers/filters.spec.ts#L279) | Failed | 2026-12-29 (RUN-20261229T134030) | [BUG-010](../bugs/verified/02-CUS-FLT-10__BUG-010-cus-empty-search-message/BUG-010.md) |
-| 02-CUS-FLT-11 | Special characters in the name filter | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:305](../../tests/features/customers/filters.spec.ts#L305) | Passed | 2026-12-29 (RUN-20261229T134030) | [BUG-010](../bugs/verified/02-CUS-FLT-10__BUG-010-cus-empty-search-message/BUG-010.md) |
-| 02-CUS-FLT-12 | Partial, case and whitespace handling of the name search | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:330](../../tests/features/customers/filters.spec.ts#L330) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-13 | Phone Number and invalid Email input | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:353](../../tests/features/customers/filters.spec.ts#L353) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-14 | Customer Since boundary and invalid dates | REQ-CUS-003 | CUS | [features/customers/filters.spec.ts:382](../../tests/features/customers/filters.spec.ts#L382) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-15 | Filters are keyboard-operable and labelled | REQ-CUS-003 | CUS | [features/customers/filters.spec.ts:418](../../tests/features/customers/filters.spec.ts#L418) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-16 | Double-click Search and refresh after a search | REQ-CUS-004, REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:450](../../tests/features/customers/filters.spec.ts#L450) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-17 | Letter bar filters by first letter | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:473](../../tests/features/customers/filters.spec.ts#L473) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-18 | Name Search Options switch the matched name fields | REQ-CUS-005, REQ-CUS-008 | CUS | [features/customers/filters.spec.ts:502](../../tests/features/customers/filters.spec.ts#L502) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-19 | Filter panel at Evolve | REQ-CUS-003, REQ-CUS-012 | CUS | [features/customers/filters.spec.ts:737](../../tests/features/customers/filters.spec.ts#L737) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-20 | Filter by State at Distribu-HQ | REQ-CUS-003, REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:699](../../tests/features/customers/filters.spec.ts#L699) | Passed | 2026-12-29 (RUN-20261229T134030) | [BUG-011](../bugs/verified/02-CUS-FLT-02__BUG-011-cus-state-label-clash/BUG-011.md) |
-| 02-CUS-FLT-21 | Address filter matches Address Line 1 (case-insensitive substring) | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:538](../../tests/features/customers/filters.spec.ts#L538) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-CUS-FLT-22 | Email filter is a case-insensitive substring | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:588](../../tests/features/customers/filters.spec.ts#L588) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-01 | Filter panel at CWC | REQ-CUS-003 | CUS | [features/customers/filters.spec.ts:53](../../tests/features/customers/filters.spec.ts#L53) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-02 | Filter panel at Distribu-HQ | REQ-CUS-003 | CUS | [features/customers/filters.spec.ts:657](../../tests/features/customers/filters.spec.ts#L657) | Passed | 2026-12-29 (RUN-20261229T134030) | [BUG-011](../bugs/verified/02-CUS-FLT-02__BUG-011-cus-state-label-clash/BUG-011.md) |
+| 02-CUS-FLT-03 | Search by Account # | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:84](../../tests/features/customers/filters.spec.ts#L84) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-04 | Search by name fragment | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:116](../../tests/features/customers/filters.spec.ts#L116) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-05 | Search by Phone Number and Email | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:142](../../tests/features/customers/filters.spec.ts#L142) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-06 | Filter by Status and Price Level | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:188](../../tests/features/customers/filters.spec.ts#L188) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-07 | Combine two filters | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:218](../../tests/features/customers/filters.spec.ts#L218) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-08 | Filter by Created At Location at Distribu-HQ | REQ-CUS-003, REQ-CUS-005, REQ-CUS-009 | CUS | [features/customers/filters.spec.ts:692](../../tests/features/customers/filters.spec.ts#L692) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-09 | Reset clears the filters | REQ-CUS-006 | CUS | [features/customers/filters.spec.ts:250](../../tests/features/customers/filters.spec.ts#L250) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-10 | Search with no match | REQ-CUS-005, REQ-CUS-013, REQ-GRID-002 | CUS | [features/customers/filters.spec.ts:282](../../tests/features/customers/filters.spec.ts#L282) | Failed | 2026-12-29 (RUN-20261229T134030) | [BUG-010](../bugs/verified/02-CUS-FLT-10__BUG-010-cus-empty-search-message/BUG-010.md) |
+| 02-CUS-FLT-11 | Special characters in the name filter | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:308](../../tests/features/customers/filters.spec.ts#L308) | Passed | 2026-12-29 (RUN-20261229T134030) | [BUG-010](../bugs/verified/02-CUS-FLT-10__BUG-010-cus-empty-search-message/BUG-010.md) |
+| 02-CUS-FLT-12 | Partial, case and whitespace handling of the name search | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:333](../../tests/features/customers/filters.spec.ts#L333) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-13 | Phone Number and invalid Email input | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:356](../../tests/features/customers/filters.spec.ts#L356) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-14 | Customer Since boundary and invalid dates | REQ-CUS-003 | CUS | [features/customers/filters.spec.ts:385](../../tests/features/customers/filters.spec.ts#L385) | Failed | 2027-01-01 (RUN-20270101T091751) | [BUG-044](../bugs/verified/02-CUS-FLT-14__BUG-044-cus-date-overwrite/BUG-044.md) |
+| 02-CUS-FLT-15 | Filters are keyboard-operable and labelled | REQ-CUS-003 | CUS | [features/customers/filters.spec.ts:435](../../tests/features/customers/filters.spec.ts#L435) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-16 | Double-click Search and refresh after a search | REQ-CUS-004, REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:467](../../tests/features/customers/filters.spec.ts#L467) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-17 | Letter bar filters by first letter | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:490](../../tests/features/customers/filters.spec.ts#L490) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-18 | Name Search Options switch the matched name fields | REQ-CUS-005, REQ-CUS-008 | CUS | [features/customers/filters.spec.ts:519](../../tests/features/customers/filters.spec.ts#L519) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-19 | Filter panel at Evolve | REQ-CUS-003, REQ-CUS-012 | CUS | [features/customers/filters.spec.ts:754](../../tests/features/customers/filters.spec.ts#L754) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-20 | Filter by State at Distribu-HQ | REQ-CUS-003, REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:716](../../tests/features/customers/filters.spec.ts#L716) | Passed | 2026-12-29 (RUN-20261229T134030) | [BUG-011](../bugs/verified/02-CUS-FLT-02__BUG-011-cus-state-label-clash/BUG-011.md) |
+| 02-CUS-FLT-21 | Address filter matches Address Line 1 (case-insensitive substring) | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:555](../../tests/features/customers/filters.spec.ts#L555) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-CUS-FLT-22 | Email filter is a case-insensitive substring | REQ-CUS-005 | CUS | [features/customers/filters.spec.ts:605](../../tests/features/customers/filters.spec.ts#L605) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 03-CUS-GRD-01 | Grid Options panel offers the column toggles | REQ-CUS-008 | CUS | [features/customers/grid-options-export.spec.ts:32](../../tests/features/customers/grid-options-export.spec.ts#L32) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 03-CUS-GRD-02 | Hide a column through Grid Options | REQ-CUS-008 | CUS | — | Not run | — | — |
 | 03-CUS-GRD-04 | Show Loyalty Points is offered at CWC | REQ-CUS-009 | CUS | [features/customers/grid-options-export.spec.ts:49](../../tests/features/customers/grid-options-export.spec.ts#L49) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
@@ -188,6 +188,8 @@
 | 07-CUS-PAY-01 | Customer Payments empty state | REQ-CUS-001, REQ-GRID-002 | CUS | [features/customers/payments-ar-summary.spec.ts:22](../../tests/features/customers/payments-ar-summary.spec.ts#L22) | Failed | 2026-12-29 (RUN-20261229T134030) | [BUG-016](../bugs/verified/07-CUS-PAY-01__BUG-016-cus-payment-letters-filter/BUG-016.md), [BUG-012](../bugs/verified/08-CUS-ARS-01__BUG-012-cus-empty-before-search/BUG-012.md) |
 | 07-CUS-PAY-02 | Customer Payments columns sort | REQ-CUS-001, REQ-GRID-001 | CUS | [features/customers/payments-ar-summary.spec.ts:59](../../tests/features/customers/payments-ar-summary.spec.ts#L59) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 08-CUS-ARS-01 | Accounts Receivable Summary columns sort | REQ-CUS-001, REQ-GRID-001 | CUS | [features/customers/payments-ar-summary.spec.ts:89](../../tests/features/customers/payments-ar-summary.spec.ts#L89) | Passed | 2026-12-29 (RUN-20261229T134030) | [BUG-012](../bugs/verified/08-CUS-ARS-01__BUG-012-cus-empty-before-search/BUG-012.md) |
+| 09-CUS-ARC-01 | Lists do not claim there are no records before a search | REQ-CUS-011, REQ-GRID-002 | CUS | — | Not run | — | [BUG-046](../bugs/verified/09-CUS-ARC-01__BUG-046-cus-false-empty/BUG-046.md) |
+| 10-CUS-CPY-01 | Button, report header and empty-list messages are spelled correctly | REQ-CUS-011, REQ-GRID-002 | CUS | — | Not run | — | [BUG-047](../bugs/verified/10-CUS-CPY-01__BUG-047-cus-copy-errors/BUG-047.md) |
 | 01-HOME-SIN-01 | Sign-in page shows all elements | REQ-HOME-001 | HOME | [features/home-navigation/sign-in.spec.ts:31](../../tests/features/home-navigation/sign-in.spec.ts#L31) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-HOME-SIN-02 | Sign in as Tech User lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:51](../../tests/features/home-navigation/sign-in.spec.ts#L51) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 01-HOME-SIN-03 | Sign in as Non-Tech User lands on the dashboard | REQ-HOME-002 | HOME | [features/home-navigation/sign-in.spec.ts:70](../../tests/features/home-navigation/sign-in.spec.ts#L70) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
@@ -321,6 +323,7 @@
 | 08-INV-VND-02 | Add and remove a vendor | REQ-INV-034 | INV | [features/inventory/product-vendor-creation.spec.ts:205](../../tests/features/inventory/product-vendor-creation.spec.ts#L205) | Passed | 2027-01-01 (RUN-20270101T071656) | — |
 | 08-INV-VND-03 | Vendors grid columns sort and toggle | REQ-INV-034, REQ-GRID-001 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:109](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L109) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 08-INV-VND-04 | Vendors search with no match shows an informational message | REQ-INV-034, REQ-GRID-002 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:125](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L125) | Passed | 2026-12-29 (RUN-20261229T134030) | [BUG-007](../bugs/verified/02-INV-PRD-13__BUG-007-inv-empty-search-message/BUG-007.md) |
+| 08-INV-VND-05 | A failed Vendors search stops the spinner and shows an error | REQ-INV-034 | INV | — | Not run | — | [BUG-043](../bugs/verified/08-INV-VND-05__BUG-043-inv-failed-load/BUG-043.md) |
 | 09-INV-MFR-01 | Manufacturers filters, Search and Reset | REQ-INV-035 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:143](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L143) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 09-INV-MFR-02 | Manufacturers grid columns sort and toggle | REQ-INV-035, REQ-GRID-001 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:195](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L195) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 09-INV-MFR-03 | Manufacturers search with no match shows an informational message | REQ-INV-035, REQ-GRID-002 | INV | [features/inventory/buy-down-vendors-manufacturers.spec.ts:210](../../tests/features/inventory/buy-down-vendors-manufacturers.spec.ts#L210) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
@@ -337,6 +340,7 @@
 | 11-INV-SNP-05 | Inventory Snapshot grid columns sort and toggle | REQ-INV-037, REQ-GRID-001 | INV | [features/inventory/inventory-snapshot.spec.ts:141](../../tests/features/inventory/inventory-snapshot.spec.ts#L141) | Passed | 2026-12-29 (RUN-20261229T151813) | — |
 | 11-INV-SNP-06 | Inventory Snapshot search with no match shows an informational message | REQ-INV-037, REQ-GRID-002 | INV | [features/inventory/inventory-snapshot.spec.ts:164](../../tests/features/inventory/inventory-snapshot.spec.ts#L164) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 11-INV-SNP-07 | master_retailer sees Inventory Snapshot values of its sub-retailers | REQ-INV-037, REQ-INV-040 | INV | [features/inventory/inventory-snapshot.spec.ts:180](../../tests/features/inventory/inventory-snapshot.spec.ts#L180) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 11-INV-SNP-08 | A non-numeric BatchId is not silently ignored | REQ-INV-037 | INV | — | Not run | — | [BUG-045](../bugs/verified/11-INV-SNP-08__BUG-045-inv-batchid-filter/BUG-045.md) |
 | 12-INV-LQT-01 | Location Quantities is empty until Search, then shows per-location quantities | REQ-INV-038, REQ-INV-040 | INV | [features/inventory/location-quantities-physical.spec.ts:25](../../tests/features/inventory/location-quantities-physical.spec.ts#L25) | Passed | 2026-12-30 (RUN-20261230T044355) | [BUG-017](../bugs/verified/12-INV-LQT-01__BUG-017-inv-location-qty-error/BUG-017.md) |
 | 12-INV-LQT-02 | Refresh after Search restores the default empty prompt | REQ-INV-038 | INV | [features/inventory/location-quantities-physical.spec.ts:60](../../tests/features/inventory/location-quantities-physical.spec.ts#L60) | Passed | 2026-12-30 (RUN-20261230T044355) | — |
 | 13-INV-PHY-01 | Physical Inventory filters, Search, Reset and Export Grid | REQ-INV-039 | INV | — | Not run | — | — |
@@ -406,10 +410,10 @@
 | 01-ORD-ADD-18 | Another company's record IDs show no data | REQ-CUS-015, REQ-INV-009, REQ-ORD-014 | ORD | [features/orders/order-editor.spec.ts:292](../../tests/features/orders/order-editor.spec.ts#L292) | Passed | 2026-12-29 (RUN-20261229T170837) | — |
 | 01-ORD-ADD-19 | Qty Available on an order line reflects stock on hand | REQ-ORD-014 | ORD | [features/orders/order-editor.spec.ts:198](../../tests/features/orders/order-editor.spec.ts#L198) | Failed | 2026-12-29 (RUN-20261229T165321) | [BUG-DRAFT-033 (draft)](../bugs/drafts/01-ORD-ADD-19__BUG-DRAFT-033-ord-qty-available/BUG-DRAFT-033.md) |
 | 01-ORD-ADD-20 | A multi-item order with partial stock commits and restores each item | REQ-ORD-014 | ORD | [features/orders/order-editor.spec.ts:218](../../tests/features/orders/order-editor.spec.ts#L218) | Passed | 2026-12-29 (RUN-20261229T165321) | — |
-| 02-ORD-FLT-01 | Filter panel and default values | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:24](../../tests/features/orders/filters.spec.ts#L24) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 02-ORD-FLT-02 | Customer Selection Pop Up opens | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:50](../../tests/features/orders/filters.spec.ts#L50) | Passed | 2027-01-01 (RUN-20270101T072712) | — |
+| 02-ORD-FLT-01 | Filter panel and default values | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:25](../../tests/features/orders/filters.spec.ts#L25) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-ORD-FLT-02 | Customer Selection Pop Up opens | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:51](../../tests/features/orders/filters.spec.ts#L51) | Passed | 2027-01-01 (RUN-20270101T072712) | — |
 | 02-ORD-FLT-03 | Date period options | REQ-ORD-006 | ORD | — | Not run | — | — |
-| 02-ORD-FLT-04 | Comparison operators for amounts | REQ-ORD-007 | ORD | [features/orders/filters.spec.ts:69](../../tests/features/orders/filters.spec.ts#L69) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-ORD-FLT-04 | Comparison operators for amounts | REQ-ORD-007 | ORD | [features/orders/filters.spec.ts:70](../../tests/features/orders/filters.spec.ts#L70) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 02-ORD-FLT-05 | Search on each tab with default filters | REQ-ORD-008 | ORD | — | Not run | — | — |
 | 02-ORD-FLT-06 | Clear resets the filters | REQ-ORD-008 | ORD | — | Not run | — | — |
 | 02-ORD-FLT-07 | Search All Tabs | REQ-ORD-008 | ORD | — | Not run | — | — |
@@ -417,16 +421,16 @@
 | 02-ORD-FLT-09 | Search for a non-existing order | REQ-ORD-008, REQ-ORD-017 | ORD | — | Not run | — | — |
 | 02-ORD-FLT-10 | Non-numeric text in Total | REQ-ORD-007, REQ-ORD-017 | ORD | — | Not run | — | — |
 | 02-ORD-FLT-11 | Amount boundaries | REQ-ORD-007 | ORD | — | Not run | — | — |
-| 02-ORD-FLT-12 | Script text in text filters | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:86](../../tests/features/orders/filters.spec.ts#L86) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
+| 02-ORD-FLT-12 | Script text in text filters | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:87](../../tests/features/orders/filters.spec.ts#L87) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
 | 02-ORD-FLT-13 | Custom period with end before start | REQ-ORD-006 | ORD | — | Not run | — | — |
 | 02-ORD-FLT-14 | Combined filters then Clear | REQ-ORD-008 | ORD | — | Not run | — | — |
 | 02-ORD-FLT-15 | Whitespace in Order Number and Ref | REQ-ORD-008 | ORD | — | Not run | — | — |
-| 02-ORD-FLT-16 | Double-click Search and Search All Tabs | REQ-ORD-008, REQ-ORD-017 | ORD | [features/orders/filters.spec.ts:108](../../tests/features/orders/filters.spec.ts#L108) | Failed | 2026-12-29 (RUN-20261229T134030) | [BUG-018](../bugs/verified/02-ORD-FLT-16__BUG-018-ord-search-double-request/BUG-018.md) |
-| 02-ORD-FLT-17 | Filters and tabs are keyboard-operable and labelled | REQ-ORD-005, REQ-ORD-008 | ORD | [features/orders/filters.spec.ts:133](../../tests/features/orders/filters.spec.ts#L133) | Failed | 2027-01-01 (RUN-20270101T075110) | [BUG-DRAFT-049 (draft)](../bugs/drafts/02-ORD-FLT-17__BUG-DRAFT-049-ord-filter-labels/BUG-DRAFT-049.md) |
-| 02-ORD-FLT-18 | A "<" character in a filter does not cause a server error | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:183](../../tests/features/orders/filters.spec.ts#L183) | Failed | 2026-12-29 (RUN-20261229T134030) | [BUG-032](../bugs/verified/02-ORD-FLT-18__BUG-032-ord-search-markup/BUG-032.md) |
+| 02-ORD-FLT-16 | Double-click Search and Search All Tabs | REQ-ORD-008, REQ-ORD-017 | ORD | [features/orders/filters.spec.ts:109](../../tests/features/orders/filters.spec.ts#L109) | Failed | 2026-12-29 (RUN-20261229T134030) | [BUG-018](../bugs/verified/02-ORD-FLT-16__BUG-018-ord-search-double-request/BUG-018.md) |
+| 02-ORD-FLT-17 | Filters and tabs are keyboard-operable and labelled | REQ-ORD-005, REQ-ORD-008 | ORD | [features/orders/filters.spec.ts:134](../../tests/features/orders/filters.spec.ts#L134) | Failed | 2027-01-01 (RUN-20270101T091046) | [BUG-042](../bugs/verified/02-ORD-FLT-17__BUG-042-ord-filter-labels/BUG-042.md) |
+| 02-ORD-FLT-18 | A "<" character in a filter does not cause a server error | REQ-ORD-005 | ORD | [features/orders/filters.spec.ts:196](../../tests/features/orders/filters.spec.ts#L196) | Failed | 2026-12-29 (RUN-20261229T134030) | [BUG-032](../bugs/verified/02-ORD-FLT-18__BUG-032-ord-search-markup/BUG-032.md) |
 | 03-ORD-QUE-01 | Queue tabs show counts | REQ-ORD-003 | ORD | [features/orders/queues-grid.spec.ts:12](../../tests/features/orders/queues-grid.spec.ts#L12) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
-| 03-ORD-QUE-02 | Switch between queue tabs | REQ-ORD-004 | ORD | [features/orders/queues-grid.spec.ts:26](../../tests/features/orders/queues-grid.spec.ts#L26) | Failed | 2027-01-01 (RUN-20270101T074958) | [BUG-DRAFT-047 (draft)](../bugs/drafts/03-ORD-QUE-03__BUG-DRAFT-047-ord-tab-count/BUG-DRAFT-047.md) |
-| 03-ORD-QUE-03 | Tab counts match the rows | REQ-ORD-003, REQ-ORD-016 | ORD | — | Not run | — | [BUG-DRAFT-047 (draft)](../bugs/drafts/03-ORD-QUE-03__BUG-DRAFT-047-ord-tab-count/BUG-DRAFT-047.md) |
+| 03-ORD-QUE-02 | Switch between queue tabs | REQ-ORD-004 | ORD | [features/orders/queues-grid.spec.ts:26](../../tests/features/orders/queues-grid.spec.ts#L26) | Failed | 2027-01-01 (RUN-20270101T084658) | [BUG-040](../bugs/verified/03-ORD-QUE-03__BUG-040-ord-tab-count/BUG-040.md) |
+| 03-ORD-QUE-03 | Tab counts match the rows | REQ-ORD-003, REQ-ORD-016 | ORD | — | Not run | — | [BUG-040](../bugs/verified/03-ORD-QUE-03__BUG-040-ord-tab-count/BUG-040.md) |
 | 03-ORD-QUE-04 | Refresh and Back/Forward after switching tabs | REQ-ORD-004 | ORD | — | Not run | — | — |
 | 03-ORD-QUE-05 | Counts after a change in another session | REQ-ORD-016 | ORD | — | Not run | — | — |
 | 04-ORD-BAT-01 | Grid column headers | REQ-ORD-009 | ORD | [features/orders/queues-grid.spec.ts:58](../../tests/features/orders/queues-grid.spec.ts#L58) | Passed | 2026-12-29 (RUN-20261229T134030) | — |
@@ -538,7 +542,7 @@
 | 02-SU-LST-19 | Reset Cache completes without error | REQ-SU-013 | SU | — | Not run | — | — |
 | 02-SU-LST-20 | Company Listing loads without errors | REQ-SU-025 | SU | — | Not run | — | — |
 | 02-SU-LST-21 | Company Listing columns sort and toggle | REQ-SU-010, REQ-GRID-001 | SU | [features/super-user/company-listing.spec.ts:341](../../tests/features/super-user/company-listing.spec.ts#L341) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
-| 02-SU-LST-22 | Failed listing search shows an error and Search stays usable | REQ-SU-006 | SU | [features/super-user/company-listing-errors.spec.ts:15](../../tests/features/super-user/company-listing-errors.spec.ts#L15) | Failed | 2026-12-29 (RUN-20261229T191424) | [BUG-DRAFT-039 (draft)](../bugs/drafts/02-SU-LST-22__BUG-DRAFT-039-su-search-stuck/BUG-DRAFT-039.md) |
+| 02-SU-LST-22 | Failed listing search shows an error and Search stays usable | REQ-SU-006 | SU | [features/super-user/company-listing-errors.spec.ts:15](../../tests/features/super-user/company-listing-errors.spec.ts#L15) | Failed | 2027-01-01 (RUN-20270101T085100) | [BUG-041](../bugs/verified/02-SU-LST-22__BUG-041-su-search-stuck/BUG-041.md) |
 | 03-SU-DET-01 | Open a company detail page from the listing | REQ-SU-014, REQ-SU-017 | SU | [features/super-user/company-details.spec.ts:15](../../tests/features/super-user/company-details.spec.ts#L15) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
 | 03-SU-DET-02 | Add opens an empty new-company form | REQ-SU-014 | SU | [features/super-user/company-details.spec.ts:27](../../tests/features/super-user/company-details.spec.ts#L27) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
 | 03-SU-DET-03 | Detail page shows all 13 tabs | REQ-SU-015 | SU | [features/super-user/company-details.spec.ts:52](../../tests/features/super-user/company-details.spec.ts#L52) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
@@ -569,6 +573,6 @@
 | 06-SU-ACC-07 | Retailer roles cannot read another company's users | REQ-SU-003 | SU | [features/super-user/data-isolation.spec.ts:46](../../tests/features/super-user/data-isolation.spec.ts#L46) | Failed | 2026-12-29 (RUN-20261229T192304) | [BUG-035](../bugs/verified/06-SU-ACC-07__BUG-035-su-cross-company-users/BUG-035.md) |
 | 06-SU-ACC-08 | Retailer roles cannot read another company's registers or accounting settings | REQ-SU-003 | SU | [features/super-user/data-isolation.spec.ts:79](../../tests/features/super-user/data-isolation.spec.ts#L79) | Failed | 2026-12-29 (RUN-20261229T192712) | [BUG-036](../bugs/verified/06-SU-ACC-08__BUG-036-su-cross-company-registers/BUG-036.md) |
 | 06-SU-ACC-09 | Portal pages and data requests are refused without Super User rights | REQ-SU-003 | SU | [features/super-user/data-isolation.spec.ts:104](../../tests/features/super-user/data-isolation.spec.ts#L104) | Passed | 2026-12-29 (RUN-20261229T190900) | — |
-| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2027-01-01 (RUN-20270101T083025) | — |
-| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2027-01-01 (RUN-20270101T083025) | — |
-| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2027-01-01 (RUN-20270101T083025) | — |
+| 07-SU-SET-01 | SETUP-01: Orders is enabled for Cake & Wedding Cottage | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:31](../../tests/setup/qa-setup.setup.ts#L31) | Passed | 2027-01-01 (RUN-20270101T091751) | — |
+| 07-SU-SET-02 | SETUP-02: Operational modules are enabled for Evolve | REQ-SU-026, REQ-SU-022 | SU | [setup/qa-setup.setup.ts:72](../../tests/setup/qa-setup.setup.ts#L72) | Passed | 2027-01-01 (RUN-20270101T091751) | — |
+| 07-SU-SET-03 | Setup is idempotent on a second run | REQ-SU-026 | SU | [setup/qa-setup.setup.ts:107](../../tests/setup/qa-setup.setup.ts#L107) | Passed | 2027-01-01 (RUN-20270101T091751) | — |

@@ -6,7 +6,7 @@ const { evolve } = COMPANIES;
 /**
  * qa/test-cases/super-user-portal.test-cases.md — Group 02 - Company Listing, 02-SU-LST-22.
  * Kept apart from company-listing.spec.ts because trace / video / screenshot can only be switched off per file.
- * Fails while a failed search is silent and leaves Search disabled (BUG-DRAFT-039).
+ * Fails while a failed search is silent and leaves Search disabled (BUG-041).
  */
 test.use({ ...useRole('super_user'), trace: 'off', video: 'off', screenshot: 'off' });
 
